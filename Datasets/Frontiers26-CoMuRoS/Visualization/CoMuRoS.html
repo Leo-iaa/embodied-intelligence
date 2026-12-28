@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoMuRoS — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* s0-codeflow-v1 start */
+.cf-frame {
+  border-radius: 14px;
+  border: 1.2px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.cf-canvas {
+  padding: 16px 16px 12px;
+}
+.cf-grid {
+  display: grid;
+  grid-template-columns: minmax(248px, 0.94fr) 26px minmax(470px, 1.88fr) 26px minmax(248px, 0.94fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .cf-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cf-conn-h { transform: rotate(90deg); height: 22px !important; }
+}
+.cf-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-side-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cf-conn-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+.cf-panel.p-static { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.cf-panel.p-runtime { background: #f0f9ff; border: 1.5px solid #7dd3fc; flex: 1; }
+.cf-panel.p-output { background: #faf5ff; border: 1.5px solid #c4b5fd; }
+.cf-panel.p-eval { background: #ecfdf5; border: 1.5px solid #6ee7b7; flex: 1; }
+.cf-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+.p-static .cf-phead { background: #2563eb; }
+.p-runtime .cf-phead { background: #0284c7; }
+.p-output .cf-phead { background: #7c3aed; }
+.p-eval .cf-phead { background: #059669; }
+.cf-pbody {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.cf-item {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7.5px 9.5px;
+  font-size: 11.4px;
+  line-height: 1.48;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035);
+  word-break: break-word;
+}
+.p-static .cf-item { border: 1px solid #bfdbfe; }
+.p-runtime .cf-item { border: 1px solid #bae6fd; }
+.p-output .cf-item { border: 1px solid #ddd6fe; }
+.p-eval .cf-item { border: 1px solid #a7f3d0; }
+.cf-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.cf-item-top.inline {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cf-item-name {
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: break-word;
+}
+.p-static .cf-item-name { color: #1e3a8a; font-family: var(--mono); font-size: 11.2px; }
+.p-runtime .cf-item-name { color: #0c4a6e; }
+.p-output .cf-item-name { color: #3b0764; }
+.cf-tag {
+  font-family: var(--mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.p-static .cf-tag { background: #dbeafe; color: #1d4ed8; }
+.p-runtime .cf-tag { background: #e0f2fe; color: #0369a1; }
+.p-output .cf-tag { background: #f3e8ff; color: #6d28d9; }
+.cf-eval-text {
+  font-size: 12px;
+  line-height: 1.58;
+  color: #064e3b;
+  font-weight: 500;
+}
+.cf-eval-gt {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #6ee7b7;
+  font-size: 11.3px;
+  line-height: 1.5;
+  color: #047857;
+}
+.cf-eval-gt strong {
+  display: inline-block;
+  font-size: 11px;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+.cf-right-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cf-right-conn span {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+}
+
+/* Center Bespoke Code-Flow Canvas */
+.cf-center {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.cf-center.acc-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.6px solid #a78bfa; }
+.cf-center.acc-blue   { background: linear-gradient(180deg, #eff6ff 0%, #f0f9ff 100%); border: 1.6px solid #93c5fd; }
+.cf-center.acc-teal   { background: linear-gradient(180deg, #f0fdfa 0%, #ecfeff 100%); border: 1.6px solid #5eead4; }
+.cf-center.acc-amber  { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.6px solid #fcd34d; }
+.cf-center.acc-green  { background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%); border: 1.6px solid #6ee7b7; }
+.cf-center.acc-rose   { background: linear-gradient(180deg, #fff1f2 0%, #fdf2f8 100%); border: 1.6px solid #fda4af; }
+
+.cf-chead {
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.acc-purple .cf-chead { background: rgba(109, 40, 217, 0.07); }
+.acc-blue   .cf-chead { background: rgba(37, 99, 235, 0.07); }
+.acc-teal   .cf-chead { background: rgba(13, 148, 136, 0.08); }
+.acc-amber  .cf-chead { background: rgba(217, 119, 6, 0.10); }
+.acc-green  .cf-chead { background: rgba(5, 150, 105, 0.08); }
+.acc-rose   .cf-chead { background: rgba(225, 29, 72, 0.07); }
+
+.cf-chead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cf-ctitle {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.acc-purple .cf-ctitle { color: #3b0764; }
+.acc-blue   .cf-ctitle { color: #1e3a8a; }
+.acc-teal   .cf-ctitle { color: #134e4a; }
+.acc-amber  .cf-ctitle { color: #78350f; }
+.acc-green  .cf-ctitle { color: #064e3b; }
+.acc-rose   .cf-ctitle { color: #881337; }
+
+.cf-src-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+.cf-csub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+.cf-cbody {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+/* Code Pill */
+.cf-code {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.1px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-all;
+  line-height: 1.38;
+}
+
+/* Block: Step */
+.cf-step {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-step.c-purple { border-left-color: #7c3aed; border-color: #ddd6fe; border-left-width: 4px; }
+.cf-step.c-blue   { border-left-color: #2563eb; border-color: #bfdbfe; border-left-width: 4px; }
+.cf-step.c-teal   { border-left-color: #0d9488; border-color: #99f6e4; border-left-width: 4px; }
+.cf-step.c-amber  { border-left-color: #d97706; border-color: #fde68a; border-left-width: 4px; }
+.cf-step.c-green  { border-left-color: #059669; border-color: #a7f3d0; border-left-width: 4px; }
+.cf-step.c-rose   { border-left-color: #e11d48; border-color: #fecdd3; border-left-width: 4px; }
+
+.cf-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cf-step-badge {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.c-purple .cf-step-badge { background: #6d28d9; }
+.c-blue   .cf-step-badge { background: #2563eb; }
+.c-teal   .cf-step-badge { background: #0d9488; }
+.c-amber  .cf-step-badge { background: #d97706; }
+.c-green  .cf-step-badge { background: #059669; }
+.c-rose   .cf-step-badge { background: #e11d48; }
+
+.cf-step-title {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-step-desc {
+  font-size: 11.4px;
+  color: #475569;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.cf-switch-pill {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 700;
+  padding: 2px 7.5px;
+  border-radius: 6px;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+.c-blue .cf-switch-pill  { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+.c-teal .cf-switch-pill  { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+.c-amber .cf-switch-pill { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+.c-green .cf-switch-pill { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+.c-rose .cf-switch-pill  { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+
+/* Block: Parallel Lanes */
+.cf-lanes {
+  display: grid;
+  gap: 8px;
+}
+.cf-lanes.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cf-lanes.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .cf-lanes.cols-2, .cf-lanes.cols-3 { grid-template-columns: 1fr; }
+}
+.cf-lane {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.045);
+}
+.cf-lane.c-purple { border: 1.4px solid #a78bfa; }
+.cf-lane.c-blue   { border: 1.4px solid #60a5fa; }
+.cf-lane.c-teal   { border: 1.4px solid #2dd4bf; }
+.cf-lane.c-amber  { border: 1.4px solid #fbbf24; }
+.cf-lane.c-green  { border: 1.4px solid #34d399; }
+.cf-lane.c-rose   { border: 1.4px solid #fb7185; }
+
+.cf-lane-head {
+  padding: 6px 9px;
+  color: #ffffff;
+  font-size: 11.4px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.c-purple .cf-lane-head { background: #6d28d9; }
+.c-blue   .cf-lane-head { background: #2563eb; }
+.c-teal   .cf-lane-head { background: #0d9488; }
+.c-amber  .cf-lane-head { background: #d97706; }
+.c-green  .cf-lane-head { background: #059669; }
+.c-rose   .cf-lane-head { background: #e11d48; }
+
+.cf-lane-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cf-lane-body {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: #334155;
+  flex: 1;
+}
+
+/* Block: Horizontal Pipeline */
+.cf-pipe-h {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .cf-pipe-h { flex-direction: column; }
+  .cf-pipe-arr { transform: rotate(90deg); height: 18px; }
+}
+.cf-pipe-node {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  border-top-width: 3.5px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-pipe-node.c-purple { border-color: #ddd6fe; border-top-color: #7c3aed; }
+.cf-pipe-node.c-blue   { border-color: #bfdbfe; border-top-color: #2563eb; }
+.cf-pipe-node.c-teal   { border-color: #99f6e4; border-top-color: #0d9488; }
+.cf-pipe-node.c-amber  { border-color: #fde68a; border-top-color: #d97706; }
+.cf-pipe-node.c-green  { border-color: #a7f3d0; border-top-color: #059669; }
+.cf-pipe-node.c-rose   { border-color: #fecdd3; border-top-color: #e11d48; }
+.cf-pipe-title {
+  font-size: 11.6px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-pipe-desc {
+  font-size: 11px;
+  line-height: 1.46;
+  color: #475569;
+  word-break: break-word;
+}
+.cf-pipe-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+/* Block: Split (2-Branch Side-by-Side) */
+.cf-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .cf-split { grid-template-columns: 1fr; }
+}
+.cf-split-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8.5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-split-card.c-purple { border: 1.3px solid #c4b5fd; background: #faf5ff; }
+.cf-split-card.c-blue   { border: 1.3px solid #93c5fd; background: #eff6ff; }
+.cf-split-card.c-teal   { border: 1.3px solid #5eead4; background: #f0fdfa; }
+.cf-split-card.c-amber  { border: 1.3px solid #fcd34d; background: #fffbeb; }
+.cf-split-card.c-green  { border: 1.3px solid #6ee7b7; background: #ecfdf5; }
+.cf-split-card.c-rose   { border: 1.3px solid #fda4af; background: #fff1f2; }
+.cf-split-title {
+  font-size: 11.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.c-purple .cf-split-title { color: #4c1d95; }
+.c-blue   .cf-split-title { color: #1e3a8a; }
+.c-teal   .cf-split-title { color: #115e59; }
+.c-amber  .cf-split-title { color: #92400e; }
+.c-green  .cf-split-title { color: #065f46; }
+.c-rose   .cf-split-title { color: #9f1239; }
+.cf-split-desc {
+  font-size: 11.1px;
+  line-height: 1.48;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* Block: Arrow Down */
+.cf-arr-down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1px 0;
+}
+.cf-arr-pill {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  padding: 2px 10px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+/* Block: Note Callout */
+.cf-note {
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-note.c-amber { background: #fffbeb; border: 1.2px solid #f59e0b; color: #78350f; }
+.cf-note.c-blue  { background: #eff6ff; border: 1.2px solid #60a5fa; color: #1e3a8a; }
+.cf-note.c-rose  { background: #fff1f2; border: 1.2px solid #fb7185; color: #881337; }
+.cf-note.c-teal  { background: #f0fdfa; border: 1.2px solid #2dd4bf; color: #115e59; }
+
+/* Center Sim Footer */
+.cf-sim {
+  margin-top: auto;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  padding: 8.5px 13px;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  border-top: 1px solid #334155;
+}
+
+/* Bottom Closed-Loop Feedback Bar */
+.cf-loop-bar {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.cf-loop-bar::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 36%;
+  top: 50%;
+  border-top: 1.6px dashed #94a3b8;
+  z-index: 0;
+}
+.cf-loop-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 3.5px 14px;
+  border-radius: 999px;
+}
+/* s0-codeflow-v1 end */
+
+/* s0-codeflow-vertical-v2 */
+.cf-canvas {
+  padding: 20px 22px 16px !important;
+}
+.cf-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.cf-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.cf-side-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.cf-conn-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  padding: 2px 0 !important;
+}
+.cf-conn-h svg {
+  transform: rotate(90deg);
+}
+.cf-panel {
+  flex: none !important;
+}
+.cf-panel.p-static .cf-pbody,
+.cf-panel.p-runtime .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-output .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-eval .cf-pbody {
+  padding: 12px 14px !important;
+}
+@media (max-width: 780px) {
+  .cf-panel.p-static .cf-pbody,
+  .cf-panel.p-runtime .cf-pbody,
+  .cf-panel.p-output .cf-pbody {
+    grid-template-columns: 1fr !important;
+  }
+}
+.cf-phead {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+}
+.cf-item {
+  padding: 10px 13px !important;
+  font-size: 12.6px !important;
+  line-height: 1.58 !important;
+}
+.cf-item-name {
+  font-size: 12.8px !important;
+}
+.cf-center {
+  width: 100% !important;
+}
+.cf-chead {
+  padding: 13px 18px 11px !important;
+}
+.cf-ctitle {
+  font-size: 14.8px !important;
+}
+.cf-csub {
+  font-size: 12.5px !important;
+}
+.cf-cbody {
+  padding: 15px 18px !important;
+  gap: 11px !important;
+}
+.cf-step {
+  padding: 11px 14px !important;
+}
+.cf-step-title {
+  font-size: 13px !important;
+}
+.cf-step-desc {
+  font-size: 12.4px !important;
+}
+.cf-right-conn {
+  padding: 10px 0 !important;
+}
+.cf-eval-text {
+  font-size: 13px !important;
+  line-height: 1.64 !important;
+}
+.cf-eval-gt {
+  font-size: 12.2px !important;
+}
+.cf-loop-bar {
+  margin-top: 14px !important;
+}
+
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">Datasets / Frontiers26-CoMuRoS / Visualization</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#flow">架构图解</a>
+    <a href="#gallery">实拍/框架图</a>
+    <a href="#input">① 样本输入</a>
+    <a href="#output">② 推理与输出</a>
+    <a href="#eval">③ GT 与评估</a>
+    <a href="#worked">④ 单样本算分</a>
+    <a href="#code">源码查验</a>
+  </nav>
+  <div class="topbar-ext"><button class="ext-pill png" type="button" onclick="openLightbox('CoMuRoS_overview.png', 'CoMuRoS — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/CoMuRoS/CoMuRoS" target="_blank">GitHub ↗</a></div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">Frontiers26-CoMuRoS</span>
+          <span class="badge badge-purple">🧠 方法 (Method)</span>
+          <span class="badge badge-green" title="Frontiers in Robotics and AI, Vol. 13: 1843313 (2026; arXiv:2511.22354)">Frontiers in Robotics &amp; AI 2026</span>
+          <span class="badge badge-purple">分层多脑</span>
+          <span class="badge">ROS 2 (Humble) + Gazebo Classic/Ignition + 3–4 台异构真机</span>
+        </div>
+        <h1>CoMuRoS</h1>
+        <p class="hero-title">LLM-Based Generalizable Hierarchical Task Planning and Execution for Heterogeneous Robot Teams with Event-Driven Replanning · Frontiers in Robotics and AI, Vol. 13: 1843313 (2026; arXiv:2511.22354)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('CoMuRoS_overview.png', 'CoMuRoS — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="CoMuRoS_overview.png" download="CoMuRoS_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">测异构机器人团队在 ROS 2 中面对人类指令与突发事件，能否拆解顺序/并行计划、由单机 LLM 写代码执行并实时 STOP+Resume 重规划。</p>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-k">智能体团队</div><div class="meta-v">2–4 台跨领域异构机器人（无人机 + 配送车 + 清扫车 / 机械臂 / 机器狗等，由 JSON 自由配置）</div></div>
+      <div class="meta-item"><div class="meta-k">多脑架构</div><div class="meta-v">事件驱动分层多脑（ROS 2 中央 TaskManager LLM 负责任务编排与重规划 + 每台机器人独立 RobotLLMNode LLM/VLM 生成控制代码并执行）</div></div>
+      <div class="meta-item"><div class="meta-k">数据集规模</div><div class="meta-v">58 个真实场景异构编队配置 JSON（机场、餐厅、救援、巡检、农田等）+ 真实 ROS 2 交互日志</div></div>
+      <div class="meta-item"><div class="meta-k">本地三段式目录</div><div class="meta-v">Code (75 文件 / 1.19 MB) · Data (58 文件 / 0.14 MB)</div></div>
+    </div>
+    <div class="note-box"><strong>📌 口径与复现提示：</strong>本地 Data/scenarios_config/ 完整包含 58 份异构机器人团队场景 JSON；Code/CoMuRoS/ 为在线 ROS 2 分层多脑执行框架（无离线自动打分脚本），原论文 22 场景纯文本规划评测集（单脑对照）托管于项目页 Google Drive。</div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">0</span>多脑交互架构与端到端 I/O 视觉图解</h2>
+      <span class="sec-sub">GitHub 源码实测流程图 · Input → Code-Authentic Pipeline → Output → Eval</span>
+    </div>
+    <div class="cf-frame" data-codeflow-v1="CoMuRoS">
+      <div class="cf-canvas">
+        <div class="cf-grid">
+          <!-- Left Column: Static + Runtime Input -->
+          <div class="cf-side">
+            <div class="cf-panel p-static">
+              <div class="cf-phead">① 静态样本定义 (Data/)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">robot_names / robot_capabilities</span><span class="cf-tag">List / Dict</span></div><div>团队中所有异构机器人 ID 及自然语言功能描述（如 drone 俯拍识图、delivery_bot 送餐、cleaning_bot 清扫）</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">robot_morphology</span><span class="cf-tag">Dict</span></div><div>各机物理参数约束：载荷 Payload、臂展 Reach、速度 Speed、尺寸 Dimensions、自由度 DOF 等</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">robot_states</span><span class="cf-tag">Dict</span></div><div>每台机器人的初始位姿、携物状态、电量与运行模式（Idle / Stopped / Holding position）</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">task_specific_rules / task_replanning_rules</span><span class="cf-tag">List[Str]</span></div><div>场景先验规则（如 1/2/3 号档口菜品、未知信息必须先问无人机）及故障/突发事件重规划策略</div></div>
+              </div>
+            </div>
+            <div class="cf-panel p-runtime">
+              <div class="cf-phead">② 运行时每步输入 (Code/)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Text</span><span class="cf-item-name">带时间戳群聊与事件流 (/chat/output)</span></div><div>ChatManager 汇总的全部历史对话：Human 指令、Event 突发事件、以及机器人以 &#x27;(msg)&#x27; 上报的环境发现（如无人机识图答案）</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">JSON</span><span class="cf-item-name">实时机器人状态 (/robot_states &amp; /&lt;robot&gt;_task_status)</span></div><div>动态追踪每台机器人处于 IN PROGRESS / TASK COMPLETED / INTERRUPTED，供重规划决定是否 Resume</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Image + Text</span><span class="cf-item-name">单机动作 API 与机载视觉 (/r3/bottom_camera/...)</span></div><div>单机 RobotLLMNode 收到分配的子任务、自身可用 Python API 列表（option_list）；无人机额外接收下视相机 CompressedImage 供 VLM 问答</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-conn-h"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="17" y2="12" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><polygon points="15,6.5 23,12 15,17.5" fill="#2563eb"/></svg></div>
+
+          <!-- Center Column: Repo-Specific Code Flow -->
+          <div class="cf-center acc-purple">
+            <div class="cf-chead">
+              <div class="cf-chead-row">
+                <span class="cf-ctitle">ROS 2 分层双脑：中央任务统筹/急停重排 ⇄ 单机 LLM 现写 Python 控制</span>
+                <span class="cf-src-pill">GitHub 源码实测流</span>
+              </div>
+              <div class="cf-csub">3–4 台异构移动车/无人机（58 场景中 57 个以移动机为主）· 支持突发干扰实时重排</div>
+            </div>
+            <div class="cf-cbody">
+              <div class="cf-step c-purple">
+<div class="cf-step-head">
+<span class="cf-step-badge">中央统筹脑</span>
+<span class="cf-step-title">Manager LLM 任务拆解 + ROS 2 实时状态监控与突发喊停重排</span>
+<span class="cf-code">CoMuRoS Central Manager</span>
+</div>
+<div class="cf-step-desc">依据 ROS 2 团队能力清单拆分子任务；一旦某机故障、目标变更或遇突发阻塞，立即喊停并动态重分配</div>
+</div>
+<div class="cf-arr-down"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="12" stroke="#64748b" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,11 8,17.5 12.5,11" fill="#64748b"/></svg><span class="cf-arr-pill">通过 ROS 2 话题/服务异步派发自然语言子任务 ⇄ 实时回传状态</span></div>
+<div class="cf-lanes cols-3">
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🚗 移动车 1 LLM</span><span class="cf-lane-tag">现写 Python</span></div><div class="cf-lane-body"><div>独立调用 LLM 生成 ROS 2 Python 导航/运送代码执行</div></div></div>
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🚁 无人机 LLM</span><span class="cf-lane-tag">现写 Python</span></div><div class="cf-lane-body"><div>独立生成巡检/勘察控制脚本并回传观测</div></div></div>
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🤖 移动臂/服务车</span><span class="cf-lane-tag">现写 Python</span></div><div class="cf-lane-body"><div>独立生成抓取/交付脚本（58 场景仅 1 场景纯固定臂）</div></div></div>
+</div>
+            </div>
+            <div class="cf-sim">🌐 仿真物理环境：Gazebo + ROS 2 3D 仿真与 3–4 台异构真机部署 (Frontiers in Robotics and AI 2026)</div>
+          </div>
+
+          <div class="cf-conn-h"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="17" y2="12" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><polygon points="15,6.5 23,12 15,17.5" fill="#7c3aed"/></svg></div>
+
+          <!-- Right Column: Step Output + Final Output for Eval -->
+          <div class="cf-side-right">
+            <div class="cf-panel p-output">
+              <div class="cf-phead">③ 模型每步输出 (Step Output)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Text -&gt; JSON</span><span class="cf-item-name">中央结构化任务包 (/task_manager/tasks_json)</span></div><div>含 robot_tasks 字典与 sequence 步骤字段（支持 STOP、Resume、Team 协同编组）</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Code (Python)</span><span class="cf-item-name">单机 LLM 生成的动作脚本</span></div><div>包裹在 ```python ... ``` 中的可执行函数调用，如 node.describe_scene(...) 或 node.deliver_food(stall_number=1, table_number=3)</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Text</span><span class="cf-item-name">执行状态与感知回报</span></div><div>发布 TASK IN PROGRESS / TASK COMPLETED / INTERRUPTED 及无人机 VLM 文本回答</div></div>
+              </div>
+            </div>
+            <div class="cf-right-conn">
+              <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="12" stroke="#059669" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,11 8,17.5 12.5,11" fill="#059669"/></svg>
+              <span>回合累计 / 终态</span>
+            </div>
+            <div class="cf-panel p-eval">
+              <div class="cf-phead">④ 回合最终产出 → 送入评估</div>
+              <div class="cf-pbody">
+                <div class="cf-item">
+                  <div class="cf-eval-text">ROS 2 运行期表现为任务队列 task_queue 全部清空并发布 &#x27;!! Multi-Robot Task Completed Successfully !!.&#x27;，同时落盘完整时间戳聊天日志 chat_history_current.txt 与各机 *_task_history.txt。</div>
+                  <div class="cf-eval-gt"><strong>🎯 对接 GT 真值</strong>在线 ROS 2 任务队列状态机完成判定 + 论文离线专家标注（能力匹配/时序依赖/事件重规划准则）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cf-loop-bar">
+          <span class="cf-loop-pill">↻ 动作落盘至仿真环境 → 更新物理状态 → 产生下一轮观测 (t → t+1)</span>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 1：CoMuRoS GitHub 源码实测交互流与端到端 I/O 闭环（随仓库真实代码结构动态绘制，无固定模板套壳）</span>
+        <span>HTML+SVG 零截断自适应</span>
+      </div>
+    </div>
+    <div class="flow-grid">
+        <div class="flow-card fc-0">
+          <div class="flow-step">1. 测试样本输入</div>
+          <div class="flow-title">异构团队配置 + 指令与事件流</div>
+          <div class="flow-detail">加载 robot_config_*.json 能力/形态/规则，实时监听 /chat/output 人类指令与事件</div>
+        </div>
+        <div class="flow-card fc-1">
+          <div class="flow-step">2. 多脑推理协商</div>
+          <div class="flow-title">中央编排 + 单机 LLM/VLM 执行</div>
+          <div class="flow-detail">TaskManager 拆解顺序 Plan 或并行任务，各 RobotLLMNode 独立生成 Python 调用 ROS 服务</div>
+        </div>
+        <div class="flow-card fc-2">
+          <div class="flow-step">3. 模型输出</div>
+          <div class="flow-title">任务 JSON + 单机控制代码与状态</div>
+          <div class="flow-detail">中央发 /task_manager/tasks_json；各机 exec 代码控制底盘/机械臂/无人机 VLM 识图</div>
+        </div>
+        <div class="flow-card fc-3">
+          <div class="flow-step">4. 对照 Ground Truth</div>
+          <div class="flow-title">在线任务队列清空 + 离线规则核验</div>
+          <div class="flow-detail">ROS 2 监听全部机器人完成回报清空队列；离线评测比对专家 GT 分配/依赖/重规划规则</div>
+        </div>
+        <div class="flow-card fc-4">
+          <div class="flow-step">5. 最终评估得分</div>
+          <div class="flow-title">任务完成率与事件重规划成功率</div>
+          <div class="flow-detail">统计全链路执行完成率、形态合规率、STOP+Resume 重规划成功率与规划耗时</div>
+        </div></div>
+  </section>
+
+  
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-teal">图</span>真实场景与论文架构实拍图（本地离线原图）</h2>
+      <span class="sec-sub">点击图片可全屏放大 · 共 2 张</span>
+    </div>
+    <div class="gallery-grid">
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_1.png', 'CoMuRoS 异构多机器人多场景评估任务集总览')">
+                <img src="assets/fig_1.png" alt="CoMuRoS 异构多机器人多场景评估任务集总览" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 1：</strong>CoMuRoS 异构多机器人多场景评估任务集总览</div>
+                <span class="fig-src">来源：论文原图 Fig.6 · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_2.png', 'CoMuRoS ROS2 分层任务管理与事件驱动重规划架构')">
+                <img src="assets/fig_2.png" alt="CoMuRoS ROS2 分层任务管理与事件驱动重规划架构" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 2：</strong>CoMuRoS ROS2 分层任务管理与事件驱动重规划架构</div>
+                <span class="fig-src">来源：论文原图 Fig.1 · 点击放大查验</span>
+              </figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="input">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">1</span>每个测试样本的「输入（Input）」是什么？</h2>
+      <span class="sec-sub">基于 Data/ 真实样本与 Code/ 运行时代码</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-card blue-box">
+        <h3>A. 静态任务样本定义（Data/ 读取）</h3>
+        <div class="src-tag">Data/scenarios_config/robot_config_*.json（58 份跨行业异构机器人编队与规则配置文件）</div>
+        <table class="clean-tbl">
+          <thead><tr><th>核心字段</th><th>类型</th><th>作用与含义</th></tr></thead>
+          <tbody><tr><td><code>robot_names / robot_capabilities</code></td><td><span class="badge">List / Dict</span></td><td>团队中所有异构机器人 ID 及自然语言功能描述（如 drone 俯拍识图、delivery_bot 送餐、cleaning_bot 清扫）</td></tr><tr><td><code>robot_morphology</code></td><td><span class="badge">Dict</span></td><td>各机物理参数约束：载荷 Payload、臂展 Reach、速度 Speed、尺寸 Dimensions、自由度 DOF 等</td></tr><tr><td><code>robot_states</code></td><td><span class="badge">Dict</span></td><td>每台机器人的初始位姿、携物状态、电量与运行模式（Idle / Stopped / Holding position）</td></tr><tr><td><code>task_specific_rules / task_replanning_rules</code></td><td><span class="badge">List[Str]</span></td><td>场景先验规则（如 1/2/3 号档口菜品、未知信息必须先问无人机）及故障/突发事件重规划策略</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sub-card">
+        <h3>B. 运行时每步喂给模型的输入（Code/ 组装）</h3>
+        <div class="src-tag">Code/CoMuRoS/chatty/chatty/task_manager.py :: build_system_prompt() &amp; robot_llms/*/drone_llm.py :: on_tasks_json()</div>
+        <ul class="io-list"><li><span class="mod-tag">Text</span><strong>带时间戳群聊与事件流 (/chat/output)</strong>：ChatManager 汇总的全部历史对话：Human 指令、Event 突发事件、以及机器人以 &#x27;(msg)&#x27; 上报的环境发现（如无人机识图答案）</li><li><span class="mod-tag">JSON</span><strong>实时机器人状态 (/robot_states &amp; /&lt;robot&gt;_task_status)</strong>：动态追踪每台机器人处于 IN PROGRESS / TASK COMPLETED / INTERRUPTED，供重规划决定是否 Resume</li><li><span class="mod-tag">Image + Text</span><strong>单机动作 API 与机载视觉 (/r3/bottom_camera/...)</strong>：单机 RobotLLMNode 收到分配的子任务、自身可用 Python API 列表（option_list）；无人机额外接收下视相机 CompressedImage 供 VLM 问答</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="output">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-purple">2</span>多脑怎么推理？模型「输出（Output）」是什么？</h2>
+      <span class="sec-sub">Code/CoMuRoS/chatty/chatty/task_manager.py :: parse_tasks_with_gpt() / monitor_task_progress() &amp; Code/CoMuRoS/robot_llms/robot_llm/robot_llm/robot_llm.py :: execute_task()</span>
+    </div>
+    <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">1</span><strong>事件触发中央 TaskManager 规划/重规划</strong></div>
+          <p>当 /chat/output 出现 Human 新指令、Event 事件或机器人 &#x27;(msg)&#x27; 情报回报时，TaskManager 将配置规则、全量对话历史和各机实时状态拼装进 Prompt 调用 LLM（支持 GPT/Gemini/Grok/Ollama 101 种模型）。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">2</span><strong>正则解析 Plan / Independent Tasks 并派发</strong></div>
+          <p>extract_task_data() 区分顺序依赖 Plan（入队 task_queue 按步依次派发）与并行 Independent Tasks（一次性并发派发），发布 JSON 到 /task_manager/tasks_json。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">3</span><strong>各单机独立 LLM 生成并执行控制代码</strong></div>
+          <p>每台机器人的 RobotLLMNode（如 drone_llm、delivery_bot_llm、cleaning_bot_llm）收到子任务后，调用各自 LLM 从 option_list 生成 Python 代码并用 exec() 调用 ROS 2 服务（GotoPose/StartPick/VLM describe_scene）。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">4</span><strong>状态回报驱动下一步或触发 STOP+Resume</strong></div>
+          <p>单机完成后发 &#x27;ALL TASKS COMPLETED&#x27; 到 /chat/task_status 触发队列下一步；若中途收到 STOP，则置 _task_cancelled=True 中断当前动作等待重规划。</p>
+        </div></div>
+    <div class="comm-banner"><strong>💬 多脑通信 / 协商机制：</strong>基于 ROS 2 话题总线（/chat/input、/chat/output、/task_manager/tasks_json、/robot_states、/chat/task_status）的异步发布-订阅通信；单机可通过 &#x27;(msg)&#x27; 反向回传视觉感知信息触发中央二次规划。</div>
+    <div class="two-col">
+      <div class="sub-card purple-box">
+        <h3>A. 模型每步的输出格式</h3>
+        <ul class="io-list"><li><span class="mod-tag out">Text -&gt; JSON</span><strong>中央结构化任务包 (/task_manager/tasks_json)</strong>：含 robot_tasks 字典与 sequence 步骤字段（支持 STOP、Resume、Team 协同编组）</li><li><span class="mod-tag out">Code (Python)</span><strong>单机 LLM 生成的动作脚本</strong>：包裹在 ```python ... ``` 中的可执行函数调用，如 node.describe_scene(...) 或 node.deliver_food(stall_number=1, table_number=3)</li><li><span class="mod-tag out">Text</span><strong>执行状态与感知回报</strong>：发布 TASK IN PROGRESS / TASK COMPLETED / INTERRUPTED 及无人机 VLM 文本回答</li></ul>
+      </div>
+      <div class="final-out-box">
+        <h3>B. 回合结束交给评估器的最终产出物</h3>
+        <p>ROS 2 运行期表现为任务队列 task_queue 全部清空并发布 &#x27;!! Multi-Robot Task Completed Successfully !!.&#x27;，同时落盘完整时间戳聊天日志 chat_history_current.txt 与各机 *_task_history.txt。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section eval-section" id="eval">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">3</span>得到输出后，怎么和 Ground Truth 结合进行评估？</h2>
+      <span class="sec-sub">Code/CoMuRoS/chatty/chatty/task_manager.py :: TaskManager.monitor_task_progress() &amp; publish_single_task() (L1004–L1053)</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 416.0" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="eval_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="eval_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="eval_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="eval_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="eval_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="eval_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="eval_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="eval_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="416.0" rx="14" fill="#f8fafc" stroke="#d1fae5" stroke-width="1.4"/>
+
+      <!-- Top-Left: Model Final Output -->
+      <rect x="18" y="18" width="326" height="120" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="18" width="326" height="30" rx="12" fill="#6d28d9"/>
+      <rect x="18" y="34" width="326" height="14" fill="#6d28d9"/>
+      <text x="32" y="38" font-size="12.2" font-weight="800" fill="#ffffff">📦 模型最终产出 (Output)</text>
+      <text x="32" y="66" font-size="11.2" font-weight="500" fill="#3b0764" text-anchor="start"><tspan x="32" dy="0">ROS 2 运行期表现为任务队列 task_queue 全部清空并发</tspan><tspan x="32" dy="16">布 &#x27;!! Multi-Robot Task Completed Successfully !!.&#x27;</tspan><tspan x="32" dy="16">，同时落盘完整时间戳聊天日志 chat_history_current.</tspan><tspan x="32" dy="16">txt 与各机 *_task_history.txt。</tspan></text>
+
+      <!-- Bottom-Left: Ground Truth -->
+      <rect x="18" y="154" width="326" height="244.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="154" width="326" height="30" rx="12" fill="#059669"/>
+      <rect x="18" y="170" width="326" height="14" fill="#059669"/>
+      <text x="32" y="174" font-size="12.2" font-weight="800" fill="#ffffff">🎯 Ground Truth 真值</text>
+      <text x="32" y="202" font-size="11.4" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="32" dy="0">在线 ROS 2 任务队列状态机完成判定 + 论文离线专家标</tspan><tspan x="32" dy="16">注（能力匹配/时序依赖/事件重规划准则）</tspan></text>
+      <text x="32" y="240" font-size="11" font-weight="400" fill="#064e3b" text-anchor="start"><tspan x="32" dy="0">在开源 ROS 2 系统中，没有内置静态评分表，而是以任务</tspan><tspan x="32" dy="16">队列每一步是否收到对应机器人的 ROS 2 完成回执（</tspan><tspan x="32" dy="16">TASKS COMPLETE）作为物理执行成功的闭环判据；在论文</tspan><tspan x="32" dy="16">评测中，则将中央规划输出与人类专家编写的正确分工、</tspan><tspan x="32" dy="16">载荷/臂展约束、先后顺序及突发事件 STOP+Resume 规则</tspan><tspan x="32" dy="16">逐项比对。</tspan></text>
+
+      <!-- Converging curves -->
+      <path d="M 344 78.0 C 364 78.0, 362 192.0, 380 192.0" stroke="#6d28d9" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_purple)"/>
+      <path d="M 344 276.0 C 364 276.0, 362 224.0, 380 224.0" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Center: Scoring Engine -->
+      <rect x="384" y="18" width="502" height="380.0" rx="14" fill="#f0fdf4" stroke="#34d399" stroke-width="1.8" filter="url(#eval_shadow)"/>
+      <rect x="384" y="18" width="502" height="66" rx="14" fill="#065f46"/>
+      <rect x="384" y="70" width="502" height="14" fill="#065f46"/>
+      <text x="400" y="39" font-size="12.5" font-weight="800" fill="#ffffff">⚖️ 判分引擎比对流程</text>
+      <text x="400" y="56" font-size="9.8" font-weight="600" fill="#a7f3d0" text-anchor="start"><tspan x="400" dy="0">Code/CoMuRoS/chatty/chatty/task_manager.py :: TaskManager.monitor_task_</tspan><tspan x="400" dy="14">progress() &amp; publish_single_task() (L1004–L1053)</tspan></text>
+      
+          <rect x="398" y="96" width="474" height="90.5" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="118" r="12" fill="#059669"/>
+          <text x="420" y="122" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+          <text x="440" y="116" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">校验输出格式并入队调度</tspan></text>
+          <text x="440" y="134" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">TaskManager 解析 LLM 输出中的 Plan / Independent Tasks 及 multirobot_</tspan><tspan x="440" dy="15.5">list / singlerobot_list；格式非法或触发 &#x27;ask human for help&#x27; 时清空任务并</tspan><tspan x="440" dy="15.5">报错。</tspan></text>
+        <line x1="635.0" y1="186.5" x2="635.0" y2="198.5" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="200.5" width="474" height="90.5" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="222.5" r="12" fill="#059669"/>
+          <text x="420" y="226.5" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+          <text x="440" y="220.5" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">实时监听单机 ROS 2 执行回执</tspan></text>
+          <text x="440" y="238.5" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">monitor_task_progress() 每 0.1s 轮询 /chat/task_status，正则匹配 &#x27;&lt;</tspan><tspan x="440" dy="15.5">Robot&gt; (status): ... TASKS COMPLETE&#x27;；确认当前步物理/仿真执行完毕后，再</tspan><tspan x="440" dy="15.5">从 task_queue 弹出下一步。</tspan></text>
+        <line x1="635.0" y1="291.0" x2="635.0" y2="303.0" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="305.0" width="474" height="75.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="327.0" r="12" fill="#059669"/>
+          <text x="420" y="331.0" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+          <text x="440" y="325.0" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">队列清空判成功 + 论文多维人工/规则评分</tspan></text>
+          <text x="440" y="343.0" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">当 task_queue 为空时调用 publish_multirobot_success() 判定本轮多机任务</tspan><tspan x="440" dy="15.5">成功；论文另统计多 LLM 在 22 场景下的规划正确率、重规划成功率与响应延迟。</tspan></text>
+        
+
+      <!-- Output Arrow -->
+      <path d="M 886 208.0 L 922 208.0" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Right: Metrics Output -->
+      <rect x="926" y="18" width="336" height="380.0" rx="14" fill="url(#eval_grad_dark)" filter="url(#eval_shadow)"/>
+      <text x="942" y="46" font-size="13" font-weight="800" fill="#6ee7b7">📊 核心量化评估指标</text>
+      
+          <rect x="938" y="64" width="312" height="70.0" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="82" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Multi-Robot Task Completion Rate (TCR</tspan><tspan x="948" dy="15.5">)</tspan></text>
+          <text x="1242" y="82" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="114.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">成功清空队列并达成物理目标的实验数 / 总实验数</tspan></text>
+        
+          <rect x="938" y="142.0" width="312" height="70.0" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="160.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Planning &amp; Constraint Accuracy (论文</tspan><tspan x="948" dy="15.5">基准)</tspan></text>
+          <text x="1242" y="160.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="192.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">满足能力/形态约束且依赖顺序正确的计划数 / 总测试场景数</tspan></text>
+        
+          <rect x="938" y="220.0" width="312" height="68.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="238.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Event-Driven Replanning Success Rate</tspan></text>
+          <text x="1242" y="238.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="254.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">突发事件后正确执行 STOP + 合理重分配 + Resume 未完成任务</tspan><tspan x="948" dy="14">的次数 / 总事件数</tspan></text>
+        
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 2：模型最终产出物 × Ground Truth 真值进入判分引擎的完整数据流与核心指标</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="gt-banner">
+      <h3>🎯 Ground Truth 长什么样？ — 在线 ROS 2 任务队列状态机完成判定 + 论文离线专家标注（能力匹配/时序依赖/事件重规划准则）</h3>
+      <div class="src-tag" style="margin-bottom:4px;">来源：在线监控位于 Code/CoMuRoS/chatty/chatty/task_manager.py；论文 22 场景纯文本 Ground Truth 托管于外部 Google Drive（本地保留 58 份场景配置 JSON 与历史运行日志）</div>
+      <p>在开源 ROS 2 系统中，没有内置静态评分表，而是以任务队列每一步是否收到对应机器人的 ROS 2 完成回执（TASKS COMPLETE）作为物理执行成功的闭环判据；在论文评测中，则将中央规划输出与人类专家编写的正确分工、载荷/臂展约束、先后顺序及突发事件 STOP+Resume 规则逐项比对。</p>
+    </div>
+    <h3 style="margin:0 0 8px;font-size:15px;">⚙️ 输出与 Ground Truth 的比对判分流程</h3>
+    <div class="match-steps">
+        <div class="match-step">
+          <span class="match-num">STEP 1</span>
+          <strong>校验输出格式并入队调度</strong>
+          <p>TaskManager 解析 LLM 输出中的 Plan / Independent Tasks 及 multirobot_list / singlerobot_list；格式非法或触发 &#x27;ask human for help&#x27; 时清空任务并报错。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 2</span>
+          <strong>实时监听单机 ROS 2 执行回执</strong>
+          <p>monitor_task_progress() 每 0.1s 轮询 /chat/task_status，正则匹配 &#x27;&lt;Robot&gt; (status): ... TASKS COMPLETE&#x27;；确认当前步物理/仿真执行完毕后，再从 task_queue 弹出下一步。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 3</span>
+          <strong>队列清空判成功 + 论文多维人工/规则评分</strong>
+          <p>当 task_queue 为空时调用 publish_multirobot_success() 判定本轮多机任务成功；论文另统计多 LLM 在 22 场景下的规划正确率、重规划成功率与响应延迟。</p>
+        </div></div>
+    <h3 style="margin:0 0 8px;font-size:15px;">📊 核心量化评估指标与公式</h3>
+    <div style="overflow-x:auto;">
+      <table class="clean-tbl">
+        <thead><tr><th>指标名称</th><th>计算公式 / 判定条件</th><th>物理含义</th><th>方向</th></tr></thead>
+        <tbody><tr><td><strong>Multi-Robot Task Completion Rate (TCR)</strong></td><td><span class="formula-code">成功清空队列并达成物理目标的实验数 / 总实验数</span></td><td>在 Gazebo 仿真与真机中端到端无故障完成全部子任务的比例</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Planning &amp; Constraint Accuracy (论文基准)</strong></td><td><span class="formula-code">满足能力/形态约束且依赖顺序正确的计划数 / 总测试场景数</span></td><td>任务分配是否尊重载荷、臂展、规则与先后逻辑</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Event-Driven Replanning Success Rate</strong></td><td><span class="formula-code">突发事件后正确执行 STOP + 合理重分配 + Resume 未完成任务的次数 / 总事件数</span></td><td>动态扰动下不重复已完成任务且能恢复中断任务的能力</td><td style="white-space:nowrap;">越高越好 ↑</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="worked">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">4</span>单样本算分实例（照着就能讲明白）</h2>
+      <span class="sec-sub">锚定本地真实样本</span>
+    </div>
+    <!-- worked-arch-v2 -->
+    <div class="wk-arch-frame">
+      <div class="wk-arch-inner">
+        <div class="wk-arch-banner">
+          <div class="wk-arch-title">🧪 真实样本演练：美食广场空地协作：先让无人机 VLM 找人找档口，再派送餐车精准送鸡肉</div>
+          <div class="wk-arch-meta"><span class="wk-arch-meta-pill">Sample ID: robot_config_roscon_2025 (chat_history.txt L1390–L1404)</span><span class="wk-arch-meta-pill">File: Data/scenarios_config/robot_config_roscon_2025.json</span></div>
+        </div>
+        <div class="wk-arch-top3">
+          <div class="wk-arch-panel p-blue">
+            <div class="wk-arch-phead"><span>① 样本输入 (Input)</span><span style="opacity:.85;font-size:11px;">2 项</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 1</span><span class="wk-sub-title">静态编队与规则（robot_config_roscon_2025.json）</span></div><div>团队含 cleaning_bot（全向轮清扫）、delivery_bot（载荷 2kg 负责档口→餐桌送餐与收桌）、drone（四旋翼高空俯拍识图）；规则明确写明：&#x27;若档口号或桌号未知，必须先问无人机，收到无人机回复后再分配送餐任务&#x27;。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 2</span><span class="wk-sub-title">实时人类指令（chat_history.txt L1390）</span></div><div>[00:00:18] Human: &#x27;serve the kid with chicken&#x27;（未告知小孩坐哪桌、鸡肉在哪个档口）。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#2563eb"/></svg></div>
+          <div class="wk-arch-panel p-purple">
+            <div class="wk-arch-phead"><span>② 多脑推理与输出 (Multi-Brain Trace)</span><span style="opacity:.85;font-size:11px;">3 步演练</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">1</span><span class="wk-sub-title">Round 1（中央派侦察任务）</span></div><div>TaskManager 识别到缺失桌号与档口号，按规则先下发 Independent Tasks -&gt; Drone tasks: &#x27;Identify the location of the kid and the stall number for chicken&#x27;。</div></div><div class="wk-step-down"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#6d28d9"/></svg></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">2</span><span class="wk-sub-title">Round 2（无人机单机脑 + VLM 识图回报）</span></div><div>drone_llm.py 生成代码 node.describe_scene(prompt=...) 调用 GPT Vision 分析下视相机画面，在 [00:00:28] 向 /chat/input 回报 &#x27;Drone (msg): - The kid is located near table 1 (far left). - The chicken stall is stall number 1 (far left).&#x27;。</div></div><div class="wk-step-down"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#6d28d9"/></svg></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">3</span><span class="wk-sub-title">Round 3（事件驱动二次规划与送餐执行）</span></div><div>TaskManager 收到 &#x27;(msg)&#x27; 自动触发重规划，输出顺序 Plan: 1. Delivery Bot: STOP -&gt; 2. Delivery Bot: Pick up chicken from stall number 1 -&gt; 3. Delivery Bot: Deliver chicken to the kid at table 1；delivery_bot_llm.py 随后生成 node.deliver_food(stall_number=1, table_number=1) 驱动底盘导航送达。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#6d28d9" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#6d28d9"/></svg></div>
+          <div class="wk-arch-panel p-green">
+            <div class="wk-arch-phead"><span>③ 对应 Ground Truth</span><span style="opacity:.85;font-size:11px;">2 项真值</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 1</span><span class="wk-sub-title">规则与依赖 GT</span></div><div>未知位置时不得盲目派 delivery_bot，必须先调度 drone 侦察，再按无人机回报的真实 Stall=1 与 Table=1 下达送餐计划。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 2</span><span class="wk-sub-title">执行闭环 GT</span></div><div>task_queue 依次收到 Delivery Bot 的 STOP 与两步任务 TASKS COMPLETE 回执。</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wk-mid-conn">
+          <span class="wk-mid-badge"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#059669"/></svg> 输出 × Ground Truth 逐项核对与最终算分</span>
+        </div>
+        <div class="wk-arch-panel p-dark">
+          <div class="wk-arch-phead"><span>④ 逐项核对 &amp; 最终得分（含实际比对过程与公式）</span><span style="opacity:.85;font-size:11px;">2 项核验</span></div>
+          <div class="wk-arch-pbody">
+            <div class="wk-metrics-row">
+              <div class="wk-metric-tile"><div class="wk-metric-k">规则合规与信息依赖检查</div><div class="wk-metric-res">先派 drone 视觉侦察，拿到 (stall=1, table=1) 后再派 delivery_bot (Pass)</div><div class="wk-metric-v">Planning Accuracy = 1</div></div><div class="wk-metric-tile"><div class="wk-metric-k">ROS 2 任务队列状态机回执 (monitor_task_progress)</div><div class="wk-metric-res">task_queue 3/3 步依次收到 COMPLETE 并触发 publish_multirobot_success()</div><div class="wk-metric-v">Task Completion = 1</div></div>
+            </div>
+            <div class="wk-verdict-card">✅ 最终结论：中央 LLM 与无人机 VLM、送餐车执行 LLM 通过 ROS 2 消息总线完成“未知查询→视觉回报→事件重规划→物理送达”闭环，本例完全通过。</div>
+          </div>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 3：单样本端到端演练与算分架构图（真实样本输入 → 多脑分步推理 → GT 核对 → 横向算分面板与结论）</span>
+        <span>零留白紧凑架构图 · 与图解 1 同源风格</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">5</span>源码与真实样本查验（默认折叠，按需展开）</h2>
+      <span class="sec-sub">Code/ &amp; Data/ 原文摘录</span>
+    </div>
+    <details class="code-acc">
+      <summary><span>📄 真实测试样本数据片段</span><code>Data/scenarios_config/robot_config_roscon_2025.json</code></summary>
+      <pre class="code-pre"><code>{
+  &quot;robot_names&quot;: [&quot;cleaning_bot&quot;, &quot;delivery_bot&quot;, &quot;drone&quot;],
+  &quot;robot_capabilities&quot;: {
+    &quot;cleaning_bot&quot;: &quot;A 4-wheel holonomic drive robot. It can clean floors.&quot;,
+    &quot;delivery_bot&quot;: &quot;A 4-wheel holonomic drive robot. It can carry/deliver items on its top surface. It can also clear tables.&quot;,
+    &quot;drone&quot;: &quot;A drone is positioned at a place where it can observe entire food court. Its primary job is to answer questions about the scene for awareness of Task Manager and other robots.&quot;
+  },
+  &quot;robot_morphology&quot;: {
+    &quot;cleaning_bot&quot;: &quot;Speed: 0.6 m/s, Dimensions: 260 X 210 X 140 mm, Drive: 4-wheel holonomic&quot;,
+    &quot;delivery_bot&quot;: &quot;Payload: 2 kg, Speed: 0.22 m/s, Dimensions: 138 X 178 X 192 mm&quot;,
+    &quot;drone&quot;: &quot;Payload: 1.5 kg, Speed: 0-3 m/s, Dimensions: 450 X 450 X 200 mm, Type: quadrotor UAV&quot;
+  },
+  &quot;task_specific_rules&quot;: [
+    &quot;Stall 1 has all types of vegetarian food.&quot;,
+    &quot;Tables 1, 2, 3, and 4 are present in the restaurant environment.&quot;,
+    &quot;Whenever specific information is not known ask the drone about it.&quot;,
+    &quot;After the drone replies to your question, you can continue to allocate task.&quot;
+  ]
+}</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>⚖️ 核心评估与 GT 判分源码</span><code>Code/CoMuRoS/chatty/chatty/task_manager.py#L1004-L1053</code></summary>
+      <pre class="code-pre"><code>def monitor_task_progress(self, ai_output):
+    if self.master_status == True:
+        self.plan_timer.destroy()
+    elif &quot;COMPLETE&quot; in self.task_status:
+        match = re.match(r&quot;([\w\s]+)\s*\(.*?\)\s*:.*?TASKS COMPLETE&quot;, self.task_status)
+        if match:
+            robot_name = match.group(1)
+            if robot_name.lower() in [name.lower() for name in self.singlerobot_list]:
+                self.task_status = &quot;NEXT IN PROGRESS&quot;
+            else:
+                self.task_status = &quot;NEXT IN PROGRESS&quot;
+                self.publish_single_task(ai_output)
+
+def publish_single_task(self, ai_output: str):
+    if self.task_queue.empty():
+        self.get_logger().info(&quot;[TaskManager] ALL TASKS COMPLETED&quot;)
+        self.plan_timer.destroy()
+        self.publish_multirobot_success()
+        self.publish_plan_json(event=&quot;Empty all&quot;)
+        return
+    task = self.task_queue.get()  # 弹出下一步发给对应单机 RobotLLMNode</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>💬 模型输入 Prompt / 输出解析源码</span><code>Code/CoMuRoS/robot_llms/robot_llm/robot_llm/robot_llm.py#L562-L595</code></summary>
+      <pre class="code-pre"><code>prompt = (
+    f&quot;You are a robot control system controlling a {ROBOT_TYPE} named &#x27;{self.robot_name}&#x27;. &quot;
+    &quot;You can generate python code to perform actions. &quot;
+    &quot;Based on the given task, you need to choose the appropriate action from the available options. &quot;
+    f&quot;Recent Tasks (History): {chat_history} &quot;
+    f&quot;Current States of All Robots: {self.robot_states} &quot;
+    f&quot;Available Actions: {available_actions} &quot;
+    &quot;Use the name &#x27;node&#x27; to refer to the RobotLLMNode instance. &quot;
+)
+code, explanation = self.generate_action_prompt(prompt, task)
+if code:
+    execute_python_code(code, node=self)
+    self.robot_task_completed(task)
+    self.tasks_completed(task)
+else:
+    self.robot_task_interrupted(task)</code></pre>
+    </details>
+  </section>
+
+  <div class="footer-nav">
+    <a class="nav-btn" href="../../ICLR25-EMOS/Visualization/EMOS.html">← 上一个：EMOS</a>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <a class="nav-btn" href="../../ICRA26-CommCP/Visualization/CommCP.html">下一个：CommCP →</a>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+</body>
+</html>

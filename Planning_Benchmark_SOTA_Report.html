@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多智能体具身规划 — 基准引用量与方法刷榜 SOTA 总览</title>
+<style>
+:root {
+  --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0; --border-strong: #cbd5e1;
+  --text: #0f172a; --text-sec: #334155; --muted: #64748b;
+  --blue: #2563eb; --blue-soft: #eff6ff; --purple: #7c3aed; --purple-soft: #f5f3ff;
+  --green: #059669; --green-soft: #ecfdf5; --amber: #b45309; --amber-soft: #fffbeb;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; color: #0f172a; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); padding: 11px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back-btn { background: #0f172a; color: #fff; padding: 6px 13px; border-radius: 8px; font-weight: 700; font-size: 12.8px; }
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.top-title { font-size: 16px; font-weight: 800; color: var(--text); }
+.top-nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.8px; font-weight: 600; }
+.top-nav a { color: var(--text-sec); }
+.top-nav a:hover { color: var(--blue); }
+
+.wrap { max-width: 1420px; margin: 0 auto; padding: 24px 24px 72px; }
+.notice-banner {
+  background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 100%);
+  border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+  font-size: 13px; color: #1e3a8a;
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+}
+.kpi-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+.kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--text-sec); }
+
+.card-section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 22px; box-shadow: 0 3px 14px rgba(15,23,42,0.04);
+}
+.card-section.is-hidden-cat { background: #fafafa; border-style: dashed; border-color: #cbd5e1; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.sec-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: var(--text); }
+.sec-desc { margin: 0; font-size: 13.3px; color: var(--text-sec); max-width: 960px; }
+.sec-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.pill.blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid #bfdbfe; }
+.pill.purple { background: var(--purple-soft); color: #6d28d9; border: 1px solid #ddd6fe; }
+
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.f-btn {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: #fff; color: var(--text-sec); font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.f-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+.f-search {
+  margin-left: auto; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+  font-size: 13px; min-width: 240px; outline: none;
+}
+.f-search:focus { border-color: var(--blue); }
+
+.tbl-wrap { overflow-x: auto; }
+.three-line-table { width: 100%; border-collapse: collapse; font-size: 13px; border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a; }
+.three-line-table thead th {
+  text-align: left; padding: 9px 10px; background: #f8fafc; color: #0f172a;
+  font-weight: 800; border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+.three-line-table tbody td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.three-line-table tbody tr:hover { background: #f8fafc; }
+
+.subtable-block { margin-top: 16px; }
+.subtable-title { font-size: 14.5px; font-weight: 800; color: #1e293b; margin-bottom: 4px; }
+.subtable-note { font-size: 12.2px; color: var(--muted); margin-bottom: 10px; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.b-ok { background: var(--green-soft); color: #047857; border: 1px solid #a7f3d0; }
+.b-cond { background: var(--blue-soft); color: #1d4ed8; border: 1px solid #bfdbfe; }
+.b-warn { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+.b-hid { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+.cite-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.cite-num { font-weight: 800; font-family: var(--mono); min-width: 36px; text-align: right; }
+.cite-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #7c3aed); min-width: 3px; }
+
+.m-name { font-weight: 800; color: #0f172a; }
+.m-meta { font-size: 11.8px; color: var(--muted); margin-top: 2px; }
+.m-stat { color: #2563eb; font-weight: 600; }
+.src-ref { font-family: var(--mono); font-size: 11.5px; color: #475569; margin-bottom: 5px; }
+.link-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+.mini-link {
+  display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+  border: 1px solid var(--border-strong); background: #fff;
+}
+.mini-link.vis { color: #1d4ed8; border-color: #bfdbfe; background: #eff6ff; }
+.mini-link.pdf { color: #047857; border-color: #a7f3d0; background: #ecfdf5; }
+.mini-tag { font-size: 11px; color: var(--muted); }
+
+.pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+.pdf-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: #f8fafc;
+  font-size: 12.5px;
+}
+.pdf-item a { font-weight: 700; color: #0f172a; word-break: break-all; }
+.pdf-size { font-family: var(--mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="main.html">← 返回 48 篇交互谱系 (main.html)</a>
+    <span class="top-title">📊 多智能体具身规划 · 基准引用量与方法刷榜 SOTA 总览</span>
+  </div>
+  <nav class="top-nav">
+    <a href="#sec-overview">引用量总表</a>
+    <a href="#grp-tdw-mat-cwah">TDW-MAT/C-WAH</a>
+    <a href="#grp-partnr">PARTNR</a>
+    <a href="#grp-physics-marl">Isaac 物理集群</a>
+    <a href="#grp-emerging-2025-2026">2025–2026 新榜</a>
+    <a href="#sec-pdfs">本地 PDF 论文库</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="notice-banner">
+    <strong>📅 数据核验口径（2026-12-28 实时拉取）：</strong>
+    引用量与施引论文列表由 <strong>OpenAlex + Semantic Scholar 学术引文图谱 API</strong> 实时抓取（累计扫描 <strong>900</strong> 篇施引文献；注：直连 Google Scholar 网页触发 HTTP 429 验证码，按规范未自动绕过，故采用零误差可复现学术引文 API 替代）。严格区分「真多脑 / 分层 / 单脑集中 / 协议变体」，记录原文表号、测试划分与底座模型。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-lbl">📚 追踪基准总数（main.html）</div>
+      <div class="kpi-val">25 篇</div>
+      <div class="kpi-sub">展示 4 大考场 16 篇 + 隐藏保留 9 篇</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">📈 全库基准累计实时引用量</div>
+      <div class="kpi-val">1,542</div>
+      <div class="kpi-sub">其中 16 篇展示基准累计 950 引</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">🏆 已有实证刷榜的活跃基准</div>
+      <div class="kpi-val">9 个</div>
+      <div class="kpi-sub">以 TDW-MAT/C-WAH (14篇) 与 PARTNR (6篇) 最密集</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">📄 本地归档刷榜方法 PDF</div>
+      <div class="kpi-val">24 篇</div>
+      <div class="kpi-sub">存放在本地 <code>刷榜方法论文库/</code>（不推送大文件至 Git）</div>
+    </div>
+  </div>
+
+  <section class="card-section" id="sec-overview">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">1. 全库 25 篇基准实时引用量与刷榜活跃度总表</h2>
+        <p class="sec-desc">按实时引用量降序排列；可筛选「仅展示 16 篇」「仅已有外部刷榜」或按关键字检索，点击直达对应基准的刷榜排行榜或独立可视化详情页。</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="f-btn active" onclick="filterBench('all', this)">全部 25 篇</button>
+      <button class="f-btn" onclick="filterBench('shown', this)">仅展示 16 篇</button>
+      <button class="f-btn" onclick="filterBench('sota', this)">仅已有刷榜论文</button>
+      <button class="f-btn" onclick="filterBench('hidden', this)">隐藏保留类 (MC/驾驶 9 篇)</button>
+      <input class="f-search" id="benchSearch" type="text" placeholder="🔍 搜索基准名、考场分类或 arXiv 号..." oninput="renderBenchTable()">
+    </div>
+    <div class="tbl-wrap">
+      <table class="three-line-table" id="benchTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>基准名称</th>
+            <th>年份 / 会议</th>
+            <th>所属考场分类</th>
+            <th>实时引用量（OA/S2）</th>
+            <th>已核实刷榜方法</th>
+            <th>操作直达</th>
+          </tr>
+        </thead>
+        <tbody id="benchTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+    <section class="card-section " id="grp-tdw-mat-cwah">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">TDW-MAT &amp; C-WAH（CoELA · ICLR 2024）刷榜总榜</h2>
+          <p class="sec-desc">ThreeDWorld 多机搬运（TDW-MAT，24/48 题，指标 Transport Rate ↑ / Efficiency Improvement ↑）与 VirtualHome 通信协作家务（C-WAH，10/50 题，指标 Steps ↓ / SR ↑）是多脑具身规划领域公认的“刷榜鼻祖基准”。下表按标准协议与协议变体分别呈现。</p>
+        </div>
+        <div class="sec-pills">
+          <span class="pill blue">📚 引用量 556</span>
+          <span class="pill purple">全库引用最高 · 刷榜最密集（14 篇）</span>
+        </div>
+      </div>
+      
+    <div class="subtable-block">
+      <div class="subtable-title">A. 标准协议（2 智能体 · TDW-MAT 3000 帧预算 / C-WAH 局部观测）</div>
+      <div class="subtable-note">📌 注：不同论文使用的底座模型（GPT-4 / GPT-4o / GPT-4o-mini / GPT-5 / Qwen / Llama）及是否开启 Oracle Perception 存在差异，已逐行注明输入条件与出处，切勿跨底座直接比裸分。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">CoELA (官方基线)</div>
+                  <div class="m-meta">ICLR 2024 · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化双脑</span></td>
+                <td><code>GPT-4 / Llama-2</code></td>
+                <td>TDW-MAT 24 题 &amp; C-WAH 10 题（RGB-D 建图转文本 + 自然语言通信）</td>
+                <td><strong>TDW-MAT TR ≈ 62.5%–71.0%（随感知设定）；C-WAH ≈ 60.4–70+ 步（基线参照）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2307.02485 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICLR24-CoELA/Visualization/CoELA.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2024_CoELA.pdf" target="_blank">📄 本地 PDF (16.2M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">REVECA</div>
+                  <div class="m-meta">AAAI 2025 (23引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化双脑</span></td>
+                <td><code>GPT-4 / GPT-3.5</code></td>
+                <td>TDW-MAT &amp; C-WAH（信息相关性按需通信 + 相对邻近度 + 轨迹信念校验）</td>
+                <td><strong>TDW-MAT TR 达 ~81.25%（跨房撞活显著减少），C-WAH 步数与通信频次双降</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2405.16751 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/AAAI25-REVECA/Visualization/REVECA.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2025_REVECA.pdf" target="_blank">📄 本地 PDF (1.83M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">COMBO</div>
+                  <div class="m-meta">ICLR 2025 · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">去中心化（零通信视觉脑补）</span></td>
+                <td><code>视频扩散世界模型 + LLM</code></td>
+                <td>TDW-MaCo / TDW-MAT（无语言通信，靠组合世界模型与束搜索推演队友意图）</td>
+                <td><strong>在零通信条件下显著提升多机协作完成率并逼近有通信基线（默认配 1 COMBO + 规则队友）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2406.10212 Table 1</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_COMBO.pdf" target="_blank">📄 本地 PDF (4.35M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CaPo</div>
+                  <div class="m-meta">ICLR 2025 (32引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-warn">去中心化元计划讨论 ⚠️无源码</span></td>
+                <td><code>GPT-4 / GPT-4o-mini</code></td>
+                <td>TDW-MAT（w/o &amp; w/ Oracle）&amp; C-WAH；多轮讨论生成共享 Meta-Plan + 进度自适应重排</td>
+                <td><strong>TDW-MAT TR 约 73.3%–84.0%（较 CoELA +25% 效率增益，1000 步紧预算优势更明显）；C-WAH ~60.82 步（4o-mini）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2411.04679 Table 1</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_CaPo.pdf" target="_blank">📄 本地 PDF (2.14M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CoTS</div>
+                  <div class="m-meta">CVPR 2025 (34引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-warn">⚠️ 高层 MCTS 仅 Alice 全局运行</span></td>
+                <td><code>GPT-4 / GPT-4o-mini</code></td>
+                <td>TDW-MAT &amp; C-WAH（协作蒙特卡洛树搜索 + 下游双机独立规划）</td>
+                <td><strong>TDW-MAT TR 达 75.0%+（对比 CoELA 稳定提效）；C-WAH ~64.0 步（4o-mini）</strong></td>
+                <td>
+                  <div class="src-ref">CVPR 2025 Table 1</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/CVPR25-CoTS/Visualization/CoTS.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2025_CoTS.pdf" target="_blank">📄 本地 PDF (1.11M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">LIET (Learn as Individuals, Evolve as a Team)</div>
+                  <div class="m-meta">arXiv 2025 (9引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">去中心化（关键帧广播 + 演化记忆）</span></td>
+                <td><code>GPT-4 / 开源 LLM</code></td>
+                <td>C-WAH（Vis. Obs. &amp; Sym. Obs.）&amp; TDW-MAT（仅在关键时间步广播通信）</td>
+                <td><strong>C-WAH 视觉与符号感知下均刷新平均完成步数（↓），并在 TDW-MAT 保持高 TR</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2506.07232 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_LearnAsIndividuals.pdf" target="_blank">📄 本地 PDF (1.23M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CoBel-World</div>
+                  <div class="m-meta">arXiv 2025 · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-ok">去中心化贝叶斯协作信念世界</span></td>
+                <td><code>GPT-4o / Qwen3-32B</code></td>
+                <td>TDW-MAT &amp; C-WAH（联合追踪物理环境与队友信念状态，零样本贝叶斯更新）</td>
+                <td><strong>相比 CoELA / CaPo：任务效率提升 +4% ~ +28%，同时通信 Token 开销暴降 22% ~ 79%</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2509.21981 Table 1–3</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_CoBel-World.pdf" target="_blank">📄 本地 PDF (3.53M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">ELHPlan</div>
+                  <div class="m-meta">IROS 2026 (10引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">去中心化长程高效规划</span></td>
+                <td><code>GPT-4o / 开源 LLM</code></td>
+                <td>TDW-MAT &amp; C-WAH（真值世界状态观测；指标 TR / Move Distance / Sim Steps / Token）</td>
+                <td><strong>在保持相当成功率/TR 下，仅消耗 SOTA 基线 30%–40% 的 Token 并显著减少冗余重叠路径</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2509.24230 §IV Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_ELHPlan.pdf" target="_blank">📄 本地 PDF (0.6M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">PCE</div>
+                  <div class="m-meta">ICLR 2026 (12引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化双脑（概率信念熵最小化）</span></td>
+                <td><code>多 LLM 底座</code></td>
+                <td>TDW-MAT &amp; C-WAH（无内存作弊，以信念树与不确定性感知规划减少冗余通信）</td>
+                <td><strong>跨多款 LLM 底座在 TDW-MAT 与 C-WAH 的成功率与步数效率均稳定超越通信中心基线（Token 开销持平）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2602.04326 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICLR26-PCE/Visualization/PCE.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_PCE.pdf" target="_blank">📄 本地 PDF (1.58M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">AgenticCache</div>
+                  <div class="m-meta">MLSys 2026 (9引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-cond">真去中心化双脑（语义动作缓存）</span></td>
+                <td><code>GPT-5 / 多模型</code></td>
+                <td>TDW-MAT（面向 CoELA 构建逐机独立语义缓存 + 异步规划；源码仅发模板消息）</td>
+                <td><strong>TDW-MAT (GPT-5)：端到端时延 41.34h → 22.27h（-46%），Token 5.8M → 4.1M，花费 $40.50 → $27.70；跨 4 基准均提 +22% SR / -65% 时延</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2604.24039 Table 1–3</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/MLSys26-AgenticCache/Visualization/AgenticCache.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_AgenticCache.pdf" target="_blank">📄 本地 PDF (1.52M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">LLawCo</div>
+                  <div class="m-meta">ICML 2026 (4引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化双脑（协作法则微调）</span></td>
+                <td><code>4 款开源/闭源 LLM</code></td>
+                <td>TDW-MAT &amp; PARTNR-Dialog（从失败轨迹提炼 5 条结构化协作法则微调双脑）</td>
+                <td><strong>跨 4 款底座在 TDW-MAT 平均成功率 +6.8%（优于 SOTA 开源通信框架），显著降低冲突与废话</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2606.28182 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICML26-LLawCo/Visualization/LLawCo.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_LLawCo.pdf" target="_blank">📄 本地 PDF (1.2M)</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <div class="subtable-block">
+      <div class="subtable-title">B. 协议变体 / 扩展设定（单独列出，不与标准 2 机协议混比）</div>
+      <div class="subtable-note">📌 遵循仓库规范：以下 3 篇在任务人数（N≥3）、隐藏强协作约束（HiddenCoop）或多性格在线 RL 设定上改动了评测协议，故单独建表。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">Organized-LLM-Agents</div>
+                  <div class="m-meta">IEEE TCSS 2025 (140引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-cond">分层/多组织结构演化（N≥3）</span></td>
+                <td><code>GPT-4 / AutoGen</code></td>
+                <td>C-WAH 扩展至 N≥3 智能体 + 多种人类组织层级（树/链/平级）+ 自动批评演化</td>
+                <td><strong>在 N≥3 多机家务场景显著降低总步数与领导者消息冗余，验证动态组织结构优于固定拓扑</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2403.12482 Table 1–3</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/TCSS25-OrganizedLLM/Visualization/Organized-LLM-Agents.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2025_Organized-LLM-Agents.pdf" target="_blank">📄 本地 PDF (21.21M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">DPGP</div>
+                  <div class="m-meta">arXiv 2026 · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化交替领航联合 A*</span></td>
+                <td><code>LLM 0–4 发现先验 + 联合 A*</code></td>
+                <td>HiddenCoop 变体：C-WAH 100 题 &amp; TDW-MAT 48 题（隐藏强双人协作搬运约束）</td>
+                <td><strong>强协作任务成功率：C-WAH 达 99.3%、TDW-MAT 达 58.3%，同时大幅压缩执行时间与 Token</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2610.26359 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/arXiv26-DPGP/Visualization/DPGP.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_DPGP.pdf" target="_blank">📄 本地 PDF (5.2M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CollabBench (GiGPO)</div>
+                  <div class="m-meta">ICML 2026 · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-cond">在线多脑 RL（策略 LLM + 30 性格队友 + 裁判）</span></td>
+                <td><code>Qwen RL 微调 (32路 Ray GiGPO)</code></td>
+                <td>C-WAH-MultiPlayer（引入 30 类大五人格独立 LLM 队友 + 情感/交互性裁判）</td>
+                <td><strong>通过 GiGPO 在线强化学习同时提升任务完成率与 5 分制 Helpfulness / Trustfulness / Empathy 得分</strong></td>
+                <td>
+                  <div class="src-ref">ICML 2026 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICML26-CollabBench/Visualization/CollabBench.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_CollabBench-Method.pdf" target="_blank">📄 本地 PDF (15.46M)</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    </section>
+  
+
+    <section class="card-section " id="grp-partnr">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">PARTNR（Habitat 3.0 · ICLR 2025）刷榜总榜</h2>
+          <p class="sec-desc">Meta AI 100k 住宅人机协作基准（Habitat 3.0 / HSSD，标准评估分片 val 1,000 题 / val_mini 369 题，纯文本 WorldGraph 输入，核心指标 SR / PC / Simulation Steps）。</p>
+        </div>
+        <div class="sec-pills">
+          <span class="pill blue">📚 引用量 176</span>
+          <span class="pill purple">176 引用 · 2025–2026 最火室内人机基准（6 篇刷榜）</span>
+        </div>
+      </div>
+      
+    <div class="subtable-block">
+      <div class="subtable-title">标准 PARTNR &amp; 解耦/对话协议扩展刷榜对比</div>
+      <div class="subtable-note">📌 注意：PARTNR 默认脚本存在部分共享图内存，ObserveSharePredict 与 LLawCo（PARTNR-Dialog）分别在严格解耦与多轮对话协议下汇报成绩，已单行注明。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">PARTNR (官方基线：Centralized / Decentralized ReAct)</div>
+                  <div class="m-meta">ICLR 2025 (176引) · <span class="m-stat">基准本体（已在 main.html）</span></div>
+                </td>
+                <td><span class="badge b-ok">去中心化双脑（纯文本 WorldGraph）</span></td>
+                <td><code>Llama-3-70B / GPT-4o</code></td>
+                <td>PARTNR val (1,000) &amp; val_mini (369)，事件驱动异步 Replan + EBNF CFG</td>
+                <td><strong>暴露 SOTA LLM 在长程时序/异构约束下易冲突且步数远高于人类（成为后续全部方法的参照基线）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2411.00081 Table 2–4</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICLR25-PARTNR/Visualization/PARTNR.html">🔎 可视化页</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">Planning with an Embodied Learnable Memory (EPM)</div>
+                  <div class="m-meta">ICLR 2026 (3引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">统一 VLM 可学习具身记忆（含微调）</span></td>
+                <td><code>VLM + 模仿学习 + 动态难度微调</code></td>
+                <td>PARTNR 基准任务（引入可学习 Embodied Perception Memory 替代静态上下文）</td>
+                <td><strong>相比强规划基线，在 PARTNR 上取得最高 +55% 任务成功率相对提升</strong></td>
+                <td>
+                  <div class="src-ref">ICLR 2026 Conference Paper</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_EmbodiedLearnableMemory.pdf" target="_blank">📄 本地 PDF (5.04M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">LLawCo (PARTNR-Dialog)</div>
+                  <div class="m-meta">ICML 2026 (4引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">真去中心化双脑（协作法则微调）</span></td>
+                <td><code>4 款 LLM 底座</code></td>
+                <td>PARTNR-Dialog（扩展对话协作协议，从失败轨迹归纳 5 条协作法则）</td>
+                <td><strong>跨 4 款底座在 PARTNR-Dialog 上平均成功率 +4.5%（优于开源通信框架），冗余消息显著下降</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2606.28182 Table 1</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/ICML26-LLawCo/Visualization/LLawCo.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_LLawCo.pdf" target="_blank">📄 本地 PDF (1.2M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">ObserveSharePredict (OAS × KE × OANA)</div>
+                  <div class="m-meta">TMLR 2026 / arXiv (2引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-ok">严格双边解耦去中心化双脑</span></td>
+                <td><code>多款开源/闭源 LLM</code></td>
+                <td>Decoupled PARTNR（复用 val_mini，2×2×2 析因拆解同室观测/知识交换/预测队友动作）</td>
+                <td><strong>完整汇报 8 种信息组合的 SR / PC / Simulation Steps / Excess Effort (EE%)，揭示噪声 KE 与 OANA 预测对减少多余劳动的量化贡献</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2610.16895 Table I &amp; III</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/arXiv26-ObserveSharePredict/Visualization/ObserveSharePredict.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_ObserveSharePredict.pdf" target="_blank">📄 本地 PDF (5.34M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">Aligning World Models Through Dialogue</div>
+                  <div class="m-meta">SIGDIAL 2026 (8引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-ok">去中心化双脑（自然语言世界模型对齐）</span></td>
+                <td><code>主流对话 LLM</code></td>
+                <td>PARTNR 部分可观测下启用自然语言对话信道对齐双方局部世界模型</td>
+                <td><strong>反直觉发现：对话将动作冲突大降 40–93 个百分点，但因幻觉与对齐缺口反而导致整体 SR 低于静默基线</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2605.12920 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_AlignWorldModelsDialogue.pdf" target="_blank">📄 本地 PDF (2.33M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">Evaluation of Habitat Robotics using LLMs</div>
+                  <div class="m-meta">IEEE HPEC 2025 (2引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">LLM 规划评测与对比分析</span></td>
+                <td><code>多款商用/推理 LLM</code></td>
+                <td>Habitat / PARTNR 评测管线横评不同 LLM 推理耗时与完成率权衡</td>
+                <td><strong>给出不同规模 LLM 在 Habitat 人机协作中的成功率—延迟帕累托曲线与失效分类</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2507.06157 §IV</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_EvalHabitatLLM.pdf" target="_blank">📄 本地 PDF (0.34M)</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    </section>
+  
+
+    <section class="card-section " id="grp-physics-marl">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">OmniDrones（118 引）· MQE（21 引）· HARL-A（4 引）物理集群基准刷榜状态</h2>
+          <p class="sec-desc">3 个 NVIDIA Isaac 物理多机集群基准均以原生分布式 MARL 算法库提供标准排行榜，后续引用论文主要在真机迁移（Sim-to-Real）与异构策略优化方向展开评测。</p>
+        </div>
+        <div class="sec-pills">
+          <span class="pill blue">📚 引用量 143</span>
+          <span class="pill purple">Isaac GPU 物理多脑集群（MARL 赛道）</span>
+        </div>
+      </div>
+      
+    <div class="subtable-block">
+      <div class="subtable-title">官方 MARL 排行榜与高引后续实证研究</div>
+      <div class="subtable-note">📌 均为非 LLM 的连续物理策略多脑（独立 actor_params 或按 agent_id 切分观测/动作）。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">OmniDrones 官方基准套件 (HAPPO / MAPPO / QMIX / MATD3)</div>
+                  <div class="m-meta">IEEE RA-L 2024 (118引) · <span class="m-stat">基准本体（已在 main.html）</span></div>
+                </td>
+                <td><span class="badge b-ok">去中心化独立策略参数（非 LLM）</span></td>
+                <td><code>TorchRL MLP/Attention/GRU</code></td>
+                <td>Formation (7机) / TransportHover (4机缆绳吊运) / PayloadTrack / Rearrange（含下洗气流）</td>
+                <td><strong>建立 10+ 无人机物理任务标准基线：HAPPO 在异构与强耦合吊运任务中稳定性优于共享权重 MAPPO</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2309.12825 Table II–IV</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/RAL24-OmniDrones/Visualization/OmniDrones.html">🔎 可视化页</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">What Matters in Zero-Shot Sim-to-Real RL for Quadrotor Control?</div>
+                  <div class="m-meta">IEEE RA-L 2025 (47引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-ok">基于 OmniDrones 物理引擎系统实证</span></td>
+                <td><code>PPO / 域随机化 + 动作空间消融</code></td>
+                <td>基于 OmniDrones 仿真到真机零样本迁移系统消融（观测/动作空间/延迟/下洗动力学）</td>
+                <td><strong>量化对比 4 种动作空间（CTBR vs 电机推力）与域随机化因素对真机零样本追踪误差的决定性影响</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2412.11764 Table I–III</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_QuadrotorSim2Real.pdf" target="_blank">📄 本地 PDF (3.44M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">MQE 官方多四足套件 (DPPO / JRPO / MAT / PPO)</div>
+                  <div class="m-meta">IROS 2024 (21引) · <span class="m-stat">基准本体（已在 main.html）</span></div>
+                </td>
+                <td><span class="badge b-ok">分层多四足 MARL（非 LLM）</span></td>
+                <td><code>OpenRL + 冻结 Go1 步态底盘</code></td>
+                <td>11 类 Go1 任务（赶羊 / 推箱 / 跷跷板 / 开门 / 足球 / 拔河 / 摔跤）</td>
+                <td><strong>JRPO 与 MAT 在强耦合合作推箱与多狗赶羊中显著优于独立 PPO；目前 21 篇引用以相关工作提及为主，外部刷榜仍在早期</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2403.16015 Table II</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/IROS24-MQE/Visualization/MQE.html">🔎 可视化页</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    </section>
+  
+
+    <section class="card-section " id="grp-emerging-2025-2026">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">2024–2026 新兴展示基准追踪（CHAIC / Ella / EnactToM / DeliveryBench / MECoBench / AGOS / DroneCATS / Sentinel / CoCoBench / HM3D-M3 / COOK-E）</h2>
+          <p class="sec-desc">以下 11 篇展示基准大多发表于 2025 下半年至 2026 年底（含 2024 年底 CHAIC），OpenAlex 实时引用量处于 0–22 区间。其中 DeliveryBench 已出现外部脚手架评测论文 AgentSpec，其余基准当前主要由官方论文自带多模型横评构成初始榜单。</p>
+        </div>
+        <div class="sec-pills">
+          <span class="pill blue">📚 引用量 73</span>
+          <span class="pill purple">前沿新榜 · 以官方基线与早期跟进为主</span>
+        </div>
+      </div>
+      
+    <div class="subtable-block">
+      <div class="subtable-title">早期外部刷榜追踪与官方前沿榜单状态</div>
+      <div class="subtable-note">📌 适合作为后续新方法抢占“首篇外部 SOTA”的高价值靶标基准。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">AgentSpec (评测 DeliveryBench 脚手架)</div>
+                  <div class="m-meta">arXiv 2026 (4引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-cond">受控组合具身 Agent 脚手架分析</span></td>
+                <td><code>多款前沿 VLM</code></td>
+                <td>在 DeliveryBench 等长程具身环境上系统拆解记忆/规划/工具脚手架组件贡献</td>
+                <td><strong>结合 DeliveryBench 官方榜单（人类 &gt;$50/h，闭源 GPT-5/Gemini-2.5-Pro 正收益，开源 VLM 易亏损），量化脚手架设计对长程收益与违规率的影响</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2606.14674</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_AgentSpec.pdf" target="_blank">📄 本地 PDF (5.01M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CHAIC (22引) / Ella (14引) / EnactToM (12引)</div>
+                  <div class="m-meta">2024–2026 · <span class="m-stat">高潜力空缺靶标</span></div>
+                </td>
+                <td><span class="badge b-ok">官方多脑基准（尚无独立外部多脑刷新）</span></td>
+                <td><code>GPT-4o / Claude / Qwen-VL</code></td>
+                <td>CHAIC 8 类受限场景；Ella 15 市民 IB/LQ；EnactToM 300 题 2–4 机 ToM</td>
+                <td><strong>OpenAlex 全量 46 篇施引文献复查：绝大部分为综述或相关工作引用（EnactToM 1 篇视频推理引用未在 Habitat 3D 闭环刷榜），外部 SOTA 榜仍空缺</strong></td>
+                <td>
+                  <div class="src-ref">OpenAlex 2026-12-28 实查</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/arXiv26-EnactToM/Visualization/EnactToM.html">🔎 可视化页</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">MECoBench (6引) / AGOS-Bench (5引) / DroneCATS (4引) / Sentinel (2引) / CoCoBench (0) / HM3D-M3 (0) / COOK-E (0)</div>
+                  <div class="m-meta">2026 新发 · <span class="m-stat">2026 全新蓝海榜</span></div>
+                </td>
+                <td><span class="badge b-ok">2026 下半年最新旗舰基准</span></td>
+                <td><code>GPT-4o / GPT-5 / Gemini-2.5 / Qwen2.5-VL</code></td>
+                <td>覆盖 AI2-THOR D1–D4、VirtualHome 5 协议、HM3D 三模态、UE4 空地协同、UE5 4 机航拍、MuJoCo 全身厨房</td>
+                <td><strong>发布时间在 2026.05–2026.12，尚未出现外部方法论文刷榜，当前以各基准官方页面内建的多模型对比表为起点</strong></td>
+                <td>
+                  <div class="src-ref">OpenAlex 2026-12-28 实查</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/arXiv26-CoCoBench/Visualization/CoCoBench.html">🔎 可视化页</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    </section>
+  
+
+    <section class="card-section is-hidden-cat" id="grp-hidden-mc-driving">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">【附录】已保留隐藏类（Minecraft 6 篇 + 多车驾驶 3 篇）引用与刷榜追踪</h2>
+          <p class="sec-desc">对应 main.html 中折叠保留的 6 篇 Minecraft 与 3 篇多车闭环驾驶基准：其中 MultiAgentBench (471 引)、MineCollab (39 引)、TeamCraft (35 引)、MineLand (28 引) 与 CoLMDriver-InterDrive 已有明确外部方法刷榜。</p>
+        </div>
+        <div class="sec-pills">
+          <span class="pill blue">📚 引用量 592</span>
+          <span class="pill purple">隐藏保留类 · 完整追踪不丢失</span>
+        </div>
+      </div>
+      
+    <div class="subtable-block">
+      <div class="subtable-title">Minecraft 与 CARLA 驾驶类核心刷榜方法</div>
+      <div class="subtable-note">📌 仅作完整谱系对照归档，不改变 main.html 默认隐藏这两类的展示策略。</div>
+      <div class="tbl-wrap">
+        <table class="three-line-table">
+          <thead>
+            <tr>
+              <th style="width:17%;">方法论文</th>
+              <th style="width:13%;">多脑核验属性</th>
+              <th style="width:12%;">底座模型</th>
+              <th style="width:20%;">测试划分与输入条件</th>
+              <th style="width:24%;">刷榜成绩与核心发现</th>
+              <th style="width:14%;">出处 / 本地 PDF / 详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+                <td>
+                  <div class="m-name">Scaling Teams or Scaling Time? (LLMA-Mem)</div>
+                  <div class="m-meta">arXiv 2026 (17引) · <span class="m-stat">本次新下载归档</span></div>
+                </td>
+                <td><span class="badge b-ok">角色私有终身记忆多脑</span></td>
+                <td><code>多款 LLM 底座</code></td>
+                <td>MultiAgentBench（含跨团队规模与终身记忆时间维度双轴评测）</td>
+                <td><strong>揭示单纯扩团队规模呈非单调收益天花板，而角色私有终身记忆（LLMA-Mem）在提高 Task Score / Coordination Score 同时降低 Token 成本</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2604.03295 Table 1–3</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_ScalingTeamsOrTime.pdf" target="_blank">📄 本地 PDF (3.44M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">MindForge</div>
+                  <div class="m-meta">NeurIPS 2025 (15引) · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-warn">双线程双世界模型 ToM（⚠️ 线程串扰 bug）</span></td>
+                <td><code>GPT-4o / DSPy</code></td>
+                <td>Minecraft (MineCollab / MineLand 协作建房与生存)</td>
+                <td><strong>通过对话实时维护自我/队友双世界模型显著提升协作完成率</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2411.12977 Table 1</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/NeurIPS25-MindForge/Visualization/MindForge.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2025_MindForge.pdf" target="_blank">📄 本地 PDF (28.51M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CoLMIN &amp; LangCoop</div>
+                  <div class="m-meta">TMM 2026 / arXiv 2025 · <span class="m-stat">已在 main.html</span></div>
+                </td>
+                <td><span class="badge b-cond">CARLA 多车协商 / 异构双 VLM</span></td>
+                <td><code>GPT-4o-mini / Gemini / Qwen-VL</code></td>
+                <td>基于 CoLMDriver-InterDrive 46 条高危交互路线闭环扩展评测（2–8 车）</td>
+                <td><strong>CoLMIN 引入逐车 4 策略提案 + 反思器；LangCoop 验证跨模型异构双 VLM 协同驾驶（源码详查见各自独立页）</strong></td>
+                <td>
+                  <div class="src-ref">IEEE TMM 2026 / arXiv 2025</div>
+                  <div class="link-stack"><a class="mini-link vis" href="Datasets/TMM26-CoLMIN/Visualization/CoLMIN.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_CoLMIN.pdf" target="_blank">📄 本地 PDF (13.75M)</a></div>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    </section>
+  
+
+  <section class="card-section" id="sec-pdfs">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">本地刷榜方法论文库（共 24 份 PDF）</h2>
+        <p class="sec-desc">以下 PDF 已统一下载/归档至本地 <code>F:\study\大三\具身智能论文\多脑数据集与可视化\刷榜方法论文库\</code> 供离线精读；遵循团队仓库 README 规范，PDF 原文保留在本地、不提交至 GitHub 远端。</p>
+      </div>
+    </div>
+    <div class="pdf-grid">
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2024_CoELA.pdf" target="_blank">📄 2024_CoELA.pdf</a>
+          <span class="pdf-size">16.2 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_COMBO.pdf" target="_blank">📄 2025_COMBO.pdf</a>
+          <span class="pdf-size">4.35 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_CaPo.pdf" target="_blank">📄 2025_CaPo.pdf</a>
+          <span class="pdf-size">2.14 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_CoBel-World.pdf" target="_blank">📄 2025_CoBel-World.pdf</a>
+          <span class="pdf-size">3.53 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_CoTS.pdf" target="_blank">📄 2025_CoTS.pdf</a>
+          <span class="pdf-size">1.11 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_EvalHabitatLLM.pdf" target="_blank">📄 2025_EvalHabitatLLM.pdf</a>
+          <span class="pdf-size">0.34 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_LangCoop.pdf" target="_blank">📄 2025_LangCoop.pdf</a>
+          <span class="pdf-size">1.81 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_LearnAsIndividuals.pdf" target="_blank">📄 2025_LearnAsIndividuals.pdf</a>
+          <span class="pdf-size">1.23 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_MindForge.pdf" target="_blank">📄 2025_MindForge.pdf</a>
+          <span class="pdf-size">28.51 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_Organized-LLM-Agents.pdf" target="_blank">📄 2025_Organized-LLM-Agents.pdf</a>
+          <span class="pdf-size">21.21 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_QuadrotorSim2Real.pdf" target="_blank">📄 2025_QuadrotorSim2Real.pdf</a>
+          <span class="pdf-size">3.44 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_REVECA.pdf" target="_blank">📄 2025_REVECA.pdf</a>
+          <span class="pdf-size">1.83 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_AgentSpec.pdf" target="_blank">📄 2026_AgentSpec.pdf</a>
+          <span class="pdf-size">5.01 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_AgenticCache.pdf" target="_blank">📄 2026_AgenticCache.pdf</a>
+          <span class="pdf-size">1.52 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_AlignWorldModelsDialogue.pdf" target="_blank">📄 2026_AlignWorldModelsDialogue.pdf</a>
+          <span class="pdf-size">2.33 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_CoLMIN.pdf" target="_blank">📄 2026_CoLMIN.pdf</a>
+          <span class="pdf-size">13.75 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_CollabBench-Method.pdf" target="_blank">📄 2026_CollabBench-Method.pdf</a>
+          <span class="pdf-size">15.46 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_DPGP.pdf" target="_blank">📄 2026_DPGP.pdf</a>
+          <span class="pdf-size">5.2 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_ELHPlan.pdf" target="_blank">📄 2026_ELHPlan.pdf</a>
+          <span class="pdf-size">0.6 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_EmbodiedLearnableMemory.pdf" target="_blank">📄 2026_EmbodiedLearnableMemory.pdf</a>
+          <span class="pdf-size">5.04 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_LLawCo.pdf" target="_blank">📄 2026_LLawCo.pdf</a>
+          <span class="pdf-size">1.2 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_ObserveSharePredict.pdf" target="_blank">📄 2026_ObserveSharePredict.pdf</a>
+          <span class="pdf-size">5.34 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_PCE.pdf" target="_blank">📄 2026_PCE.pdf</a>
+          <span class="pdf-size">1.58 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_ScalingTeamsOrTime.pdf" target="_blank">📄 2026_ScalingTeamsOrTime.pdf</a>
+          <span class="pdf-size">3.44 MB</span>
+        </div>
+      
+    </div>
+  </section>
+</main>
+
+<script>
+const BENCH_ROWS = [{"slug":"TDW-MAT-CWAH","name":"TDW-MAT & C-WAH","year":2024,"venue":"ICLR 2024","bench_l1":"室内多机物体操作类","hidden":false,"cites":556,"oaCites":556,"s2Cites":null,"arxivId":"2307.02485","html_rel":"Datasets/ICLR24-TDW-MAT-CWAH/Visualization/TDW-MAT-CWAH.html","sotaMethods":14,"scannedCiting":300,"anchor":"#grp-tdw-mat-cwah"},{"slug":"MultiAgentBench","name":"MultiAgentBench (Minecraft)","year":2025,"venue":"ACL 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":471,"oaCites":471,"s2Cites":null,"arxivId":"2503.01935","html_rel":"Datasets/ACL25-MultiAgentBench/Visualization/MultiAgentBench.html","sotaMethods":1,"scannedCiting":100,"anchor":"#grp-hidden-mc-driving"},{"slug":"PARTNR","name":"PARTNR","year":2025,"venue":"ICLR 2025","bench_l1":"室内多机物体操作类","hidden":false,"cites":176,"oaCites":176,"s2Cites":null,"arxivId":"2411.00081","html_rel":"Datasets/ICLR25-PARTNR/Visualization/PARTNR.html","sotaMethods":6,"scannedCiting":172,"anchor":"#grp-partnr"},{"slug":"OmniDrones","name":"OmniDrones","year":2024,"venue":"IEEE RA-L 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":118,"oaCites":118,"s2Cites":null,"arxivId":"2309.12825","html_rel":"Datasets/RAL24-OmniDrones/Visualization/OmniDrones.html","sotaMethods":2,"scannedCiting":113,"anchor":"#grp-physics-marl"},{"slug":"MineCollab","name":"MineCollab","year":2025,"venue":"NeurIPS 2025 Workshop","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":39,"oaCites":39,"s2Cites":null,"arxivId":"2504.17950","html_rel":"Datasets/arXiv25-MineCollab/Visualization/MineCollab.html","sotaMethods":2,"scannedCiting":38,"anchor":"#grp-hidden-mc-driving"},{"slug":"TeamCraft","name":"TeamCraft","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":35,"oaCites":35,"s2Cites":null,"arxivId":"2412.05255","html_rel":"Datasets/arXiv24-TeamCraft/Visualization/TeamCraft.html","sotaMethods":0,"scannedCiting":35,"anchor":"#grp-hidden-mc-driving"},{"slug":"MineLand","name":"MineLand","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":28,"oaCites":28,"s2Cites":null,"arxivId":"2403.19267","html_rel":"Datasets/arXiv24-MineLand/Visualization/MineLand.html","sotaMethods":1,"scannedCiting":27,"anchor":"#grp-hidden-mc-driving"},{"slug":"CHAIC","name":"CHAIC","year":2024,"venue":"NeurIPS 2024 D&B","bench_l1":"室内多机物体操作类","hidden":false,"cites":22,"oaCites":22,"s2Cites":null,"arxivId":"2411.01796","html_rel":"Datasets/NeurIPS24-CHAIC/Visualization/CHAIC.html","sotaMethods":0,"scannedCiting":21,"anchor":"#grp-emerging-2025-2026"},{"slug":"MQE","name":"MQE","year":2024,"venue":"IROS 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":21,"oaCites":21,"s2Cites":null,"arxivId":"2403.16015","html_rel":"Datasets/IROS24-MQE/Visualization/MQE.html","sotaMethods":1,"scannedCiting":20,"anchor":"#grp-physics-marl"},{"slug":"Ella","name":"Ella","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":14,"oaCites":14,"s2Cites":null,"arxivId":"2506.24019","html_rel":"Datasets/arXiv25-Ella/Visualization/Ella.html","sotaMethods":0,"scannedCiting":14,"anchor":"#grp-emerging-2025-2026"},{"slug":"EnactToM","name":"EnactToM","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":12,"oaCites":10,"s2Cites":12,"arxivId":"2605.09826","html_rel":"Datasets/arXiv26-EnactToM/Visualization/EnactToM.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"PillagerBench","name":"PillagerBench","year":2025,"venue":"IEEE CoG 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2509.06235","html_rel":"Datasets/CoG25-PillagerBench/Visualization/PillagerBench.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-hidden-mc-driving"},{"slug":"DeliveryBench","name":"DeliveryBench","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2512.19234","html_rel":"Datasets/arXiv25-DeliveryBench/Visualization/DeliveryBench.html","sotaMethods":1,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"MECoBench","name":"MECoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":6,"oaCites":6,"s2Cites":5,"arxivId":"2606.31966","html_rel":"Datasets/arXiv26-MECoBench/Visualization/MECoBench.html","sotaMethods":0,"scannedCiting":6,"anchor":"#grp-emerging-2025-2026"},{"slug":"AGOS-Bench","name":"AGOS-Bench","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2609.08402","html_rel":"Datasets/arXiv26-AGOS-Bench/Visualization/AGOS-Bench.html","sotaMethods":0,"scannedCiting":5,"anchor":"#grp-emerging-2025-2026"},{"slug":"CoLMDriver-InterDrive","name":"CoLMDriver (InterDrive)","year":2025,"venue":"ICCV 2025","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2410.17535","html_rel":"Datasets/ICCV25-CoLMDriver-InterDrive/Visualization/CoLMDriver-InterDrive.html","sotaMethods":2,"scannedCiting":5,"anchor":"#grp-hidden-mc-driving"},{"slug":"DroneCATS","name":"DroneCATS","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":4,"oaCites":4,"s2Cites":3,"arxivId":"2609.01404","html_rel":"Datasets/arXiv26-DroneCATS/Visualization/DroneCATS.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-emerging-2025-2026"},{"slug":"HARL-A","name":"HARL-A","year":2025,"venue":"arXiv 2025","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":4,"oaCites":4,"s2Cites":null,"arxivId":"2510.01264","html_rel":"Datasets/arXiv25-HARL-A/Visualization/HARL-A.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-physics-marl"},{"slug":"Lies-We-Can-See","name":"Lies-We-Can-See","year":2026,"venue":"arXiv 2026","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":3,"oaCites":3,"s2Cites":null,"arxivId":"2608.30428","html_rel":"Datasets/arXiv26-LiesWeCanSee/Visualization/Lies-We-Can-See.html","sotaMethods":0,"scannedCiting":3,"anchor":"#grp-hidden-mc-driving"},{"slug":"Sentinel","name":"Sentinel Challenge","year":2026,"venue":"ECCV 2026","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":2,"oaCites":2,"s2Cites":null,"arxivId":"2605.26239","html_rel":"Datasets/arXiv26-Sentinel/Visualization/Sentinel.html","sotaMethods":0,"scannedCiting":2,"anchor":"#grp-emerging-2025-2026"},{"slug":"VehicleArena","name":"VehicleArena","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":1,"oaCites":1,"s2Cites":null,"arxivId":"2609.35916","html_rel":"Datasets/arXiv26-VehicleArena/Visualization/VehicleArena.html","sotaMethods":0,"scannedCiting":1,"anchor":"#grp-hidden-mc-driving"},{"slug":"CoCoBench","name":"CoCoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":null,"s2Cites":null,"arxivId":"2608.28266","html_rel":"Datasets/arXiv26-CoCoBench/Visualization/CoCoBench.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"HM3D-M3","name":"HM3D-M3","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2610.20121","html_rel":"Datasets/arXiv26-HM3D-M3/Visualization/HM3D-M3.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"MDrive","name":"MDrive","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2506.03152","html_rel":"Datasets/arXiv26-MDrive/Visualization/MDrive.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-hidden-mc-driving"},{"slug":"COOK-E","name":"COOK-E","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2612.27404","html_rel":"Datasets/arXiv26-COOK-E/Visualization/COOK-E.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"}];
+let currentFilter = 'all';
+
+function filterBench(mode, btn) {
+  currentFilter = mode;
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderBenchTable();
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderBenchTable() {
+  const q = (document.getElementById('benchSearch').value || '').trim().toLowerCase();
+  const maxC = Math.max(1, ...BENCH_ROWS.map(x => x.cites));
+  const filtered = BENCH_ROWS.filter(r => {
+    if (currentFilter === 'shown' && r.hidden) return false;
+    if (currentFilter === 'hidden' && !r.hidden) return false;
+    if (currentFilter === 'sota' && r.sotaMethods === 0) return false;
+    if (q) {
+      const hay = (r.slug + ' ' + r.name + ' ' + r.bench_l1 + ' ' + r.venue + ' ' + r.arxivId).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('benchTbody');
+  tbody.innerHTML = filtered.map((r, i) => {
+    const w = r.cites > 0 ? Math.max(6, Math.round(Math.log10(r.cites + 1) / Math.log10(maxC + 1) * 140)) : 2;
+    const catBadge = r.hidden
+      ? '<span class="badge b-hid">隐藏保留 · ' + escHtml(r.bench_l1) + '</span>'
+      : '<span class="badge b-cond">' + escHtml(r.bench_l1) + '</span>';
+    const sotaBadge = r.sotaMethods > 0
+      ? '<span class="badge b-ok">🏆 ' + r.sotaMethods + ' 篇方法在榜</span>'
+      : '<span class="badge b-hid">仅官方基线（新榜）</span>';
+    return '<tr>'
+      + '<td>' + (i + 1) + '</td>'
+      + '<td><strong>' + escHtml(r.name) + '</strong>' + (r.arxivId ? '<div class="m-meta">arXiv:' + escHtml(r.arxivId) + '</div>' : '') + '</td>'
+      + '<td>' + escHtml(r.venue) + '</td>'
+      + '<td>' + catBadge + '</td>'
+      + '<td><div class="cite-bar-wrap"><span class="cite-num">' + r.cites + '</span><span class="cite-bar" style="width:' + w + 'px"></span></div></td>'
+      + '<td>' + sotaBadge + '</td>'
+      + '<td><div class="link-stack"><a class="mini-link vis" href="' + escHtml(r.html_rel) + '">🔎 可视化</a><a class="mini-link pdf" href="' + escHtml(r.anchor) + '">🏆 看榜单</a></div></td>'
+      + '</tr>';
+  }).join('');
+}
+
+renderBenchTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLaMAR (MAP-THOR &amp; SAR) — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">Datasets / ICLR25-LLaMAR / Visualization</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#flow">架构图解</a>
+    <a href="#gallery">实拍/框架图</a>
+    <a href="#input">① 样本输入</a>
+    <a href="#output">② 推理与输出</a>
+    <a href="#eval">③ GT 与评估</a>
+    <a href="#worked">④ 单样本算分</a>
+    <a href="#code">源码查验</a>
+  </nav>
+  <div class="topbar-ext"><button class="ext-pill png" type="button" onclick="openLightbox('LLaMAR_overview.png', 'LLaMAR (MAP-THOR &amp; SAR) — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/nsidn98/LLaMAR" target="_blank">GitHub ↗</a></div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">ICLR25-LLaMAR</span>
+          <span class="badge badge-purple">🧠 方法 (Method)</span>
+          <span class="badge badge-green" title="Advances in Neural Information Processing Systems (NeurIPS 2024, Vol. 37; arXiv:2407.10031)">NeurIPS 2024</span>
+          <span class="badge badge-purple">分层多脑</span>
+          <span class="badge">AI2-THOR 5.0 (MAP-THOR 3D 家务) + 2D 网格搜救 (SAR)</span>
+        </div>
+        <h1>LLaMAR (MAP-THOR &amp; SAR)</h1>
+        <p class="hero-title">LLaMAR: Long-Horizon Planning for Multi-Agent Robots in Partially Observable Environments · Advances in Neural Information Processing Systems (NeurIPS 2024, Vol. 37; arXiv:2407.10031)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('LLaMAR_overview.png', 'LLaMAR (MAP-THOR &amp; SAR) — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="LLaMAR_overview.png" download="LLaMAR_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">在部分可观测 3D 家庭（MAP-THOR）和搜救场景中，检验多机在无上帝视角、无外部校验器下边探索边自纠错完成长程任务的能力。</p>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-k">智能体团队</div><div class="meta-v">2–4 台同构部分可观测移动家务机器人（SAR 场景扩展至 2–5 机）</div></div>
+      <div class="meta-item"><div class="meta-k">多脑架构</div><div class="meta-v">LLaMAR 采用 4 模块闭环认知架构（Planner + Actor/Corrector + Verifier），同时 MAP-THOR 基准内置 CoELA 等纯去中心化多脑对比基线</div></div>
+      <div class="meta-item"><div class="meta-k">数据集规模</div><div class="meta-v">MAP-THOR 27 类长程任务 × 多户型 = 137 个 3D 实例（4 档复杂度）+ SAR 5 套灭火搜救场景 + 8 份基线实测结果表</div></div>
+      <div class="meta-item"><div class="meta-k">本地三段式目录</div><div class="meta-v">Code (2901 文件 / 112.73 MB) · Data (211 文件 / 0.32 MB)</div></div>
+    </div>
+    <div class="note-box"><strong>📌 口径与复现提示：</strong>MAP-THOR 全量 4 档任务配置 JSON、所有场景初始化脚本与 checker.py、SAR 场景及 8 份基线 TSV 结果已完整下载到本地；微调的动作语义映射模型也在 Code/AI2Thor/sentence_transformer/finetuned_model/ 中。</div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">0</span>多脑交互架构与端到端 I/O 视觉图解</h2>
+      <span class="sec-sub">矢量 SVG 架构图 · Input → Multi-Brain Inference → Output → Eval</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 596.5" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="arch_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="arch_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arch_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="arch_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="arch_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arch_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="arch_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="arch_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="596.5" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+      <!-- Left Top: Static Task Definition -->
+      <rect x="18" y="18" width="344" height="331.5" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="18" y="18" width="344" height="32" rx="12" fill="#2563eb"/>
+      <rect x="18" y="36" width="344" height="14" fill="#2563eb"/>
+      <text x="32" y="39" font-size="12.5" font-weight="800" fill="#ffffff">① 静态样本定义 (Data/)</text>
+      <!-- static-defs-enriched-v2-notrunc -->
+      <rect x="30" y="60" width="320" height="75.5" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="76" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">task_description / task_complexity</tspan></text><rect x="300" y="65" width="44" height="17" rx="5" fill="#dbeafe"/><text x="322" y="77" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">JSON</text><text x="39" y="91" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">人类自然语言指令（如 &#x27;Put the bread, lettuce, and tomato in t</tspan><tspan x="39" dy="13.5">he fridge&#x27;），按 Type 1–4 逐步从明确物体升级到模糊类别/整理</tspan><tspan x="39" dy="13.5">类任务</tspan></text><rect x="30" y="141.5" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="157.5" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">task_floorplans / task_timeout</tspan></text><rect x="300" y="146.5" width="44" height="17" rx="5" fill="#dbeafe"/><text x="322" y="158.5" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">JSON</text><text x="39" y="172.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">该任务对应的多个 AI2-THOR 房间户型（如 FloorPlan1–5）及最大</tspan><tspan x="39" dy="13.5">步数上限（30–50 步）</tspan></text><rect x="30" y="209.5" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="225.5" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">SceneInitializer.preinit()</tspan></text><rect x="298" y="214.5" width="46" height="17" rx="5" fill="#dbeafe"/><text x="321" y="226.5" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">Python</text><text x="39" y="240.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">每个户型的预初始化脚本，将关键物体精确放置到指定坐标或预设开</tspan><tspan x="39" dy="13.5">关状态（如把面包、西红柿、生菜摆到厨房各处）</tspan></text><rect x="30" y="277.5" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="293.5" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">Checker (subtasks / coverage)</tspan></text><rect x="298" y="282.5" width="46" height="17" rx="5" fill="#dbeafe"/><text x="321" y="294.5" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">Python</text><text x="39" y="308.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">每个任务独有的评测真值类，定义独立子目标、依赖手持物的条件子</tspan><tspan x="39" dy="13.5">目标、目标物体与容器清单</tspan></text>
+
+      <!-- Left Bottom: Runtime Per-Step Input -->
+      <rect x="18" y="365.5" width="344" height="187" rx="12" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="18" y="365.5" width="344" height="32" rx="12" fill="#0284c7"/>
+      <rect x="18" y="383.5" width="344" height="14" fill="#0284c7"/>
+      <text x="32" y="386.5" font-size="12.5" font-weight="800" fill="#ffffff">② 运行时每步输入 (Code/)</text>
+      <rect x="30" y="407.5" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="412.5" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="425" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Image</text><text x="92" y="424.5" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">各机器人第一人称视角 RGB 图</tspan></text><rect x="30" y="442.5" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="447.5" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="460" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Text</text><text x="92" y="459.5" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">可见物体列表与自身状态</tspan></text><rect x="30" y="477.5" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="482.5" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="495" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Text</text><text x="92" y="494.5" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">上步动作与失败记录 (previous failures)</tspan></text><rect x="30" y="512.5" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="517.5" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="530" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Text</text><text x="92" y="529.5" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">开放/已完成子目标与共享记忆</tspan></text>
+
+      <!-- Center: Multi-Brain Core -->
+      <rect x="396" y="18" width="488" height="534.5" rx="14" fill="url(#arch_grad_center)" stroke="#a78bfa" stroke-width="1.6" filter="url(#arch_shadow)"/>
+      <text x="412" y="44" font-size="13.5" font-weight="800" fill="#3b0764">分层多脑架构 (Hierarchical Multi-Brain)</text><text x="412" y="62" font-size="11" font-weight="600" fill="#6d28d9" text-anchor="start"><tspan x="412" dy="0">智能体团队：2–4 台同构部分可观测移动家务机器人（SAR 场景扩展至 2–5 机）</tspan></text><line x1="412" y1="75" x2="868" y2="75" stroke="#ddd6fe" stroke-width="1"/>
+          <rect x="428" y="149.3" width="424" height="72" rx="10" fill="#4f46e5" filter="url(#arch_shadow)"/>
+          <text x="640.0" y="170.3" font-size="12.8" font-weight="800" fill="#ffffff" text-anchor="middle">🧠 高层协调 / 规划大脑 (Leader / Manager)</text>
+          <text x="640.0" y="188.3" font-size="10.8" font-weight="500" fill="#e0e7ff" text-anchor="middle"><tspan x="640.0" dy="0">LLaMAR 采用 4 模块闭环认知架构（Planner + Actor/Corrector +</tspan><tspan x="640.0" dy="15">Verifier），同时 MAP-THOR 基准内置 CoELA 等纯去中心化多脑对比基线</tspan></text>
+        <line x1="484.0" y1="221.3" x2="484.0" y2="255.3" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arch_arr_purple)"/><line x1="500.0" y1="257.3" x2="500.0" y2="223.3" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arch_arr_slate)"/><line x1="632.0" y1="221.3" x2="632.0" y2="255.3" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arch_arr_purple)"/><line x1="648.0" y1="257.3" x2="648.0" y2="223.3" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arch_arr_slate)"/><line x1="780.0" y1="221.3" x2="780.0" y2="255.3" stroke="#4f46e5" stroke-width="1.8" marker-end="url(#arch_arr_purple)"/><line x1="796.0" y1="257.3" x2="796.0" y2="223.3" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arch_arr_slate)"/><text x="566.0" y="243.3" font-size="10.2" font-weight="700" fill="#4f46e5" text-anchor="middle">任务分配 / 技能派发</text><text x="714.0" y="243.3" font-size="10.2" font-weight="600" fill="#475569" text-anchor="middle">自检反馈 / 执行状态</text>
+              <rect x="414" y="261.3" width="144" height="58" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+              <text x="486" y="284.3" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">🤖 执行脑 1</text>
+              <text x="486" y="304.3" font-size="10.5" fill="#64748b" text-anchor="middle">局部观测 + 技能</text>
+            
+              <rect x="568" y="261.3" width="144" height="58" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+              <text x="640" y="284.3" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">🤖 执行脑 2</text>
+              <text x="640" y="304.3" font-size="10.5" fill="#64748b" text-anchor="middle">局部观测 + 技能</text>
+            
+              <rect x="722" y="261.3" width="144" height="58" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.6"/>
+              <text x="794" y="284.3" font-size="12" font-weight="800" fill="#4c1d95" text-anchor="middle">🤖 执行脑 N</text>
+              <text x="794" y="304.3" font-size="10.5" fill="#64748b" text-anchor="middle">异构能力 / 协作</text>
+            
+      <rect x="414" y="333.3" width="452" height="81" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.4"/>
+      <text x="426" y="352.3" font-size="11.4" font-weight="800" fill="#5b21b6">💬 通信与协同协议</text>
+      <text x="426" y="369.3" font-size="10.8" font-weight="500" fill="#4c1d95" text-anchor="start"><tspan x="426" dy="0">LLaMAR 主方法通过共享记忆与开放/已完成子目标板隐式协同 4 个 VLM 模块；同</tspan><tspan x="426" dy="15">基准的 CoELA 去中心化基线则由每台机器人的独立 LLM 先通过 SendMessage 显式</tspan><tspan x="426" dy="15">对话再各自决策。</tspan></text>
+    
+      <rect x="414" y="505.5" width="452" height="33" rx="7" fill="#0f172a"/>
+      <text x="640.0" y="524.5" font-size="10.8" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan x="640.0" dy="0">🌐 仿真物理环境：AI2-THOR 5.0 (MAP-THOR 3D 家务) + 2D 网格搜救 (SAR)</tspan></text>
+    
+
+      <!-- Right Top: Per-Step Outputs -->
+      <rect x="918" y="18" width="344" height="278.5" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="918" y="18" width="344" height="32" rx="12" fill="#7c3aed"/>
+      <rect x="918" y="36" width="344" height="14" fill="#7c3aed"/>
+      <text x="932" y="39" font-size="12.5" font-weight="800" fill="#ffffff">③ 模型每步输出 (Step Output)</text>
+      <!-- step-outputs-enriched-v2-notrunc -->
+      <rect x="930" y="60" width="320" height="76" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="65" width="50" height="17" rx="5" fill="#f3e8ff"/><text x="961" y="77" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">JSON</text><text x="993" y="76.5" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="993" dy="0">Actor+Corrector 字典输出</tspan></text><text x="939" y="91.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">包含 failure reason（失败归因）、memory（更新记忆）、reason</tspan><tspan x="939" dy="13.5">（决策理由）、subtask（当前执行子目标）以及 &#x27;&lt;Agent&gt;&#x27;s acti</tspan><tspan x="939" dy="13.5">on&#x27;（各机自然语言动作）</tspan></text><rect x="930" y="142" width="320" height="76" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="147" width="50" height="17" rx="5" fill="#f3e8ff"/><text x="961" y="159" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">Text</text><text x="993" y="158.5" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="993" dy="0">可执行技能原语 (Action)</tspan></text><text x="939" y="173.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">经 SentenceTransformer 映射后的规范化动作列表，如 [&#x27;Navigat</tspan><tspan x="939" dy="13.5">eTo(Bread_1)&#x27;, &#x27;OpenObject(Fridge_1)&#x27;]，覆盖移动、旋转、拾取、</tspan><tspan x="939" dy="13.5">放置、开关、切片、清洗、等待与 Done</tspan></text><rect x="930" y="224" width="320" height="62.5" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="229" width="50" height="17" rx="5" fill="#f3e8ff"/><text x="961" y="241" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">JSON</text><text x="993" y="240.5" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="993" dy="0">Verifier &amp; Planner 字典输出</tspan></text><text x="939" y="255.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">Verifier 输出 {&#x27;reason&#x27;, &#x27;completed subtasks&#x27;}；Planner 输</tspan><tspan x="939" dy="13.5">出 {&#x27;reason&#x27;, &#x27;plan&#x27;} 更新剩余子目标</tspan></text>
+
+      <!-- Right Bottom: Final Output for Eval -->
+      <rect x="918" y="322.5" width="344" height="230" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#arch_shadow)"/>
+      <rect x="918" y="322.5" width="344" height="32" rx="12" fill="#059669"/>
+      <rect x="918" y="340.5" width="344" height="14" fill="#059669"/>
+      <text x="932" y="343.5" font-size="12.5" font-weight="800" fill="#ffffff">④ 回合最终产出 → 送入评估</text>
+      <text x="932" y="373.5" font-size="11.4" font-weight="500" fill="#064e3b" text-anchor="start"><tspan x="932" dy="0">每步记录在 trajectory.csv 中的各机 Pre-Action、</tspan><tspan x="932" dy="16.5">Action、底层执行 Success 布尔列表，以及同步刷新的</tspan><tspan x="932" dy="16.5">Coverage、Transport Rate 和 Finished 标记。</tspan></text>
+
+      <!-- Connecting Arrows -->
+      <path d="M 362 183.8 L 392 183.8" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_blue)"/>
+      <path d="M 362 459 L 392 459" stroke="#0284c7" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_blue)"/>
+      <path d="M 884 157.2 L 914 157.2" stroke="#7c3aed" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_purple)"/>
+      <path d="M 1090.0 296.5 L 1090.0 319.5" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_green)"/>
+      <text x="1100.0" y="312.5" font-size="10.2" font-weight="700" fill="#047857">回合累计 / 终态</text>
+
+      <!-- Closed-loop feedback arc at bottom -->
+      <path d="M 640.0 552.5 L 640.0 574.5 L 190.0 574.5 L 190.0 556.5" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#arch_arr_slate)"/>
+      <rect x="354" y="563.5" width="330" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="519" y="578.5" font-size="10.8" font-weight="700" fill="#475569" text-anchor="middle">↻ 动作落盘至环境 → 更新状态 → 产生下一轮观测 (t → t+1)</text>
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 1：LLaMAR (MAP-THOR &amp; SAR) 多脑协同推理与样本输入/输出闭环图（基于真实 Code/ 与 Data/ 字段自动绘制）</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="flow-grid">
+        <div class="flow-card fc-0">
+          <div class="flow-step">1. 测试样本输入</div>
+          <div class="flow-title">自然语言目标 + 局部视觉观测</div>
+          <div class="flow-detail">加载户型预初始化脚本与任务指令；每步给模型提供各机器人第一人称视角图、当前可见物体列表及上步失败记录。</div>
+        </div>
+        <div class="flow-card fc-1">
+          <div class="flow-step">2. 多脑推理协商</div>
+          <div class="flow-title">Plan-Act-Correct-Verify 闭环</div>
+          <div class="flow-detail">Planner 拆解开放子目标；Actor+Corrector 分析失败因果并输出各机下一步动作与记忆；Verifier 判定子目标是否完成（去中心化 CoELA 基线则各机先发消息再独立规划）。</div>
+        </div>
+        <div class="flow-card fc-2">
+          <div class="flow-step">3. 模型输出</div>
+          <div class="flow-title">语义映射后的多机动作列表</div>
+          <div class="flow-detail">微调的 SentenceTransformer 将模型自由文本动作对齐为精确可行动作（如 PickupObject(Bread_1)），送入 env.step() 执行。</div>
+        </div>
+        <div class="flow-card fc-3">
+          <div class="flow-step">4. 对照 Ground Truth</div>
+          <div class="flow-title">任务专属 Checker 逐动核验</div>
+          <div class="flow-detail">每步执行后由 BaseChecker 自动比对独立子目标、手持物条件子目标及目标物体覆盖名单，无需 VLM 裁判。</div>
+        </div>
+        <div class="flow-card fc-4">
+          <div class="flow-step">5. 最终评估得分</div>
+          <div class="flow-title">SR / TR / 覆盖率 / 负载均衡</div>
+          <div class="flow-detail">回合结束输出 trajectory.csv，汇总成功率 SR、子目标运输完成率 TR、覆盖率 Coverage、步数与多机负载均衡度 Balance。</div>
+        </div></div>
+  </section>
+
+  
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-teal">图</span>真实场景与论文架构实拍图（本地离线原图）</h2>
+      <span class="sec-sub">点击图片可全屏放大 · 共 2 张</span>
+    </div>
+    <div class="gallery-grid">
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_1.png', 'LLaMAR MAP-THOR 3D 家庭多智能体仿真画面')">
+                <img src="assets/fig_1.png" alt="LLaMAR MAP-THOR 3D 家庭多智能体仿真画面" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 1：</strong>LLaMAR MAP-THOR 3D 家庭多智能体仿真画面</div>
+                <span class="fig-src">来源：Code/init_maker/game-screenshot.png · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_2.png', '2-Agent 协作成功率随步数演化曲线（本地评测图）')">
+                <img src="assets/fig_2.png" alt="2-Agent 协作成功率随步数演化曲线（本地评测图）" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 2：</strong>2-Agent 协作成功率随步数演化曲线（本地评测图）</div>
+                <span class="fig-src">来源：Code/plots/llamar_2agents/success_rate_plot.png · 点击放大查验</span>
+              </figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="input">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">1</span>每个测试样本的「输入（Input）」是什么？</h2>
+      <span class="sec-sub">基于 Data/ 真实样本与 Code/ 运行时代码</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-card blue-box">
+        <h3>A. 静态任务样本定义（Data/ 读取）</h3>
+        <div class="src-tag">Data/configs/config_type{1..4}.json（4 档复杂度，27 任务 137 实例）+ Data/AI2Thor_Tasks/&lt;task&gt;/FloorPlan*.py &amp; checker.py + Data/SAR_Scenes/scene_{1..5}.py</div>
+        <table class="clean-tbl">
+          <thead><tr><th>核心字段</th><th>类型</th><th>作用与含义</th></tr></thead>
+          <tbody><tr><td><code>task_description / task_complexity</code></td><td><span class="badge">JSON</span></td><td>人类自然语言指令（如 &#x27;Put the bread, lettuce, and tomato in the fridge&#x27;），按 Type 1–4 逐步从明确物体升级到模糊类别/整理类任务</td></tr><tr><td><code>task_floorplans / task_timeout</code></td><td><span class="badge">JSON</span></td><td>该任务对应的多个 AI2-THOR 房间户型（如 FloorPlan1–5）及最大步数上限（30–50 步）</td></tr><tr><td><code>SceneInitializer.preinit()</code></td><td><span class="badge">Python</span></td><td>每个户型的预初始化脚本，将关键物体精确放置到指定坐标或预设开关状态（如把面包、西红柿、生菜摆到厨房各处）</td></tr><tr><td><code>Checker (subtasks / coverage)</code></td><td><span class="badge">Python</span></td><td>每个任务独有的评测真值类，定义独立子目标、依赖手持物的条件子目标、目标物体与容器清单</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sub-card">
+        <h3>B. 运行时每步喂给模型的输入（Code/ 组装）</h3>
+        <div class="src-tag">Code/AI2Thor/baselines/llamar/llamar_utils_multiagent.py :: PLANNER_PROMPT / ACTION_PROMPT / VERIFIER_PROMPT</div>
+        <ul class="io-list"><li><span class="mod-tag">Image</span><strong>各机器人第一人称视角 RGB 图</strong>：部分可观测下各智能体当前摄像头画面（Alice / Bob / ... 视角图，LLaMAR-text 消融版仅用文本）</li><li><span class="mod-tag">Text</span><strong>可见物体列表与自身状态</strong>：每台机器视野内检测到的物体清单（格式 &lt;object_name&gt;_&lt;object_id&gt;）、坐标朝向与手持物状态</li><li><span class="mod-tag">Text</span><strong>上步动作与失败记录 (previous failures)</strong>：每台机器上一步执行的动作、是否成功及连续失败列表，供 Corrector 模块做因果纠错</li><li><span class="mod-tag">Text</span><strong>开放/已完成子目标与共享记忆</strong>：Planner 维护的 open subtasks、Verifier 确认的 completed subtasks，以及机器团队的 combined memory</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="output">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-purple">2</span>多脑怎么推理？模型「输出（Output）」是什么？</h2>
+      <span class="sec-sub">Code/AI2Thor/baselines/llamar/llamar.py (主循环) + Code/AI2Thor/baselines/coela/coela.py (去中心化基线)</span>
+    </div>
+    <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">1</span><strong>步骤 1：Planner 动态维护子目标</strong></div>
+          <p>初始与每步结束后，Planner 根据任务指令、当前观测和记忆更新开放子目标清单（不硬绑定给特定机器人），引导后续分工。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">2</span><strong>步骤 2：Actor + Corrector 联合出招与纠错</strong></div>
+          <p>基于上步失败反馈分析失败原因（如互相挡路、距离太远未导航、物体不在视野内），更新共享记忆并输出每台机器人的下一步动作。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">3</span><strong>步骤 3：语义对齐与环境步进</strong></div>
+          <p>action_checker() 用微调的 SentenceTransformer 把自然语言动作映射到合法 AI2-THOR 原语（如 PickupObject(Bread_1)），env.step() 依次执行并实时喂给 checker 记分。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">4</span><strong>步骤 4：Verifier 自校验闭环</strong></div>
+          <p>Verifier 不依赖仿真器特权信息，仅凭视觉观测与动作成败把刚完成的子目标移入 completed subtasks，直至全员输出 Done 或超时。</p>
+        </div></div>
+    <div class="comm-banner"><strong>💬 多脑通信 / 协商机制：</strong>LLaMAR 主方法通过共享记忆与开放/已完成子目标板隐式协同 4 个 VLM 模块；同基准的 CoELA 去中心化基线则由每台机器人的独立 LLM 先通过 SendMessage 显式对话再各自决策。</div>
+    <div class="two-col">
+      <div class="sub-card purple-box">
+        <h3>A. 模型每步的输出格式</h3>
+        <ul class="io-list"><li><span class="mod-tag out">JSON</span><strong>Actor+Corrector 字典输出</strong>：包含 failure reason（失败归因）、memory（更新记忆）、reason（决策理由）、subtask（当前执行子目标）以及 &#x27;&lt;Agent&gt;&#x27;s action&#x27;（各机自然语言动作）</li><li><span class="mod-tag out">Text</span><strong>可执行技能原语 (Action)</strong>：经 SentenceTransformer 映射后的规范化动作列表，如 [&#x27;NavigateTo(Bread_1)&#x27;, &#x27;OpenObject(Fridge_1)&#x27;]，覆盖移动、旋转、拾取、放置、开关、切片、清洗、等待与 Done</li><li><span class="mod-tag out">JSON</span><strong>Verifier &amp; Planner 字典输出</strong>：Verifier 输出 {&#x27;reason&#x27;, &#x27;completed subtasks&#x27;}；Planner 输出 {&#x27;reason&#x27;, &#x27;plan&#x27;} 更新剩余子目标</li></ul>
+      </div>
+      <div class="final-out-box">
+        <h3>B. 回合结束交给评估器的最终产出物</h3>
+        <p>每步记录在 trajectory.csv 中的各机 Pre-Action、Action、底层执行 Success 布尔列表，以及同步刷新的 Coverage、Transport Rate 和 Finished 标记。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section eval-section" id="eval">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">3</span>得到输出后，怎么和 Ground Truth 结合进行评估？</h2>
+      <span class="sec-sub">Code/AI2Thor/baselines/utils/checker.py :: BaseChecker.check_subtask() &amp; perform_metric_check()；Code/AI2Thor/baselines/utils/logging.py :: Logger.summarize() &amp; _get_balance_metric()</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 461.0" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="eval_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="eval_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="eval_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="eval_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="eval_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="eval_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="eval_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="eval_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="461.0" rx="14" fill="#f8fafc" stroke="#d1fae5" stroke-width="1.4"/>
+
+      <!-- Top-Left: Model Final Output -->
+      <rect x="18" y="18" width="326" height="104" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="18" width="326" height="30" rx="12" fill="#6d28d9"/>
+      <rect x="18" y="34" width="326" height="14" fill="#6d28d9"/>
+      <text x="32" y="38" font-size="12.2" font-weight="800" fill="#ffffff">📦 模型最终产出 (Output)</text>
+      <text x="32" y="66" font-size="11.2" font-weight="500" fill="#3b0764" text-anchor="start"><tspan x="32" dy="0">每步记录在 trajectory.csv 中的各机 Pre-Action、</tspan><tspan x="32" dy="16">Action、底层执行 Success 布尔列表，以及同步刷新的</tspan><tspan x="32" dy="16">Coverage、Transport Rate 和 Finished 标记。</tspan></text>
+
+      <!-- Bottom-Left: Ground Truth -->
+      <rect x="18" y="138" width="326" height="305.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="138" width="326" height="30" rx="12" fill="#059669"/>
+      <rect x="18" y="154" width="326" height="14" fill="#059669"/>
+      <text x="32" y="158" font-size="12.2" font-weight="800" fill="#ffffff">🎯 Ground Truth 真值</text>
+      <text x="32" y="186" font-size="11.4" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="32" dy="0">任务专属 Checker 类（独立子目标集 independent_</tspan><tspan x="32" dy="16">subtasks + 条件子目标集 conditional_subtasks +</tspan><tspan x="32" dy="16">覆盖物体集 coverage）</tspan></text>
+      <text x="32" y="240" font-size="11" font-weight="400" fill="#064e3b" text-anchor="start"><tspan x="32" dy="0">Ground Truth 不是只看最后一帧，而是把每个长程任务拆</tspan><tspan x="32" dy="16">成一张精确的“子目标打卡表”：既有不依赖手持物的独</tspan><tspan x="32" dy="16">立子目标（如拿面包、开冰箱），也有必须带着特定物体</tspan><tspan x="32" dy="16">去目标容器的条件子目标（如拿着面包 PutObject 到冰箱</tspan><tspan x="32" dy="16">），并自动按当前户型的同类物体数量展开编号。</tspan></text>
+
+      <!-- Converging curves -->
+      <path d="M 344 70.0 C 364 70.0, 362 214.5, 380 214.5" stroke="#6d28d9" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_purple)"/>
+      <path d="M 344 290.5 C 364 290.5, 362 246.5, 380 246.5" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Center: Scoring Engine -->
+      <rect x="384" y="18" width="502" height="425.0" rx="14" fill="#f0fdf4" stroke="#34d399" stroke-width="1.8" filter="url(#eval_shadow)"/>
+      <rect x="384" y="18" width="502" height="80" rx="14" fill="#065f46"/>
+      <rect x="384" y="84" width="502" height="14" fill="#065f46"/>
+      <text x="400" y="39" font-size="12.5" font-weight="800" fill="#ffffff">⚖️ 判分引擎比对流程</text>
+      <text x="400" y="56" font-size="9.8" font-weight="600" fill="#a7f3d0" text-anchor="start"><tspan x="400" dy="0">Code/AI2Thor/baselines/utils/checker.py :: BaseChecker.check_subtask() &amp;</tspan><tspan x="400" dy="14">perform_metric_check()；Code/AI2Thor/baselines/utils/logging.py :: Logger.</tspan><tspan x="400" dy="14">summarize() &amp; _get_balance_metric()</tspan></text>
+      
+          <rect x="398" y="110" width="474" height="90.5" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="132" r="12" fill="#059669"/>
+          <text x="420" y="136" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+          <text x="440" y="130" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">按户型动态展开真值打卡表</tspan></text>
+          <text x="440" y="148" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">环境 reset 时调用 checker.all_objects(obj_ids, scene)，把同类多物体（如</tspan><tspan x="440" dy="15.5">多个抽屉 Drawer_1..N）按当前 FloorPlan 实际存在数量展开编号并过滤掉不存在</tspan><tspan x="440" dy="15.5">的条目。</tspan></text>
+        <line x1="635.0" y1="200.5" x2="635.0" y2="212.5" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="214.5" width="474" height="106.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="236.5" r="12" fill="#059669"/>
+          <text x="420" y="240.5" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+          <text x="440" y="234.5" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">每步执行后实时打卡核验</tspan></text>
+          <text x="440" y="252.5" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">env.step() 在更新 PutObject 的库存之前调用 checker.perform_metric_</tspan><tspan x="440" dy="15.5">check(action, act_success, inventory)：若动作成功且命中独立子目标则打钩</tspan><tspan x="440" dy="15.5">；若对目标容器操作且当时手里正拿着对应目标物体，则命中条件子目标（并顺带自</tspan><tspan x="440" dy="15.5">动给 NavigateTo 记分）；同时检查动作是否触及 coverage 目标物体。</tspan></text>
+        <line x1="635.0" y1="320.5" x2="635.0" y2="332.5" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="334.5" width="474" height="90.5" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="356.5" r="12" fill="#059669"/>
+          <text x="420" y="360.5" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+          <text x="440" y="354.5" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">汇总 5 项核心评测指标</tspan></text>
+          <text x="440" y="372.5" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">回合结束后 Logger.summarize() 读取 trajectory.csv 末行计算 SR、TR、</tspan><tspan x="440" dy="15.5">Coverage 与步数，并统计各机器人成功执行的非空等动作次数计算团队负载均衡度</tspan><tspan x="440" dy="15.5">Balance。</tspan></text>
+        
+
+      <!-- Output Arrow -->
+      <path d="M 886 230.5 L 922 230.5" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Right: Metrics Output -->
+      <rect x="926" y="18" width="336" height="425.0" rx="14" fill="url(#eval_grad_dark)" filter="url(#eval_shadow)"/>
+      <text x="942" y="46" font-size="13" font-weight="800" fill="#6ee7b7">📊 核心量化评估指标</text>
+      
+          <rect x="938" y="64" width="312" height="68.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="82" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Success Rate (SR)</tspan></text>
+          <text x="1242" y="82" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="98.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">1[len(subtasks_completed_numerated) == len(subtasks</tspan><tspan x="948" dy="14">)]</tspan></text>
+        
+          <rect x="938" y="140.5" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="158.5" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Transport Rate (TR)</tspan></text>
+          <text x="1242" y="158.5" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="175.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">len(subtasks_completed_numerated) / len(subtasks)</tspan></text>
+        
+          <rect x="938" y="203.0" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="221.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Coverage (C)</tspan></text>
+          <text x="1242" y="221.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="237.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">len(coverage_completed) / len(coverage)</tspan></text>
+        
+          <rect x="938" y="265.5" width="312" height="68.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="283.5" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Load Balance</tspan></text>
+          <text x="1242" y="283.5" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="300.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">min(x_1, ..., x_n) / max(x_1, ..., x_n)（x_i 为第 i 台机器成</tspan><tspan x="948" dy="14">功且非 Idle/Done 动作数）</tspan></text>
+        
+          <rect x="938" y="342.0" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="360.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Average Steps</tspan></text>
+          <text x="1242" y="360.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越低越好 ↓</text>
+          <text x="948" y="376.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">回合结束时的总决策步数（上限 task_timeout）</tspan></text>
+        
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 2：模型最终产出物 × Ground Truth 真值进入判分引擎的完整数据流与核心指标</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="gt-banner">
+      <h3>🎯 Ground Truth 长什么样？ — 任务专属 Checker 类（独立子目标集 independent_subtasks + 条件子目标集 conditional_subtasks + 覆盖物体集 coverage）</h3>
+      <div class="src-tag" style="margin-bottom:4px;">来源：Data/AI2Thor_Tasks/&lt;task_name&gt;/checker.py（MAP-THOR 27 题各一份）与 Data/SAR_Scenes/checker.py（SAR 5 场景）</div>
+      <p>Ground Truth 不是只看最后一帧，而是把每个长程任务拆成一张精确的“子目标打卡表”：既有不依赖手持物的独立子目标（如拿面包、开冰箱），也有必须带着特定物体去目标容器的条件子目标（如拿着面包 PutObject 到冰箱），并自动按当前户型的同类物体数量展开编号。</p>
+    </div>
+    <h3 style="margin:0 0 8px;font-size:15px;">⚙️ 输出与 Ground Truth 的比对判分流程</h3>
+    <div class="match-steps">
+        <div class="match-step">
+          <span class="match-num">STEP 1</span>
+          <strong>按户型动态展开真值打卡表</strong>
+          <p>环境 reset 时调用 checker.all_objects(obj_ids, scene)，把同类多物体（如多个抽屉 Drawer_1..N）按当前 FloorPlan 实际存在数量展开编号并过滤掉不存在的条目。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 2</span>
+          <strong>每步执行后实时打卡核验</strong>
+          <p>env.step() 在更新 PutObject 的库存之前调用 checker.perform_metric_check(action, act_success, inventory)：若动作成功且命中独立子目标则打钩；若对目标容器操作且当时手里正拿着对应目标物体，则命中条件子目标（并顺带自动给 NavigateTo 记分）；同时检查动作是否触及 coverage 目标物体。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 3</span>
+          <strong>汇总 5 项核心评测指标</strong>
+          <p>回合结束后 Logger.summarize() 读取 trajectory.csv 末行计算 SR、TR、Coverage 与步数，并统计各机器人成功执行的非空等动作次数计算团队负载均衡度 Balance。</p>
+        </div></div>
+    <h3 style="margin:0 0 8px;font-size:15px;">📊 核心量化评估指标与公式</h3>
+    <div style="overflow-x:auto;">
+      <table class="clean-tbl">
+        <thead><tr><th>指标名称</th><th>计算公式 / 判定条件</th><th>物理含义</th><th>方向</th></tr></thead>
+        <tbody><tr><td><strong>Success Rate (SR)</strong></td><td><span class="formula-code">1[len(subtasks_completed_numerated) == len(subtasks)]</span></td><td>任务清单中全部独立与条件子目标是否 100% 完成</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Transport Rate (TR)</strong></td><td><span class="formula-code">len(subtasks_completed_numerated) / len(subtasks)</span></td><td>细粒度子目标完成比例（类似部分得分），即使未全成也能衡量推进程度</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Coverage (C)</strong></td><td><span class="formula-code">len(coverage_completed) / len(coverage)</span></td><td>任务涉及的关键物体与容器中，有多少比例被机器人成功探索并交互过</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Load Balance</strong></td><td><span class="formula-code">min(x_1, ..., x_n) / max(x_1, ..., x_n)（x_i 为第 i 台机器成功且非 Idle/Done 动作数）</span></td><td>多机分工均衡度：0 表示某台机器全程摸鱼，1 表示所有机器人干活完全均等</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Average Steps</strong></td><td><span class="formula-code">回合结束时的总决策步数（上限 task_timeout）</span></td><td>长程规划与多机并行执行的综合时间效率</td><td style="white-space:nowrap;">越低越好 ↓</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="worked">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">4</span>单样本算分实例（照着就能讲明白）</h2>
+      <span class="sec-sub">锚定本地真实样本</span>
+    </div>
+    <!-- worked-arch-v2 -->
+    <div class="wk-arch-frame">
+      <div class="wk-arch-inner">
+        <div class="wk-arch-banner">
+          <div class="wk-arch-title">🧪 真实样本演练：双机部分可观测厨房收纳：Alice 与 Bob 分头寻找面包、西红柿、生菜并全部放进冰箱再关门</div>
+          <div class="wk-arch-meta"><span class="wk-arch-meta-pill">Sample ID: 1_put_bread_lettuce_tomato_fridge :: FloorPlan1</span><span class="wk-arch-meta-pill">File: Data/configs/config_type1.json（task_id=1）+ Data/AI2Thor_Tasks/1_put_bread_lettuce_tomato_fridge/{FloorPlan1.py,checker.py}</span></div>
+        </div>
+        <div class="wk-arch-top3">
+          <div class="wk-arch-panel p-blue">
+            <div class="wk-arch-phead"><span>① 样本输入 (Input)</span><span style="opacity:.85;font-size:11px;">2 项</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 1</span><span class="wk-sub-title">静态任务（FloorPlan1 厨房，timeout=30 步）</span></div><div>自然语言目标 &#x27;Put the bread, lettuce, and tomato in the fridge&#x27;，预初始化脚本将 Bread、Tomato、Lettuce 分别摆放在厨房 3 处不同台面坐标。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 2</span><span class="wk-sub-title">每步观测</span></div><div>2 台机器人（Alice、Bob）出生时都只能看到各自朝向的局部画面和视野内物体列表，不知其余食材在厨房哪侧，必须靠移动/旋转探索并协同记忆。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#2563eb"/></svg></div>
+          <div class="wk-arch-panel p-purple">
+            <div class="wk-arch-phead"><span>② 多脑推理与输出 (Multi-Brain Trace)</span><span style="opacity:.85;font-size:11px;">2 步演练</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">1</span><span class="wk-sub-title">Step 0–6（探索与分工）</span></div><div>Planner 拆出找面包/西红柿/生菜并放冰箱的开放子目标；Alice 探索并执行 NavigateTo(Bread_1) → PickupObject(Bread_1)，同时 Bob 转向发现冰箱与西红柿，执行 NavigateTo(Fridge_1) → OpenObject(Fridge_1) 先把门打开。</div></div><div class="wk-step-down"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#6d28d9"/></svg></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">2</span><span class="wk-sub-title">Step 7–19（纠错与接力收盘）</span></div><div>当 Alice 带着面包走向冰箱被 Bob 挡路导致动作失败时，Corrector 在 failure reason 中识别拥堵，让 Bob 侧移去拿 Tomato_1 与 Lettuce_1，Alice 趁机 PutObject(Fridge_1) 放进面包；最后 3 件食材全部入箱且关上冰箱门 CloseObject(Fridge_1)，双机在第 20 步输出 [&#x27;Done&#x27;, &#x27;Done&#x27;]（参考 Data/baseline_results/llamar_1.tsv 实测记录：20 步完成）。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#6d28d9" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#6d28d9"/></svg></div>
+          <div class="wk-arch-panel p-green">
+            <div class="wk-arch-phead"><span>③ 对应 Ground Truth</span><span style="opacity:.85;font-size:11px;">3 项真值</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 1</span><span class="wk-sub-title">GT 独立子目标（8 项）</span></div><div>NavigateTo/PickupObject(Bread、Tomato、Lettuce) 共 6 项 + OpenObject(Fridge) + CloseObject(Fridge)</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 2</span><span class="wk-sub-title">GT 条件子目标（6 项）</span></div><div>分别在手持 Bread / Tomato / Lettuce 时成功执行 NavigateTo(Fridge) 与 PutObject(Fridge)</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 3</span><span class="wk-sub-title">GT 覆盖清单（4 项）</span></div><div>[&#x27;Bread_1&#x27;, &#x27;Fridge_1&#x27;, &#x27;Tomato_1&#x27;, &#x27;Lettuce_1&#x27;]</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wk-mid-conn">
+          <span class="wk-mid-badge"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#059669"/></svg> 输出 × Ground Truth 逐项核对与最终算分</span>
+        </div>
+        <div class="wk-arch-panel p-dark">
+          <div class="wk-arch-phead"><span>④ 逐项核对 &amp; 最终得分（含实际比对过程与公式）</span><span style="opacity:.85;font-size:11px;">3 项核验</span></div>
+          <div class="wk-arch-pbody">
+            <div class="wk-metrics-row">
+              <div class="wk-metric-tile"><div class="wk-metric-k">子目标打卡核验 (check_subtask)</div><div class="wk-metric-res">8 项独立子目标 + 6 项手持物条件子目标 = 14/14 全部打钩 (Pass)</div><div class="wk-metric-v">TR = 14/14 = 1.00, SR (Finished) = 1</div></div><div class="wk-metric-tile"><div class="wk-metric-k">物体覆盖率检查 (check_coverage)</div><div class="wk-metric-res">4/4 目标物体均在动作中被成功交互 (Pass)</div><div class="wk-metric-v">Coverage = 4/4 = 1.00</div></div><div class="wk-metric-tile"><div class="wk-metric-k">负载均衡与步数 (_get_balance_metric)</div><div class="wk-metric-res">参考实测记录：共 20 步（&lt; 30 上限），两机有效成功动作数比 13/15 = 0.867</div><div class="wk-metric-v">Steps = 20, Balance = 0.867</div></div>
+            </div>
+            <div class="wk-verdict-card">✅ 最终结论：14 项独立/条件子目标全数命中且 4 个目标物体全覆盖，拿到 SR = 1.0、TR = 1.0、Coverage = 1.0，20 步内均衡分工（Balance = 0.867）完成任务。</div>
+          </div>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 3：单样本端到端演练与算分架构图（真实样本输入 → 多脑分步推理 → GT 核对 → 横向算分面板与结论）</span>
+        <span>零留白紧凑架构图 · 与图解 1 同源风格</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">5</span>源码与真实样本查验（默认折叠，按需展开）</h2>
+      <span class="sec-sub">Code/ &amp; Data/ 原文摘录</span>
+    </div>
+    <details class="code-acc">
+      <summary><span>📄 真实测试样本数据片段</span><code>Data/AI2Thor_Tasks/1_put_bread_lettuce_tomato_fridge/checker.py:L31-L78</code></summary>
+      <pre class="code-pre"><code>class Checker(BaseChecker):
+    def __init__(self) -&gt; None:
+        subtasks = [
+            &quot;NavigateTo(Bread)&quot;, &quot;PickupObject(Bread)&quot;,
+            &quot;NavigateTo(Fridge, Bread)&quot;, &quot;PutObject(Fridge, Bread)&quot;,
+            &quot;NavigateTo(Tomato)&quot;, &quot;PickupObject(Tomato)&quot;,
+            &quot;NavigateTo(Fridge, Tomato)&quot;, &quot;PutObject(Fridge, Tomato)&quot;,
+            &quot;NavigateTo(Lettuce)&quot;, &quot;PickupObject(Lettuce)&quot;,
+            &quot;NavigateTo(Fridge, Lettuce)&quot;, &quot;PutObject(Fridge, Lettuce)&quot;,
+            &quot;OpenObject(Fridge)&quot;, &quot;CloseObject(Fridge)&quot;,
+        ]
+        conditional_subtasks = [
+            &quot;NavigateTo(Fridge, Bread)&quot;, &quot;PutObject(Fridge, Bread)&quot;,
+            &quot;NavigateTo(Fridge, Tomato)&quot;, &quot;PutObject(Fridge, Tomato)&quot;,
+            &quot;NavigateTo(Fridge, Lettuce)&quot;, &quot;PutObject(Fridge, Lettuce)&quot;,
+        ]
+        independent_subtasks = [
+            &quot;NavigateTo(Bread)&quot;, &quot;PickupObject(Bread)&quot;,
+            &quot;NavigateTo(Tomato)&quot;, &quot;PickupObject(Tomato)&quot;,
+            &quot;NavigateTo(Lettuce)&quot;, &quot;PickupObject(Lettuce)&quot;,
+            &quot;OpenObject(Fridge)&quot;, &quot;CloseObject(Fridge)&quot;,
+        ]
+        coverage = [&quot;Bread&quot;, &quot;Fridge&quot;, &quot;Tomato&quot;, &quot;Lettuce&quot;]
+        interact_objects = [&quot;Bread&quot;, &quot;Tomato&quot;, &quot;Lettuce&quot;]
+        interact_receptacles = [&quot;Fridge&quot;]</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>⚖️ 核心评估与 GT 判分源码</span><code>Code/AI2Thor/baselines/utils/checker.py:L105-L145 &amp; L221-L225；logging.py:L384-L390</code></summary>
+      <pre class="code-pre"><code># checker.py: 独立子目标与手持物条件子目标实时打卡
+if (action in self.independent_subtasks
+        and action not in self.subtasks_completed_numerated and success):
+    self.subtasks_completed.append(denum_act)
+    self.subtasks_completed_numerated.append(action)
+    self.give_credit_for_navigate(action, success, inventory_object)
+elif self.conditional_subtasks is not None:
+    for receptacle in self.interact_receptacles:
+        for act in self.conditional_acts:
+            if (denum_act in [f&quot;{act}({receptacle})&quot;] and success
+                    and self.denumerate_object(inventory_object) in self.interact_objects):
+                subtask_attempted = f&quot;{act}({receptacle}, {self.denumerate_object(inventory_object)})&quot;
+                if subtask_attempted not in self.subtasks_completed:
+                    self.subtasks_completed.append(subtask_attempted)
+                    self.subtasks_completed_numerated.append(f&quot;{action.split(&#x27;)&#x27;)[0]}, {inventory_object})&quot;)
+                    self.give_credit_for_navigate(action, success, inventory_object)
+
+def get_transport_rate(self):
+    return len(self.subtasks_completed_numerated) / len(self.subtasks)
+def get_coverage(self):
+    return len(self.coverage_completed) / len(self.coverage)
+def check_success(self):
+    return len(self.subtasks_completed_numerated) == len(self.subtasks)
+
+# logging.py: 多机负载均衡度 Balance
+return min(a_actions.values()) / max(a_actions.values())</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>💬 模型输入 Prompt / 输出解析源码</span><code>Code/AI2Thor/baselines/llamar/llamar.py:L105-L174</code></summary>
+      <pre class="code-pre"><code>for step_num in tqdm.trange(timeout):
+    update_plan(env, outdict[&quot;plan&quot;], env.closed_subtasks)
+    # 1. ACTOR + CORRECTOR: 结合视觉、失败历史与记忆输出各机动作
+    response = get_gpt_response(env, config, action_or_planner=&quot;action&quot;)
+    outdict = get_action(response)
+    preaction, reason, subtask, memory, failure_reason = process_action_llm_output(outdict)
+    action = print_stuff(env, preaction, reason, subtask, memory, failure_reason) # SentenceTransformer对齐
+    d1, successes = env.step(action) # 底层执行并触发 env.checker.perform_metric_check()
+    # 2. VERIFIER: 自校验已完成子目标
+    response = get_gpt_response(env, config, action_or_planner=&quot;verifier&quot;)
+    env.closed_subtasks = get_action(response)[&quot;completed subtasks&quot;]
+    # 3. PLANNER: 动态更新剩余开放子目标
+    response = get_gpt_response(env, config, action_or_planner=&quot;planner&quot;)
+    outdict = get_action(response)
+    # 4. 记录本步实时指标
+    coverage = env.checker.get_coverage()
+    transport_rate = env.checker.get_transport_rate()
+    finished = env.checker.check_success()</code></pre>
+    </details>
+  </section>
+
+  <div class="footer-nav">
+    <a class="nav-btn" href="../../CoG25-PillagerBench/Visualization/PillagerBench.html">← 上一个：PillagerBench</a>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <a class="nav-btn" href="../../ICRA25-LaMMA-P/Visualization/LaMMA-P.html">下一个：LaMMA-P →</a>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+</body>
+</html>

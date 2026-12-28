@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIKI-R (VIKI-Bench) — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">Datasets / NeurIPS25-VIKI-R / Visualization</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#flow">架构图解</a>
+    
+    <a href="#input">① 样本输入</a>
+    <a href="#output">② 推理与输出</a>
+    <a href="#eval">③ GT 与评估</a>
+    <a href="#worked">④ 单样本算分</a>
+    <a href="#code">源码查验</a>
+  </nav>
+  <div class="topbar-ext"><button class="ext-pill png" type="button" onclick="openLightbox('VIKI-R_overview.png', 'VIKI-R (VIKI-Bench) — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/MARS-EAI/VIKI-R" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/henggg/VIKI-R" target="_blank">HuggingFace ↗</a></div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">NeurIPS25-VIKI-R</span>
+          <span class="badge badge-blue">📊 基准 (Benchmark)</span>
+          <span class="badge badge-green" title="Advances in Neural Information Processing Systems (NeurIPS 2025, Datasets &amp; Benchmarks Track)">NeurIPS 2025 (D&amp;B)</span>
+          <span class="badge badge-amber">上游异构基准(可多脑复用)</span>
+          <span class="badge">VIKI-Bench / RoboFactory 3D (100 室内场景, 6 种异构形态)</span>
+        </div>
+        <h1>VIKI-R (VIKI-Bench)</h1>
+        <p class="hero-title">VIKI-R: Coordinating Embodied Multi-Agent Cooperation via Reinforcement Learning · Advances in Neural Information Processing Systems (NeurIPS 2025, Datasets &amp; Benchmarks Track)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('VIKI-R_overview.png', 'VIKI-R (VIKI-Bench) — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="VIKI-R_overview.png" download="VIKI-R_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">离线多模态视觉评测基准：看图分三层考多机协作——L1 选对机器人组合、L2 排出并发动作计划、L3 预测自己与队友的 2D 像素运动轨迹。</p>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-k">智能体团队</div><div class="meta-v">6 种异构机器人（Stompy 双足 / Unitree H1 人形 / Fetch 轮臂 / Panda 机械臂 / Anymal-C &amp; Go2 四足）</div></div>
+      <div class="meta-item"><div class="meta-k">多脑架构</div><div class="meta-v">上游三层视觉多机协作基准（官方参考基线 VIKI-R 为单 VLM 经 SFT+GRPO 推理，基准提供全局+第一人称多视角天然支持多脑评测）</div></div>
+      <div class="meta-item"><div class="meta-k">数据集规模</div><div class="meta-v">完整基准 23,737 样本（100 场景、L1/L2/L3 三层，HF 1,084 文件）；本地 Data/viki_samples.json 含 58 条三层真实抽样</div></div>
+      <div class="meta-item"><div class="meta-k">本地三段式目录</div><div class="meta-v">Code (29 文件 / 0.18 MB) · Data (1 文件 / 0.16 MB)</div></div>
+    </div>
+    <div class="note-box"><strong>📌 口径与复现提示：</strong>本地 Data/viki_samples.json 含 HF 测试抽样及 L1/L2/L3 各 6 条完整 CoT 真实样本；完整 23,737 条 parquet 与图像需从 HuggingFace henggg/VIKI-R 拉取，评测函数 viki_1/viki_2/viki_3_re.compute_score 依赖仓库内 verl 奖励模块（本仓 sparse-checkout 未拉取 verl/ 子目录）。</div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">0</span>多脑交互架构与端到端 I/O 视觉图解</h2>
+      <span class="sec-sub">矢量 SVG 架构图 · Input → Multi-Brain Inference → Output → Eval</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 564" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="arch_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="arch_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="arch_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="arch_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="arch_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arch_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="arch_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="arch_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="564" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+      <!-- Left Top: Static Task Definition -->
+      <rect x="18" y="18" width="344" height="318" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="18" y="18" width="344" height="32" rx="12" fill="#2563eb"/>
+      <rect x="18" y="36" width="344" height="14" fill="#2563eb"/>
+      <text x="32" y="39" font-size="12.5" font-weight="800" fill="#ffffff">① 静态样本定义 (Data/)</text>
+      <!-- static-defs-enriched-v2-notrunc -->
+      <rect x="30" y="60" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="76" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">images[0].bytes / image path</tspan></text><rect x="253" y="65" width="91" height="17" rx="5" fill="#dbeafe"/><text x="298.5" y="77" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">Binary PNG / Str</text><text x="39" y="91" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">L1/L2 为 3D 家庭全局视角图（如 merged_images/1294.png），L3</tspan><tspan x="39" dy="13.5">为某台机器人的第一人称视角图（显示自己与队友）</tspan></text><rect x="30" y="128" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="144" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">prompt[1].content</tspan></text><rect x="300" y="133" width="44" height="17" rx="5" fill="#dbeafe"/><text x="322" y="145" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">Text</text><text x="39" y="159" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">自然语言协作任务描述；L3 还会显式给出总任务、&#x27;your specific</tspan><tspan x="39" dy="13.5">task&#x27; 与 &#x27;the other robot&#x27;s task&#x27;</tspan></text><rect x="30" y="196" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="212" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">reward_model.ground_truth</tspan></text><rect x="252" y="201" width="92" height="17" rx="5" fill="#dbeafe"/><text x="298" y="213" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">List / Dict / Str</text><text x="39" y="227" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">L1 为应激活的机器人名列表；L2 为包含 robots 映射与标准 time_</tspan><tspan x="39" dy="13.5">steps 动作序列的字典；L3 为双机 2×5 真实像素轨迹坐标</tspan></text><rect x="30" y="264" width="320" height="62" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/><text x="39" y="280" font-size="10.8" font-weight="700" fill="#1e3a8a" text-anchor="start"><tspan x="39" dy="0">data_source</tspan></text><rect x="300" y="269" width="44" height="17" rx="5" fill="#dbeafe"/><text x="322" y="281" font-size="9.4" font-weight="700" fill="#1d4ed8" text-anchor="middle">Str</text><text x="39" y="295" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="39" dy="0">标注样本所属评测层级（viki_1 / viki_2 / viki_3），用于路由对应</tspan><tspan x="39" dy="13.5">规则判分函数</tspan></text>
+
+      <!-- Left Bottom: Runtime Per-Step Input -->
+      <rect x="18" y="352" width="344" height="168" rx="12" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="18" y="352" width="344" height="32" rx="12" fill="#0284c7"/>
+      <rect x="18" y="370" width="344" height="14" fill="#0284c7"/>
+      <text x="32" y="373" font-size="12.5" font-weight="800" fill="#ffffff">② 运行时每步输入 (Code/)</text>
+      <rect x="30" y="394" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="399" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="411.5" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Image</text><text x="92" y="411" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">场景 Base64 图像</tspan></text><rect x="30" y="429" width="320" height="44" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="434" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="446.5" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Text</text><text x="92" y="446" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">System Prompt（机器人外观颜色、动作原语、</tspan><tspan x="92" dy="16">输出格式）</tspan></text><rect x="30" y="480" width="320" height="28" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><rect x="36" y="485" width="50" height="18" rx="5" fill="#e0f2fe"/><text x="61.0" y="497.5" font-size="9.8" font-weight="700" fill="#0369a1" text-anchor="middle">Text</text><text x="92" y="497" font-size="11.4" font-weight="600" fill="#0f172a" text-anchor="start"><tspan x="92" dy="0">可选错误反馈 (eval_with_fb/gpt4o.py)</tspan></text>
+
+      <!-- Center: Multi-Brain Core -->
+      <rect x="396" y="18" width="488" height="502" rx="14" fill="url(#arch_grad_center)" stroke="#a78bfa" stroke-width="1.6" filter="url(#arch_shadow)"/>
+      <text x="412" y="44" font-size="13.5" font-weight="800" fill="#3b0764">上游异构具身基准 (Multi-Agent Benchmark)</text><text x="412" y="62" font-size="11" font-weight="600" fill="#6d28d9" text-anchor="start"><tspan x="412" dy="0">智能体团队：6 种异构机器人（Stompy 双足 / Unitree H1 人形 / Fetch 轮臂 /</tspan><tspan x="412" dy="15">Panda 机械臂 / Anymal-C &amp; Go2 四足）</tspan></text><line x1="412" y1="90" x2="868" y2="90" stroke="#ddd6fe" stroke-width="1"/>
+          <rect x="414" y="151.3" width="452" height="72" rx="10" fill="#d97706" filter="url(#arch_shadow)"/>
+          <text x="640.0" y="172.3" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">🔌 标准化多智能体策略接口（可插拔多脑 / 集中式基线）</text>
+          <text x="640.0" y="190.3" font-size="10.6" font-weight="500" fill="#fef3c7" text-anchor="middle"><tspan x="640.0" dy="0">上游三层视觉多机协作基准（官方参考基线 VIKI-R 为单 VLM 经 SFT+GRPO 推理，</tspan><tspan x="640.0" dy="15">基准提供全局+第一人称多视角天然支持多脑评测）</tspan></text>
+        <line x1="524" y1="223.3" x2="524" y2="247.3" stroke="#d97706" stroke-width="1.8" marker-end="url(#arch_arr_amber)"/><rect x="414" y="249.3" width="220" height="54" rx="9" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/><text x="524" y="271.3" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">🤖 智能体 A 策略槽</text><text x="524" y="290.3" font-size="10.4" fill="#64748b" text-anchor="middle">读取局部观测 → 输出技能</text><line x1="756" y1="223.3" x2="756" y2="247.3" stroke="#d97706" stroke-width="1.8" marker-end="url(#arch_arr_amber)"/><rect x="646" y="249.3" width="220" height="54" rx="9" fill="#ffffff" stroke="#f59e0b" stroke-width="1.6"/><text x="756" y="271.3" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">🤖 智能体 B 策略槽</text><text x="756" y="290.3" font-size="10.4" fill="#64748b" text-anchor="middle">协同分工 / 对话交互</text>
+      <rect x="414" y="317.3" width="452" height="81" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+      <text x="426" y="336.3" font-size="11.4" font-weight="800" fill="#92400e">💬 通信与协同协议</text>
+      <text x="426" y="353.3" font-size="10.8" font-weight="500" fill="#78350f" text-anchor="start"><tspan x="426" dy="0">基准本身为离线单样本图文问答/规划评测（无运行期多机实时聊天协议）；官方基</tspan><tspan x="426" dy="15">线采用单 VLM 集中输出多机并发计划，但用户可把多视角样本改造成去中心化多脑</tspan><tspan x="426" dy="15">协商后产出同等格式的 &lt;answer&gt; 参与统一评测。</tspan></text>
+    
+      <rect x="414" y="473" width="452" height="33" rx="7" fill="#0f172a"/>
+      <text x="640.0" y="492" font-size="10.8" font-weight="700" fill="#e2e8f0" text-anchor="middle"><tspan x="640.0" dy="0">🌐 仿真物理环境：VIKI-Bench / RoboFactory 3D (100 室内场景, 6 种异构形态)</tspan></text>
+    
+
+      <!-- Right Top: Per-Step Outputs -->
+      <rect x="918" y="18" width="344" height="251.5" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" filter="url(#arch_shadow)"/>
+      <rect x="918" y="18" width="344" height="32" rx="12" fill="#7c3aed"/>
+      <rect x="918" y="36" width="344" height="14" fill="#7c3aed"/>
+      <text x="932" y="39" font-size="12.5" font-weight="800" fill="#ffffff">③ 模型每步输出 (Step Output)</text>
+      <!-- step-outputs-enriched-v2-notrunc -->
+      <rect x="930" y="60" width="320" height="62.5" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="65" width="109" height="17" rx="5" fill="#f3e8ff"/><text x="990.5" y="77" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">Text (&lt;answer&gt; List)</text><text x="1052" y="76.5" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="1052" dy="0">L1 智能体激活列表</tspan></text><text x="939" y="91.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">Python 列表字符串，如 &lt;answer&gt;[&#x27;fetch&#x27;, &#x27;unitree_h1&#x27;]&lt;/answ</tspan><tspan x="939" dy="13.5">er&gt;，选出图中可见且胜任任务的机器人子集</tspan></text><rect x="930" y="128.5" width="320" height="62.5" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="133.5" width="109" height="17" rx="5" fill="#f3e8ff"/><text x="990.5" y="145.5" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">JSON (&lt;answer&gt; Plan)</text><text x="1052" y="145" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="1052" dy="0">L2 多机并行时间步动作表</tspan></text><text x="939" y="160" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">JSON 数组，每步指定各机器人唯一动作，如 [{&#x27;step&#x27;: 1, &#x27;actions&#x27;</tspan><tspan x="939" dy="13.5">: {&#x27;R1&#x27;: [&#x27;Move&#x27;, &#x27;bowl&#x27;], &#x27;R2&#x27;: [&#x27;Move&#x27;, &#x27;cabinet&#x27;]}}, ...]</tspan></text><rect x="930" y="197" width="320" height="62.5" rx="7" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/><rect x="936" y="202" width="122" height="17" rx="5" fill="#f3e8ff"/><text x="997" y="214" font-size="9.3" font-weight="700" fill="#6d28d9" text-anchor="middle">JSON (&lt;answer&gt; Coords)</text><text x="1065" y="213.5" font-size="10.8" font-weight="700" fill="#3b0764" text-anchor="start"><tspan x="1065" dy="0">L3 双机 2D 像素轨迹</tspan></text><text x="939" y="228.5" font-size="9.8" font-weight="500" fill="#475569" text-anchor="start"><tspan x="939" dy="0">嵌套坐标列表 [[[x1,y1],...,[x5,y5]], [[x1&#x27;,y1&#x27;],...,[x5&#x27;,y5&#x27;]]]，前 5</tspan><tspan x="939" dy="13.5">点为自身轨迹，后 5 点为队友轨迹</tspan></text>
+
+      <!-- Right Bottom: Final Output for Eval -->
+      <rect x="918" y="295.5" width="344" height="224.5" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#arch_shadow)"/>
+      <rect x="918" y="295.5" width="344" height="32" rx="12" fill="#059669"/>
+      <rect x="918" y="313.5" width="344" height="14" fill="#059669"/>
+      <text x="932" y="316.5" font-size="12.5" font-weight="800" fill="#ffffff">④ 回合最终产出 → 送入评估</text>
+      <text x="932" y="346.5" font-size="11.4" font-weight="500" fill="#064e3b" text-anchor="start"><tspan x="932" dy="0">每条样本的完整响应文本 cot_response（必须含规范 &lt;</tspan><tspan x="932" dy="16.5">think&gt; 与 &lt;answer&gt; 标签），直接交给离线规则奖励函数</tspan><tspan x="932" dy="16.5">计算标量得分。</tspan></text>
+
+      <!-- Connecting Arrows -->
+      <path d="M 362 177 L 392 177" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_blue)"/>
+      <path d="M 362 436 L 392 436" stroke="#0284c7" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_blue)"/>
+      <path d="M 884 143.8 L 914 143.8" stroke="#7c3aed" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_purple)"/>
+      <path d="M 1090.0 269.5 L 1090.0 292.5" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arch_arr_green)"/>
+      <text x="1100.0" y="285.5" font-size="10.2" font-weight="700" fill="#047857">回合累计 / 终态</text>
+
+      <!-- Closed-loop feedback arc at bottom -->
+      <path d="M 640.0 520 L 640.0 542 L 190.0 542 L 190.0 524" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#arch_arr_slate)"/>
+      <rect x="354" y="531" width="330" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="519" y="546" font-size="10.8" font-weight="700" fill="#475569" text-anchor="middle">↻ 动作落盘至环境 → 更新状态 → 产生下一轮观测 (t → t+1)</text>
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 1：VIKI-R (VIKI-Bench) 多脑协同推理与样本输入/输出闭环图（基于真实 Code/ 与 Data/ 字段自动绘制）</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="flow-grid">
+        <div class="flow-card fc-0">
+          <div class="flow-step">1. 测试样本输入</div>
+          <div class="flow-title">场景 RGB 图 + 异构能力表 + 指令</div>
+          <div class="flow-detail">从 test.parquet 读取二进制图像与任务文本，附 6 类机器人外观/动作 API 说明</div>
+        </div>
+        <div class="flow-card fc-1">
+          <div class="flow-step">2. 多脑推理协商</div>
+          <div class="flow-title">单 VLM 统筹 / 可扩展多视角多脑</div>
+          <div class="flow-detail">官方基线用 SFT+GRPO 训练的 Qwen2.5-VL 一次性推理（L2 支持带错误反馈重试 3 轮）</div>
+        </div>
+        <div class="flow-card fc-2">
+          <div class="flow-step">3. 模型输出</div>
+          <div class="flow-title">&lt;think&gt; + &lt;answer&gt; 分层结构化预测</div>
+          <div class="flow-detail">L1 输出激活列表，L2 输出每步并发 actions JSON，L3 输出双机各 5 个 2D 坐标点</div>
+        </div>
+        <div class="flow-card fc-3">
+          <div class="flow-step">4. 对照 Ground Truth</div>
+          <div class="flow-title">规则奖励函数逐层比对 GT</div>
+          <div class="flow-detail">调用 verl viki_1 / viki_2 / viki_3_re.compute_score 对照 reward_model.ground_truth</div>
+        </div>
+        <div class="flow-card fc-4">
+          <div class="flow-step">5. 最终评估得分</div>
+          <div class="flow-title">L1 准确率 / L2 计划分 / L3 轨迹分</div>
+          <div class="flow-detail">汇总 L1 Acc、L2 Correctness &amp; Efficiency、L3 RMSE / Hausdorff / DTW(DFD)</div>
+        </div></div>
+  </section>
+
+  
+
+  <section class="section" id="input">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">1</span>每个测试样本的「输入（Input）」是什么？</h2>
+      <span class="sec-sub">基于 Data/ 真实样本与 Code/ 运行时代码</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-card blue-box">
+        <h3>A. 静态任务样本定义（Data/ 读取）</h3>
+        <div class="src-tag">Data/viki_samples.json（抽样自 HF henggg/VIKI-R 的 VIKI-L1/L2/L3 test.parquet 与 cot/VIKI_L{1,2,3}.json）</div>
+        <table class="clean-tbl">
+          <thead><tr><th>核心字段</th><th>类型</th><th>作用与含义</th></tr></thead>
+          <tbody><tr><td><code>images[0].bytes / image path</code></td><td><span class="badge">Binary PNG / Str</span></td><td>L1/L2 为 3D 家庭全局视角图（如 merged_images/1294.png），L3 为某台机器人的第一人称视角图（显示自己与队友）</td></tr><tr><td><code>prompt[1].content</code></td><td><span class="badge">Text</span></td><td>自然语言协作任务描述；L3 还会显式给出总任务、&#x27;your specific task&#x27; 与 &#x27;the other robot&#x27;s task&#x27;</td></tr><tr><td><code>reward_model.ground_truth</code></td><td><span class="badge">List / Dict / Str</span></td><td>L1 为应激活的机器人名列表；L2 为包含 robots 映射与标准 time_steps 动作序列的字典；L3 为双机 2×5 真实像素轨迹坐标</td></tr><tr><td><code>data_source</code></td><td><span class="badge">Str</span></td><td>标注样本所属评测层级（viki_1 / viki_2 / viki_3），用于路由对应规则判分函数</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sub-card">
+        <h3>B. 运行时每步喂给模型的输入（Code/ 组装）</h3>
+        <div class="src-tag">Code/eval/VIKI-L1/qwen.py :: generate_cot()、VIKI-L2/qwen.py :: generate_cot()、VIKI-L3/qwen.py :: generate_cot()</div>
+        <ul class="io-list"><li><span class="mod-tag">Image</span><strong>场景 Base64 图像</strong>：将 parquet 二进制图片解码为 Base64 JPEG/PNG 喂入 VLM（Qwen2.5-VL 或 GPT-4o）</li><li><span class="mod-tag">Text</span><strong>System Prompt（机器人外观颜色、动作原语、输出格式）</strong>：L1 注入 6 类机器人外观与能力；L2 注入具体可用机器人字典 robots 与 8 种动作 API（Move/Reach/Grasp/Place/Open/Close/Push/Interact）；L3 规定 2×5 像素坐标格式</li><li><span class="mod-tag">Text</span><strong>可选错误反馈 (eval_with_fb/gpt4o.py)</strong>：在带反馈评测模式（--use_feedback）下，若上次计划得分 ≤ 0.1，将判分器返回的 error_desc 与旧答案拼回 Prompt 最多重试 3 次</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="output">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-purple">2</span>多脑怎么推理？模型「输出（Output）」是什么？</h2>
+      <span class="sec-sub">Code/eval/VIKI-L{1,2,3}/qwen.py :: process_sample() &amp; Code/eval/eval_with_fb/gpt4o.py :: process_sample()</span>
+    </div>
+    <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">1</span><strong>并发加载 Parquet 样本并还原图像</strong></div>
+          <p>主脚本使用 ThreadPoolExecutor（10–20 线程）批量读取 test.parquet，把二进制图像写成临时 PNG 并编码为 Base64。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">2</span><strong>单轮 VLM 思维链生成 (&lt;think&gt; + &lt;answer&gt;)</strong></div>
+          <p>向本地 vLLM 部署的 Qwen2.5-VL-3B/7B（或闭源 GPT-4o）发起图文请求，要求先在 &lt;think&gt; 中做视觉识别与分工推理，再在 &lt;answer&gt; 输出严格结构化结果。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">3</span><strong>L2/L3 可选失败反馈重推理</strong></div>
+          <p>L2 的 eval_with_fb/gpt4o.py 若初次判分 res ≤ 0.1，会把 error_desc（违例原因）反馈给模型重试最多 3 轮；L3 的 qwen.py 遇到 0 分也会自动重试最多 3 次。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">4</span><strong>即时调用规则判分并汇总统计</strong></div>
+          <p>推理返回后立即离线调用 verl 规则打分器计算样本分数，不启动物理仿真器，最后写入 stats_*.txt 与完整预测 JSON。</p>
+        </div></div>
+    <div class="comm-banner"><strong>💬 多脑通信 / 协商机制：</strong>基准本身为离线单样本图文问答/规划评测（无运行期多机实时聊天协议）；官方基线采用单 VLM 集中输出多机并发计划，但用户可把多视角样本改造成去中心化多脑协商后产出同等格式的 &lt;answer&gt; 参与统一评测。</div>
+    <div class="two-col">
+      <div class="sub-card purple-box">
+        <h3>A. 模型每步的输出格式</h3>
+        <ul class="io-list"><li><span class="mod-tag out">Text (&lt;answer&gt; List)</span><strong>L1 智能体激活列表</strong>：Python 列表字符串，如 &lt;answer&gt;[&#x27;fetch&#x27;, &#x27;unitree_h1&#x27;]&lt;/answer&gt;，选出图中可见且胜任任务的机器人子集</li><li><span class="mod-tag out">JSON (&lt;answer&gt; Plan)</span><strong>L2 多机并行时间步动作表</strong>：JSON 数组，每步指定各机器人唯一动作，如 [{&#x27;step&#x27;: 1, &#x27;actions&#x27;: {&#x27;R1&#x27;: [&#x27;Move&#x27;, &#x27;bowl&#x27;], &#x27;R2&#x27;: [&#x27;Move&#x27;, &#x27;cabinet&#x27;]}}, ...]</li><li><span class="mod-tag out">JSON (&lt;answer&gt; Coords)</span><strong>L3 双机 2D 像素轨迹</strong>：嵌套坐标列表 [[[x1,y1],...,[x5,y5]], [[x1&#x27;,y1&#x27;],...,[x5&#x27;,y5&#x27;]]]，前 5 点为自身轨迹，后 5 点为队友轨迹</li></ul>
+      </div>
+      <div class="final-out-box">
+        <h3>B. 回合结束交给评估器的最终产出物</h3>
+        <p>每条样本的完整响应文本 cot_response（必须含规范 &lt;think&gt; 与 &lt;answer&gt; 标签），直接交给离线规则奖励函数计算标量得分。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section eval-section" id="eval">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">3</span>得到输出后，怎么和 Ground Truth 结合进行评估？</h2>
+      <span class="sec-sub">Code/eval/VIKI-L1/qwen.py :: process_sample() (L175, L225) &amp; VIKI-L2/qwen.py (L206, L256) &amp; VIKI-L3/qwen.py (L149, L224)</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 431.5" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="eval_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="eval_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="eval_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="eval_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="eval_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="eval_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="eval_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="eval_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="431.5" rx="14" fill="#f8fafc" stroke="#d1fae5" stroke-width="1.4"/>
+
+      <!-- Top-Left: Model Final Output -->
+      <rect x="18" y="18" width="326" height="104" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="18" width="326" height="30" rx="12" fill="#6d28d9"/>
+      <rect x="18" y="34" width="326" height="14" fill="#6d28d9"/>
+      <text x="32" y="38" font-size="12.2" font-weight="800" fill="#ffffff">📦 模型最终产出 (Output)</text>
+      <text x="32" y="66" font-size="11.2" font-weight="500" fill="#3b0764" text-anchor="start"><tspan x="32" dy="0">每条样本的完整响应文本 cot_response（必须含规范 &lt;</tspan><tspan x="32" dy="16">think&gt; 与 &lt;answer&gt; 标签），直接交给离线规则奖励函数</tspan><tspan x="32" dy="16">计算标量得分。</tspan></text>
+
+      <!-- Bottom-Left: Ground Truth -->
+      <rect x="18" y="138" width="326" height="275.5" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="138" width="326" height="30" rx="12" fill="#059669"/>
+      <rect x="18" y="154" width="326" height="14" fill="#059669"/>
+      <text x="32" y="158" font-size="12.2" font-weight="800" fill="#ffffff">🎯 Ground Truth 真值</text>
+      <text x="32" y="186" font-size="11.4" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="32" dy="0">三层分层离线 Ground Truth：L1 激活机器人集合 / L2</tspan><tspan x="32" dy="16">标准多机时间步动作序列与约束 / L3 双机 2×5 像素轨</tspan><tspan x="32" dy="16">迹坐标</tspan></text>
+      <text x="32" y="240" font-size="11" font-weight="400" fill="#064e3b" text-anchor="start"><tspan x="32" dy="0">VIKI-Bench 刻意将“选人→排计划→看轨迹”拆成 3 个独</tspan><tspan x="32" dy="16">立离线层级：L1 的 GT 是应被激活的机器人列表；L2 的</tspan><tspan x="32" dy="16">GT 包含可用机器人字典与参考并行步数/动作计划；L3 的</tspan><tspan x="32" dy="16">GT 是第一人称视角下自己与队友末端未来 5 个关键点的</tspan><tspan x="32" dy="16">2D 像素坐标。</tspan></text>
+
+      <!-- Converging curves -->
+      <path d="M 344 70.0 C 364 70.0, 362 199.75, 380 199.75" stroke="#6d28d9" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_purple)"/>
+      <path d="M 344 275.75 C 364 275.75, 362 231.75, 380 231.75" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Center: Scoring Engine -->
+      <rect x="384" y="18" width="502" height="395.5" rx="14" fill="#f0fdf4" stroke="#34d399" stroke-width="1.8" filter="url(#eval_shadow)"/>
+      <rect x="384" y="18" width="502" height="66" rx="14" fill="#065f46"/>
+      <rect x="384" y="70" width="502" height="14" fill="#065f46"/>
+      <text x="400" y="39" font-size="12.5" font-weight="800" fill="#ffffff">⚖️ 判分引擎比对流程</text>
+      <text x="400" y="56" font-size="9.8" font-weight="600" fill="#a7f3d0" text-anchor="start"><tspan x="400" dy="0">Code/eval/VIKI-L1/qwen.py :: process_sample() (L175, L225) &amp; VIKI-L2/qwen.py (</tspan><tspan x="400" dy="14">L206, L256) &amp; VIKI-L3/qwen.py (L149, L224)</tspan></text>
+      
+          <rect x="398" y="96" width="474" height="75.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="118" r="12" fill="#059669"/>
+          <text x="420" y="122" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+          <text x="440" y="116" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">提取 &lt;answer&gt; 标签并校验格式</tspan></text>
+          <text x="440" y="134" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">规则函数（viki_1 / viki_2 / viki_3_re.compute_score）先校验 &lt;think&gt;/&lt;</tspan><tspan x="440" dy="15.5">answer&gt; 标签及 Python 列表/JSON 语法合法性，格式错误直接判 0。</tspan></text>
+        <line x1="635.0" y1="171.0" x2="635.0" y2="183.0" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="185.0" width="474" height="106.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="207.0" r="12" fill="#059669"/>
+          <text x="420" y="211.0" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+          <text x="440" y="205.0" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">按层级与 GT 逐项核对</tspan></text>
+          <text x="440" y="223.0" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">L1 比对激活机器人集合是否匹配（res &gt; 0.1 计对，满分 1）；L2 校验每步动作合法</tspan><tspan x="440" dy="15.5">性、单机单动作、因果先决条件与是否达标及步数效率（res &gt; 0.1 计通过，高效可</tspan><tspan x="440" dy="15.5">&gt; 1）；L3 逐点计算预测轨迹与 GT 轨迹的 RMSE、Hausdorff 与 DTW/DFD 相似度</tspan><tspan x="440" dy="15.5">得分。</tspan></text>
+        <line x1="635.0" y1="291.0" x2="635.0" y2="303.0" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="305.0" width="474" height="90.5" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="327.0" r="12" fill="#059669"/>
+          <text x="420" y="331.0" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+          <text x="440" y="325.0" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">跨测试集汇总精度与误差分</tspan></text>
+          <text x="440" y="343.0" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">L1/L2 统计 res &gt; 0.1 样本占比作为 Final Accuracy，并区分 res==0 / ==1 / &gt;1</tspan><tspan x="440" dy="15.5">；L3 对全体样本的 overall_score、rmse_score、hd_score、dtw_score 求均</tspan><tspan x="440" dy="15.5">值。</tspan></text>
+        
+
+      <!-- Output Arrow -->
+      <path d="M 886 215.75 L 922 215.75" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Right: Metrics Output -->
+      <rect x="926" y="18" width="336" height="395.5" rx="14" fill="url(#eval_grad_dark)" filter="url(#eval_shadow)"/>
+      <text x="942" y="46" font-size="13" font-weight="800" fill="#6ee7b7">📊 核心量化评估指标</text>
+      
+          <rect x="938" y="64" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="82" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">L1 Activation Accuracy</tspan></text>
+          <text x="1242" y="82" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="98.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">mean(1[viki_1.compute_score(pred, gt) &gt; 0.1])</tspan></text>
+        
+          <rect x="938" y="126.5" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="144.5" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">L2 Planning Correctness &amp; Efficiency</tspan></text>
+          <text x="1242" y="144.5" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="161.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">Acc = mean(1[res &gt; 0.1]); 含步数效率奖励分 (res &gt; 1 计数)</tspan></text>
+        
+          <rect x="938" y="189.0" width="312" height="84.0" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="207.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">L3 Trajectory Scores (</tspan><tspan x="948" dy="15.5">RMSE / HD / DTW-DFD)</tspan></text>
+          <text x="1242" y="207.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑（原始像素距离越低越好 ↓）</text>
+          <text x="948" y="239.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">mean(overall_score, rmse_score, hd_score, dtw_score)</tspan><tspan x="948" dy="14">from viki_3_re.compute_score</tspan></text>
+        
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 2：模型最终产出物 × Ground Truth 真值进入判分引擎的完整数据流与核心指标</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="gt-banner">
+      <h3>🎯 Ground Truth 长什么样？ — 三层分层离线 Ground Truth：L1 激活机器人集合 / L2 标准多机时间步动作序列与约束 / L3 双机 2×5 像素轨迹坐标</h3>
+      <div class="src-tag" style="margin-bottom:4px;">来源：test.parquet 每行中的 reward_model.ground_truth（本地样本见 Data/viki_samples.json）</div>
+      <p>VIKI-Bench 刻意将“选人→排计划→看轨迹”拆成 3 个独立离线层级：L1 的 GT 是应被激活的机器人列表；L2 的 GT 包含可用机器人字典与参考并行步数/动作计划；L3 的 GT 是第一人称视角下自己与队友末端未来 5 个关键点的 2D 像素坐标。</p>
+    </div>
+    <h3 style="margin:0 0 8px;font-size:15px;">⚙️ 输出与 Ground Truth 的比对判分流程</h3>
+    <div class="match-steps">
+        <div class="match-step">
+          <span class="match-num">STEP 1</span>
+          <strong>提取 &lt;answer&gt; 标签并校验格式</strong>
+          <p>规则函数（viki_1 / viki_2 / viki_3_re.compute_score）先校验 &lt;think&gt;/&lt;answer&gt; 标签及 Python 列表/JSON 语法合法性，格式错误直接判 0。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 2</span>
+          <strong>按层级与 GT 逐项核对</strong>
+          <p>L1 比对激活机器人集合是否匹配（res &gt; 0.1 计对，满分 1）；L2 校验每步动作合法性、单机单动作、因果先决条件与是否达标及步数效率（res &gt; 0.1 计通过，高效可 &gt; 1）；L3 逐点计算预测轨迹与 GT 轨迹的 RMSE、Hausdorff 与 DTW/DFD 相似度得分。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 3</span>
+          <strong>跨测试集汇总精度与误差分</strong>
+          <p>L1/L2 统计 res &gt; 0.1 样本占比作为 Final Accuracy，并区分 res==0 / ==1 / &gt;1；L3 对全体样本的 overall_score、rmse_score、hd_score、dtw_score 求均值。</p>
+        </div></div>
+    <h3 style="margin:0 0 8px;font-size:15px;">📊 核心量化评估指标与公式</h3>
+    <div style="overflow-x:auto;">
+      <table class="clean-tbl">
+        <thead><tr><th>指标名称</th><th>计算公式 / 判定条件</th><th>物理含义</th><th>方向</th></tr></thead>
+        <tbody><tr><td><strong>L1 Activation Accuracy</strong></td><td><span class="formula-code">mean(1[viki_1.compute_score(pred, gt) &gt; 0.1])</span></td><td>看图准确识别并选中合适异构机器人子集的准确率</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>L2 Planning Correctness &amp; Efficiency</strong></td><td><span class="formula-code">Acc = mean(1[res &gt; 0.1]); 含步数效率奖励分 (res &gt; 1 计数)</span></td><td>多机并发动作计划满足能力/时序约束且达成目标的比例，以及相对参考步数的紧凑度</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>L3 Trajectory Scores (RMSE / HD / DTW-DFD)</strong></td><td><span class="formula-code">mean(overall_score, rmse_score, hd_score, dtw_score) from viki_3_re.compute_score</span></td><td>预测双机 2×5 像素轨迹与真实轨迹在均方根误差、豪斯多夫距离和动态时间规整/弗雷歇距离上的综合拟合度</td><td style="white-space:nowrap;">越高越好 ↑（原始像素距离越低越好 ↓）</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="worked">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">4</span>单样本算分实例（照着就能讲明白）</h2>
+      <span class="sec-sub">锚定本地真实样本</span>
+    </div>
+    <!-- worked-arch-v2 -->
+    <div class="wk-arch-frame">
+      <div class="wk-arch-inner">
+        <div class="wk-arch-banner">
+          <div class="wk-arch-title">🧪 真实样本演练：L2 双机并行厨房协作：Fetch 摆碗、Stompy 开柜取香蕉装碗</div>
+          <div class="wk-arch-meta"><span class="wk-arch-meta-pill">Sample ID: VIKI_L2 / merged_images/1294.png (items[3])</span><span class="wk-arch-meta-pill">File: Data/viki_samples.json</span></div>
+        </div>
+        <div class="wk-arch-top3">
+          <div class="wk-arch-panel p-blue">
+            <div class="wk-arch-phead"><span>① 样本输入 (Input)</span><span style="opacity:.85;font-size:11px;">2 项</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 1</span><span class="wk-sub-title">图像与指令（VIKI_L2.items[3]）</span></div><div>输入厨房全局图 merged_images/1294.png（图中可见冰箱旁的 fetch 轮臂机与厨房中央的 stompy 双足机），指令为 &#x27;Put the bowl on the kitchen work area as the base, then collect the banana from the cabinet and place it into the bowl to get ready for a meal.&#x27;。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 2</span><span class="wk-sub-title">能力约束（System Prompt）</span></div><div>给定可用机器人 R1=fetch、R2=stompy，各自支持 Move/Reach/Grasp/Place/Open/Close/Interact，且每步每机最多执行 1 个动作。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#2563eb"/></svg></div>
+          <div class="wk-arch-panel p-purple">
+            <div class="wk-arch-phead"><span>② 多脑推理与输出 (Multi-Brain Trace)</span><span style="opacity:.85;font-size:11px;">2 步演练</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">1</span><span class="wk-sub-title">思考阶段 &lt;think&gt;</span></div><div>模型先辨认图中 fetch 与 stompy 的位置与操作能力，把“摆碗底座”和“开柜取香蕉”拆成两条并行流水线，在 Step 5 摆好碗后再由 stompy 把香蕉放进碗里。</div></div><div class="wk-step-down"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#6d28d9"/></svg></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">2</span><span class="wk-sub-title">输出阶段 &lt;answer&gt;（共 8 步并行计划）</span></div><div>Step 1 R1 Move bowl / R2 Move cabinet → Step 2 R1 Reach bowl / R2 Reach cabinet → Step 3 R1 Grasp bowl / R2 Open cabinet → Step 4 R1 Move kitchen work area / R2 Move banana → Step 5 R1 Place kitchen work area / R2 Reach banana → Step 6 R2 Grasp banana → Step 7 R2 Move bowl → Step 8 R2 Place bowl。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#6d28d9" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#6d28d9"/></svg></div>
+          <div class="wk-arch-panel p-green">
+            <div class="wk-arch-phead"><span>③ 对应 Ground Truth</span><span style="opacity:.85;font-size:11px;">2 项真值</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 1</span><span class="wk-sub-title">动作合法性与并发约束</span></div><div>所有指令均在对应机型的 AGENT_AVAIL_ACTIONS 内，每步每机仅 1 动作（无同机并发冲突）。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 2</span><span class="wk-sub-title">因果顺序与最终状态 GT</span></div><div>先 Open cabinet 再 Grasp banana；先将 bowl 放到 kitchen work area（Step 5），再将 banana 放进 bowl（Step 8），总步数 8 步满足参考长度要求。</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wk-mid-conn">
+          <span class="wk-mid-badge"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#059669"/></svg> 输出 × Ground Truth 逐项核对与最终算分</span>
+        </div>
+        <div class="wk-arch-panel p-dark">
+          <div class="wk-arch-phead"><span>④ 逐项核对 &amp; 最终得分（含实际比对过程与公式）</span><span style="opacity:.85;font-size:11px;">2 项核验</span></div>
+          <div class="wk-arch-pbody">
+            <div class="wk-metrics-row">
+              <div class="wk-metric-tile"><div class="wk-metric-k">格式与 API 合法性校验 (viki_2.compute_score)</div><div class="wk-metric-res">&lt;think&gt;/&lt;answer&gt; JSON 完整可解析，所有动作原语合法 (Pass)</div><div class="wk-metric-v">无格式扣分</div></div><div class="wk-metric-tile"><div class="wk-metric-k">因果依赖与并行效率核对</div><div class="wk-metric-res">前 5 步双机满并行，顺序完全满足“先摆碗后放香蕉”且在参考步数内</div><div class="wk-metric-v">res ≥ 1.0 (&gt; 0.1，计入 total_correct)</div></div>
+            </div>
+            <div class="wk-verdict-card">✅ 最终结论：模型输出的 8 步双机并行 JSON 计划完全通过格式、能力、因果时序与效率校验，判为正确（L2 Acc 分子 +1）。</div>
+          </div>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 3：单样本端到端演练与算分架构图（真实样本输入 → 多脑分步推理 → GT 核对 → 横向算分面板与结论）</span>
+        <span>零留白紧凑架构图 · 与图解 1 同源风格</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">5</span>源码与真实样本查验（默认折叠，按需展开）</h2>
+      <span class="sec-sub">Code/ &amp; Data/ 原文摘录</span>
+    </div>
+    <details class="code-acc">
+      <summary><span>📄 真实测试样本数据片段</span><code>Data/viki_samples.json (cot_level_samples.VIKI_L2.items[3] 精简)</code></summary>
+      <pre class="code-pre"><code>{
+  &quot;images&quot;: [&quot;merged_images/1294.png&quot;],
+  &quot;user&quot;: &quot;&lt;image&gt;Put the bowl on the kitchen work area as the base, then collect the banana from the cabinet and place it into the bowl to get ready for a meal.&quot;,
+  &quot;answer_gt&quot;: [
+    {&quot;step&quot;: 1, &quot;actions&quot;: {&quot;R1&quot;: [&quot;Move&quot;, &quot;bowl&quot;], &quot;R2&quot;: [&quot;Move&quot;, &quot;cabinet&quot;]}},
+    {&quot;step&quot;: 2, &quot;actions&quot;: {&quot;R1&quot;: [&quot;Reach&quot;, &quot;bowl&quot;], &quot;R2&quot;: [&quot;Reach&quot;, &quot;cabinet&quot;]}},
+    {&quot;step&quot;: 3, &quot;actions&quot;: {&quot;R1&quot;: [&quot;Grasp&quot;, &quot;bowl&quot;], &quot;R2&quot;: [&quot;Open&quot;, &quot;cabinet&quot;]}},
+    {&quot;step&quot;: 4, &quot;actions&quot;: {&quot;R1&quot;: [&quot;Move&quot;, &quot;kitchen work area&quot;], &quot;R2&quot;: [&quot;Move&quot;, &quot;banana&quot;]}},
+    {&quot;step&quot;: 5, &quot;actions&quot;: {&quot;R1&quot;: [&quot;Place&quot;, &quot;kitchen work area&quot;], &quot;R2&quot;: [&quot;Reach&quot;, &quot;banana&quot;]}},
+    {&quot;step&quot;: 6, &quot;actions&quot;: {&quot;R2&quot;: [&quot;Grasp&quot;, &quot;banana&quot;]}},
+    {&quot;step&quot;: 7, &quot;actions&quot;: {&quot;R2&quot;: [&quot;Move&quot;, &quot;bowl&quot;]}},
+    {&quot;step&quot;: 8, &quot;actions&quot;: {&quot;R2&quot;: [&quot;Place&quot;, &quot;bowl&quot;]}}
+  ]
+}</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>⚖️ 核心评估与 GT 判分源码</span><code>Code/eval/VIKI-L2/qwen.py#L166-L208 &amp; VIKI-L3/qwen.py#L148-L154</code></summary>
+      <pre class="code-pre"><code># VIKI-L2/qwen.py :: process_sample() 离线规则判分
+user_content = sample[&#x27;prompt&#x27;][1][&#x27;content&#x27;]
+task_description = user_content.replace(&#x27;&lt;image&gt;&#x27;, &#x27;&#x27;).strip()
+ground_truth = convert_arrays_to_native(sample[&#x27;reward_model&#x27;][&#x27;ground_truth&#x27;])
+robots_set = ground_truth.get(&#x27;robots&#x27;, {})
+plan_data = ground_truth.get(&#x27;time_steps&#x27;, [])
+cot_response = generate_cot(task_description, robots_set, image_path, plan_data)
+
+res = viki_2.compute_score(cot_response, ground_truth)
+# 汇总统计：res &gt; 0.1 计入 total_correct，res &gt; 1 计入高效奖励
+if data_item[&quot;correct&quot;] &gt; 0.1:
+    total_correct += 1
+
+# VIKI-L3/qwen.py :: 轨迹三项误差综合判分
+ans_response = generate_cot(task_description, image_path)
+res, rmse_score, hd_score, dtw_score = viki_3_re.compute_score(ans_response, ground_truth)</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>💬 模型输入 Prompt / 输出解析源码</span><code>Code/eval/VIKI-L2/qwen.py#L105-L136</code></summary>
+      <pre class="code-pre"><code>You are a plan creator. I will provide you with an image of robots in a scene, available robots and their action primitives, and a task description.
+1. Create a plan to complete the task, noting:
+   - Each robot can only perform ONE action per time step.
+   - Multiple robots can work in parallel, but each robot is limited to one action at a time.
+2. You need to first provide your reasoning process within &lt;think&gt; and &lt;/think&gt; tags.
+3. Your final answer must be within &lt;answer&gt; and &lt;/answer&gt; tags, and strictly follow the JSON format:
+&lt;answer&gt;
+  [
+    {&quot;step&quot;: 1, &quot;actions&quot;: {&#x27;R1&#x27;: [&#x27;Move&#x27;, &#x27;pumpkin&#x27;], &#x27;R2&#x27;: [&#x27;Move&#x27;, &#x27;apple&#x27;]}},
+    {&quot;step&quot;: 2, &quot;actions&quot;: {&#x27;R1&#x27;: [&#x27;Reach&#x27;, &#x27;pumpkin&#x27;], &#x27;R2&#x27;: [&#x27;Reach&#x27;, &#x27;apple&#x27;]}}
+  ]
+&lt;/answer&gt;
+Action primitives and descriptions: {ACTION_DESCRIPTION}
+Available robot set: {robots}
+Robot characteristics: {available_robots}
+Their available operation APIs: {available_actions}</code></pre>
+    </details>
+  </section>
+
+  <div class="footer-nav">
+    <a class="nav-btn" href="../../ICRA25-LaMMA-P/Visualization/LaMMA-P.html">← 上一个：LaMMA-P</a>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <a class="nav-btn" href="../../ICLR24-CoELA/Visualization/CoELA.html">下一个：CoELA →</a>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+</body>
+</html>

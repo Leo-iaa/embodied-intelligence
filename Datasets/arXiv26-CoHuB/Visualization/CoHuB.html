@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoHuB — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* s0-codeflow-v1 start */
+.cf-frame {
+  border-radius: 14px;
+  border: 1.2px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.cf-canvas {
+  padding: 16px 16px 12px;
+}
+.cf-grid {
+  display: grid;
+  grid-template-columns: minmax(248px, 0.94fr) 26px minmax(470px, 1.88fr) 26px minmax(248px, 0.94fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .cf-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cf-conn-h { transform: rotate(90deg); height: 22px !important; }
+}
+.cf-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-side-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cf-conn-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+.cf-panel.p-static { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.cf-panel.p-runtime { background: #f0f9ff; border: 1.5px solid #7dd3fc; flex: 1; }
+.cf-panel.p-output { background: #faf5ff; border: 1.5px solid #c4b5fd; }
+.cf-panel.p-eval { background: #ecfdf5; border: 1.5px solid #6ee7b7; flex: 1; }
+.cf-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+.p-static .cf-phead { background: #2563eb; }
+.p-runtime .cf-phead { background: #0284c7; }
+.p-output .cf-phead { background: #7c3aed; }
+.p-eval .cf-phead { background: #059669; }
+.cf-pbody {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.cf-item {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7.5px 9.5px;
+  font-size: 11.4px;
+  line-height: 1.48;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035);
+  word-break: break-word;
+}
+.p-static .cf-item { border: 1px solid #bfdbfe; }
+.p-runtime .cf-item { border: 1px solid #bae6fd; }
+.p-output .cf-item { border: 1px solid #ddd6fe; }
+.p-eval .cf-item { border: 1px solid #a7f3d0; }
+.cf-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.cf-item-top.inline {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cf-item-name {
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: break-word;
+}
+.p-static .cf-item-name { color: #1e3a8a; font-family: var(--mono); font-size: 11.2px; }
+.p-runtime .cf-item-name { color: #0c4a6e; }
+.p-output .cf-item-name { color: #3b0764; }
+.cf-tag {
+  font-family: var(--mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.p-static .cf-tag { background: #dbeafe; color: #1d4ed8; }
+.p-runtime .cf-tag { background: #e0f2fe; color: #0369a1; }
+.p-output .cf-tag { background: #f3e8ff; color: #6d28d9; }
+.cf-eval-text {
+  font-size: 12px;
+  line-height: 1.58;
+  color: #064e3b;
+  font-weight: 500;
+}
+.cf-eval-gt {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #6ee7b7;
+  font-size: 11.3px;
+  line-height: 1.5;
+  color: #047857;
+}
+.cf-eval-gt strong {
+  display: inline-block;
+  font-size: 11px;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+.cf-right-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cf-right-conn span {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+}
+
+/* Center Bespoke Code-Flow Canvas */
+.cf-center {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.cf-center.acc-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.6px solid #a78bfa; }
+.cf-center.acc-blue   { background: linear-gradient(180deg, #eff6ff 0%, #f0f9ff 100%); border: 1.6px solid #93c5fd; }
+.cf-center.acc-teal   { background: linear-gradient(180deg, #f0fdfa 0%, #ecfeff 100%); border: 1.6px solid #5eead4; }
+.cf-center.acc-amber  { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.6px solid #fcd34d; }
+.cf-center.acc-green  { background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%); border: 1.6px solid #6ee7b7; }
+.cf-center.acc-rose   { background: linear-gradient(180deg, #fff1f2 0%, #fdf2f8 100%); border: 1.6px solid #fda4af; }
+
+.cf-chead {
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.acc-purple .cf-chead { background: rgba(109, 40, 217, 0.07); }
+.acc-blue   .cf-chead { background: rgba(37, 99, 235, 0.07); }
+.acc-teal   .cf-chead { background: rgba(13, 148, 136, 0.08); }
+.acc-amber  .cf-chead { background: rgba(217, 119, 6, 0.10); }
+.acc-green  .cf-chead { background: rgba(5, 150, 105, 0.08); }
+.acc-rose   .cf-chead { background: rgba(225, 29, 72, 0.07); }
+
+.cf-chead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cf-ctitle {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.acc-purple .cf-ctitle { color: #3b0764; }
+.acc-blue   .cf-ctitle { color: #1e3a8a; }
+.acc-teal   .cf-ctitle { color: #134e4a; }
+.acc-amber  .cf-ctitle { color: #78350f; }
+.acc-green  .cf-ctitle { color: #064e3b; }
+.acc-rose   .cf-ctitle { color: #881337; }
+
+.cf-src-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+.cf-csub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+.cf-cbody {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+/* Code Pill */
+.cf-code {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.1px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-all;
+  line-height: 1.38;
+}
+
+/* Block: Step */
+.cf-step {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-step.c-purple { border-left-color: #7c3aed; border-color: #ddd6fe; border-left-width: 4px; }
+.cf-step.c-blue   { border-left-color: #2563eb; border-color: #bfdbfe; border-left-width: 4px; }
+.cf-step.c-teal   { border-left-color: #0d9488; border-color: #99f6e4; border-left-width: 4px; }
+.cf-step.c-amber  { border-left-color: #d97706; border-color: #fde68a; border-left-width: 4px; }
+.cf-step.c-green  { border-left-color: #059669; border-color: #a7f3d0; border-left-width: 4px; }
+.cf-step.c-rose   { border-left-color: #e11d48; border-color: #fecdd3; border-left-width: 4px; }
+
+.cf-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cf-step-badge {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.c-purple .cf-step-badge { background: #6d28d9; }
+.c-blue   .cf-step-badge { background: #2563eb; }
+.c-teal   .cf-step-badge { background: #0d9488; }
+.c-amber  .cf-step-badge { background: #d97706; }
+.c-green  .cf-step-badge { background: #059669; }
+.c-rose   .cf-step-badge { background: #e11d48; }
+
+.cf-step-title {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-step-desc {
+  font-size: 11.4px;
+  color: #475569;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.cf-switch-pill {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 700;
+  padding: 2px 7.5px;
+  border-radius: 6px;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+.c-blue .cf-switch-pill  { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+.c-teal .cf-switch-pill  { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+.c-amber .cf-switch-pill { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+.c-green .cf-switch-pill { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+.c-rose .cf-switch-pill  { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+
+/* Block: Parallel Lanes */
+.cf-lanes {
+  display: grid;
+  gap: 8px;
+}
+.cf-lanes.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cf-lanes.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .cf-lanes.cols-2, .cf-lanes.cols-3 { grid-template-columns: 1fr; }
+}
+.cf-lane {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.045);
+}
+.cf-lane.c-purple { border: 1.4px solid #a78bfa; }
+.cf-lane.c-blue   { border: 1.4px solid #60a5fa; }
+.cf-lane.c-teal   { border: 1.4px solid #2dd4bf; }
+.cf-lane.c-amber  { border: 1.4px solid #fbbf24; }
+.cf-lane.c-green  { border: 1.4px solid #34d399; }
+.cf-lane.c-rose   { border: 1.4px solid #fb7185; }
+
+.cf-lane-head {
+  padding: 6px 9px;
+  color: #ffffff;
+  font-size: 11.4px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.c-purple .cf-lane-head { background: #6d28d9; }
+.c-blue   .cf-lane-head { background: #2563eb; }
+.c-teal   .cf-lane-head { background: #0d9488; }
+.c-amber  .cf-lane-head { background: #d97706; }
+.c-green  .cf-lane-head { background: #059669; }
+.c-rose   .cf-lane-head { background: #e11d48; }
+
+.cf-lane-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cf-lane-body {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: #334155;
+  flex: 1;
+}
+
+/* Block: Horizontal Pipeline */
+.cf-pipe-h {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .cf-pipe-h { flex-direction: column; }
+  .cf-pipe-arr { transform: rotate(90deg); height: 18px; }
+}
+.cf-pipe-node {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  border-top-width: 3.5px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-pipe-node.c-purple { border-color: #ddd6fe; border-top-color: #7c3aed; }
+.cf-pipe-node.c-blue   { border-color: #bfdbfe; border-top-color: #2563eb; }
+.cf-pipe-node.c-teal   { border-color: #99f6e4; border-top-color: #0d9488; }
+.cf-pipe-node.c-amber  { border-color: #fde68a; border-top-color: #d97706; }
+.cf-pipe-node.c-green  { border-color: #a7f3d0; border-top-color: #059669; }
+.cf-pipe-node.c-rose   { border-color: #fecdd3; border-top-color: #e11d48; }
+.cf-pipe-title {
+  font-size: 11.6px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-pipe-desc {
+  font-size: 11px;
+  line-height: 1.46;
+  color: #475569;
+  word-break: break-word;
+}
+.cf-pipe-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+/* Block: Split (2-Branch Side-by-Side) */
+.cf-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .cf-split { grid-template-columns: 1fr; }
+}
+.cf-split-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8.5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-split-card.c-purple { border: 1.3px solid #c4b5fd; background: #faf5ff; }
+.cf-split-card.c-blue   { border: 1.3px solid #93c5fd; background: #eff6ff; }
+.cf-split-card.c-teal   { border: 1.3px solid #5eead4; background: #f0fdfa; }
+.cf-split-card.c-amber  { border: 1.3px solid #fcd34d; background: #fffbeb; }
+.cf-split-card.c-green  { border: 1.3px solid #6ee7b7; background: #ecfdf5; }
+.cf-split-card.c-rose   { border: 1.3px solid #fda4af; background: #fff1f2; }
+.cf-split-title {
+  font-size: 11.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.c-purple .cf-split-title { color: #4c1d95; }
+.c-blue   .cf-split-title { color: #1e3a8a; }
+.c-teal   .cf-split-title { color: #115e59; }
+.c-amber  .cf-split-title { color: #92400e; }
+.c-green  .cf-split-title { color: #065f46; }
+.c-rose   .cf-split-title { color: #9f1239; }
+.cf-split-desc {
+  font-size: 11.1px;
+  line-height: 1.48;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* Block: Arrow Down */
+.cf-arr-down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1px 0;
+}
+.cf-arr-pill {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  padding: 2px 10px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+/* Block: Note Callout */
+.cf-note {
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-note.c-amber { background: #fffbeb; border: 1.2px solid #f59e0b; color: #78350f; }
+.cf-note.c-blue  { background: #eff6ff; border: 1.2px solid #60a5fa; color: #1e3a8a; }
+.cf-note.c-rose  { background: #fff1f2; border: 1.2px solid #fb7185; color: #881337; }
+.cf-note.c-teal  { background: #f0fdfa; border: 1.2px solid #2dd4bf; color: #115e59; }
+
+/* Center Sim Footer */
+.cf-sim {
+  margin-top: auto;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  padding: 8.5px 13px;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  border-top: 1px solid #334155;
+}
+
+/* Bottom Closed-Loop Feedback Bar */
+.cf-loop-bar {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.cf-loop-bar::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 36%;
+  top: 50%;
+  border-top: 1.6px dashed #94a3b8;
+  z-index: 0;
+}
+.cf-loop-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 3.5px 14px;
+  border-radius: 999px;
+}
+/* s0-codeflow-v1 end */
+
+/* hf-readme-css:start */
+.hf-readme-card {
+  border: 1.5px solid var(--blue-border);
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border-radius: 13px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.hf-readme-card.installed {
+  border-color: var(--green-border);
+  background: linear-gradient(180deg, #f0fdf8 0%, #ffffff 100%);
+}
+.hf-readme-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.hf-readme-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hf-status-pill.ok {
+  background: var(--green);
+  color: #fff;
+}
+.hf-status-pill.readme-only {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+.hf-readme-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hf-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+}
+.hf-link-btn.local {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+.hf-link-btn.hf {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+.hf-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12.2px;
+}
+.hf-meta-chip {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 3px 9px;
+  color: var(--text-sec);
+}
+.hf-meta-chip strong { color: var(--text); }
+.hf-summary-p {
+  margin: 0 0 11px;
+  font-size: 13.2px;
+  color: var(--text-sec);
+  line-height: 1.6;
+}
+.hf-readme-card .clean-tbl {
+  margin-bottom: 10px;
+  font-size: 12.6px;
+}
+.hf-readme-card .clean-tbl th {
+  background: #f1f5f9;
+  font-size: 12px;
+}
+.hf-readme-card .code-acc {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+/* hf-readme-css:end */
+
+/* s0-codeflow-vertical-v2 */
+.cf-canvas {
+  padding: 20px 22px 16px !important;
+}
+.cf-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.cf-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.cf-side-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.cf-conn-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  padding: 2px 0 !important;
+}
+.cf-conn-h svg {
+  transform: rotate(90deg);
+}
+.cf-panel {
+  flex: none !important;
+}
+.cf-panel.p-static .cf-pbody,
+.cf-panel.p-runtime .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-output .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-eval .cf-pbody {
+  padding: 12px 14px !important;
+}
+@media (max-width: 780px) {
+  .cf-panel.p-static .cf-pbody,
+  .cf-panel.p-runtime .cf-pbody,
+  .cf-panel.p-output .cf-pbody {
+    grid-template-columns: 1fr !important;
+  }
+}
+.cf-phead {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+}
+.cf-item {
+  padding: 10px 13px !important;
+  font-size: 12.6px !important;
+  line-height: 1.58 !important;
+}
+.cf-item-name {
+  font-size: 12.8px !important;
+}
+.cf-center {
+  width: 100% !important;
+}
+.cf-chead {
+  padding: 13px 18px 11px !important;
+}
+.cf-ctitle {
+  font-size: 14.8px !important;
+}
+.cf-csub {
+  font-size: 12.5px !important;
+}
+.cf-cbody {
+  padding: 15px 18px !important;
+  gap: 11px !important;
+}
+.cf-step {
+  padding: 11px 14px !important;
+}
+.cf-step-title {
+  font-size: 13px !important;
+}
+.cf-step-desc {
+  font-size: 12.4px !important;
+}
+.cf-right-conn {
+  padding: 10px 0 !important;
+}
+.cf-eval-text {
+  font-size: 13px !important;
+  line-height: 1.64 !important;
+}
+.cf-eval-gt {
+  font-size: 12.2px !important;
+}
+.cf-loop-bar {
+  margin-top: 14px !important;
+}
+
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">Datasets / arXiv26-CoHuB / Visualization</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#flow">架构图解</a>
+    <a href="#gallery">实拍/框架图</a>
+    <a href="#input">① 样本输入</a>
+    <a href="#output">② 推理与输出</a>
+    <a href="#eval">③ GT 与评估</a>
+    <a href="#worked">④ 单样本算分</a>
+    <a href="#code">源码查验</a>
+  </nav>
+  <div class="topbar-ext"><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/CoHuB.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('CoHuB_overview.png', 'CoHuB — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/meat124/CoHuB" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/meat000124/CoHuB-Dataset" target="_blank">HuggingFace ↗</a></div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">arXiv26-CoHuB</span>
+          <span class="badge badge-blue">📊 基准 (Benchmark)</span>
+          <span class="badge badge-green" title="arXiv Preprint (arXiv:2609.34782, Sep 2026)">arXiv 2026</span>
+          <span class="badge badge-blue">去中心化视觉-动作多脑（原生基线为 VLA / WAM / 多智能体 IL，非对话 LLM）</span>
+          <span class="badge">NVIDIA Isaac Sim 6.0.1 + Isaac Lab 3.0（Unitree G1 全身双足人形 + Dex3-1 灵巧手物理仿真）</span>
+        </div>
+        <h1>CoHuB</h1>
+        <p class="hero-title">CoHuB: A Simulation Benchmark for Multi-Humanoid Collaboration · arXiv Preprint (arXiv:2609.34782, Sep 2026)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('CoHuB_overview.png', 'CoHuB — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="CoHuB_overview.png" download="CoHuB_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">首个面向 2–3 台全身双足人形机器人（Unitree G1 + 灵巧手）第一视角协作的 Isaac Lab 3 物理仿真基准，一次性打通 8 套前沿 VLA/WAM/IL 基线。</p>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="meta-k">智能体团队</div><div class="meta-v">2–3 台全身双足人形机器人（8 项双机任务 g1x2 + 2 项三机任务 g1x3，仅凭各自第一人称视觉协作）</div></div>
+      <div class="meta-item"><div class="meta-k">多脑架构</div><div class="meta-v">⚠️ 源码实测说明：通过 WebSocket/TCP 策略服务器解耦仿真与策略，原生内置 8 套前沿视觉-动作基线（ACT / DP / LatentToM / GauDP / π0.5 / GR00T N1.7 / Psi0 / Fast-WAM），每台人形仅看自身第一人称视觉协同搬运与交接，无显式语言频道（定位类似库中 Habitat 3.0）</div></div>
+      <div class="meta-item"><div class="meta-k">数据集规模</div><div class="meta-v">10 项多人形物理协作任务（8 双机 + 2 三机）× 100 轮/任务标准评测 + 多操作员 Meta Quest 3 VR 同步示教集（LeRobot v2.1 格式，托管于 HuggingFace）</div></div>
+      <div class="meta-item"><div class="meta-k">本地三段式目录</div><div class="meta-v">Code (242 文件 / 7.28 MB) · Data (20 文件 / 0.01 MB)</div></div>
+    </div>
+    <div class="note-box"><!-- audit-sync-v1 --><strong>⚠️ 源码复核存疑保留：</strong>Unitree G1 双足全身行走人形（43 DoF，非纯机械臂）与每机独立第一视角去中心化策略属实，但全仓 <strong>0 个 LLM/VLM 多脑对话规划</strong>（纯 VLA/WAM/IL），且本地 <code>Code/</code> 为稀疏检出。<br><strong>📌 口径与复现提示：</strong>本地 Code/ 已下载 160 份核心代码与配置（含 10 项任务 env_cfg/*.yml、8 套策略 configs/*.yaml、WebSocket 策略服务端与 results.py 子任务评估器）；多操作员 VR 示教大数据（LeRobot v2.1）托管于 HuggingFace (meat000124/CoHuB-Dataset)。</div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">0</span>多脑交互架构与端到端 I/O 视觉图解</h2>
+      <span class="sec-sub">GitHub 源码实测流程图 · Input → Code-Authentic Pipeline → Output → Eval</span>
+    </div>
+    <div class="cf-frame" data-codeflow-v1="CoHuB">
+      <div class="cf-canvas">
+        <div class="cf-grid">
+          <!-- Left Column: Static + Runtime Input -->
+          <div class="cf-side">
+            <div class="cf-panel p-static">
+              <div class="cf-phead">① 静态样本定义 (Data/)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">env_cfg/*.yml (10 项任务)</span><span class="cf-tag">YAML</span></div><div>8 项双机任务（bigtable/cartservice/cocarry/copouring/framehang/handover/pouring/tablealign, g1x2）+ 2 项三机任务（movehouse/trashcollection, g1x3）</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">baselines/configs/&lt;POLICY&gt;.yaml</span><span class="cf-tag">YAML</span></div><div>统一配置 8 套基线超参：标准 IL（ACT, DP）、多智能体 IL（LatentToM, GauDP）、VLA（Pi_05, GR00T_N17, Psi0）与世界动作模型（FastWAM）</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">robot/_robot_info.json &amp; g1/</span><span class="cf-tag">JSON/Py</span></div><div>定义 Unitree G1 双足人形全身关节空间、Dex3-1 灵巧手抓取器、相机挂载位姿（cameras.py）与协作 MDP 阶段判定（mdp.py）</div></div><div class="cf-item"><div class="cf-item-top"><span class="cf-item-name">LeRobot v2.1 VR 示教集</span><span class="cf-tag">HF Dataset</span></div><div>经 scripts/teleop/collect.sh 多台 Meta Quest 3 同步录制并由 export_lerobot.py 导出的状态+渲染视觉训练数据</div></div>
+              </div>
+            </div>
+            <div class="cf-panel p-runtime">
+              <div class="cf-phead">② 运行时每步输入 (Code/)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Image</span><span class="cf-item-name">各机第一人称视角 RGB (Egocentric Vision)</span></div><div>每台 Unitree G1 仅接收自身机载第一视角渲染画面，必须在局部视野中观察队友姿态、物体与交接时机</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Vector</span><span class="cf-item-name">全身关节与灵巧手本体感觉 (Proprioception)</span></div><div>包含各机双臂关节角、末端位姿、Dex3-1 手指闭合度与躯干高度/速度状态向量</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Text (VLA)</span><span class="cf-item-name">协作任务指令提示</span></div><div>向 π0.5 / GR00T N1.7 / Psi0 / Fast-WAM 等 VLA/WAM 策略提供的自然语言任务描述</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">WS Payload</span><span class="cf-item-name">WebSocket 实时推理帧包</span></div><div>Isaac Lab 仿真客户端通过 baselines/client_server/ws/protocol/ 将观测序列发往独立环境的策略服务端</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-conn-h"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="17" y2="12" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><polygon points="15,6.5 23,12 15,17.5" fill="#2563eb"/></svg></div>
+
+          <!-- Center Column: Repo-Specific Code Flow -->
+          <div class="cf-center acc-rose">
+            <div class="cf-chead">
+              <div class="cf-chead-row">
+                <span class="cf-ctitle">WebSocket 解耦策略服务 + 2–3 台双足人形第一视角物理协作</span>
+                <span class="cf-src-pill">GitHub 源码实测流</span>
+              </div>
+              <div class="cf-csub">Isaac Sim 6.0.1 / Isaac Lab 3.0 · ⚠️ 原生 8 套基线为去中心化 VLA / WAM / 多智能体 IL（非对话 LLM）</div>
+            </div>
+            <div class="cf-cbody">
+              <div class="cf-step c-rose">
+<div class="cf-step-head">
+<span class="cf-step-badge">策略池切换</span>
+<span class="cf-step-title">隔离虚拟环境异步 WebSocket PolicyServer（8 套前沿基线一键切）</span>
+<span class="cf-code">baselines/client_server/setup_policy_server.py:L25-60</span>
+</div>
+<div class="cf-switches"><span class="cf-switch-pill">ACT</span><span class="cf-switch-pill">Diffusion Policy</span><span class="cf-switch-pill">LatentToM</span><span class="cf-switch-pill">GauDP</span><span class="cf-switch-pill">π0.5 (VLA)</span><span class="cf-switch-pill">GR00T N1.7 (VLA)</span><span class="cf-switch-pill">Psi0 (VLA)</span><span class="cf-switch-pill">Fast-WAM</span></div>
+<div class="cf-step-desc">仿真客户端与策略模型彻底解耦，通过 WebSocket (ws / legacy_tcp) 跨环境实时收发第一视角观测与连续动作块</div>
+</div>
+<div class="cf-arr-down"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="12" stroke="#64748b" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,11 8,17.5 12.5,11" fill="#64748b"/></svg><span class="cf-arr-pill">每台 Unitree G1 仅接收自身第一人称 RGB + 本体感觉（无上帝视角、无聊天频道）</span></div>
+<div class="cf-lanes cols-3">
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🤖 Humanoid 1 (G1)</span><span class="cf-lane-tag">第一视角视觉</span></div><div class="cf-lane-body"><div><span class="cf-code">source/cohub/g1/</span></div><div>头部相机 + 双臂 + Dex3-1 灵巧手 + 双足行走/下蹲，隐式观察队友动作同步配合</div></div></div>
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🤖 Humanoid 2 (G1)</span><span class="cf-lane-tag">第一视角视觉</span></div><div class="cf-lane-body"><div><span class="cf-code">8 项双机任务 g1x2</span></div><div>覆盖 cocarry / handover / copouring / framehang / tablealign / cartservice 等</div></div></div>
+<div class="cf-lane c-blue"><div class="cf-lane-head"><span>🤖 Humanoid 3 (G1)</span><span class="cf-lane-tag">三机扩展 g1x3</span></div><div class="cf-lane-body"><div><span class="cf-code">2 项三机任务</span></div><div>movehouse / trashcollection 考查 3 台人形长程协同搬运与空间避让</div></div></div>
+</div>
+<div class="cf-arr-down"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="12" stroke="#64748b" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,11 8,17.5 12.5,11" fill="#64748b"/></svg><span class="cf-arr-pill">100 轮物理 Rollout → source/cohub/results.py 原子落盘分阶段 subtask_success_rate</span></div>
+<div class="cf-note c-amber">⚠️ 架构定位说明：CoHuB 原生基线均为视觉-动作策略（VLA / 世界动作模型 / 多智能体 IL，配合 Meta Quest 3 多人 VR 示教集），无文本语言协商通道，类似库中 Habitat 3.0 的物理奠基定位。</div>
+            </div>
+            <div class="cf-sim">🌐 仿真物理环境：NVIDIA Isaac Sim 6.0.1 + Isaac Lab 3.0（Unitree G1 + Dex3-1 灵巧手 · 10 项多人形协作任务）</div>
+          </div>
+
+          <div class="cf-conn-h"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><line x1="2" y1="12" x2="17" y2="12" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><polygon points="15,6.5 23,12 15,17.5" fill="#7c3aed"/></svg></div>
+
+          <!-- Right Column: Step Output + Final Output for Eval -->
+          <div class="cf-side-right">
+            <div class="cf-panel p-output">
+              <div class="cf-phead">③ 模型每步输出 (Step Output)</div>
+              <div class="cf-pbody">
+                <div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">Vector/Chunk</span><span class="cf-item-name">全身运动与灵巧手连续动作块</span></div><div>每台 Unitree G1 输出底盘前后/侧移/转向速度、下蹲站起控制、左右臂位姿与 Dex3-1 食指/中指/拇指抓握动作</div></div><div class="cf-item"><div class="cf-item-top inline"><span class="cf-tag">JSON</span><span class="cf-item-name">逐回合原子落盘结果 (results.json)</span></div><div>包含整任务成功标志、subtasks 字典、subtask_details 细粒度进度以及可选渲染回放视频</div></div>
+              </div>
+            </div>
+            <div class="cf-right-conn">
+              <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><line x1="8" y1="1" x2="8" y2="12" stroke="#059669" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,11 8,17.5 12.5,11" fill="#059669"/></svg>
+              <span>回合累计 / 终态</span>
+            </div>
+            <div class="cf-panel p-eval">
+              <div class="cf-phead">④ 回合最终产出 → 送入评估</div>
+              <div class="cf-pbody">
+                <div class="cf-item">
+                  <div class="cf-eval-text">每任务 100 轮 rollout 后经 source/cohub/results.py::write_json_atomically() 原子写入 eval_results/&lt;task&gt;/results.json，汇总整任务成功率与分阶段 subtask_success_rate。</div>
+                  <div class="cf-eval-gt"><strong>🎯 对接 GT 真值</strong>Isaac Lab 3D 物理终态目标判定 + 多阶段协作子任务里程碑布尔标记（subtasks &amp; subtask_details）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cf-loop-bar">
+          <span class="cf-loop-pill">↻ 动作落盘至仿真环境 → 更新物理状态 → 产生下一轮观测 (t → t+1)</span>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 1：CoHuB GitHub 源码实测交互流与端到端 I/O 闭环（随仓库真实代码结构动态绘制，无固定模板套壳）</span>
+        <span>HTML+SVG 零截断自适应</span>
+      </div>
+    </div>
+    <div class="flow-grid">
+        <div class="flow-card fc-0">
+          <div class="flow-step">1. 任务与 VR 示教加载</div>
+          <div class="flow-title">10 项 G1x2 / G1x3 物理场景</div>
+          <div class="flow-detail">加载 baselines/env_cfg/*.yml（8 双人形 + 2 三人形任务），支持 Meta Quest 3 多人 VR 遥操作采集并导出 LeRobot v2.1 示教集</div>
+        </div>
+        <div class="flow-card fc-1">
+          <div class="flow-step">2. 第一视角物理观测</div>
+          <div class="flow-title">各机独立 Egocentric RGB + 本体感觉</div>
+          <div class="flow-detail">Isaac Sim 6.0.1 渲染每台 Unitree G1 各自第一人称相机图像与全身关节/灵巧手状态，禁止全局上帝视角</div>
+        </div>
+        <div class="flow-card fc-2">
+          <div class="flow-step">3. WebSocket 策略服务推理</div>
+          <div class="flow-title">8 套 VLA / WAM / 多智能体 IL 策略</div>
+          <div class="flow-detail">setup_policy_server.py 通过异步 WebSocket 对接独立虚拟环境中的 π0.5 / GR00T N1.7 / Psi0 / Fast-WAM / LatentToM / GauDP / ACT / DP</div>
+        </div>
+        <div class="flow-card fc-3">
+          <div class="flow-step">4. 全身物理接触步进</div>
+          <div class="flow-title">双足行走 + 双臂 + Dex3-1 灵巧手</div>
+          <div class="flow-detail">同步执行多台人形的行走、转向、下蹲、双臂协同抬举与物体交接，真实暴露物理接触力与同步时序失败</div>
+        </div>
+        <div class="flow-card fc-4">
+          <div class="flow-step">5. 100 轮子任务进度结算</div>
+          <div class="flow-title">results.json + Subtask 分阶段通过率</div>
+          <div class="flow-detail">scripts/eval/eval.py 默认跑 100 回合，source/cohub/results.py 原子写入整任务 SR 与各阶段 subtask_success_rate</div>
+        </div></div>
+  </section>
+
+  
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-teal">图</span>真实场景与论文架构实拍图（本地离线原图）</h2>
+      <span class="sec-sub">点击图片可全屏放大 · 共 1 张</span>
+    </div>
+    <div class="gallery-grid">
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_1_overview.jpg', 'arXiv26-CoHuB 官方开源仓库实拍 / 架构示意图（fig_1_overview.jpg）')">
+                <img src="assets/fig_1_overview.jpg" alt="arXiv26-CoHuB 官方开源仓库实拍 / 架构示意图（fig_1_overview.jpg）" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 1：</strong>arXiv26-CoHuB 官方开源仓库实拍 / 架构示意图（fig_1_overview.jpg）</div>
+                <span class="fig-src">来源：Datasets/arXiv26-CoHuB/Code/assets/ · 点击放大查验</span>
+              </figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="input">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">1</span>每个测试样本的「输入（Input）」是什么？</h2>
+      <span class="sec-sub">基于 Data/ 真实样本与 Code/ 运行时代码</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-card blue-box">
+        <h3>A. 静态任务样本定义（Data/ 读取）</h3>
+        <div class="src-tag">Data/env_cfg/*.yml（10 项任务定义）与 Data/configs/*.yaml（8 套策略超参）及 Code/source/cohub/g1/</div>
+        <table class="clean-tbl">
+          <thead><tr><th>核心字段</th><th>类型</th><th>作用与含义</th></tr></thead>
+          <tbody><tr><td><code>env_cfg/*.yml (10 项任务)</code></td><td><span class="badge">YAML</span></td><td>8 项双机任务（bigtable/cartservice/cocarry/copouring/framehang/handover/pouring/tablealign, g1x2）+ 2 项三机任务（movehouse/trashcollection, g1x3）</td></tr><tr><td><code>baselines/configs/&lt;POLICY&gt;.yaml</code></td><td><span class="badge">YAML</span></td><td>统一配置 8 套基线超参：标准 IL（ACT, DP）、多智能体 IL（LatentToM, GauDP）、VLA（Pi_05, GR00T_N17, Psi0）与世界动作模型（FastWAM）</td></tr><tr><td><code>robot/_robot_info.json &amp; g1/</code></td><td><span class="badge">JSON/Py</span></td><td>定义 Unitree G1 双足人形全身关节空间、Dex3-1 灵巧手抓取器、相机挂载位姿（cameras.py）与协作 MDP 阶段判定（mdp.py）</td></tr><tr><td><code>LeRobot v2.1 VR 示教集</code></td><td><span class="badge">HF Dataset</span></td><td>经 scripts/teleop/collect.sh 多台 Meta Quest 3 同步录制并由 export_lerobot.py 导出的状态+渲染视觉训练数据</td></tr></tbody>
+        </table>
+      </div>
+      <div class="sub-card">
+        <h3>B. 运行时每步喂给模型的输入（Code/ 组装）</h3>
+        <div class="src-tag">Code/source/cohub/g1/{cameras.py,mdp.py} &amp; Code/baselines/client_server/ws/model_server.py</div>
+        <ul class="io-list"><li><span class="mod-tag">Image</span><strong>各机第一人称视角 RGB (Egocentric Vision)</strong>：每台 Unitree G1 仅接收自身机载第一视角渲染画面，必须在局部视野中观察队友姿态、物体与交接时机</li><li><span class="mod-tag">Vector</span><strong>全身关节与灵巧手本体感觉 (Proprioception)</strong>：包含各机双臂关节角、末端位姿、Dex3-1 手指闭合度与躯干高度/速度状态向量</li><li><span class="mod-tag">Text (VLA)</span><strong>协作任务指令提示</strong>：向 π0.5 / GR00T N1.7 / Psi0 / Fast-WAM 等 VLA/WAM 策略提供的自然语言任务描述</li><li><span class="mod-tag">WS Payload</span><strong>WebSocket 实时推理帧包</strong>：Isaac Lab 仿真客户端通过 baselines/client_server/ws/protocol/ 将观测序列发往独立环境的策略服务端</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="output">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-purple">2</span>多脑怎么推理？模型「输出（Output）」是什么？</h2>
+      <span class="sec-sub">Code/baselines/client_server/setup_policy_server.py:L25-L60 &amp; scripts/eval/eval.py</span>
+    </div>
+    <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">1</span><strong>隔离虚拟环境启动 WebSocket PolicyServer</strong></div>
+          <p>setup_policy_server.py 动态加载 baselines.policy.&lt;POLICY&gt;.model.Model，并基于 asyncio 启动 WebSocket 策略服务（默认 ws，兼容 legacy_tcp）。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">2</span><strong>Isaac Sim 6 实时渲染与远程动作块查询</strong></div>
+          <p>Isaac Lab 环境采集 2–3 台 G1 人形的第一人称视觉与关节状态发给策略服务端，LatentToM/GauDP/π0.5/GR00T N1.7/Fast-WAM 等输出动作序列块。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-step-head"><span class="step-circle">3</span><strong>多人形全身物理接触执行与子任务追踪</strong></div>
+          <p>仿真器同步驱动多台 G1 行走、下蹲、抓握与协同搬运，mdp.py 实时监测各协作子阶段达成标记直至完成或超时。</p>
+        </div></div>
+    <div class="comm-banner"><strong>💬 多脑通信 / 协商机制：</strong>无显式自然语言聊天通道，聚焦「第一视角隐式视觉协同与心理理论推断（如 LatentToM 隐式推断队友意图）」；多台人形通过观察彼此动作与物体受力反馈完成物理级同步配合。</div>
+    <div class="two-col">
+      <div class="sub-card purple-box">
+        <h3>A. 模型每步的输出格式</h3>
+        <ul class="io-list"><li><span class="mod-tag out">Vector/Chunk</span><strong>全身运动与灵巧手连续动作块</strong>：每台 Unitree G1 输出底盘前后/侧移/转向速度、下蹲站起控制、左右臂位姿与 Dex3-1 食指/中指/拇指抓握动作</li><li><span class="mod-tag out">JSON</span><strong>逐回合原子落盘结果 (results.json)</strong>：包含整任务成功标志、subtasks 字典、subtask_details 细粒度进度以及可选渲染回放视频</li></ul>
+      </div>
+      <div class="final-out-box">
+        <h3>B. 回合结束交给评估器的最终产出物</h3>
+        <p>每任务 100 轮 rollout 后经 source/cohub/results.py::write_json_atomically() 原子写入 eval_results/&lt;task&gt;/results.json，汇总整任务成功率与分阶段 subtask_success_rate。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section eval-section" id="eval">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">3</span>得到输出后，怎么和 Ground Truth 结合进行评估？</h2>
+      <span class="sec-sub">Code/source/cohub/results.py:L14-L61 &amp; scripts/eval/eval.py</span>
+    </div>
+    <div class="svg-frame">
+      
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 371.0" width="100%" style="display:block;font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;">
+      
+    <defs>
+      <filter id="eval_shadow" x="-3%" y="-4%" width="106%" height="110%">
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+      </filter>
+      <marker id="eval_arr_blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+      </marker>
+      <marker id="eval_arr_purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+      </marker>
+      <marker id="eval_arr_green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+      </marker>
+      <marker id="eval_arr_slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="eval_arr_amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+      </marker>
+      <linearGradient id="eval_grad_center" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f5f3ff"/>
+        <stop offset="100%" stop-color="#eef2ff"/>
+      </linearGradient>
+      <linearGradient id="eval_grad_dark" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="100%" stop-color="#1e293b"/>
+      </linearGradient>
+    </defs>
+    
+      <rect x="0" y="0" width="1280" height="371.0" rx="14" fill="#f8fafc" stroke="#d1fae5" stroke-width="1.4"/>
+
+      <!-- Top-Left: Model Final Output -->
+      <rect x="18" y="18" width="326" height="120" rx="12" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="18" width="326" height="30" rx="12" fill="#6d28d9"/>
+      <rect x="18" y="34" width="326" height="14" fill="#6d28d9"/>
+      <text x="32" y="38" font-size="12.2" font-weight="800" fill="#ffffff">📦 模型最终产出 (Output)</text>
+      <text x="32" y="66" font-size="11.2" font-weight="500" fill="#3b0764" text-anchor="start"><tspan x="32" dy="0">每任务 100 轮 rollout 后经 source/cohub/results.py:</tspan><tspan x="32" dy="16">:write_json_atomically() 原子写入 eval_results/&lt;</tspan><tspan x="32" dy="16">task&gt;/results.json，汇总整任务成功率与分阶段</tspan><tspan x="32" dy="16">subtask_success_rate。</tspan></text>
+
+      <!-- Bottom-Left: Ground Truth -->
+      <rect x="18" y="154" width="326" height="199.0" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6" filter="url(#eval_shadow)"/>
+      <rect x="18" y="154" width="326" height="30" rx="12" fill="#059669"/>
+      <rect x="18" y="170" width="326" height="14" fill="#059669"/>
+      <text x="32" y="174" font-size="12.2" font-weight="800" fill="#ffffff">🎯 Ground Truth 真值</text>
+      <text x="32" y="202" font-size="11.4" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="32" dy="0">Isaac Lab 3D 物理终态目标判定 + 多阶段协作子任务里</tspan><tspan x="32" dy="16">程碑布尔标记（subtasks &amp; subtask_details）</tspan></text>
+      <text x="32" y="240" font-size="11" font-weight="400" fill="#064e3b" text-anchor="start"><tspan x="32" dy="0">针对双人/三人长程全身协作易在中途失败的特点，CoHuB</tspan><tspan x="32" dy="16">不仅记录最终整任务成功与否，还通过 results.py::</tspan><tspan x="32" dy="16">subtask_summary() 追踪每个协作里程碑（如各自抓取</tspan><tspan x="32" dy="16">成功、同步抬起、交接完成、共同放稳）的分阶段通过率</tspan><tspan x="32" dy="16">，精准诊断模型卡在“抓不到”还是“配合不同步”。</tspan></text>
+
+      <!-- Converging curves -->
+      <path d="M 344 78.0 C 364 78.0, 362 169.5, 380 169.5" stroke="#6d28d9" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_purple)"/>
+      <path d="M 344 253.5 C 364 253.5, 362 201.5, 380 201.5" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Center: Scoring Engine -->
+      <rect x="384" y="18" width="502" height="335.0" rx="14" fill="#f0fdf4" stroke="#34d399" stroke-width="1.8" filter="url(#eval_shadow)"/>
+      <rect x="384" y="18" width="502" height="52" rx="14" fill="#065f46"/>
+      <rect x="384" y="56" width="502" height="14" fill="#065f46"/>
+      <text x="400" y="39" font-size="12.5" font-weight="800" fill="#ffffff">⚖️ 判分引擎比对流程</text>
+      <text x="400" y="56" font-size="9.8" font-weight="600" fill="#a7f3d0" text-anchor="start"><tspan x="400" dy="0">Code/source/cohub/results.py:L14-L61 &amp; scripts/eval/eval.py</tspan></text>
+      
+          <rect x="398" y="82" width="474" height="75.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="104" r="12" fill="#059669"/>
+          <text x="420" y="108" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+          <text x="440" y="102" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">100 轮随机化物理 Rollout</tspan></text>
+          <text x="440" y="120" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">eval.py 启动指定策略服务端，在 Isaac Sim 6 物理引擎中连续执行 100 轮独立初</tspan><tspan x="440" dy="15.5">始化测试并支持确定性种子控制（attach_episode_seeding）。</tspan></text>
+        <line x1="635.0" y1="157.0" x2="635.0" y2="169.0" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="171.0" width="474" height="75.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="193.0" r="12" fill="#059669"/>
+          <text x="420" y="197.0" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+          <text x="440" y="191.0" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">多阶段 Subtask 布尔里程碑追踪</tspan></text>
+          <text x="440" y="209.0" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">flag_counts() 按首次出现顺序统计 100 轮中每个子任务键（subtasks）与细节</tspan><tspan x="440" dy="15.5">键（subtask_details）的达成次数。</tspan></text>
+        <line x1="635.0" y1="246.0" x2="635.0" y2="258.0" stroke="#059669" stroke-width="1.8" marker-end="url(#eval_arr_green)"/>
+          <rect x="398" y="260.0" width="474" height="75.0" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+          <circle cx="420" cy="282.0" r="12" fill="#059669"/>
+          <text x="420" y="286.0" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3</text>
+          <text x="440" y="280.0" font-size="12" font-weight="800" fill="#065f46" text-anchor="start"><tspan x="440" dy="0">原子落盘与跨基线汇总</tspan></text>
+          <text x="440" y="298.0" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start"><tspan x="440" dy="0">write_json_atomically() 经临时文件 os.replace 安全落盘，供 scripts/eval/</tspan><tspan x="440" dy="15.5">aggregate.py 横向对比 8 套 IL/VLA/WAM 基线。</tspan></text>
+        
+
+      <!-- Output Arrow -->
+      <path d="M 886 185.5 L 922 185.5" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#eval_arr_green)"/>
+
+      <!-- Right: Metrics Output -->
+      <rect x="926" y="18" width="336" height="335.0" rx="14" fill="url(#eval_grad_dark)" filter="url(#eval_shadow)"/>
+      <text x="942" y="46" font-size="13" font-weight="800" fill="#6ee7b7">📊 核心量化评估指标</text>
+      
+          <rect x="938" y="64" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="82" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Task Success Rate (100 Rollouts)</tspan></text>
+          <text x="1242" y="82" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="98.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">mean(episode_success) over 100 rollouts per task</tspan></text>
+        
+          <rect x="938" y="126.5" width="312" height="68.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="144.5" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Subtask Success Rate</tspan></text>
+          <text x="1242" y="144.5" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="161.0" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">subtask_successes[k] / N_episodes (source/cohub/</tspan><tspan x="948" dy="14">results.py:L53)</tspan></text>
+        
+          <rect x="938" y="203.0" width="312" height="54.5" rx="8" fill="rgba(255,255,255,0.09)" stroke="rgba(110,231,183,0.45)" stroke-width="1"/>
+          <text x="948" y="221.0" font-size="11.4" font-weight="800" fill="#ffffff" text-anchor="start"><tspan x="948" dy="0">Subtask Detail Rate</tspan></text>
+          <text x="1242" y="221.0" font-size="9.8" font-weight="700" fill="#6ee7b7" text-anchor="end">越高越好 ↑</text>
+          <text x="948" y="237.5" font-size="10" font-weight="400" fill="#cbd5e1" text-anchor="start"><tspan x="948" dy="0">subtask_detail_successes[d] / N_episodes</tspan></text>
+        
+    </svg>
+    
+      <div class="svg-caption">
+        <span>图解 2：模型最终产出物 × Ground Truth 真值进入判分引擎的完整数据流与核心指标</span>
+        <span>无损矢量 SVG</span>
+      </div>
+    </div>
+    <div class="gt-banner">
+      <h3>🎯 Ground Truth 长什么样？ — Isaac Lab 3D 物理终态目标判定 + 多阶段协作子任务里程碑布尔标记（subtasks &amp; subtask_details）</h3>
+      <div class="src-tag" style="margin-bottom:4px;">来源：Code/source/cohub/g1/mdp.py &amp; Code/source/cohub/results.py:L30-L61</div>
+      <p>针对双人/三人长程全身协作易在中途失败的特点，CoHuB 不仅记录最终整任务成功与否，还通过 results.py::subtask_summary() 追踪每个协作里程碑（如各自抓取成功、同步抬起、交接完成、共同放稳）的分阶段通过率，精准诊断模型卡在“抓不到”还是“配合不同步”。</p>
+    </div>
+    <h3 style="margin:0 0 8px;font-size:15px;">⚙️ 输出与 Ground Truth 的比对判分流程</h3>
+    <div class="match-steps">
+        <div class="match-step">
+          <span class="match-num">STEP 1</span>
+          <strong>100 轮随机化物理 Rollout</strong>
+          <p>eval.py 启动指定策略服务端，在 Isaac Sim 6 物理引擎中连续执行 100 轮独立初始化测试并支持确定性种子控制（attach_episode_seeding）。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 2</span>
+          <strong>多阶段 Subtask 布尔里程碑追踪</strong>
+          <p>flag_counts() 按首次出现顺序统计 100 轮中每个子任务键（subtasks）与细节键（subtask_details）的达成次数。</p>
+        </div>
+        <div class="match-step">
+          <span class="match-num">STEP 3</span>
+          <strong>原子落盘与跨基线汇总</strong>
+          <p>write_json_atomically() 经临时文件 os.replace 安全落盘，供 scripts/eval/aggregate.py 横向对比 8 套 IL/VLA/WAM 基线。</p>
+        </div></div>
+    <h3 style="margin:0 0 8px;font-size:15px;">📊 核心量化评估指标与公式</h3>
+    <div style="overflow-x:auto;">
+      <table class="clean-tbl">
+        <thead><tr><th>指标名称</th><th>计算公式 / 判定条件</th><th>物理含义</th><th>方向</th></tr></thead>
+        <tbody><tr><td><strong>Task Success Rate (100 Rollouts)</strong></td><td><span class="formula-code">mean(episode_success) over 100 rollouts per task</span></td><td>2–3 台双足人形完整协同完成整项物理任务的最终成功率</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Subtask Success Rate</strong></td><td><span class="formula-code">subtask_successes[k] / N_episodes (source/cohub/results.py:L53)</span></td><td>拆解协同链条各阶段达成率（区分个体操作失误与多机同步协作失败）</td><td style="white-space:nowrap;">越高越好 ↑</td></tr><tr><td><strong>Subtask Detail Rate</strong></td><td><span class="formula-code">subtask_detail_successes[d] / N_episodes</span></td><td>更细粒度的单机/接触状态子指标（如双机同时持稳、防掉落判定）</td><td style="white-space:nowrap;">越高越好 ↑</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="worked">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">4</span>单样本算分实例（照着就能讲明白）</h2>
+      <span class="sec-sub">锚定本地真实样本</span>
+    </div>
+    <!-- worked-arch-v2 -->
+    <div class="wk-arch-frame">
+      <div class="wk-arch-inner">
+        <div class="wk-arch-banner">
+          <div class="wk-arch-title">🧪 真实样本演练：双台 Unitree G1 双足人形仅凭第一视角视觉协同抬运大尺寸重箱至目标桌台</div>
+          <div class="wk-arch-meta"><span class="wk-arch-meta-pill">Sample ID: Isaac-CoCarry-G1x2-v0 (cocarry 双人形协同搬运)</span><span class="wk-arch-meta-pill">File: Data/env_cfg/cocarry.yml &amp; Code/source/cohub/results.py</span></div>
+        </div>
+        <div class="wk-arch-top3">
+          <div class="wk-arch-panel p-blue">
+            <div class="wk-arch-phead"><span>① 样本输入 (Input)</span><span style="opacity:.85;font-size:11px;">2 项</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 1</span><span class="wk-sub-title">任务配置</span></div><div>cocarry.yml 绑定 gym_id = Isaac-CoCarry-G1x2-v0（robot: g1x2, sim: default），2 台 Unitree G1 面对面立于大型物体两侧。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">IN 2</span><span class="wk-sub-title">第一视角观测</span></div><div>每台人形仅接收自身头部第一人称 RGB 画面与双臂/Dex3-1 灵巧手本体感觉，经 WebSocket 发送至独立的策略服务端（如 LatentToM 或 π0.5）。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#2563eb"/></svg></div>
+          <div class="wk-arch-panel p-purple">
+            <div class="wk-arch-phead"><span>② 多脑推理与输出 (Multi-Brain Trace)</span><span style="opacity:.85;font-size:11px;">2 步演练</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">1</span><span class="wk-sub-title">同步抓取与抬升</span></div><div>两台 G1 各自推理输出连续双臂/手指抓取与下蹲控制动作块，分别稳住箱体两端并在观察到队友起身后同步站起抬离桌面。</div></div><div class="wk-step-down"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#6d28d9"/></svg></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">2</span><span class="wk-sub-title">协同行走与放稳</span></div><div>两机步调一致沿目标方向侧移/前行（避免单边猛拉导致箱体倾斜滑落），抵达目标区域后同步下放并松开灵巧手。</div></div>
+            </div>
+          </div>
+          <div class="wk-arch-arrow-h"><svg width="24" height="20" viewBox="0 0 24 20" xmlns="http://www.w3.org/2000/svg"><line x1="2" y1="10" x2="17" y2="10" stroke="#6d28d9" stroke-width="2.2" stroke-linecap="round"/><path d="M 14 5 L 22 10 L 14 15 z" fill="#6d28d9"/></svg></div>
+          <div class="wk-arch-panel p-green">
+            <div class="wk-arch-phead"><span>③ 对应 Ground Truth</span><span style="opacity:.85;font-size:11px;">2 项真值</span></div>
+            <div class="wk-arch-pbody">
+              <div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 1</span><span class="wk-sub-title">物理里程碑真值</span></div><div>Isaac Lab 实时核查各子阶段标志——grasp_both（双机均抓稳）、lift_sync（同步抬离地面）、transport（协同位移至目标区）、place_stable（平稳放落不倾倒）。</div></div><div class="wk-subcard"><div class="wk-sub-head"><span class="wk-sub-pill">GT 2</span><span class="wk-sub-title">100 轮统计</span></div><div>results.py::subtask_summary() 汇总 100 次独立 rollout 的整任务与各子任务通过率。</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="wk-mid-conn">
+          <span class="wk-mid-badge"><svg width="16" height="15" viewBox="0 0 16 15" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="1" x2="8" y2="9" stroke="#059669" stroke-width="2" stroke-linecap="round"/><path d="M 3.5 7 L 8 14 L 12.5 7 z" fill="#059669"/></svg> 输出 × Ground Truth 逐项核对与最终算分</span>
+        </div>
+        <div class="wk-arch-panel p-dark">
+          <div class="wk-arch-phead"><span>④ 逐项核对 &amp; 最终得分（含实际比对过程与公式）</span><span style="opacity:.85;font-size:11px;">3 项核验</span></div>
+          <div class="wk-arch-pbody">
+            <div class="wk-metrics-row">
+              <div class="wk-metric-tile"><div class="wk-metric-k">阶段 1–2（同步抓取与抬升）</div><div class="wk-metric-res">双机 Dex3-1 均准确合拢并同步抬起箱体，无单侧滑脱</div><div class="wk-metric-v">grasp_both = True, lift_sync = True</div></div><div class="wk-metric-tile"><div class="wk-metric-k">阶段 3–4（协同搬运与放稳）</div><div class="wk-metric-res">箱体水平姿态平稳送达目标桌台并双机松手静置</div><div class="wk-metric-v">transport = True, place_stable = True</div></div><div class="wk-metric-tile"><div class="wk-metric-k">最终统计落盘 (results.py)</div><div class="wk-metric-res">原子写入 results.json 计入 100 轮总成功率与分阶段 subtask_success_rate</div><div class="wk-metric-v">本回合记为 100% 全阶段成功</div></div>
+            </div>
+            <div class="wk-verdict-card">✅ 最终结论：CoHuB 填补了“多台全身双足人形 + 灵巧手 + 第一视角物理接触协作”的评测空白，通过 WebSocket 解耦架构与 100 轮子任务进度评估，清晰区分单机灵巧操作能力与双/三人协同配合能力。</div>
+          </div>
+        </div>
+      </div>
+      <div class="svg-caption">
+        <span>图解 3：单样本端到端演练与算分架构图（真实样本输入 → 多脑分步推理 → GT 核对 → 横向算分面板与结论）</span>
+        <span>零留白紧凑架构图 · 与图解 1 同源风格</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="code">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">5</span>源码与真实样本查验（默认折叠，按需展开）</h2>
+      <span class="sec-sub">Code/ &amp; Data/ 原文摘录</span>
+    </div>
+    <!-- hf-readme-card-v1:start -->
+    <div class="hf-readme-card" id="hf-dataset-readme">
+      <div class="hf-readme-head">
+        <h3 class="hf-readme-title">
+          <span class="hf-status-pill readme-only">📖 已归档官方 README 速览（VR 示教视频包未下）</span>
+          <span>外部 HuggingFace 示教数据集官方 README 速览（meat000124/CoHuB-Dataset）</span>
+        </h3>
+        <div class="hf-readme-links">
+          <a class="hf-link-btn local" href="../Data/HF_Dataset_README.md" target="_blank">📄 打开本地 README 原文 ↗</a>
+          <a class="hf-link-btn hf" href="https://huggingface.co/datasets/meat000124/CoHuB-Dataset" target="_blank">🤗 meat000124/CoHuB-Dataset ↗</a>
+        </div>
+      </div>
+      <div class="hf-meta-strip"><span class="hf-meta-chip"><strong>HF 精确体积：</strong>5.28 GB (869 文件)</span><span class="hf-meta-chip"><strong>示教规模：</strong>10 任务 · 600 条 VR 示教 · 322,043 帧 @ 50Hz</span><span class="hf-meta-chip"><strong>格式：</strong>LeRobot v2.1 (.parquet + .mp4) + Raw HDF5</span><span class="hf-meta-chip"><strong>协议：</strong>Apache-2.0</span></div>
+      <p class="hf-summary-p"><code>meat000124/CoHuB-Dataset</code> 收录 2–3 台 Unitree G1 双足人形机器人的多人同步 VR 遥操作示教（735 个 <code>.mp4</code> + 120 个 <code>.parquet</code> + <code>.jsonl</code>，<strong>0 个运行代码文件</strong>）。每项任务精确包含 <strong>50 条训练 + 10 条验证 = 60 条示教</strong>（按录制顺序切分），支持通过 <code>--include</code> 按单任务按需下载。</p>
+      <div style="overflow-x:auto;">
+        <table class="clean-tbl">
+          <thead><tr><th>任务组 / Parquet 字段</th><th>规模 / 维度（2 机 / 3 机）</th><th>详细说明（源自官方 17 KB HF README）</th></tr></thead>
+          <tbody><tr><td><strong>双机 8 项任务（按移动×耦合）</strong></td><td>480 demos / 223,854 帧</td><td>低移低耦：Handover(19,468), Pouring(16,216)｜低移高耦：FrameHang(16,101), CoPouring(8,977)｜高移低耦：TrashCollection(24,735), CartService(55,266)｜高移高耦：CoCarry(32,785), TableAlign(50,306)</td></tr><tr><td><strong>三机 2 项任务</strong></td><td>120 demos / 98,189 帧</td><td>MoveHouse(59,113 帧，含双场景视角 scene_2)、BigTable(39,076 帧)；全集总计 Train 270,179 帧 + Val 51,864 帧</td></tr><tr><td><strong>observation.state &amp; action</strong></td><td>86 维 / 129 维</td><td>单机 43 维关节位置与关节空间动作（腿部、腰部、双臂、Dex3 灵巧手）</td></tr><tr><td><strong>eef_state / eef_wrench / grasp</strong></td><td>28/42D · 24/36D · 4/6D</td><td>每只手的腕部位姿（位置+四元数）、六维力/力矩传感器与抓持锁定状态</td></tr><tr><td><strong>robots_state / object / teleop</strong></td><td>14/21D · 7D · 8/12D</td><td>各机根节点位姿、物体位姿、相机位姿及操作员底盘速度 (vx, vy, yaw) 与高度指令</td></tr><tr><td><strong>多视角视频流 (320×240 @ 50Hz)</strong></td><td>RGB + 16-bit 毫米深度</td><td>scene 固定相机 + ego_{a,b,c} 第一视角 RGB + 无损 RG 字节编码毫米深度图（0=无效像素）+ Raw HDF5 状态</td></tr></tbody>
+        </table>
+      </div>
+    <details class="code-acc">
+      <summary><span>📂 LeRobot v2.1 目录结构与单任务按需下载命令（来自 HF_Dataset_README.md）</span><code>../Data/HF_Dataset_README.md</code></summary>
+      <pre class="code-pre"><code>{two,three}_humanoids/
+├── lerobot/&lt;task&gt;/
+│   ├── meta/                           # info.json, tasks.jsonl, *_provenance.json
+│   ├── data/chunk-000/episode_000000..000059.parquet
+│   └── videos/chunk-000/&lt;camera&gt;/episode_000000..000059.mp4
+└── raw/&lt;task&gt;/&lt;task&gt;.demo_&lt;id&gt;.hdf5    # 原始状态 HDF5（Handover 原始 ID 有间隔需查 provenance）
+
+# 按单个任务下载示例（不必一次下 5.28 GB）：
+hf download meat000124/CoHuB-Dataset --repo-type dataset --include &quot;two_humanoids/lerobot/cocarry/*&quot; --local-dir CoHuB-data</code></pre>
+    </details>
+    </div>
+    <!-- hf-readme-card-v1:end -->
+    <details class="code-acc">
+      <summary><span>📄 真实测试样本数据片段</span><code>Data/env_cfg/cocarry.yml &amp; Code/README.md (Eval CLI)</code></summary>
+      <pre class="code-pre"><code># baselines/env_cfg/cocarry.yml
+config:
+  robot: g1x2
+  sim: default
+gym_id: Isaac-CoCarry-G1x2-v0
+
+# 评测命令（支持 8 套策略：ACT, DP, LatentToM, GauDP, Pi_05, GR00T_N17, Psi0, FastWAM）
+python scripts/eval/eval.py --policy Pi_05 --task cocarry --episodes 100</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>⚖️ 核心评估与 GT 判分源码</span><code>Code/source/cohub/results.py:L46-L61</code></summary>
+      <pre class="code-pre"><code>def subtask_summary(episodes: list[dict]) -&gt; dict:
+    n = len(episodes)
+    def rates(counts: dict[str, int]) -&gt; dict[str, float | None]:
+        return {name: round(count / n, 4) if n else None for name, count in counts.items()}
+    _, counts = flag_counts(episodes)
+    summary = {&quot;subtask_successes&quot;: counts, &quot;subtask_success_rate&quot;: rates(counts)}
+    _, details = flag_counts(episodes, key=&quot;subtask_details&quot;)
+    if details:
+        summary[&quot;subtask_detail_successes&quot;] = details
+        summary[&quot;subtask_detail_success_rate&quot;] = rates(details)
+    return summary</code></pre>
+    </details>
+    <details class="code-acc">
+      <summary><span>💬 模型输入 Prompt / 输出解析源码</span><code>Code/baselines/client_server/setup_policy_server.py:L25-L56</code></summary>
+      <pre class="code-pre"><code>def main(deploy_cfg):
+    policy_name = deploy_cfg.get(&quot;policy_name&quot;)
+    model_class_func = eval_function_decorator(
+        deploy_cfg.get(&quot;policy_module&quot;, f&quot;baselines.policy.{policy_name}.model&quot;), &quot;Model&quot;)
+    model = model_class_func(deploy_cfg)
+    server = PolicyServer(model, PolicyServerConfig(host=host, port=int(port)))
+    asyncio.run(server.serve_forever())</code></pre>
+    </details>
+  </section>
+
+  <div class="footer-nav">
+    <span></span>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <span></span>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+</body>
+</html>

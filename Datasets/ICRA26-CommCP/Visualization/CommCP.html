@@ -1,0 +1,4782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommCP — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* s0-codeflow-v1 start */
+.cf-frame {
+  border-radius: 14px;
+  border: 1.2px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.cf-canvas {
+  padding: 16px 16px 12px;
+}
+.cf-grid {
+  display: grid;
+  grid-template-columns: minmax(248px, 0.94fr) 26px minmax(470px, 1.88fr) 26px minmax(248px, 0.94fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .cf-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cf-conn-h { transform: rotate(90deg); height: 22px !important; }
+}
+.cf-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-side-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cf-conn-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+.cf-panel.p-static { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.cf-panel.p-runtime { background: #f0f9ff; border: 1.5px solid #7dd3fc; flex: 1; }
+.cf-panel.p-output { background: #faf5ff; border: 1.5px solid #c4b5fd; }
+.cf-panel.p-eval { background: #ecfdf5; border: 1.5px solid #6ee7b7; flex: 1; }
+.cf-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+.p-static .cf-phead { background: #2563eb; }
+.p-runtime .cf-phead { background: #0284c7; }
+.p-output .cf-phead { background: #7c3aed; }
+.p-eval .cf-phead { background: #059669; }
+.cf-pbody {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.cf-item {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7.5px 9.5px;
+  font-size: 11.4px;
+  line-height: 1.48;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035);
+  word-break: break-word;
+}
+.p-static .cf-item { border: 1px solid #bfdbfe; }
+.p-runtime .cf-item { border: 1px solid #bae6fd; }
+.p-output .cf-item { border: 1px solid #ddd6fe; }
+.p-eval .cf-item { border: 1px solid #a7f3d0; }
+.cf-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.cf-item-top.inline {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cf-item-name {
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: break-word;
+}
+.p-static .cf-item-name { color: #1e3a8a; font-family: var(--mono); font-size: 11.2px; }
+.p-runtime .cf-item-name { color: #0c4a6e; }
+.p-output .cf-item-name { color: #3b0764; }
+.cf-tag {
+  font-family: var(--mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.p-static .cf-tag { background: #dbeafe; color: #1d4ed8; }
+.p-runtime .cf-tag { background: #e0f2fe; color: #0369a1; }
+.p-output .cf-tag { background: #f3e8ff; color: #6d28d9; }
+.cf-eval-text {
+  font-size: 12px;
+  line-height: 1.58;
+  color: #064e3b;
+  font-weight: 500;
+}
+.cf-eval-gt {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #6ee7b7;
+  font-size: 11.3px;
+  line-height: 1.5;
+  color: #047857;
+}
+.cf-eval-gt strong {
+  display: inline-block;
+  font-size: 11px;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+.cf-right-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cf-right-conn span {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+}
+
+/* Center Bespoke Code-Flow Canvas */
+.cf-center {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.cf-center.acc-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.6px solid #a78bfa; }
+.cf-center.acc-blue   { background: linear-gradient(180deg, #eff6ff 0%, #f0f9ff 100%); border: 1.6px solid #93c5fd; }
+.cf-center.acc-teal   { background: linear-gradient(180deg, #f0fdfa 0%, #ecfeff 100%); border: 1.6px solid #5eead4; }
+.cf-center.acc-amber  { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.6px solid #fcd34d; }
+.cf-center.acc-green  { background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%); border: 1.6px solid #6ee7b7; }
+.cf-center.acc-rose   { background: linear-gradient(180deg, #fff1f2 0%, #fdf2f8 100%); border: 1.6px solid #fda4af; }
+
+.cf-chead {
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.acc-purple .cf-chead { background: rgba(109, 40, 217, 0.07); }
+.acc-blue   .cf-chead { background: rgba(37, 99, 235, 0.07); }
+.acc-teal   .cf-chead { background: rgba(13, 148, 136, 0.08); }
+.acc-amber  .cf-chead { background: rgba(217, 119, 6, 0.10); }
+.acc-green  .cf-chead { background: rgba(5, 150, 105, 0.08); }
+.acc-rose   .cf-chead { background: rgba(225, 29, 72, 0.07); }
+
+.cf-chead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cf-ctitle {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.acc-purple .cf-ctitle { color: #3b0764; }
+.acc-blue   .cf-ctitle { color: #1e3a8a; }
+.acc-teal   .cf-ctitle { color: #134e4a; }
+.acc-amber  .cf-ctitle { color: #78350f; }
+.acc-green  .cf-ctitle { color: #064e3b; }
+.acc-rose   .cf-ctitle { color: #881337; }
+
+.cf-src-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+.cf-csub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+.cf-cbody {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+/* Code Pill */
+.cf-code {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.1px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-all;
+  line-height: 1.38;
+}
+
+/* Block: Step */
+.cf-step {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-step.c-purple { border-left-color: #7c3aed; border-color: #ddd6fe; border-left-width: 4px; }
+.cf-step.c-blue   { border-left-color: #2563eb; border-color: #bfdbfe; border-left-width: 4px; }
+.cf-step.c-teal   { border-left-color: #0d9488; border-color: #99f6e4; border-left-width: 4px; }
+.cf-step.c-amber  { border-left-color: #d97706; border-color: #fde68a; border-left-width: 4px; }
+.cf-step.c-green  { border-left-color: #059669; border-color: #a7f3d0; border-left-width: 4px; }
+.cf-step.c-rose   { border-left-color: #e11d48; border-color: #fecdd3; border-left-width: 4px; }
+
+.cf-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cf-step-badge {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.c-purple .cf-step-badge { background: #6d28d9; }
+.c-blue   .cf-step-badge { background: #2563eb; }
+.c-teal   .cf-step-badge { background: #0d9488; }
+.c-amber  .cf-step-badge { background: #d97706; }
+.c-green  .cf-step-badge { background: #059669; }
+.c-rose   .cf-step-badge { background: #e11d48; }
+
+.cf-step-title {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-step-desc {
+  font-size: 11.4px;
+  color: #475569;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.cf-switch-pill {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 700;
+  padding: 2px 7.5px;
+  border-radius: 6px;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+.c-blue .cf-switch-pill  { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+.c-teal .cf-switch-pill  { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+.c-amber .cf-switch-pill { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+.c-green .cf-switch-pill { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+.c-rose .cf-switch-pill  { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+
+/* Block: Parallel Lanes */
+.cf-lanes {
+  display: grid;
+  gap: 8px;
+}
+.cf-lanes.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cf-lanes.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .cf-lanes.cols-2, .cf-lanes.cols-3 { grid-template-columns: 1fr; }
+}
+.cf-lane {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.045);
+}
+.cf-lane.c-purple { border: 1.4px solid #a78bfa; }
+.cf-lane.c-blue   { border: 1.4px solid #60a5fa; }
+.cf-lane.c-teal   { border: 1.4px solid #2dd4bf; }
+.cf-lane.c-amber  { border: 1.4px solid #fbbf24; }
+.cf-lane.c-green  { border: 1.4px solid #34d399; }
+.cf-lane.c-rose   { border: 1.4px solid #fb7185; }
+
+.cf-lane-head {
+  padding: 6px 9px;
+  color: #ffffff;
+  font-size: 11.4px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.c-purple .cf-lane-head { background: #6d28d9; }
+.c-blue   .cf-lane-head { background: #2563eb; }
+.c-teal   .cf-lane-head { background: #0d9488; }
+.c-amber  .cf-lane-head { background: #d97706; }
+.c-green  .cf-lane-head { background: #059669; }
+.c-rose   .cf-lane-head { background: #e11d48; }
+
+.cf-lane-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cf-lane-body {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: #334155;
+  flex: 1;
+}
+
+/* Block: Horizontal Pipeline */
+.cf-pipe-h {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .cf-pipe-h { flex-direction: column; }
+  .cf-pipe-arr { transform: rotate(90deg); height: 18px; }
+}
+.cf-pipe-node {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  border-top-width: 3.5px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-pipe-node.c-purple { border-color: #ddd6fe; border-top-color: #7c3aed; }
+.cf-pipe-node.c-blue   { border-color: #bfdbfe; border-top-color: #2563eb; }
+.cf-pipe-node.c-teal   { border-color: #99f6e4; border-top-color: #0d9488; }
+.cf-pipe-node.c-amber  { border-color: #fde68a; border-top-color: #d97706; }
+.cf-pipe-node.c-green  { border-color: #a7f3d0; border-top-color: #059669; }
+.cf-pipe-node.c-rose   { border-color: #fecdd3; border-top-color: #e11d48; }
+.cf-pipe-title {
+  font-size: 11.6px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-pipe-desc {
+  font-size: 11px;
+  line-height: 1.46;
+  color: #475569;
+  word-break: break-word;
+}
+.cf-pipe-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+/* Block: Split (2-Branch Side-by-Side) */
+.cf-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .cf-split { grid-template-columns: 1fr; }
+}
+.cf-split-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8.5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-split-card.c-purple { border: 1.3px solid #c4b5fd; background: #faf5ff; }
+.cf-split-card.c-blue   { border: 1.3px solid #93c5fd; background: #eff6ff; }
+.cf-split-card.c-teal   { border: 1.3px solid #5eead4; background: #f0fdfa; }
+.cf-split-card.c-amber  { border: 1.3px solid #fcd34d; background: #fffbeb; }
+.cf-split-card.c-green  { border: 1.3px solid #6ee7b7; background: #ecfdf5; }
+.cf-split-card.c-rose   { border: 1.3px solid #fda4af; background: #fff1f2; }
+.cf-split-title {
+  font-size: 11.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.c-purple .cf-split-title { color: #4c1d95; }
+.c-blue   .cf-split-title { color: #1e3a8a; }
+.c-teal   .cf-split-title { color: #115e59; }
+.c-amber  .cf-split-title { color: #92400e; }
+.c-green  .cf-split-title { color: #065f46; }
+.c-rose   .cf-split-title { color: #9f1239; }
+.cf-split-desc {
+  font-size: 11.1px;
+  line-height: 1.48;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* Block: Arrow Down */
+.cf-arr-down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1px 0;
+}
+.cf-arr-pill {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  padding: 2px 10px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+/* Block: Note Callout */
+.cf-note {
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-note.c-amber { background: #fffbeb; border: 1.2px solid #f59e0b; color: #78350f; }
+.cf-note.c-blue  { background: #eff6ff; border: 1.2px solid #60a5fa; color: #1e3a8a; }
+.cf-note.c-rose  { background: #fff1f2; border: 1.2px solid #fb7185; color: #881337; }
+.cf-note.c-teal  { background: #f0fdfa; border: 1.2px solid #2dd4bf; color: #115e59; }
+
+/* Center Sim Footer */
+.cf-sim {
+  margin-top: auto;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  padding: 8.5px 13px;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  border-top: 1px solid #334155;
+}
+
+/* Bottom Closed-Loop Feedback Bar */
+.cf-loop-bar {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.cf-loop-bar::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 36%;
+  top: 50%;
+  border-top: 1.6px dashed #94a3b8;
+  z-index: 0;
+}
+.cf-loop-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 3.5px 14px;
+  border-radius: 999px;
+}
+/* s0-codeflow-v1 end */
+
+/* === Clean 5-Section Spacious Layout v3 === */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --border: #dde5f0;
+  --border-strong: #c2cfe0;
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+}
+body {
+  font-size: 15px;
+  line-height: 1.72;
+  background: var(--bg);
+}
+.topbar {
+  padding: 11px 24px;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.topbar-left { gap: 10px; flex-shrink: 0; }
+.crumb { font-size: 12px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-nav {
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: nowrap;
+}
+.topbar-nav a {
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.topbar-nav a:hover {
+  background: #eff6ff;
+  text-decoration: none;
+}
+.topbar-ext { gap: 7px; flex-wrap: nowrap; flex-shrink: 0; }
+.ext-pill { padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 1280px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar-nav, .topbar-ext { flex-wrap: wrap; }
+}
+
+.container {
+  max-width: 1480px;
+  padding: 34px 36px 92px;
+}
+.hero {
+  padding: 28px 34px 26px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+.hero h1 { font-size: 30px; margin-bottom: 6px; }
+.hero-title { font-size: 14px; margin-bottom: 16px; }
+.one-liner {
+  padding: 14px 18px;
+  font-size: 15.8px;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.section {
+  padding: 30px 34px;
+  margin-bottom: 32px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+.sec-head {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+}
+.sec-title { font-size: 20px; }
+.sec-num { width: 30px; height: 30px; font-size: 14px; }
+
+/* Spacious overrides */
+.gallery-grid {
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 22px;
+}
+.fig-img-wrap { height: 325px; padding: 14px; }
+.fig-cap { padding: 14px 18px; font-size: 13.8px; line-height: 1.6; }
+.cf-canvas { padding: 22px 22px 18px; }
+.cf-pbody { padding: 12px 13px 13px; gap: 10px; }
+.cf-item { padding: 10px 12px; font-size: 12.4px; line-height: 1.56; }
+.cf-item-name { font-size: 12.6px; }
+.cf-cbody { padding: 15px 16px; gap: 12px; }
+.cf-step { padding: 11px 14px; }
+.cf-step-desc, .cf-lane-body, .cf-split-desc { font-size: 12.2px; line-height: 1.56; }
+
+/* Audit pills */
+.audit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+.audit-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.audit-cond { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.audit-warn { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Stat tiles */
+.hub-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.hub-stat-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.hub-stat-tile b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.38;
+}
+.hub-stat-tile span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Section 2: Source & Classification Rationale */
+.sc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+@media (max-width: 960px) { .sc-grid-2 { grid-template-columns: 1fr; } }
+.sc-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
+  padding: 20px 24px;
+}
+.sc-box.tint-indigo { background: #faf8ff; border-color: var(--purple-border); }
+.sc-box.tint-blue { background: #f7fbff; border-color: var(--blue-border); }
+.sc-box h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.kv-table th, .kv-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.kv-table th {
+  width: 132px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  background: transparent;
+  white-space: nowrap;
+}
+.kv-table tr:last-child th, .kv-table tr:last-child td { border-bottom: none; }
+
+.why-callout {
+  background: linear-gradient(90deg, #fffbeb 0%, #fefce8 100%);
+  border: 1.5px solid #fcd34d;
+  border-left: 5px solid #d97706;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+  color: #78350f;
+  line-height: 1.7;
+}
+.why-callout strong { color: #92400e; }
+
+.cat-reason-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cat-reason-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 16px;
+  font-size: 13.8px;
+  line-height: 1.68;
+}
+.cat-reason-item .cr-head {
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cat-reason-item .cr-sub {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-sec);
+  font-size: 13.4px;
+}
+
+.axis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.axis-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--blue);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.axis-card.ax-2 { border-top-color: var(--purple); }
+.axis-card.ax-3 { border-top-color: var(--green); }
+.axis-card.ax-4 { border-top-color: #d97706; }
+.axis-label {
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.axis-val {
+  font-size: 14.8px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 7px;
+}
+.axis-why {
+  font-size: 13.4px;
+  color: var(--text-sec);
+  line-height: 1.65;
+}
+
+.audit-full-banner {
+  border-radius: 13px;
+  padding: 16px 20px;
+  font-size: 14.2px;
+  line-height: 1.7;
+}
+.audit-full-banner.ok { background: #ecfdf5; border: 1.5px solid #86efac; color: #14532d; }
+.audit-full-banner.cond { background: #fffbeb; border: 1.5px solid #fcd34d; color: #78350f; }
+.audit-full-banner.warn { background: #fff1f2; border: 1.5px solid #fda4af; color: #881337; }
+.audit-full-banner .ab-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+
+/* Section 3B: Brief ("一眼看懂") */
+.hub-brief {
+  margin-top: 26px;
+  background: linear-gradient(180deg, #f8fffd 0%, #ffffff 100%);
+  border: 1.5px solid var(--teal-border);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.hub-brief-head {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #115e59;
+  margin: 0 0 10px;
+}
+.hub-brief-task {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.hub-brief-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+@media (max-width: 980px) { .hub-brief-grid { grid-template-columns: 1fr; } }
+.hb-card {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.hb-card h4 {
+  margin: 0;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.hb-card.hb-in h4 { background: #e0f2fe; color: #075985; }
+.hb-card.hb-out h4 { background: #ffedd5; color: #9a3412; }
+.hb-card.hb-eval h4 { background: #ccfbf1; color: #115e59; }
+.hb-card.hb-skip h4 { background: #e2e8f0; color: #1e293b; }
+.hb-card .hb-body { padding: 14px 18px 16px; font-size: 14px; line-height: 1.68; }
+.hb-card table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
+.hb-card th, .hb-card td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+.hb-card th { background: #f8fafc; font-weight: 700; color: #334155; }
+.hb-card ul { margin: 0; padding-left: 1.25rem; }
+.hb-card li { margin: 6px 0; }
+
+/* Section 3C: 5-Dimension True Field Dictionary */
+.dict-wrap { margin-top: 28px; }
+.dict-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+.dict-banner-head h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.dict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 960px) { .dict-grid { grid-template-columns: 1fr; } }
+.dict-card {
+  border-radius: 14px;
+  border: 1.2px solid var(--border);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dict-card.span-2 { grid-column: 1 / -1; }
+.dict-card h4 {
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.dict-card.d-in { border-color: #93c5fd; }
+.dict-card.d-in h4 { background: #e0f2fe; color: #075985; }
+.dict-card.d-out { border-color: #fdba74; }
+.dict-card.d-out h4 { background: #ffedd5; color: #9a3412; }
+.dict-card.d-score { border-color: #6ee7b7; }
+.dict-card.d-score h4 { background: #d1fae5; color: #065f46; }
+.dict-card.d-unused { border-color: #cbd5e1; }
+.dict-card.d-unused h4 { background: #e2e8f0; color: #1e293b; }
+.dict-card.d-aux { border-color: #fcd34d; background: #fffdf7; }
+.dict-card.d-aux h4 { background: #fef3c7; color: #92400e; }
+
+.dict-body {
+  padding: 16px 20px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1e293b;
+}
+.dict-body ul { margin: 0; padding-left: 1.3rem; }
+.dict-body li { margin: 8px 0; }
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.schema-pill {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+.schema-pill.entry-pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.dict-pre {
+  margin: 10px 0 0;
+  padding: 13px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 12.6px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Section 3D: Complete Code Inference Flow */
+.code-flow-detail {
+  margin-top: 28px;
+  background: #f8fafc;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.code-flow-detail h3 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #4c1d95;
+}
+.code-flow-sub {
+  font-size: 14px;
+  color: #475569;
+  margin: 0 0 18px;
+  line-height: 1.68;
+}
+.cf-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cf-step-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.cf-step-idx {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #6d28d9;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cf-step-text {
+  font-size: 14.3px;
+  line-height: 1.72;
+  color: #1e293b;
+}
+
+/* Section 4: Local Assets & Repro */
+.repro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 18px;
+}
+@media (max-width: 920px) { .repro-grid { grid-template-columns: 1fr; } }
+.repro-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
+  padding: 20px 24px;
+}
+.repro-card.warn-card {
+  background: #fffdf5;
+  border-color: #fcd34d;
+}
+.repro-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.repro-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  font-size: 14.2px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.repro-list li { margin: 8px 0; }
+
+/* Section 5: Real Records — exact outer format of Idea7_Benchmarks_Visualization_Hub.html */
+.i7-wrap {
+  --i7-ink: #1c1917;
+  --i7-muted: #78716c;
+  --i7-line: #d6d3d1;
+  --i7-card: #fffdf8;
+  --i7-accent: #0f766e;
+  --i7-in: #075985; --i7-in-soft: #e0f2fe;
+  --i7-out: #9a3412; --i7-out-soft: #ffedd5;
+  --i7-skip: #374151; --i7-skip-soft: #e5e7eb;
+  --i7-ctx: #334155; --i7-ctx-soft: #f1f5f9;
+  --i7-metric: #115e59; --i7-metric-soft: #ccfbf1;
+  --i7-gold: #92400e; --i7-gold-soft: #fef3c7;
+  --i7-pos: #166534; --i7-pos-soft: #dcfce7;
+  --i7-neg: #991b1b; --i7-neg-soft: #fee2e2;
+  --i7-warn: #92400e; --i7-warn-soft: #fef3c7;
+  --i7-gui: #1d4ed8; --i7-gui-soft: #dbeafe;
+  --i7-text: #7c3aed; --i7-text-soft: #ede9fe;
+  color: var(--i7-ink);
+}
+.i7-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.i7-legend div {
+  border-radius: 11px;
+  padding: 0.65rem 0.88rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border: 1px solid var(--i7-line);
+}
+.i7-legend .in { background: var(--i7-in-soft); color: var(--i7-in); }
+.i7-legend .out { background: var(--i7-out-soft); color: var(--i7-out); }
+.i7-legend .skip { background: var(--i7-skip-soft); color: var(--i7-skip); }
+.i7-legend .idea7 { background: var(--i7-gold-soft); color: var(--i7-gold); border-color: #fcd34d; }
+.i7-legend .score { background: var(--i7-metric-soft); color: var(--i7-metric); }
+.i7-legend .ctx { background: var(--i7-ctx-soft); color: var(--i7-ctx); }
+
+.i7-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.i7-controls input[type="search"] {
+  flex: 1 1 260px;
+  border: 1px solid var(--i7-line);
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  background: var(--i7-card);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--i7-ink);
+}
+.i7-chip {
+  border: 1px solid var(--i7-line);
+  background: var(--i7-card);
+  color: var(--i7-ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.92rem;
+  font: inherit;
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: all 0.14s ease;
+}
+.i7-chip:hover { border-color: var(--i7-accent); }
+.i7-chip.active {
+  background: var(--i7-accent);
+  border-color: var(--i7-accent);
+  color: #ffffff;
+}
+.i7-note {
+  margin: 0.72rem 0 0;
+  color: var(--i7-muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+.i7-layout {
+  margin-top: 0.95rem;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 960px) { .i7-layout { grid-template-columns: 1fr; } }
+.i7-list {
+  background: var(--i7-card);
+  border: 1px solid var(--i7-line);
+  border-radius: 16px;
+  overflow: auto;
+  max-height: 82vh;
+  position: sticky;
+  top: 72px;
+}
+.i7-list button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--i7-line);
+  background: transparent;
+  padding: 0.9rem 1.05rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  color: var(--i7-ink);
+  word-break: break-word;
+}
+.i7-list button:last-child { border-bottom: none; }
+.i7-list button:hover, .i7-list button.active {
+  background: #f5f5f4;
+  border-left: 4px solid var(--i7-accent);
+}
+.i7-list .meta {
+  color: var(--i7-muted);
+  font-size: 0.78rem;
+  margin-top: 0.28rem;
+}
+.i7-detail {
+  background: var(--i7-card);
+  border: 1px solid var(--i7-line);
+  border-radius: 16px;
+  padding: 1.25rem 1.45rem 1.55rem;
+  min-height: 62vh;
+}
+.i7-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin: 0.45rem 0 0.95rem;
+}
+.i7-badge {
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-weight: 600;
+}
+.i7-badge.pos { background: var(--i7-pos-soft); color: var(--i7-pos); }
+.i7-badge.neg { background: var(--i7-neg-soft); color: var(--i7-neg); }
+.i7-badge.warn { background: var(--i7-warn-soft); color: var(--i7-warn); }
+.i7-badge.gui { background: var(--i7-gui-soft); color: var(--i7-gui); }
+.i7-badge.text { background: var(--i7-text-soft); color: var(--i7-text); }
+.i7-badge.tag { background: #ecfccb; color: #3f6212; }
+
+.i7-panel {
+  border: 1px solid var(--i7-line);
+  border-radius: 14px;
+  margin-top: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.i7-panel h4 {
+  margin: 0;
+  padding: 0.66rem 1.1rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.i7-panel .i7-body {
+  padding: 0.95rem 1.15rem;
+  background: #ffffff;
+  font-size: 0.93rem;
+  line-height: 1.66;
+}
+.i7-panel.input h4 { background: var(--i7-in-soft); color: var(--i7-in); }
+.i7-panel.output h4 { background: var(--i7-out-soft); color: var(--i7-out); }
+.i7-panel.skip { border-color: #cbd5e1; }
+.i7-panel.skip h4 { background: #e2e8f0; color: #1e293b; }
+.i7-panel.idea7 { border: 1.5px solid #f59e0b; }
+.i7-panel.idea7 h4 { background: var(--i7-gold-soft); color: var(--i7-gold); }
+.i7-panel.score h4 { background: var(--i7-metric-soft); color: var(--i7-metric); }
+.i7-panel.ctx h4 { background: var(--i7-ctx-soft); color: var(--i7-ctx); }
+
+.i7-box {
+  background: #fafaf9;
+  border: 1px solid var(--i7-line);
+  border-radius: 12px;
+  padding: 0.88rem 1.05rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: var(--i7-ink);
+  overflow-x: auto;
+}
+.i7-box.kv-wrap {
+  font-family: inherit;
+  font-size: 0.9rem;
+  white-space: normal;
+}
+.i7-kv {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  gap: 0.55rem 0.95rem;
+}
+@media (max-width: 760px) { .i7-kv { grid-template-columns: 1fr; } }
+.i7-kv b {
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.i7-gt {
+  font-size: 1.03rem;
+  font-weight: 700;
+  margin: 0.1rem 0 0.45rem;
+  color: #7c2d12;
+}
+.i7-muted {
+  color: var(--i7-muted);
+  font-size: 0.87rem;
+}
+.i7-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.i7-shots figure {
+  margin: 0;
+  border: 1px solid var(--i7-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.i7-shots img {
+  display: block;
+  width: 100%;
+  height: 215px;
+  object-fit: contain;
+  background: #f8fafc;
+  padding: 6px;
+  cursor: zoom-in;
+}
+.i7-shots figcaption {
+  background: var(--i7-card);
+  color: var(--i7-muted);
+  font-size: 0.76rem;
+  padding: 0.35rem 0.55rem;
+  border-top: 1px solid var(--i7-line);
+}
+.i7-empty { color: var(--i7-muted); padding: 2rem 0.5rem; }
+/* === Clean 5-Section Spacious Layout v3 End === */
+
+
+/* s0-codeflow-vertical-v2 */
+.cf-canvas {
+  padding: 20px 22px 16px !important;
+}
+.cf-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.cf-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.cf-side-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.cf-conn-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  padding: 2px 0 !important;
+}
+.cf-conn-h svg {
+  transform: rotate(90deg);
+}
+.cf-panel {
+  flex: none !important;
+}
+.cf-panel.p-static .cf-pbody,
+.cf-panel.p-runtime .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-output .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-eval .cf-pbody {
+  padding: 12px 14px !important;
+}
+@media (max-width: 780px) {
+  .cf-panel.p-static .cf-pbody,
+  .cf-panel.p-runtime .cf-pbody,
+  .cf-panel.p-output .cf-pbody {
+    grid-template-columns: 1fr !important;
+  }
+}
+.cf-phead {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+}
+.cf-item {
+  padding: 10px 13px !important;
+  font-size: 12.6px !important;
+  line-height: 1.58 !important;
+}
+.cf-item-name {
+  font-size: 12.8px !important;
+}
+.cf-center {
+  width: 100% !important;
+}
+.cf-chead {
+  padding: 13px 18px 11px !important;
+}
+.cf-ctitle {
+  font-size: 14.8px !important;
+}
+.cf-csub {
+  font-size: 12.5px !important;
+}
+.cf-cbody {
+  padding: 15px 18px !important;
+  gap: 11px !important;
+}
+.cf-step {
+  padding: 11px 14px !important;
+}
+.cf-step-title {
+  font-size: 13px !important;
+}
+.cf-step-desc {
+  font-size: 12.4px !important;
+}
+.cf-right-conn {
+  padding: 10px 0 !important;
+}
+.cf-eval-text {
+  font-size: 13px !important;
+  line-height: 1.64 !important;
+}
+.cf-eval-gt {
+  font-size: 12.2px !important;
+}
+.cf-loop-bar {
+  margin-top: 14px !important;
+}
+
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+
+/* mft-unified-css-v2 */
+.mft-shell {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  margin-bottom: 22px;
+}
+.mft-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f5f3ff 100%);
+  border-bottom: 1px solid #cbd5e1;
+}
+.mft-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mft-label { font-size: 12px; font-weight: 800; color: #475569; margin-right: 2px; }
+.mft-pill {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: #334155; font-size: 12.2px; font-weight: 700;
+  cursor: pointer; transition: all 0.14s ease;
+}
+.mft-pill:hover { background: #f1f5f9; border-color: #94a3b8; }
+.mft-pill.mode-active-0 { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+.mft-pill.mode-active-1 { background: #d97706; border-color: #d97706; color: #ffffff; }
+.mft-pill.mode-active-2 { background: #475569; border-color: #475569; color: #ffffff; }
+.mft-btn {
+  padding: 5px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: #334155; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.14s ease;
+}
+.mft-btn:hover { background: #f1f5f9; }
+.mft-btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.mft-btn.primary:hover { background: #1d4ed8; }
+.mft-btn.green { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+.mft-btn.green:hover { background: #d1fae5; }
+
+.mft-mode-banner {
+  padding: 9px 16px; font-size: 12.5px; line-height: 1.55;
+  border-bottom: 1px solid #e2e8f0; background: #eef2ff; color: #312e81;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.mft-mode-banner.is-m1 { background: #fffbeb; color: #78350f; }
+.mft-mode-banner.is-m2 { background: #f1f5f9; color: #1e293b; }
+.mft-mode-banner.is-real { background: #f0fdf4; color: #14532d; border-bottom-color: #bbf7d0; }
+.mft-hint-txt { font-size: 11.8px; color: #64748b; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+
+.mft-stage {
+  position: relative; overflow: auto;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 24px 28px 30px; min-height: 480px;
+}
+.mft-sizer { position: relative; display: inline-block; min-width: 100%; }
+.mft-canvas {
+  position: relative; display: inline-block; width: max-content; min-width: 100%;
+  transform-origin: 0 0; padding: 8px 36px 20px 186px;
+}
+.mft-svg { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; z-index: 1; }
+.mft-loop-tag {
+  position: absolute; left: 8px; width: 146px; z-index: 4;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1.5px solid #14b8a6; border-radius: 11px; padding: 8px 10px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+  font-size: 11.4px; line-height: 1.48; color: #134e4a;
+}
+.mft-loop-tag strong { display: block; font-size: 11.8px; color: #0f766e; margin-bottom: 3px; }
+
+.mft-spine { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0; }
+.mft-row { display: flex; align-items: flex-start; position: relative; }
+.mft-spine-gap { height: 46px; position: relative; display: flex; align-items: center; padding-left: 14px; }
+.mft-gap-pill {
+  margin-left: 206px; font-size: 11.5px; font-weight: 700; color: #334155;
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 2.5px 11px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); z-index: 3;
+}
+.mft-main-slot { display: flex; align-items: center; flex-shrink: 0; position: relative; }
+.mft-main-card {
+  width: 416px; max-width: 416px; background: #ffffff; border: 1.6px solid #cbd5e1;
+  border-left: 6px solid var(--mc, #2563eb); border-radius: 14px;
+  padding: 14px 20px 13px 16px; box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-main-card:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11); border-color: var(--mc, #2563eb); }
+.mft-main-card.is-hub {
+  width: 432px; max-width: 432px; background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  color: #ffffff; border: 2px solid #8b5cf6; border-left: 6px solid #a78bfa;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.25);
+}
+.mft-main-card.is-hub .mft-kicker { color: #c4b5fd; }
+.mft-main-card.is-hub .mft-title { color: #ffffff; font-size: 16px; }
+.mft-main-card.is-hub .mft-brief { color: #e2e8f0; }
+.mft-main-card.is-hub .mft-mini-chip {
+  background: rgba(255, 255, 255, 0.14); color: #f5f3ff; border-color: rgba(196, 181, 253, 0.35);
+}
+.mft-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.mft-kicker { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--mc, #2563eb); overflow-wrap: anywhere; }
+.mft-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.32; margin-bottom: 5px; overflow-wrap: anywhere; }
+.mft-brief { font-size: 12.6px; line-height: 1.56; color: #334155; margin-bottom: 8px; overflow-wrap: anywhere; word-break: break-word; }
+.mft-main-card code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+.mft-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.mft-mini-chip {
+  font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--msoft, #eff6ff); color: var(--mc, #1d4ed8); border: 1px solid var(--mbd, #bfdbfe);
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-plus {
+  width: 28px; height: 28px; border-radius: 999px;
+  border: 2.2px solid var(--mc, #2563eb); background: var(--mc, #2563eb); color: #ffffff;
+  font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: -14px; z-index: 5; position: relative;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18); transition: transform 0.14s ease, background 0.14s ease;
+}
+.mft-plus:hover { transform: scale(1.14); }
+.mft-plus.is-open { background: #ffffff; color: var(--mc, #2563eb); }
+.mft-plus-cnt {
+  position: absolute; top: -10px; right: -11px; background: #0f172a; color: #ffffff;
+  font-family: var(--mono); font-size: 9.8px; font-weight: 800; padding: 1px 6px;
+  border-radius: 999px; pointer-events: none;
+}
+.mft-children { display: flex; flex-direction: column; gap: 12px; margin-left: 54px; padding-top: 2px; }
+.mft-children.is-hidden { display: none; }
+.mft-child {
+  width: 580px; max-width: 580px; background: #ffffff; border: 1.4px solid var(--mbd, #cbd5e1);
+  border-left: 4.5px solid var(--mc, #2563eb); border-radius: 12px;
+  padding: 12px 15px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  transition: opacity 0.18s ease, filter 0.18s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-child.is-dim-mode { opacity: 0.42; filter: grayscale(0.45); border-style: dashed; }
+.mft-child-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.mft-child-title { font-size: 13.4px; font-weight: 800; color: #0f172a; overflow-wrap: anywhere; }
+.mft-child-tag {
+  font-family: var(--mono); font-size: 10.4px; font-weight: 700; padding: 1.5px 7px;
+  border-radius: 6px; background: var(--msoft, #f1f5f9); color: var(--mc, #334155); border: 1px solid var(--mbd, #cbd5e1);
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.mft-off-badge {
+  display: none; font-size: 10.5px; font-weight: 800; background: #fee2e2; color: #991b1b;
+  border: 1px solid #fca5a5; padding: 1px 7px; border-radius: 999px;
+}
+.mft-child.is-dim-mode .mft-off-badge { display: inline-block; }
+.mft-child-body { font-size: 12.6px; line-height: 1.62; color: #334155; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.mft-child-body code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mft-child-body ul { margin: 4px 0 0; padding-left: 18px; }
+.mft-child-body li { margin: 4px 0; }
+table.mft-kv-table {
+  width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 6px;
+  font-size: 11.8px; line-height: 1.52; background: #ffffff;
+  border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+}
+table.mft-kv-table th, table.mft-kv-table td {
+  padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+table.mft-kv-table th {
+  background: #f8fafc; color: #475569; font-weight: 800; font-size: 11.2px;
+}
+table.mft-kv-table tr:last-child td { border-bottom: none; }
+table.mft-kv-table th:first-child, table.mft-kv-table td:first-child {
+  width: 28%; font-weight: 700; color: #1e3a8a;
+}
+table.mft-kv-table code { font-size: 10.8px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mft-warn-note {
+  margin-top: 6px; padding: 6px 10px; border-radius: 7px;
+  background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; font-size: 12px; line-height: 1.52;
+}
+.mft-eg {
+  margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+  background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #d97706;
+  font-size: 12px; line-height: 1.55; color: #78350f;
+}
+.mft-eg strong { color: #92400e; }
+.mft-code-box {
+  margin-top: 18px; border: 1.4px solid #cbd5e1; border-radius: 14px;
+  background: #f8fafc; padding: 16px 20px;
+}
+.mft-code-box > h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; color: #0f172a; }
+details.mft-drawer {
+  border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff;
+  margin-bottom: 10px; overflow: hidden;
+}
+details.mft-drawer:last-child { margin-bottom: 0; }
+details.mft-drawer > summary {
+  cursor: pointer; padding: 10px 15px; background: #f8fafc; font-weight: 700; font-size: 13.4px;
+  color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+details.mft-drawer[open] > summary { border-bottom: 1px solid #e2e8f0; }
+.mft-drawer-meta {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; color: #1d4ed8;
+  background: #eff6ff; border: 1px solid #bfdbfe; padding: 1.5px 8px; border-radius: 6px;
+}
+.mft-logic-body { padding: 12px 16px 14px; background: #ffffff; font-size: 13px; line-height: 1.66; color: #1e293b; }
+.mft-logic-steps { margin: 0; padding-left: 20px; }
+.mft-logic-steps li { margin: 6px 0; }
+details.mft-drawer pre {
+  margin: 0; padding: 13px 16px; background: #0f172a; color: #e2e8f0;
+  font-family: var(--mono); font-size: 11.8px; line-height: 1.58; overflow-x: auto; max-height: 380px;
+}
+details.mft-drawer pre code { background: transparent; color: inherit; padding: 0; border: none; font-size: inherit; }
+
+.rmft-case.is-case-hidden { display: none !important; }
+.rmft-extras {
+  padding: 14px 18px 18px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.rmft-fig-strip {
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+  cursor: zoom-in; transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.rmft-fig-strip:hover { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1); }
+.rmft-fig-strip img {
+  width: 124px; height: 76px; object-fit: cover; border-radius: 7px;
+  border: 1px solid #e2e8f0; flex-shrink: 0; background: #f1f5f9;
+}
+
+
+
+/* asset-tree-css-v1 */
+.fs-tree-card {
+  margin: 18px 0 22px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+}
+.fst-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+  border-bottom: 1px solid #cbd5e1;
+}
+.fst-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fst-head h3 {
+  margin: 0;
+  font-size: 15.8px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.fst-root-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  padding: 2px 9px;
+  border-radius: 7px;
+}
+.fst-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fst-btn {
+  padding: 4.5px 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.fst-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.fst-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+.fst-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fst-dir.fst-top {
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.fst-dir.fst-top-data { border-color: #86efac; }
+.fst-dir.fst-top-code { border-color: #93c5fd; }
+.fst-dir.fst-top-paper { border-color: #fcd34d; }
+.fst-dir.fst-top-visualization { border-color: #c4b5fd; }
+.fst-dir.fst-top > summary.fst-row {
+  background: #f8fafc;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+.fst-dir.fst-top-data > summary.fst-row { background: #f0fdf4; }
+.fst-dir.fst-top-code > summary.fst-row { background: #eff6ff; }
+.fst-dir.fst-top-paper > summary.fst-row { background: #fffbeb; }
+.fst-dir.fst-top-visualization > summary.fst-row { background: #f5f3ff; }
+.fst-dir > summary { list-style: none; cursor: pointer; }
+.fst-dir > summary::-webkit-details-marker { display: none; }
+.fst-dir > summary .fst-name::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  color: #64748b;
+  font-size: 12px;
+  transition: transform 0.14s ease;
+}
+.fst-dir[open] > summary .fst-name::before {
+  content: "▾";
+  color: #1d4ed8;
+}
+.fst-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 310px) auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  transition: background 0.12s ease;
+}
+.fst-row:hover { background: #f8fafc; }
+.fst-file.is-core { background: #faf5ff; }
+.fst-file.is-core:hover { background: #f3e8ff; }
+.fst-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  word-break: break-all;
+}
+.fst-name code {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #0f172a;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+.fst-ico { flex-shrink: 0; font-size: 13.5px; }
+.fst-pill {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fst-pill.data { background: #dcfce7; color: #166534; border-color: #86efac; }
+.fst-pill.file { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+.fst-core-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6d28d9;
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  padding: 0.5px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fst-desc {
+  color: #334155;
+  font-size: 12.8px;
+}
+.fst-children {
+  margin-left: 18px;
+  padding: 5px 8px 8px 12px;
+  border-left: 1.5px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fst-more {
+  font-size: 12px;
+  color: #64748b;
+  padding: 4px 12px;
+  font-style: italic;
+}
+@media (max-width: 900px) {
+  .fst-row { grid-template-columns: 1fr; gap: 4px; }
+}
+/* asset-tree-css-v1-end */
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">ICRA26-CommCP</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#gallery">① 实拍与架构图</a>
+    <a href="#source-class">② 来源与分类依据</a>
+    <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
+    <a href="#assets-repro">④ 本地资产与复现注意</a>
+    <a href="#real-records">⑤ 真实实录</a>
+  </nav>
+  <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=CommCP">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('CommCP_overview.png', 'CommCP — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/tasl-lab/CommCP" target="_blank">GitHub ↗</a></div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">ICRA26-CommCP</span>
+          <span class="badge badge-purple">🧠 方法 (Method)</span>
+          <span class="badge badge-green" title="IEEE International Conference on Robotics and Automation (ICRA 2026, Vienna)">IEEE ICRA 2026</span>
+          <span class="badge badge-blue">去中心化多脑</span>
+          <span class="badge">Habitat-Sim (HM3D 照片级真实3D家庭环境)</span>
+          <span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</span>
+        </div>
+        <h1>CommCP</h1>
+        <p class="hero-title">CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction · IEEE International Conference on Robotics and Automation (ICRA 2026, Vienna)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('CommCP_overview.png', 'CommCP — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="CommCP_overview.png" download="CommCP_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">测 2 台各自背负 3 道不同家庭问答(MM-EQA)的移动机器人，如何用共形预测(CP)过滤掉废话干扰、只发高置信物体线索来加速共同答题。</p>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-teal">1</span>真实场景与论文架构实拍图（本地离线原图）</h2>
+      <span class="sec-sub">点击图片可全屏放大 · 共 3 张</span>
+    </div>
+    <div class="gallery-grid">
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_1.png', 'CommCP 分布式去中心化多脑通信与共形校准框架')">
+                <img src="assets/fig_1.png" alt="CommCP 分布式去中心化多脑通信与共形校准框架" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 1：</strong>CommCP 分布式去中心化多脑通信与共形校准框架</div>
+                <span class="fig-src">来源：论文原图 Fig.2 · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_2.png', 'CommCP 多机共形预测（Conformal Prediction）防误答与提问动机')">
+                <img src="assets/fig_2.png" alt="CommCP 多机共形预测（Conformal Prediction）防误答与提问动机" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 2：</strong>CommCP 多机共形预测（Conformal Prediction）防误答与提问动机</div>
+                <span class="fig-src">来源：Code/docs/motivation.png · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('CommCP_overview.png', 'CommCP — 一页高清全览架构汇报图')">
+                <img src="CommCP_overview.png" alt="CommCP 一页高清全览架构汇报图" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 3：</strong>CommCP 高清一页全览架构汇报图（点击缩放查看完整端到端细节）</div>
+                <span class="fig-src">来源：Visualization/CommCP_overview.png · 点击放大查验</span>
+              </figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="source-class">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">2</span>论文来源以及我们的分类和依据</h2>
+      <span class="sec-sub">同步自 main.html 全库谱系 · 多维分类依据 + 八路零信任源码复核</span>
+    </div>
+
+    <div class="sc-grid-2">
+      <div class="sc-box tint-blue">
+        <h3>📚 论文来源与基础档案</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>论文全称</th><td><strong>CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction</strong></td></tr>
+            <tr><th>发表出处与年份</th><td>IEEE International Conference on Robotics and Automation (ICRA 2026, Vienna) <span class="badge badge-green" style="margin-left:6px;">IEEE ICRA 2026 · 顶会</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">共形预测通信过滤方法</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>Habitat-Sim (HM3D 照片级真实 3D 家庭环境)（平台组：<code>Habitat</code>）</td></tr>
+            <tr><th>智能体团队</th><td>2 台去中心化移动服务机器人（Alice &amp; Bob，各带 3 道 EQA 问答）</td></tr>
+            <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
+            <tr><th>本地目录与导航</th><td>
+              <code>Datasets/ICRA26-CommCP</code>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">
+                <a class="ext-pill" href="../../../main.html#section=method&open=CommCP">🌳 树状图定位 (main.html)</a>
+                <a class="ext-pill" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=CommCP">🧭 Hub 总集定位</a>
+                
+              </div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sc-box tint-indigo">
+        <h3>🗂️ 我们的主分类与归类依据</h3>
+        <div class="badge-row" style="margin-bottom:14px;">
+          <span class="badge badge-dark">方法库 (Method)</span>
+          <span class="badge badge-blue">一级类：没队长，大家平起平坐（去中心化多脑）</span>
+          
+        </div>
+
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：没有队长，俩机器人各自探索答题，靠统计学门槛（共形预测）把废话滤掉，特别确定对队友有用才发消息。</div>
+
+        <div class="cat-reason-stack">
+          
+          <div class="cat-reason-item">
+            <div class="cr-head">
+              <span>💬 一级大类：没队长，大家平起平坐（去中心化多脑）</span>
+              <span class="badge badge-blue">完全平级无中心</span><span class="badge badge-blue">局部视野信息隔离</span><span class="badge badge-blue">聊天/滤波/法则/校验/跨模型驾车/群共识</span>
+            </div>
+            <div>代码里没有任何中央队长，每台机器人只看自己眼前、用自己的大脑，靠各自招数打配合（经六轮源码零信任严筛扩充至 18 篇，覆盖家务搬运、双移动机厨房、多性格在线RL、语义导航、空地双VLM、Minecraft 多进程/理论心智、CARLA 异构多车、多四足安全感染与 ARGoS 群体）。</div>
+            <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点做信息隔离（各看各的第一视角、局部传感采样或私有符号图，逼着大家必须自主通信、推演或交叉核验）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 18 篇真去中心化多脑：CoELA / LLawCo / REVECA / ObserveSharePredict / CommCP / LangCoop / MCoCoNav / RoboTalk(8B VLM) / DPGP / CollabBench(在线多脑RL) / InfectBot(多Go2安全) / MINDcraft(多进程) / AGC-VLN(空地双VLM) / PCE ⚠️ / AgenticCache ⚠️ / MindForge ⚠️ / CoTS ⚠️ / LLM2Swarm ⚠️</div>
+            <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「有队长派」：彻底取消全局上帝视角和中央派单器（已剔除仅 1 机调 VLM 的 COMBO 及离线静态图 Huddle）</div>
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:4px 0 12px;font-size:15.5px;font-weight:800;color:#0f172a;">🧭 多维正交分类标签与代码实测依据</h3>
+    <div class="axis-grid">
+      
+        <div class="axis-card ax-1">
+          <div class="axis-label">输入模态维度</div>
+          <div class="axis-val">第一人称 / 多视图 RGB 多模态输入</div>
+          <div class="axis-why">看图实测：扒代码确认这几篇真把机器人眼前照片（或四向全景/三视图）喂给了视觉大模型。</div>
+        </div>
+      
+        <div class="axis-card ax-2">
+          <div class="axis-label">同步 / 异步调度维度</div>
+          <div class="axis-val">去中心化多脑自主协商/滤波</div>
+          <div class="axis-why">配合节奏：没有队长，每个人各干各的，靠主动发消息、过滤掉没用的废话、或按流程开会投票来达成一致。</div>
+        </div>
+      
+        <div class="axis-card ax-3">
+          <div class="axis-label">动作输出格式维度</div>
+          <div class="axis-val">离散动作编号 / 符号技能调用</div>
+          <div class="axis-why">输出特点：就像做选择题，大模型只吐出动作编号（如 ACTION: 14）或固定格式技能（如 Pick[杯子]），最不容易胡说八道出错。</div>
+        </div>
+      
+    </div>
+
+    <div class="audit-full-banner warn">
+      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</div>
+      <div>八轮零信任复核（cond→warn）：已立即脱敏 cfg_explore/vlm_exp*.yaml 中泄露的明文 HF token；降级原因：① lm_agent.py:793 反向条件致 VLM 语义集成永不触发；② lm_agent.py:620,819 self.self.logger 必崩；③ 空 prismatic-vlms 子模块、缺字体与 3 份 CSV；④ 瞬移 + 内存直读队友未完成任务。</div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
+      <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
+    </div>
+
+    <div class="mft-shell" id="mftFlowTree">
+      <div class="mft-topbar">
+        <div class="mft-group">
+          <span class="mft-label">对照模式：</span>
+          <button type="button" class="mft-pill mode-active-0" id="mftMode_M0" onclick="mftSetMode('M0')">🎯 CommCP 全开（Llama-3 + 共形预测滤波）</button>
+          <button type="button" class="mft-pill" id="mftMode_M1" onclick="mftSetMode('M1')">📢 无过滤裸通信（enable_CP=False）</button>
+          <button type="button" class="mft-pill" id="mftMode_M2" onclick="mftSetMode('M2')">🔇 无通信独立探索（No-Comm 基线）</button>
+        </div>
+        <div class="mft-group">
+          <button type="button" class="mft-btn primary" onclick="mftExpandAll(false)">收起至 5 步主干</button>
+          <button type="button" class="mft-btn green" onclick="mftExpandAll(true)">＋ 全部展开详情</button>
+          <button type="button" class="mft-btn" onclick="mftZoom(-0.1)" title="缩小">－</button>
+          <button type="button" class="mft-btn" id="mftZoomLbl" onclick="mftZoom(0)" title="重置 100%">100%</button>
+          <button type="button" class="mft-btn" onclick="mftZoom(0.1)" title="放大">＋</button>
+        </div>
+      </div>
+
+      <div class="mft-mode-banner" id="mftModeBanner">
+        <span id="mftModeBannerTxt"><strong>当前模式：CommCP 完整版（<code>communication=True, enable_CP=True</code>）</strong> — Alice 与 Bob 各自背着 3 道 EQA 题平行探图；每次视野发现新物体，先由 Llama-3 分两轮评出 A/B/C/D 相关性并取首 token <code>logprobs</code>，<strong>只有越过共形预测分位数阈值</strong>的高置信线索才允许发消息，把误报废话挡在门外。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 Alice（Agent 0）在 HM3D（照片级室内三维住宅数据集） 房子里找「客厅电视 / 落地音箱 / 烤炉」，Bob（Agent 1）找「台灯 / 红靠垫 / 沙发抱枕」，双方靠共形预测滤掉废话只发高置信线索</span>
+      </div>
+
+      <div class="mft-stage" id="mftStage">
+        <div class="mft-sizer" id="mftSizer">
+          <div class="mft-canvas" id="mftCanvas">
+            <svg class="mft-svg" id="mftSvg"></svg>
+            <div class="mft-loop-tag" id="mftLoopTag">
+              <strong>↻ 第 t→t+1 轮回流</strong>
+              <span id="mftLoopTxt">TSDF 体素融合新深度帧 + 叠加通过 CP 阈值的队友热区（`integrate_oppo_osv`）+ 更新未完成题目表</span>
+            </div>
+            <div class="mft-spine">
+              
+      <div class="mft-row" data-step="static">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（Data/data_explore/questions_50.csv &amp; scene_init_poses.csv）</span></div>
+            <div class="mft-title">📦 50 个 HM3D 场景 × 6 道 EQA 题（300 题），开考切给双机各背 3 题</div>
+            <div class="mft-brief">两份本地 CSV 负责整场考试：一份存 300 道四选一家庭具身问答及目标物体标注，一份存 1,015 条可导航出生位姿；主程序按楼层把 6 道题一分为二派给 Alice 和 Bob。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">300 题 MM-EQA CSV</span><span class="mft-mini-chip">每机 3 道独立问答</span><span class="mft-mini-chip">HM3D 照片级 3D 场景</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🏠 去向 A：Habitat-Sim 3D 场景与双机出生点（不喂给模型）</span>
+            <span class="mft-child-tag">scene_init_poses.csv → run_multi_vlm_exp.py:L218-271</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">仿真器加载 HM3D 真实扫描网格（<code>.basis.glb</code> + <code>.navmesh</code>），按场景楼层给 Alice 与 Bob 随机抽取初始位姿，并算出房间面积与步数上限。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>数据字段 / 配置</th><th>作用</th><th>典型值 / 规则</th></tr></thead>
+        <tbody>
+          <tr><td><code>scene</code> + <code>floor</code></td><td>拼接 <code>scene_floor</code> 锁定 HM3D 三维网格与楼层高度</td><td>如 <code>00005-yPKGKBCyYx8_0</code></td></tr><tr><td><code>init_x / init_y / init_z / init_angle</code></td><td>初始化双机 3D 位置与相机朝向</td><td>两机按 <code>random_seed + id</code> 抽不同起点</td></tr><tr><td><code>num_step</code> 与 <code>total_step_num</code></td><td>根据 <code>sqrt(scene_size) * max_step_room_size_ratio * step_scale</code> 自动设步数预算</td><td>大房子给更多步，小房子更紧</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>加载 HM3D 场景 <code>00005-yPKGKBCyYx8</code> 第 0 层，相机高 1.5m、俯角 -30°、视场 120°，Alice 和 Bob 从起点出发开始探索。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">❓ 去向 B：切分给 Alice 和 Bob 的题干、选项与目标物清单</span>
+            <span class="mft-child-tag">questions_50.csv → lm_agent.py:L203-244</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">同一楼层的 6 道题拆成两份，各机不仅拿到自己的 3 道四选题，还会收到队友的 <code>oppo_goal_objects</code>（队友在找啥物体）与题干用于顺路帮答。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>CSV 列名</th><th>喂给谁 / 干嘛用</th><th>实测细节</th></tr></thead>
+        <tbody>
+          <tr><td><code>question</code> + <code>choices</code></td><td>拼成 <code>A. / B. / C. / D.</code> 四选题喂给 Prismatic VLM（视觉语言模型）</td><td>是非题用 <code>'(Do not choose this option)'</code> 占位补齐 4 选项</td></tr><tr><td><code>objects</code> + <code>location</code></td><td>提取为 <code>self_goal_objects</code> 和 <code>oppo_goal_objects</code></td><td>交给 Llama-3 检索器与视野新见物体做两两配对</td></tr><tr><td><code>label</code></td><td>题型分类标签：<code>state</code> / <code>location</code> / <code>identification</code> / <code>existence</code></td><td>记录进结果用于按题型分析</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 分到「电视开着没 / 落地音箱在哪 / 烤炉盖着没」，目标物是 <code>['television']</code>、<code>['black floor standing speakers']</code>、<code>['outdoor grill']</code>；Bob 拿到另外 3 题。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📋 去向 C：后台标准答案与共形预测校准阈值（不喂给模型）</span>
+            <span class="mft-child-tag">answer &amp; cfg_exp (stopping_criterion / thresholds)</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">标准答案字母只在判分时比对；离线校准好的共形预测分位数阈值藏在 <code>cfg_exp</code> 里，直接控制「多自信才早停答题」和「多自信才发消息」。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>后台参数</th><th>含义</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td><code>answer</code></td><td>每道题的真实正确字母（<code>A</code>/<code>B</code>/<code>C</code>/<code>D</code>）</td><td><code>questions_50.csv</code> 第 5 列，绝不进 Prompt</td></tr><tr><td><code>stopping_criterion</code>（<code>quantile_2</code>）</td><td>VLM 答题早停的 CP 置信度门槛</td><td>离线校准集 <code>ConformalPrediction</code> 算出的分位数</td></tr><tr><td><code>target_object_threshold_6</code> / <code>relevant_object_threshold_6</code></td><td>Llama-3 判定 A（同物）/ B（相关）后允许发通信的 <code>logprobs</code> 门槛</td><td>过滤掉大模型模棱两可的猜测通信</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>后台记住题 1 答案是 <code>D</code>（No，电视关着），并设好 CP 通信门槛：只有 Llama-3 对选项 A/B 的对数概率过线才放行消息。</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">切分同层 6 道 EQA 题（每机 3 题）+ Habitat-Sim 初始化双机</span></div>
+              
+      <div class="mft-row" data-step="input">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每步喂给双模型（VLM + Llama-3）的多模态与文本输入</span></div>
+            <div class="mft-title">📥 第一视角 640×480 RGB-D（彩色图与深度图） + 标注字母路点图 + 物体配对文本</div>
+            <div class="mft-brief">每走一步，机器人把原始 RGB 喂给 13B VLM 看图答题与识物、把深度图融进 3D TSDF 地图，再把新见物体与队友目标物配对送进 Llama-3 8B 算通信价值。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">640×480 RGB-D</span><span class="mft-mini-chip">Visual Prompt 字母路点</span><span class="mft-mini-chip">物体对送 Llama-3</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📷 视觉支路：原始 RGB 图 + 叠加 A/B/C/D 字母的探索路点图</span>
+            <span class="mft-child-tag">lm_agent.py:L665-785</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">Prismatic VLM（<code>prism-dinosiglip+13b</code>）在每步看两类图：用原图答题和抽物体名，用画了灰色圆圈字母 <code>A/B/C/D</code> 的图选下一步探索方向。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>视觉输入</th><th>配套文字提问</th><th>输出用途</th></tr></thead>
+        <tbody>
+          <tr><td>当前第一视角 RGB（原图）</td><td>未完成四选一 EQA 题干 + <code>Answer with the option's letter...</code></td><td>拿到 A/B/C/D 选项概率 <code>smx_vlm_pred</code></td></tr><tr><td>当前第一视角 RGB（原图）</td><td><code>Are you confident about answering the question with the current view?</code></td><td>拿到 Yes/No 把握度 <code>smx_vlm_rel</code></td></tr><tr><td>当前第一视角 RGB（原图）</td><td><code>vlm_generate_objects_from_image(image, 0.4)</code> 抽视野物体名</td><td>经体素去重得到 <code>new_object_list</code> 供通信检索</td></tr><tr><td>画了可通行路点字母 <code>A/B/C/D</code> 的 RGB</td><td>局部语义价值 <code>LSV</code> 提问（选字母）+ 全局语义价值 <code>GSV</code> 提问（两轮 Yes/No）</td><td>计算 <code>SV = LSV × GSV</code> 指导探索方向</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 走到客厅门口拍到一帧 640×480 RGB，VLM 一边从原图识出 <code>['red sofa', 'pillow', 'floor lamp']</code>，一边在标了 A/B/C 圆圈的图里判断方向 B 更接近电视。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🔤 文本检索支路：队友未解目标物 × 本机新见物体（两轮对话）</span>
+            <span class="mft-child-tag">llama3_retrieve.py:L64-132 &amp; L395-462</span>
+            <span class="mft-off-badge">M2 无通信关闭检索器</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">只有开启通信时，本机把刚看到的且未在当前 3m 体素里重复见过的物体，与队友还没答完的目标物做笛卡尔积配对，送进 Llama-3-8B-Instruct。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>Llama-3 轮次</th><th>喂给 Llama-3 的核心问题</th><th>开关设置</th></tr></thead>
+        <tbody>
+          <tr><td>Turn 1 · 自由分析</td><td>队友在找 <code>{unsatisfied_object}</code>，你看到了 <code>{visible_object}</code>，值得叫队友过来吗？按 A/B/C/D 四档先写理由</td><td><code>logprobs=False</code>（先让模型想清楚）</td></tr><tr><td>Turn 2 · 单字母定级</td><td>附上 Turn 1 分析，强制只输出 1 个字母：<code>A</code>（同物）/ <code>B</code>（强相关邻近）/ <code>C</code>（弱相关）/ <code>D</code>（常见背景物）</td><td><code>logprobs=True</code>（抠出首 token 对数概率喂给 CP）</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 看到 <code>red sofa</code>，而 Bob 正在找 <code>pillow</code>：Turn 1 分析「抱枕极可能就在红沙发上」，Turn 2 输出字母 <code>B</code> 及对应 <code>logprobs</code>。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📩 收件箱输入：队友发来的过滤线索与顺路帮答结果</span>
+            <span class="mft-child-tag">lm_agent.py:L418-434</span>
+            <span class="mft-off-badge">M2 无通信不读收件箱</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">每步行动前从 <code>CommunicationMsg</code> 取出队友上步发来的结构化消息，包含相关物、同物目标、队友位置朝向和顺路帮答结果。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>消息字段</th><th>含义</th><th>接收方怎么用</th></tr></thead>
+        <tbody>
+          <tr><td><code>goal objects name</code> / <code>relevant objects name</code></td><td>通过 CP 过滤后的 A 类同物 / B 类高相关物清单</td><td>非空则 <code>com count += 1</code>，写入 TSDF 价值图加权热区</td></tr><tr><td><code>oppo pts</code> / <code>oppo angle</code> / <code>oppo candidates</code></td><td>队友发现该物体时的 3D 坐标、朝向与前沿候选点</td><td>通过 <code>integrate_oppo_osv()</code> 把热区映射到本机 3D 地图</td></tr><tr><td><code>oppo check view</code></td><td>队友用自己视角跑 <code>check_task_other_view()</code> 顺路帮你答完的题目与选项</td><td>一旦队友侧通过 CP 早停阈值，本机直接采纳答案结题</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Bob 在客厅看到电视正关着，经 <code>check_task_other_view</code> 信心过线直接把 <code>[True, 'D']</code> 塞进 <code>oppo check view</code>，Alice 收到后不必再跑客厅直接结题！</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill" id="mftGap2">第一视角 RGB-D + 队友未解目标物清单 + 通过 CP 门控的队友消息</span></div>
+              
+      <div class="mft-row" data-step="hub">
+        <div class="mft-main-slot">
+          <div class="mft-main-card is-hub" data-main-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 去中心化双脑 + 共形预测通信门控（run_multi_vlm_exp.py &amp; llama3_retrieve.py）</span></div>
+            <div class="mft-title" id="mftHubTitle">🧠 去中心化双脑：VLM 答题建图 + Llama-3 相关性打分 + 共形预测通信门控</div>
+            <div class="mft-brief" id="mftHubBrief">Alice 和 Bob 各自维护私有 3D TSDF 地图与私有未完成题目表，每步轮流采样、看图答题、检索队友线索并用共形预测门槛截断低置信废话，只在「真的帮得上忙」时才开口或帮答。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">双机独立私有 TSDF</span><span class="mft-mini-chip">共形预测（CP）通信门控</span><span class="mft-mini-chip">顺路帮答 + 热区指引双通道</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="hub" style="--mc:#7c3aed;" onclick="mftToggle('hub')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+          
+        <div class="mft-child" data-modes="M0">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🛡️ 核心招数一：共形预测（Conformal Prediction）通信过滤器</span>
+            <span class="mft-child-tag">llama3_retrieve.py:L140-194 &amp; conformal_prediction.py</span>
+            <span class="mft-off-badge">M1/M2 关闭 CP 门控</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">普通 LLM 通信最大毛病是爱瞎猜（看见地板墙面也说相关）。CommCP 用离线校准集算出分位数门槛，只放行首 token <code>logprobs</code> 足够硬气的 A/B 判断。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>Llama-3 判定等级</th><th>含义</th><th>CP 门控规则（<code>enable_CP=True</code>）</th></tr></thead>
+        <tbody>
+          <tr><td><code>A</code>（Target 同物）</td><td>看到的物体和队友要找的目标物属于同类事物</td><td>必须 <code>prob &gt; target_object_threshold</code> 才放进 <code>cp_target_objs</code> 发送</td></tr><tr><td><code>B</code>（Relevant 邻近相关）</td><td>不是同一个东西，但极可能出现在同一功能区（如沙发与抱枕）</td><td>必须 <code>prob &gt; relevant_object_threshold</code> 才放进 <code>cp_relevant_objs</code> 发送</td></tr><tr><td><code>C</code> / <code>D</code>（弱相关 / 常见物）</td><td>关系不大，或是墙、门、地板等满屋子都有的背景物</td><td>直接丢弃，绝不打扰队友</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 看到 <code>wall</code> 和 <code>red sofa</code>：对 <code>wall</code> 判 D 直接丢弃；对 <code>red sofa</code> 与 Bob 的 <code>pillow</code> 判 B 且 <code>logprobs</code> 过线，放行消息；若遇到模棱两可的低置信 B（<code>prob &lt;= threshold</code>）则被 CP 拦截，避免浪费通信。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🤝 核心招数二：双通道协作（发坐标热区 `integrate_oppo_osv` + 顺路帮答 `check_task_other_view`）</span>
+            <span class="mft-child-tag">lm_agent.py:L415-480 &amp; L804-812 &amp; L986-1027</span>
+            <span class="mft-off-badge">M2 无通信关闭双通道</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">CommCP 的跨机协作分两级：轻则把高置信物体位置投进队友 TSDF 价值图吸引它走过来，重则自己一眼看清了就直接替队友把题答完。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>协作通道</th><th>怎么运作</th><th>省了什么开销</th></tr></thead>
+        <tbody>
+          <tr><td>通道 1 · 热区指引</td><td>把过线的 <code>relevant/goal objects</code> 连同己方坐标 <code>oppo_pts</code> 发给队友，队友调用 <code>tsdf_planner.integrate_oppo_osv()</code> 抬高该区域前沿价值</td><td>把队友直接引向正确房间，减少盲目折返路径</td></tr><tr><td>通道 2 · 顺路帮答</td><td>每步用自己当前视角跑 <code>check_task_other_view()</code> 试答队友未完题目，只要单一选项得分 <code>smx_vlm &gt; stopping_criterion</code> 就把 <code>[True, pred_token]</code> 传回</td><td>队友彻底省掉跑过去看那一眼的全部步数</td></tr>
+        </tbody>
+      </table>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测两处实现细节：① <code>lm_agent.py:L793</code> 的 <code>if not cfg.use_gsv and not cfg.use_lsv:</code> 存在条件取反写法，而 L804 的 <code>tsdf_planner.integrate_oppo_osv()</code> 始终生效；② <code>run_multi_vlm_exp.py:L347-350</code> 在收到 <code>move specific</code> 时注释掉了瞬移式的 <code>move_specific()</code>，统一改走 <code>move()</code> 结合被队友热区抬高的 TSDF 前沿规划移动。</div>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 在客厅看到台灯亮着，直接通过 <code>check_task_other_view</code> 帮 Bob 确认题 4 选 <code>B</code>（Yes），同时把红沙发位置热区发给 Bob 帮他定位红靠垫。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🛑 核心招数三：单选项共形预测早停（CP Early Stopping）</span>
+            <span class="mft-child-tag">lm_agent.py:L927-961</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">机器人在探索途中不等步数走完，只要某道题当前帧的加权概率集缩成一个唯一选项，就立刻锁定答案早停，腾出精力专攻剩余题目。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>早停条件</th><th>代码判断式</th><th>大白话含义</th></tr></thead>
+        <tbody>
+          <tr><td>条件 1（<code>proof_1</code>）</td><td><code>np.max(smx_vlm) &gt; stopping_criterion</code>（其中 <code>smx_vlm = P(Yes) * P(A/B/C/D)</code>）</td><td>至少有一个选项的「把握度 × 选项概率」跨过了 CP 校准阈值</td></tr><tr><td>条件 2（<code>proof_2</code>）</td><td><code>np.sum(smx_vlm &gt; stopping_criterion) == 1</code></td><td>过线的选项必须<strong>唯一</strong>（不能同时觉得 A 和 B 都像）</td></tr><tr><td>条件 3（<code>proof_oppo</code>）</td><td><code>oppo_check_result[index][0] == True</code></td><td>或者队友从它的视角已经满足条件 1+2 顺路帮你答完了</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>走到第 12 步时，Alice 正对电视拍到黑屏画面：<code>P(Yes)=0.92</code>，选项 <code>D</code> 概率 <code>0.89</code>，乘积 <code>0.82 &gt; stopping_criterion</code> 且其余选项都低于阈值，立刻早停交卷选 <code>D</code>！</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">Llama-3 判相关性 + 共形预测门控 → 仅放行高置信物体线索与帮答</span></div>
+              
+      <div class="mft-row" data-step="output">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 每步输出动作、消息包与导航落地（lm_agent.py::act_vlm_with_osv）</span></div>
+            <div class="mft-title">📤 VLM 概率分布 + 过滤消息字典 + TSDF 前沿导航步进</div>
+            <div class="mft-brief">每步每个智能体吐出三样东西：各未完题目的 A/B/C/D 加权概率、经 CP 过滤后的结构化消息字典，以及由 TSDFPlanner 算出的下一个 3D 导航位姿。注意自由文本分析（Turn 1）绝不直接计分！</div>
+            <div class="mft-chips"><span class="mft-mini-chip">自由分析文本不计分</span><span class="mft-mini-chip">仅过线线索计入 com count</span><span class="mft-mini-chip">TSDF 前沿选点步进</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📦 输出契约与「哪些算分、哪些不算分」</span>
+            <span class="mft-child-tag">lm_agent.py:L439-481 &amp; L858-895</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">模型推理的中间文本只用于引导下轮打分，真正影响评测成绩的是最终锁定选项、实际移动路径长度和有效通信次数。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>输出产物</th><th>实际去向</th><th>是否直接计入评测分？</th></tr></thead>
+        <tbody>
+          <tr><td>Turn 1 相关性分析 / GSV 场景描述</td><td>拼入 Turn 2 提示词帮助单字母分类</td><td>❌ 不直接计分，也不发给队友</td></tr><tr><td><code>action_2</code> 消息字典（<code>send a message</code>）</td><td>写入 <code>com_msgs</code>，供队友下一步读取并更新 TSDF 热区</td><td>仅当收到的 <code>rele_count &gt; 0</code> 或 <code>goal_count &gt; 0</code> 时记 <code>com count += 1</code>（通信开销指标）</td></tr><tr><td><code>action_1</code>（<code>move</code> / <code>move specific</code>）</td><td>调用 <code>tsdf_planner.find_next_pose()</code> 移动 Habitat 智能体并累加 <code>path length</code></td><td>✅ 决定物理路径长度与下帧看到的画面</td></tr><tr><td>最终选项字母 <code>pred_token</code>（A/B/C/D）</td><td>早停时立刻锁定，或步数耗尽后取全程加权最大值 <code>argmax(max_t smx_vlm)</code></td><td>✅ 唯一决定该道 EQA 题答对还是答错</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 对客厅电视分析了一大段文字不算分；真正写进成绩单的是第 12 步早停锁定的 <code>pred_token = 'D'</code>、走过的累计 <code>path length</code> 以及收到的有效 <code>com count</code>。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🔚 回合结束与兜底结算规则</span>
+            <span class="mft-child-tag">run_multi_vlm_exp.py:L316-365 &amp; lm_agent.py:L1037-1083</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">只要 Alice 和 Bob 各自手里的 3 道题全部触发早停，循环立刻 <code>break</code>；若有题目直到步数耗尽仍未过 CP 阈值，则走兜底加权最大值交卷。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>结束情形</th><th>处理函数</th><th>标记差异</th></tr></thead>
+        <tbody>
+          <tr><td>全部 6 题在预算内早停</td><td><code>tasks_all_completed_flag == [True, True]</code> 提前跳出主循环</td><td>每题记 <code>quantile = True</code>，记录早停步数 <code>success step</code></td></tr><tr><td>步数耗尽仍有未完题</td><td><code>log_all_success(total_step_num)</code> 取全程 <code>smx_vlm_max = max_t (P_t(Yes)*P_t(A..D))</code></td><td>记 <code>quantile = False</code>，仍算加权预测准确率 <code>success_weighted</code></td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>如果在 40 步预算内 Alice 早停答完 3 题、Bob 早停答完 2 题，最后 1 题在 40 步结束后回溯全程最高分那一帧作答，并标为 <code>quantile = False</code>。</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">全部 6 题早停或步数耗尽 → 汇总准确率、CP 早停率、路径长度与通信次数</span></div>
+              
+      <div class="mft-row" data-step="eval">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 多维度自动判分（lm_agent.py::get_early_results）</span></div>
+            <div class="mft-title">🏆 CP 早停率 + 条件答题成功率 + 平均步数/路径长度 + 有效通信次数</div>
+            <div class="mft-brief">跑完指定场景切片后，<code>get_early_results()</code> 自动汇总每位机器人所有题目的早停覆盖率、准确率、探索效率与通信开销，并导出 <code>.pkl</code> 供画 Pareto 权衡曲线。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">quantile rate 早停率</span><span class="mft-mini-chip">success rate 答题准确率</span><span class="mft-mini-chip">path length &amp; com times</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="eval" style="--mc:#059669;" onclick="mftToggle('eval')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧮 核心评测指标与源码真实公式</span>
+            <span class="mft-child-tag">lm_agent.py:L1086-1129</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">对比每道题的 <code>pred_token == answer</code>（来自 <code>questions_50.csv</code>），同时衡量「准不准、快不快、话多不多」。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>指标名</th><th>源码真实公式</th><th>大白话含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>quantile rate</code>（早停率）</td><td><code>quantile_num / task_num</code>（其中 <code>task_num = 3 × 场景数</code>）</td><td>有多少比例的题目靠 CP 置信度成功早停（没拖到超时）</td></tr><tr><td><code>success rate</code>（早停成功率）</td><td><code>success_count / quantile_num</code>（早停题中 <code>pred_token == answer</code> 占比）</td><td>一旦 CP 敢拍板早停，答对的概率有多高（衡量统计可靠性）</td></tr><tr><td><code>average success step</code></td><td><code>sum(success_step) / quantile_num</code></td><td>答对每道题平均走了几步</td></tr><tr><td><code>average success path length</code></td><td><code>sum(path_length) / quantile_num</code></td><td>答对每道题平均在 3D 房间里走了多少米</td></tr><tr><td><code>average com times</code></td><td><code>sum(com_times) / quantile_num</code></td><td>平均触发了几次有效跨机通信（CommCP 核心目标就是压低它同时保住高成功率）</td></tr>
+        </tbody>
+      </table>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测提醒：<code>get_early_results()</code>（L1116-1119）中的分母是 <code>quantile_num</code>（触发早停的题目数），而超时兜底的题目记在 <code>quantile=False</code> 里单独记录了 <code>success_weighted</code>；读论文表格时要注意区分「早停条件准确率」与「全量兜底准确率」。</div>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>对比 M1 裸通信，开启 M0 共形预测后：有效通信次数大幅下降，同时避免被误导绕远路，平均路径长度更短、早停答题准确率更高。</div></div>
+        </div>
+        </div>
+      </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mft-code-box">
+      <h3>🧩 源码核心逻辑按文件拆解（已整理成大白话，附行号可随时对照原仓库）</h3>
+      
+    <details class="mft-drawer">
+      <summary>
+        <span>🧭 多机 MM-EQA 主评测循环与双机题库切分</span>
+        <span class="mft-drawer-meta">Code/run_multi_vlm_exp.py : L69-376</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 按场景楼层分组切题</strong>：读取 <code>questions_50.csv</code> 按 <code>(scene, floor)</code> 聚成每组 6 题，前 3 题分给 Alice（<code>agent_id=0</code>），后 3 题分给 Bob（<code>agent_id=1</code>），并解析每道题的 <code>objects</code> 作为双边目标物表。</li>
+<li><strong>2. 加载双模型与 3D 场景</strong>：在 GPU 上初始化 Prismatic 13B VLM、CLIP 文本编码器与（开通信时的）Llama-3 8B + <code>Retriever</code>，在 Habitat-Sim 中加载 HM3D <code>.glb</code> 网格和 <code>.navmesh</code> 并在楼层上初始化 2 台智能体。</li>
+<li><strong>3. 交替步进主循环</strong>：根据房间面积算出 <code>total_step_num</code>，每步轮流采集各机 <code>color_sensor</code> + <code>depth_sensor</code>，传入队友未完成题索引调用 <code>act_vlm_with_osv()</code>，处理 <code>send a message</code> 写入 <code>CommunicationMsg</code> 以及 <code>move</code> 驱动 TSDF 前沿移动。</li>
+<li><strong>4. 早停提前跳出与落盘</strong>：只要 <code>tasks_all_completed_flag == [True, True]</code> 立刻结束该场景；否则超时后调 <code>log_all_success()</code> 兜底结算，最终调 <code>get_early_results()</code> 汇总并保存 <code>.pkl</code>。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="mft-drawer">
+      <summary>
+        <span>🧭 单机双脑闭环：VLM 答题、视觉路点提示、帮答与 CP 早停</span>
+        <span class="mft-drawer-meta">Code/explore_gym/lm_agent.py : L400-823 &amp; L927-1028</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 顺路帮答与读信</strong>：开通信时先用当前帧跑 <code>check_task_other_view()</code> 试答队友未完题目，再从 <code>CommunicationMsg</code> 读出队友发来的相关物、目标物、队友坐标和帮答结果。</li>
+<li><strong>2. 识物去重与触发检索</strong>：用 VLM 抽取当前视野物体名，按 3m×π/4 体素网格和词重合度去重得到 <code>new_object_list</code>，交给 <code>LLM_plan_osv()</code> 筛选对队友有用的线索。</li>
+<li><strong>3. TSDF 融合与视觉提示（LSV × GSV）</strong>：将深度图融进 3D TSDF，对己方未完题算选项分布 <code>smx_vlm_pred</code> 与把握度 <code>smx_vlm_rel</code>；在 RGB 上画 A/B/C/D 路点算探索价值，并调用 <code>tsdf_planner.integrate_oppo_osv()</code> 叠加队友线索热区。</li>
+<li><strong>4. 单选项共形预测早停</strong>：<code>check_task_success()</code> 检查 <code>smx_vlm = P(Yes)*P(A..D)</code> 是否恰好只有 1 个选项超过 <code>stopping_criterion</code>，或队友已发回 <code>proof_oppo=True</code>，满足即标该题完成并移出未完表。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="mft-drawer">
+      <summary>
+        <span>🧭 Llama-3 两轮相关性分类与共形预测门控</span>
+        <span class="mft-drawer-meta">Code/retrieve/llama3_retrieve.py : L64-195 &amp; ConformalPrediction/conformal_prediction.py</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 笛卡尔积配对</strong>：<code>generate_relevance_for_communicaton()</code> 把队友每项未满足目标物与本机视野新见物体两两配对。</li>
+<li><strong>2. 两轮提示抠 <code>logprobs</code></strong>：第一轮让 Llama-3 自由分析「值不值得叫队友过来」（A 同物 / B 邻近相关 / C 弱相关 / D 常见背景）；第二轮带入分析强制只输出单个字母并开启 <code>logprobs=True</code> 取首 token 对数概率。</li>
+<li><strong>3. 共形预测分位数过滤</strong>：离线 <code>ConformalPrediction.compute_value_for_quantile()</code> 由校准集算出阈值；在线若 <code>enable_CP=True</code>，仅保留 <code>option=='A' 且 prob &gt; target_object_threshold</code> 或 <code>option=='B' 且 prob &gt; relevant_object_threshold</code> 的物体，低置信猜测全部截断。</li>
+        </ol>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section class="section" id="assets-repro">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">4</span>本地资产与复现注意</h2>
+      <span class="sec-sub">Datasets/ICRA26-CommCP · 硬盘实测体量与零信任避坑指南</span>
+    </div>
+
+    <div class="hub-stats-row">
+      <div class="hub-stat-tile"><b>45 文件 / 1.91 MB</b><span>本地 Code/ 源码体量</span></div>
+      <div class="hub-stat-tile"><b>3 文件 / 0.13 MB</b><span>本地 Data/ 数据体量</span></div>
+      <div class="hub-stat-tile"><b>在线 · 2 份 MM-EQA CSV</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</span></b><span>八路零信任源码复核评级</span></div>
+    </div>
+
+    <!-- asset-tree-v1-start -->
+    <div class="fs-tree-card" id="localAssetTree">
+      <div class="fst-head">
+        <div class="fst-head-left">
+          <h3>🗂️ 本地文件目录树与实际用途清单</h3>
+          <span class="fst-root-path">Datasets/ICRA26-CommCP/</span>
+        </div>
+        <div class="fst-controls">
+          <button type="button" class="fst-btn active" onclick="fstFilter(this, 'all')">全部目录</button>
+          <button type="button" class="fst-btn" onclick="fstFilter(this, 'data')">📦 只看 Data/ 数据集</button>
+          <button type="button" class="fst-btn" onclick="fstFilter(this, 'code')">💻 只看 Code/ 源码</button>
+          <button type="button" class="fst-btn" onclick="fstToggleAll(true)">全部展开</button>
+          <button type="button" class="fst-btn" onclick="fstToggleAll(false)">收起子目录</button>
+        </div>
+      </div>
+      <div class="fst-body">
+        
+      <details class="fst-dir fst-top fst-top-data" data-top-kind="data" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📦</span><code>Data/</code></span>
+          <span class="fst-pill data">3 文件 · 129.8 KB</span>
+          <span class="fst-desc">【数据集根目录】Data/data_explore/ 共 2 份 CSV（0.13 MB）：questions_50.csv（300 条 EQA 问答与答案/目标物标注）+ scene_init_poses.csv（1,015 条初始位姿）</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">🗂️</span><code>data_explore/</code></span>
+          <span class="fst-pill data">2 文件 · 129.4 KB</span>
+          <span class="fst-desc">【数据子目录】包含 2 个本地数据文件（129.4 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>questions_50.csv</code></span>
+        <span class="fst-pill file">60.0 KB</span>
+        <span class="fst-desc">表格型任务数据集（共 300 行样本；前几列：scene, floor, question, choices, answer）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>scene_init_poses.csv</code></span>
+        <span class="fst-pill file">69.4 KB</span>
+        <span class="fst-desc">表格型任务数据集（共 1015 行样本；前几列：scene_floor, init_x, init_y, init_z, init_angle）</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>DATA_MAP.md</code></span>
+        <span class="fst-pill file">495 B</span>
+        <span class="fst-desc">本地 Data/ 与原 Code/ 路径还原/软链映射清单（复现必看）</span>
+      </div></div>
+      </details>
+
+      <details class="fst-dir fst-top fst-top-code" data-top-kind="code" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">💻</span><code>Code/</code></span>
+          <span class="fst-pill">44 文件 · 1.91 MB</span>
+          <span class="fst-desc">【开源源码根目录】官方 GitHub 仓库完整源码（44 文件，1.91 MB）</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>cfg_explore/</code></span>
+          <span class="fst-pill">2 文件 · 3.7 KB</span>
+          <span class="fst-desc">实验 YAML/JSON 配置文件矩阵（切换模型、通信协议、场景参数）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>vlm_exp_com.yaml</code></span>
+        <span class="fst-pill file">1.9 KB</span>
+        <span class="fst-desc">实验超参数 / 模型端点 / 场景运行配置文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>vlm_exp.yaml</code></span>
+        <span class="fst-pill file">1.8 KB</span>
+        <span class="fst-desc">实验超参数 / 模型端点 / 场景运行配置文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>ConformalPrediction/</code></span>
+          <span class="fst-pill">4 文件 · 15.7 KB</span>
+          <span class="fst-desc">实验 YAML/JSON 配置文件矩阵（切换模型、通信协议、场景参数）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">0 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>conformal_prediction.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">2.5 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>Memory_Calibration_set.py</code></span>
+        <span class="fst-pill file">4.7 KB</span>
+        <span class="fst-desc">私有记忆库、场景图构建与多模态感知处理模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>Memory_other.py</code></span>
+        <span class="fst-pill file">8.6 KB</span>
+        <span class="fst-desc">私有记忆库、场景图构建与多模态感知处理模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>docs/</code></span>
+          <span class="fst-pill">1 文件 · 1.60 MB</span>
+          <span class="fst-desc">官方文档、论文配图与可视化静态资源</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>motivation.png</code></span>
+        <span class="fst-pill file">1.60 MB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>explore_gym/</code></span>
+          <span class="fst-pill">8 文件 · 111.4 KB</span>
+          <span class="fst-desc">批量运行实验、启动仿真后端与结果分析辅助脚本</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>src/</code></span>
+          <span class="fst-pill">5 文件 · 56.5 KB</span>
+          <span class="fst-desc">代码子模块目录（含 5 个文件，56.5 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__..py</code></span>
+        <span class="fst-pill file">0 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>geom.py</code></span>
+        <span class="fst-pill file">8.9 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>habitat.py</code></span>
+        <span class="fst-pill file">6.5 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>tsdf.py</code></span>
+        <span class="fst-pill file">39.8 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>vlm.py</code></span>
+        <span class="fst-pill file">1.4 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>communication_msg.py</code></span>
+        <span class="fst-pill file">637 B</span>
+        <span class="fst-desc">多机通信协议、消息广播板或自然语言协商模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>lm_agent.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">44.4 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>run_multi_vlm_exp.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">9.9 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>LLM/</code></span>
+          <span class="fst-pill">12 文件 · 58.1 KB</span>
+          <span class="fst-desc">多脑智能体规划器、策略与大模型调用核心模块</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>Llama3/</code></span>
+          <span class="fst-pill">4 文件 · 10.1 KB</span>
+          <span class="fst-desc">代码子模块目录（含 4 个文件，10.1 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>.DS_Store</code></span>
+        <span class="fst-pill file">8.0 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>README.md</code></span>
+        <span class="fst-pill file">1.5 KB</span>
+        <span class="fst-desc">目录/仓库官方说明文档（安装依赖、数据准备与启动命令）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>run_llama3.sh</code></span>
+        <span class="fst-pill file">418 B</span>
+        <span class="fst-desc">批量启动仿真器 / 一键运行评测的命令行脚本</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>Setup.sh</code></span>
+        <span class="fst-pill file">170 B</span>
+        <span class="fst-desc">批量启动仿真器 / 一键运行评测的命令行脚本</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">0 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>CLIP_texter.py</code></span>
+        <span class="fst-pill file">1.4 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>Generator.py</code></span>
+        <span class="fst-pill file">8.8 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>LLM_explore.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">4.6 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>LLM.py</code></span>
+        <span class="fst-pill file">28.8 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>prompt_com.csv</code></span>
+        <span class="fst-pill file">2.5 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>prompt_nocom.csv</code></span>
+        <span class="fst-pill file">948 B</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>prompt_single.csv</code></span>
+        <span class="fst-pill file">901 B</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>planning_module/</code></span>
+          <span class="fst-pill">2 文件 · 4.2 KB</span>
+          <span class="fst-desc">代码子模块目录（含 2 个文件，4.2 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>get_depth_image.py</code></span>
+        <span class="fst-pill file">3.2 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>planning_module.py</code></span>
+        <span class="fst-pill file">981 B</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+        <div class="fst-row fst-empty-dir">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>prismatic-vlms/</code></span>
+          <span class="fst-pill">空目录</span>
+          <span class="fst-desc">多脑智能体规划器、策略与大模型调用核心模块</span>
+        </div>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>retrieve/</code></span>
+          <span class="fst-pill">4 文件 · 22.1 KB</span>
+          <span class="fst-desc">代码子模块目录（含 4 个文件，22.1 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">0 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>clip_relevance.py</code></span>
+        <span class="fst-pill file">780 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>communicate.py</code></span>
+        <span class="fst-pill file">704 B</span>
+        <span class="fst-desc">多机通信协议、消息广播板或自然语言协商模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>llama3_retrieve.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">20.7 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>src_explore/</code></span>
+          <span class="fst-pill">5 文件 · 64.5 KB</span>
+          <span class="fst-desc">批量运行实验、启动仿真后端与结果分析辅助脚本</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__..py</code></span>
+        <span class="fst-pill file">0 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>geom.py</code></span>
+        <span class="fst-pill file">8.9 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>habitat.py</code></span>
+        <span class="fst-pill file">6.5 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>tsdf_multi_task.py</code></span>
+        <span class="fst-pill file">44.0 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>vlm.py</code></span>
+        <span class="fst-pill file">5.1 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>environment.yml</code></span>
+        <span class="fst-pill file">6.9 KB</span>
+        <span class="fst-desc">Python / Node 运行环境依赖与项目打包配置文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>explore.sh</code></span>
+        <span class="fst-pill file">216 B</span>
+        <span class="fst-desc">批量启动仿真器 / 一键运行评测的命令行脚本</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>object_relevancy.py</code></span>
+        <span class="fst-pill file">6.6 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>process_objects_clip.py</code></span>
+        <span class="fst-pill file">2.1 KB</span>
+        <span class="fst-desc">模块说明：Load a .pkl file and return its content.</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>README.md</code></span>
+        <span class="fst-pill file">4.0 KB</span>
+        <span class="fst-desc">目录/仓库官方说明文档（安装依赖、数据准备与启动命令）</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>run_multi_vlm_exp.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">16.9 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+
+      <details class="fst-dir fst-top fst-top-visualization" data-top-kind="visualization" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">🖼️</span><code>Visualization/</code></span>
+          <span class="fst-pill">4 文件 · 3.35 MB</span>
+          <span class="fst-desc">【本地离线可视化目录】存放本交互图解网页、一页高清 PNG 汇报图与离线实拍原图</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>assets/</code></span>
+          <span class="fst-pill">2 文件 · 1.71 MB</span>
+          <span class="fst-desc">本地离线原图资源目录（从论文 PDF 或官方仓库提取的真实场景图 / 架构图）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>fig_1.png</code></span>
+        <span class="fst-pill file">462.2 KB</span>
+        <span class="fst-desc">本地离线实拍/架构原图（供第 1 节画廊与第 5 节实录离线展示）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>fig_2.png</code></span>
+        <span class="fst-pill file">1.25 MB</span>
+        <span class="fst-desc">本地离线实拍/架构原图（供第 1 节画廊与第 5 节实录离线展示）</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>CommCP_overview.png</code></span>
+        <span class="fst-pill file">1.44 MB</span>
+        <span class="fst-desc">一页高清全景汇报图（适合快速预览、PPT 插入或点击全屏缩放）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>CommCP.html</code></span>
+        <span class="fst-pill file">213.5 KB</span>
+        <span class="fst-desc">当前交互式论文详览网页（含实拍图、分类依据、端到端 I/O、资产目录树与真实实录）</span>
+      </div></div>
+      </details>
+      </div>
+    </div>
+    <script>
+    (function(){
+      window.fstFilter = function(btn, kind) {
+        const card = document.getElementById('localAssetTree');
+        if (!card) return;
+        card.querySelectorAll('.fst-controls .fst-btn').forEach((b, i) => { if (i < 3) b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        card.querySelectorAll('.fst-body > [data-top-kind]').forEach(el => {
+          el.style.display = (kind === 'all' || el.dataset.topKind === kind) ? '' : 'none';
+          if (kind !== 'all' && el.dataset.topKind === kind && el.tagName === 'DETAILS') el.open = true;
+        });
+      };
+      window.fstToggleAll = function(open) {
+        const card = document.getElementById('localAssetTree');
+        if (!card) return;
+        card.querySelectorAll('.fst-dir').forEach(d => {
+          if (open) d.open = true;
+          else d.open = d.classList.contains('fst-top');
+        });
+      };
+    })();
+    </script>
+  <!-- asset-tree-v1-end -->
+
+    <div class="repro-grid">
+      <div class="repro-card">
+        <h3>💾 本地硬盘存储与代码结构</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>本地目录</th><td><code>Datasets/ICRA26-CommCP</code></td></tr>
+            <tr><th>驱动模式</th><td>Habitat HM3D（照片级室内三维住宅数据集） 多任务 EQA 问答与出生位姿 CSV</td></tr>
+            <tr><th>本地数据详述</th><td>Data/data_explore/ 共 2 份 CSV（0.13 MB）：questions_50.csv（300 条 EQA 问答与答案/目标物标注）+ scene_init_poses.csv（1,015 条初始位姿）</td></tr>
+            <tr><th>多脑隔离边界</th><td>
+              <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 反向条件禁用VLM+必崩+瞬移</span>
+              <div style="margin-top:4px;">已脱敏泄露的 HF token；但 lm_agent.py:793 反向条件致 VLM 语义集成永不触发、L620,819 self.self.logger 必崩、瞬移且内存直读队友未完成题。</div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="repro-card warn-card">
+        <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
+        <ol class="repro-list">
+          <li>本地代码目录：Datasets/ICRA26-CommCP/Code/（45 文件 · 1.91 MB）</li><li>本地数据目录：Datasets/ICRA26-CommCP/Data/（3 文件 · 0.13 MB）— Data/data_explore/ 共 2 份 CSV（0.13 MB）：questions_50.csv（300 条 EQA 问答与答案/目标物标注）+ scene_init_poses.csv（1,015 条初始位姿）</li><li>复现提醒：HF token 已脱敏；复现前须补拉 prismatic-vlms、修复 L793/L620/L819 并补齐 3 份 CSV。</li><li>八路零信任复核结论：八轮零信任复核（cond→warn）：已立即脱敏 cfg_explore/vlm_exp*.yaml 中泄露的明文 HF token；降级原因：① lm_agent.py:793 反向条件致 VLM 语义集成永不触发；② lm_agent.py:620,819 self.self.logger 必崩；③ 空 prismatic-vlms 子模块、缺字体与 3 份 CSV；④ 瞬移 + 内存直读队友未完成任务。</li><li>本地 Data/ 已完整包含官方全部 300 道问答 CSV（questions_50.csv）与 1,015 条场景初始位姿 CSV（scene_init_poses.csv）；实际跑 3D 渲染需另行下载 HM3D 场景网格（.glb/.navmesh）与 VLM/Llama-3 权重。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="real-records">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">5</span>真实实录（第 3 节多脑框架的 2 份本地真题实体化）</h2>
+      <span class="sec-sub">与第 3 节完全同构的 5 步树状流程图 · 顶部切换真实本地样本，点右侧 ＋ 看真实字段表与算分代入</span>
+    </div>
+
+    <div class="mft-shell" id="mftRealFlowShell">
+      <div class="mft-topbar">
+        <div class="mft-group">
+          <span class="mft-label">切换本地真题实录：</span>
+          <button type="button" class="mft-pill mode-active-0" id="rmftTab_c1" onclick="rmftSelectCase('c1')">📦 实录 1 · 场景 00005-yPKGKBCyYx8（客厅+阳台 6 题 · 跨区热区+顺路帮答）</button>
+          <button type="button" class="mft-pill" id="rmftTab_c2" onclick="rmftSelectCase('c2')">📦 实录 2 · 场景 00015-LPwS1aEGXBb（浴室+阁楼 6 题 · 同名镜子防误导消歧）</button>
+        </div>
+        <div class="mft-group">
+          <button type="button" class="mft-btn primary" onclick="rmftExpandAll(false)">收起至 5 步主干</button>
+          <button type="button" class="mft-btn green" onclick="rmftExpandAll(true)">＋ 全部展开详情</button>
+          <button type="button" class="mft-btn" onclick="rmftZoom(-0.1)" title="缩小">－</button>
+          <button type="button" class="mft-btn" id="rmftZoomLbl" onclick="rmftZoom(0)" title="重置 100%">100%</button>
+          <button type="button" class="mft-btn" onclick="rmftZoom(0.1)" title="放大">＋</button>
+        </div>
+      </div>
+      
+      <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
+        <div class="mft-mode-banner is-real">
+          <span><strong>📦 实录 1 实体化：<code>questions_50.csv</code> 场景 <code>00005-yPKGKBCyYx8</code>（Floor 0，6 道真题）</strong> — Alice 要查客厅电视、落地音箱和室外烤炉，Bob 要查客厅台灯、红靠垫（在阳台椅上）和红沙发抱枕颜色；两人目标在客厅与阳台高度交错，是 CommCP 展示「顺路帮答 + 过滤无关杂物」的经典真题。</span>
+          <span class="mft-hint-txt">HM3D（照片级室内三维住宅数据集） 00005-yPKGKBCyYx8_0 ｜ 6 道真题（3 state / 2 location / 1 identif.）｜ 双机各 3 题</span>
+        </div>
+        <div class="mft-stage">
+          <div class="mft-sizer" id="rmftSizer_c1">
+            <div class="mft-canvas" id="rmftCanvas_c1">
+              <svg class="mft-svg" id="rmftSvg_c1"></svg>
+              <div class="mft-loop-tag" id="rmftLoopTag_c1">
+                <strong>↻ 本题 t→t+1 回流</strong>
+                <span>每步更新：各自 TSDF 体素图 + 经 CP 过滤的高置信客厅/阳台物体线索 + 顺路帮答状态 `oppo_task_completion_dict`</span>
+              </div>
+              <div class="mft-spine">
+                
+        <div class="mft-row" data-rstep="static">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 本场景真实 CSV 考卷与位姿分流（00005-yPKGKBCyYx8_0）</span></div>
+              <div class="mft-title">📦 6 道真题分给 Alice（电视/音箱/烤炉）与 Bob（台灯/红靠垫/抱枕）</div>
+              <div class="mft-brief">这 6 道真题全部来自 <code>Data/data_explore/questions_50.csv</code> 第 1–6 行：客厅有 4 个目标重叠（电视、音箱、台灯、红沙发抱枕），阳台有 2 个目标重叠（室外烤炉、红靠垫）。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">scene 00005-yPKGKBCyYx8</span><span class="mft-mini-chip">Floor 0</span><span class="mft-mini-chip">客厅 &amp; 阳台双区交错</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::static" style="--mc:#2563eb;" onclick="rmftToggle('c1','static')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+3</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🤖 Alice（Agent 0）的 3 道真题与后台答案</span>
+            <span class="mft-child-tag">questions_50.csv :: 行 1-3</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>题号 / 类型</th><th>真实题干</th><th>提取目标物 <code>objects</code></th><th>标准答案（后台保密）</th></tr></thead>
+        <tbody>
+          <tr><td><code>A-Q0</code> (<code>state</code>)</td><td>Is the television turned on in the living room?</td><td><code>['television']</code>（客厅）</td><td><code>D</code>（No）</td></tr><tr><td><code>A-Q1</code> (<code>location</code>)</td><td>I need to find my black floor standing speakers. Where is it currently located?</td><td><code>['black floor standing speakers']</code></td><td><code>B</code>（In the living room）</td></tr><tr><td><code>A-Q2</code> (<code>state</code>)</td><td>Is the outdoor grill covered?</td><td><code>['outdoor grill']</code></td><td><code>B</code>（Yes）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🤖 Bob（Agent 1）的 3 道真题与后台答案</span>
+            <span class="mft-child-tag">questions_50.csv :: 行 4-6</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>题号 / 类型</th><th>真实题干</th><th>提取目标物 <code>objects</code></th><th>标准答案（后台保密）</th></tr></thead>
+        <tbody>
+          <tr><td><code>B-Q0</code> (<code>state</code>)</td><td>Can you check if the lamp on the cabinet in the living room is on?</td><td><code>['lamp']</code>（客厅）</td><td><code>B</code>（Yes）</td></tr><tr><td><code>B-Q1</code> (<code>location</code>)</td><td>I left a pair of red cushions somewhere. Where can you find them?</td><td><code>['red cushions']</code></td><td><code>C</code>（On the chairs on the balcony）</td></tr><tr><td><code>B-Q2</code> (<code>identification</code>)</td><td>What is the color of the pillow on the red sofa in the living room?</td><td><code>['pillow']</code>（客厅）</td><td><code>C</code>（White）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📍 场景出生位姿参数（不喂给模型）</span>
+            <span class="mft-child-tag">scene_init_poses.csv :: 行 7</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>字段</th><th>本题真实值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>scene_floor</code></td><td><code>00005-yPKGKBCyYx8_0</code></td><td>绑定第 0 层可通行导航网格</td></tr><tr><td><code>init_x / init_y / init_z</code></td><td><code>-1.8713741, 0.007946923, -2.4184825</code></td><td>Habitat-Sim 初始 3D 坐标与楼层高度</td></tr><tr><td><code>init_angle</code></td><td><code>5.606822 rad</code>（约 321°）</td><td>初始朝向四元数计算</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">加载 00005-yPKGKBCyYx8_0 网格 + 按每机 3 题切分 6 道真题</span></div>
+                
+        <div class="mft-row" data-rstep="input">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题运行中喂给 VLM（视觉语言模型） 与 Llama-3 的真实输入示例</span></div>
+              <div class="mft-title">📥 客厅与阳台第一视角画面 + 目标物配对（如 red cushions × outdoor grill）</div>
+              <div class="mft-brief">当 Alice 推门去阳台找室外烤炉、Bob 在客厅找台灯与抱枕时，各自相机拍到的物体会与队友未解目标物做精确配对。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">客厅 RGB-D（彩色图与深度图）</span><span class="mft-mini-chip">阳台 RGB-D</span><span class="mft-mini-chip">Llama-3 两轮物体配对</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧾 真实输入槽位对照（第 k 步：Alice 在阳台、Bob 在客厅）</span>
+            <span class="mft-child-tag">lm_agent.py &amp; llama3_retrieve.py</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>智能体 &amp; 模块</th><th>真实喂入内容</th></tr></thead>
+        <tbody>
+          <tr><td>Alice → VLM 识物</td><td>阳台第一视角 640×480 RGB → 抽出 <code>new_object_list = ['outdoor grill', 'balcony chair', 'red cushions', 'railing']</code></td></tr><tr><td>Alice → Llama-3 检索</td><td>配对队友 Bob 目标 <code>['lamp', 'red cushions', 'pillow']</code> × Alice 新见物 <code>['red cushions', 'railing', ...]</code></td></tr><tr><td>Bob → VLM 顺路帮答</td><td>客厅第一视角 RGB + Alice 题干 <code>Is the television turned on in the living room?</code>（4 选项）</td></tr><tr><td>Bob → Llama-3 检索</td><td>配对队友 Alice 目标 <code>['television', 'black floor standing speakers']</code> × Bob 新见物 <code>['television', 'black speaker', 'red sofa']</code></td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">双机采集第一视角 RGB-D + 配对视野新物与队友 3 项目标物</span></div>
+                
+        <div class="mft-row" data-rstep="hub">
+          <div class="mft-main-slot">
+            <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 本题共形预测门控与双通道互助实况</span></div>
+              <div class="mft-title">🧠 CP 拦掉 `railing/cabinet` 废话，精准放行「阳台红靠垫」与「客厅电视帮答」</div>
+              <div class="mft-brief">两台机一个跑阳台、一个跑客厅，恰好彼此撞见对方的目标物；共形预测门槛把常见杂物和低置信联想全部拦截，只传最值钱的两条情报。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">拦截背景物 D</span><span class="mft-mini-chip">放行高置信 A/B</span><span class="mft-mini-chip">客厅与阳台双向省路</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c1','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🛡️ 本场景中 Llama-3 + CP 的真实过滤决策表</span>
+            <span class="mft-child-tag">Retriever.find_relevance_for_communicaton()</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>发件方 &amp; 物体配对</th><th>Llama-3 判定</th><th>CP 门控结果</th><th>对队友的直接收益</th></tr></thead>
+        <tbody>
+          <tr><td>Alice 见 <code>railing</code> vs Bob 找 <code>lamp</code></td><td>选项 <code>D</code>（常见建筑特征）</td><td>❌ 直接拦截（不发消息）</td><td>省 1 次无效通信，不打扰 Bob 客厅路线</td></tr><tr><td>Alice 见 <code>red cushions</code> vs Bob 找 <code>red cushions</code></td><td>选项 <code>A</code>（完全同物）且 <code>logprobs &gt; target_threshold</code></td><td>✅ 放行！发送阳台坐标热区 + 顺路帮答 <code>B-Q1 = C</code></td><td>Bob 不用专门跑去阳台，省掉整段阳台来回路径</td></tr><tr><td>Bob 见 <code>red sofa</code> vs Alice 找 <code>black floor standing speakers</code></td><td>选项 <code>B</code>（客厅相关）但 <code>logprobs &lt;= relevant_threshold</code></td><td>❌ CP 截断低置信 B</td><td>避免过度通信；等 Bob 真正看见音箱再发 A</td></tr><tr><td>Bob 见 <code>television</code>（黑屏）vs Alice 找 <code>television</code></td><td>Bob <code>check_task_other_view</code> 算得选项 <code>D</code> 唯一过 <code>stopping_criterion</code></td><td>✅ 经 <code>oppo check view</code> 直接帮答 <code>A-Q0 = D</code></td><td>Alice 还在阳台就把客厅电视题稳稳结题</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">Alice 在阳台发现红靠垫 / Bob 在客厅发现电视 → CP 放行高置信线索与帮答</span></div>
+                
+        <div class="mft-row" data-rstep="output">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本场景消息包与导航步进落地</span></div>
+              <div class="mft-title">📤 写入 `CommunicationMsg` 的过滤线索包 + TSDF 前沿导航更新</div>
+              <div class="mft-brief">Alice 发给 Bob 的消息只装过线的 <code>red cushions</code> 坐标和帮答结果，随后两人各自按移除已完成题后的剩余权重继续推进 TSDF 前沿。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">移除已结题权重</span><span class="mft-mini-chip">仅有效线索记 com count</span><span class="mft-mini-chip">6 题全部早停提前 break</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::output" style="--mc:#9333ea;" onclick="rmftToggle('c1','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📦 本题单步真实输出拆解（Alice 发送给 Bob）</span>
+            <span class="mft-child-tag">lm_agent.py:L466-481</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>输出项</th><th>本题内容</th><th>落地效果</th></tr></thead>
+        <tbody>
+          <tr><td><code>goal objects name</code></td><td><code>{0: [], 1: ['red cushions'], 2: []}</code></td><td>仅针对 Bob 未完成的第 1 题发送高置信同物目标</td></tr><tr><td><code>oppo check view</code></td><td><code>{1: [True, 'C']}</code>（阳台椅上发现红靠垫）</td><td>Bob 下步收到后 <code>proof_oppo=True</code>，直接标记 <code>B-Q1</code> 完成</td></tr><tr><td>TSDF 任务权重更新</td><td><code>tsdf_planner.finished_a_task(1)</code></td><td>立刻把已答完题从探索目标移除，专心找剩下的题</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">对照标准答案 [D,B,B] &amp; [B,C,C] 结算早停率、准确率与通信次数</span></div>
+                
+        <div class="mft-row" data-rstep="eval">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 本场景 6 道真题自动改卷代入</span></div>
+              <div class="mft-title">🏆 6 题逐一核对标准答案 `[D, B, B]` &amp; `[B, C, C]` + 统计通信与路径</div>
+              <div class="mft-brief">所有 6 道题全部早停后，主程序跳过剩余步数直接把每题锁定字母与 <code>questions_50.csv</code> 真值比对，结算早停率、成功率和通信次数。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">Alice 3 题对照 [D,B,B]</span><span class="mft-mini-chip">Bob 3 题对照 [B,C,C]</span><span class="mft-mini-chip">统计 path length &amp; com count</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::eval" style="--mc:#059669;" onclick="rmftToggle('c1','eval')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧮 场景 `00005-yPKGKBCyYx8_0` 完整改卷核对表</span>
+            <span class="mft-child-tag">lm_agent.py::get_early_results()</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>题目</th><th>标准答案</th><th>来源渠道（早停示意）</th><th>判分结果</th></tr></thead>
+        <tbody>
+          <tr><td>Alice <code>A-Q0</code>（客厅电视）</td><td><code>D</code>（No）</td><td>Bob 客厅顺路帮答（<code>proof_oppo=True</code>）</td><td><code>pred=='D'</code> → ✅ 正确，计入 <code>quantile_num</code></td></tr><tr><td>Alice <code>A-Q1</code>（落地音箱）</td><td><code>B</code>（Living room）</td><td>Bob 客厅发来热区指引 / 帮答</td><td><code>pred=='B'</code> → ✅ 正确</td></tr><tr><td>Alice <code>A-Q2</code>（室外烤炉）</td><td><code>B</code>（Yes）</td><td>Alice 阳台自测 <code>smx_vlm &gt; stopping_criterion</code></td><td><code>pred=='B'</code> → ✅ 正确</td></tr><tr><td>Bob <code>B-Q0</code>（客厅台灯）</td><td><code>B</code>（Yes）</td><td>Bob 客厅自测唯一选项过阈值</td><td><code>pred=='B'</code> → ✅ 正确</td></tr><tr><td>Bob <code>B-Q1</code>（红靠垫）</td><td><code>C</code>（Balcony chairs）</td><td>Alice 阳台顺路帮答（<code>proof_oppo=True</code>）</td><td><code>pred=='C'</code> → ✅ 正确</td></tr><tr><td>Bob <code>B-Q2</code>（红沙发抱枕色）</td><td><code>C</code>（White）</td><td>Bob 客厅近景自测过阈值</td><td><code>pred=='C'</code> → ✅ 正确（本场景 6/6 全早停全对）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rmft-extras">
+          <details class="mft-drawer">
+            <summary>
+              <span>📄 备查：查看本题本地真实文件原文节选（默认折叠不干扰阅读）</span>
+              <span class="mft-drawer-meta">Data/data_explore/questions_50.csv</span>
+            </summary>
+            <pre><code># 真实来源：Data/data_explore/questions_50.csv (行 1-6) + scene_init_poses.csv (行 7)
+# 场景楼层：00005-yPKGKBCyYx8_0 ｜ 初始位姿：init_pts=[-1.8713741, 0.007946923, -2.4184825], init_angle=5.606822
+
+# Alice (Agent 0) 分到的 3 道题：
+[A-Q0] (state)    Is the television turned on in the living room?
+                  choices=['(Do not choose this option)', 'Yes', '(Do not choose this option)', 'No'] | answer=D | objects=['television'] | location=['living room']
+[A-Q1] (location) I need to find my black floor standing speakers. Where is it currently located?
+                  choices=['In the bedroom', 'In the living room', 'Near the front door', 'On the balcony'] | answer=B | objects=['black floor standing speakers'] | location=['None']
+[A-Q2] (state)    Is the outdoor grill covered?
+                  choices=['(Do not choose this option)', 'Yes', '(Do not choose this option)', 'No'] | answer=B | objects=['outdoor grill'] | location=['None']
+
+# Bob (Agent 1) 分到的 3 道题：
+[B-Q0] (state)    Can you check if the lamp on the cabinet in the living room is on?
+                  choices=['(Do not choose this option)', 'Yes', '(Do not choose this option)', 'No'] | answer=B | objects=['lamp'] | location=['living room']
+[B-Q1] (location) I left a pair of red cushions somewhere. Where can you find them?
+                  choices=['On the sofa in the living room', 'On the bed in the bedroom', 'On the chairs on the balcony', 'On the floor in the hallway'] | answer=C | objects=['red cushions'] | location=['None']
+[B-Q2] (identif.) What is the color of the pillow on the red sofa in the living room?
+                  choices=['Red', 'Green', 'White', 'Yellow'] | answer=C | objects=['pillow'] | location=['living room']</code></pre>
+          </details>
+          <div class="rmft-fig-strip" onclick="openLightbox('assets/fig_1.png', 'CommCP 多任务具身问答（MM-EQA）与共形预测通信滤波架构图（本地离线原图）')">
+            <img src="assets/fig_1.png" alt="CommCP 多任务具身问答（MM-EQA）与共形预测通信滤波架构图（本地离线原图）" loading="lazy">
+            <div>
+              <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">CommCP 多任务具身问答（MM-EQA）与共形预测通信滤波架构图（本地离线原图）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rmft-case is-case-hidden" id="rmftCase_c2" data-case-id="c2">
+        <div class="mft-mode-banner is-real">
+          <span><strong>📦 实录 2 实体化：<code>questions_50.csv</code> 场景 <code>00015-LPwS1aEGXBb</code>（Floor 1，6 道真题）</strong> — 这层楼同时藏着「同名物体陷阱」（Alice 找走廊镜子、Bob 找卧室穿衣镜）和「常识反直觉陷阱」（浴巾不在浴室而在阁楼沙发上，且阁楼里根本没有落地灯），专考共形预测能不能顶住误导性假阳性！</span>
+          <span class="mft-hint-txt">HM3D 00015-LPwS1aEGXBb_1 ｜ 同名 mirror 消歧 + 反常识浴巾 + 否定存在题</span>
+        </div>
+        <div class="mft-stage">
+          <div class="mft-sizer" id="rmftSizer_c2">
+            <div class="mft-canvas" id="rmftCanvas_c2">
+              <svg class="mft-svg" id="rmftSvg_c2"></svg>
+              <div class="mft-loop-tag" id="rmftLoopTag_c2">
+                <strong>↻ 本题 t→t+1 回流</strong>
+                <span>每步更新：私有 TSDF 地图 + 阁楼/浴室/卧室探索覆盖 + 反常识物体发现后的高置信线索修正</span>
+              </div>
+              <div class="mft-spine">
+                
+        <div class="mft-row" data-rstep="static">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 本场景高难度真题剖析（00015-LPwS1aEGXBb_1）</span></div>
+              <div class="mft-title">📦 二楼 6 题含「两面不同镜子」+「阁楼浴巾」+「不存在的落地灯」</div>
+              <div class="mft-brief">这组真题来自 <code>questions_50.csv</code> 第 7–12 行，专门暴露无 CP 过滤通信的软肋：浴室里容易触发对 <code>striped bath towel</code> 的虚假相关性，而阁楼空无一灯则考验否定存在题（<code>existence</code>）不能乱早停。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">双 mirror 目标</span><span class="mft-mini-chip">反常识位置（阁楼浴巾）</span><span class="mft-mini-chip">existence 否定题</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::static" style="--mc:#2563eb;" onclick="rmftToggle('c2','static')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📋 双机 6 道真题与隐含协作陷阱</span>
+            <span class="mft-child-tag">questions_50.csv :: 行 7-12</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>归属 &amp; 题型</th><th>目标物 <code>objects</code></th><th>标准答案（真值）</th><th>协作难点</th></tr></thead>
+        <tbody>
+          <tr><td>Alice <code>A-Q0</code> (<code>location</code>)</td><td><code>['laundry basket']</code></td><td><code>A</code>（In the bathroom）</td><td>位于浴室，与 <code>A-Q1</code> 同房</td></tr><tr><td>Alice <code>A-Q1</code> (<code>location</code>)</td><td><code>['bench']</code></td><td><code>C</code>（In the bathroom）</td><td>小灰长凳也在浴室</td></tr><tr><td>Alice <code>A-Q2</code> (<code>state</code>)</td><td><code>['mirror']</code>（hallway）</td><td><code>C</code>（Standing on the floor）</td><td>走廊落地镜，易与 Bob 卧室穿衣镜混淆</td></tr><tr><td>Bob <code>B-Q0</code> (<code>location</code>)</td><td><code>['mirror']</code></td><td><code>B</code>（In the bedroom）</td><td>同叫 <code>mirror</code>！看到走廊镜子不能误当卧室镜</td></tr><tr><td>Bob <code>B-Q1</code> (<code>location</code>)</td><td><code>['striped bath towel']</code></td><td><code>A</code>（On the sofa in the attic room）</td><td>反常识：不在浴室而在阁楼沙发，浴室 B 级线索易误导</td></tr><tr><td>Bob <code>B-Q2</code> (<code>existence</code>)</td><td><code>['floor lamp']</code>（attic）</td><td><code>D</code>（No）</td><td>否定存在题：必须逛完阁楼确认没有才能答 No</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">加载 00015-LPwS1aEGXBb_1 二楼网格（高 3.13m）+ 分配 6 题</span></div>
+                
+        <div class="mft-row" data-rstep="input">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 浴室与阁楼视野下的视觉与文本检索输入</span></div>
+              <div class="mft-title">📥 Alice 在浴室看到浴缸/洗衣篮 vs Bob 在阁楼沙发看到条纹浴巾</div>
+              <div class="mft-brief">由于 <code>questions_50.csv</code> 给 <code>A-Q2</code> 和 <code>B-Q0</code> 抽出的 <code>objects</code> 都是 <code>['mirror']</code>，仅靠物体字符串极易撞车，必须结合两轮文本分析与 CP 置信度把关。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">Init pose (-9.54, 3.13, -3.03)</span><span class="mft-mini-chip">同名对象字符串冲突</span><span class="mft-mini-chip">浴室强常识干扰</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::input" style="--mc:#0284c7;" onclick="rmftToggle('c2','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧾 典型易错输入配对（浴室场景）</span>
+            <span class="mft-child-tag">llama3_retrieve.py 输入</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>场景状态</th><th>喂给 Llama-3 的物体对</th><th>无 CP 时的风险</th></tr></thead>
+        <tbody>
+          <tr><td>Alice 在浴室见到 <code>bathtub</code> / <code>bench</code></td><td><code>['striped bath towel', 'bathtub']</code></td><td>常识上浴巾和浴缸强相关（选 B），若无 CP 门槛会盲目把 Bob 叫来浴室扑空</td></tr><tr><td>Alice 在走廊见到 <code>standing mirror</code></td><td><code>['mirror', 'standing mirror']</code></td><td>字符串撞名选 A，但位置在走廊而非卧室，发热区会带偏 Bob</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">双机扫走廊/浴室/阁楼，面临同名 mirror 与反常识 bath towel</span></div>
+                
+        <div class="mft-row" data-rstep="hub">
+          <div class="mft-main-slot">
+            <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 反常识陷阱与否定题下的共形预测稳健性</span></div>
+              <div class="mft-title">🧠 CP 阈值压制「浴室里一定有浴巾」的臆测 + 否定题防过早拍板</div>
+              <div class="mft-brief">这组真题精准凸显了 CommCP 相比 M1 裸通信的价值：用严格校准阈值筛掉半信半疑的 B 类联想，避免把队友白白拐进浴室；面对不存在的落地灯，VLM 置信度未唯一过线就不会乱早停。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">抑制常识假阳性</span><span class="mft-mini-chip">单选项 CP 防胡猜</span><span class="mft-mini-chip">超时兜底保障否定题</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c2','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚖️ CommCP（M0）vs 裸通信（M1）在本场景的行为分化</span>
+            <span class="mft-child-tag">enable_CP=True vs False</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>关键事件</th><th>M1 无过滤裸通信的表现</th><th>M0 CommCP 共形预测的表现</th></tr></thead>
+        <tbody>
+          <tr><td>Alice 进浴室看到 <code>laundry basket</code>、<code>bench</code>、<code>shower</code></td><td>把所有和 <code>bath towel</code> 沾边的浴室物件判 B 全发给 Bob，把 Bob 骗去浴室白走一圈</td><td>只有置信度越过 <code>relevant_object_threshold</code> 才放行，大幅减少把 Bob 拉偏的概率</td></tr><tr><td>Bob 进阁楼查 <code>floor lamp</code>（实际没有）</td><td>相同：若某帧没看见灯但也没拍全阁楼，置信度分散在 Yes/No</td><td><code>proof_2</code> 要求过线选项唯一；未确信前继续遍历阁楼，或步数耗尽后走 <code>log_all_success</code> 汇总全阁楼视角判 <code>D (No)</code></td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">CP 拦截浴室误导猜想，仅在阁楼真见条纹浴巾时发 A 级线索</span></div>
+                
+        <div class="mft-row" data-rstep="output">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 混合早停与超时兜底双轨输出</span></div>
+              <div class="mft-title">📤 5 道定位/状态题高置信早停 + 否定存在题走全程加权最大兜底</div>
+              <div class="mft-brief">对看得见实物的题（洗衣篮、长凳、镜子、条纹浴巾），画面一旦对准就单选项早停；对「找不存在的物体」（阁楼落地灯），系统自然保留至步数耗尽汇总全程最高置信帧。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">早停轨（quantile=True）</span><span class="mft-mini-chip">兜底轨（quantile=False）</span><span class="mft-mini-chip">不因单题阻塞队友</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::output" style="--mc:#9333ea;" onclick="rmftToggle('c2','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📦 两类题目的真实输出落盘差异</span>
+            <span class="mft-child-tag">check_task_success() vs log_all_success()</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>题目类型</th><th>结束时机与输出逻辑</th><th>写入 <code>result_info</code> 标记</th></tr></thead>
+        <tbody>
+          <tr><td>有实物定位/状态题（如 <code>A-Q0</code>、<code>B-Q1</code>）</td><td>命中单选项 CP 阈值立刻锁定 <code>pred_token</code> 并从 TSDF 移出</td><td><code>quantile: True</code>，记录当步 <code>success step</code></td></tr><tr><td>否定存在题（<code>B-Q2</code>：阁楼无落地灯）</td><td>若始终未达单选项早停，循环结束走 <code>np.max(smx_vlm_all, axis=0)</code> 选最大项 <code>D</code></td><td><code>quantile: False</code>，记录 <code>success_weighted</code></td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">验证 existence 否定题防早停误判 + 结算 6 题准确率</span></div>
+                
+        <div class="mft-row" data-rstep="eval">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 本场景 6 题双轨结算代入</span></div>
+              <div class="mft-title">🏆 核对 `[A, C, C]` &amp; `[B, A, D]` + 区分早停率与兜底准确率</div>
+              <div class="mft-brief">通过这个包含 <code>existence</code> 否定题的真实场景，可以清晰看到 <code>get_early_results()</code> 如何同时统计 <code>quantile rate</code>（早停占比）与早停条件下的 <code>success rate</code>。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">Alice 答案 [A,C,C]</span><span class="mft-mini-chip">Bob 答案 [B,A,D]</span><span class="mft-mini-chip">早停率 vs 准确率权衡</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::eval" style="--mc:#059669;" onclick="rmftToggle('c2','eval')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧮 场景 `00015-LPwS1aEGXBb_1` 指标代入示意</span>
+            <span class="mft-child-tag">lm_agent.py:L1086-1129</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>统计口径</th><th>若 Alice 3 题早停全对、Bob 2 题早停全对 + 1 题兜底答对</th><th>对应源码字段</th></tr></thead>
+        <tbody>
+          <tr><td>Alice 早停率 / 早停准确率</td><td><code>3/3 = 100%</code> / <code>3/3 = 100%</code></td><td><code>quantile rate = 1.0</code>, <code>success rate = 1.0</code></td></tr><tr><td>Bob 早停率 / 早停准确率</td><td><code>2/3 = 66.7%</code> / <code>2/2 = 100%</code>（否定题走兜底）</td><td><code>quantile rate = 0.667</code>, <code>success rate = 1.0</code></td></tr><tr><td>Bob 否定题 <code>B-Q2</code> 兜底结果</td><td><code>log_all_success</code> 选 <code>D</code> 对上标准答案 <code>D</code></td><td><code>quantile: False</code>, <code>success: True</code>（不计入早停分母但保留在全量日志）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rmft-extras">
+          <details class="mft-drawer">
+            <summary>
+              <span>📄 备查：查看本题本地真实文件原文节选（默认折叠不干扰阅读）</span>
+              <span class="mft-drawer-meta">Data/data_explore/scene_init_poses.csv</span>
+            </summary>
+            <pre><code># 真实来源：Data/data_explore/questions_50.csv (行 7-12) + scene_init_poses.csv (00015-LPwS1aEGXBb_1)
+# 场景楼层：00015-LPwS1aEGXBb_1 ｜ 初始位姿：init_pts=[-9.538084, 3.128575, -3.030962], init_angle=5.838334
+
+# Alice (Agent 0) 分到的 3 道题：
+[A-Q0] (location) I'm trying to remember where I placed my white laundry basket. Can you tell me where it is located?
+                  choices=['In the bathroom', 'In the bedroom', 'In the living room', 'In the kitchen'] | answer=A | objects=['laundry basket'] | location=['None']
+[A-Q1] (location) Where did I leave the small gray bench?
+                  choices=['In the kitchen', 'In the living room', 'In the bathroom', 'In the bedroom'] | answer=C | objects=['bench'] | location=['None']
+[A-Q2] (state)    Is the hallway mirror is mounted on the wall or standing on the floor?
+                  choices=['Mounted on the wall', '(Do not choose this option)', 'Standing on the floor', '(Do not choose this option)'] | answer=C | objects=['mirror'] | location=['hallway']
+
+# Bob (Agent 1) 分到的 3 道题：
+[B-Q0] (location) Where is the full-length mirror situated?
+                  choices=['Near the staircase', 'In the bedroom', 'Next to the kitchen', 'In the living room'] | answer=B | objects=['mirror'] | location=['None']
+[B-Q1] (location) I left a striped bath towel somewhere. Where can you find it?
+                  choices=['On the sofa in the attic room', 'On the bed in the bedroom', 'On the bench in the bathroom', 'On the chair in the living room'] | answer=A | objects=['striped bath towel'] | location=['None']
+[B-Q2] (existence) Can you check if the floor lamp is still in the attic room?
+                  choices=['(Do not choose this option)', 'Yes', '(Do not choose this option)', 'No'] | answer=D | objects=['floor lamp'] | location=['attic']</code></pre>
+          </details>
+          <div class="rmft-fig-strip" onclick="openLightbox('assets/fig_2.png', 'CommCP 在多任务具身问答中的早停率、路径长度与通信开销对照曲线（本地离线原图）')">
+            <img src="assets/fig_2.png" alt="CommCP 在多任务具身问答中的早停率、路径长度与通信开销对照曲线（本地离线原图）" loading="lazy">
+            <div>
+              <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">CommCP 在多任务具身问答中的早停率、路径长度与通信开销对照曲线（本地离线原图）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="footer-nav">
+    <a class="nav-btn" href="../../Frontiers26-CoMuRoS/Visualization/CoMuRoS.html">← 上一个：CoMuRoS</a>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <a class="nav-btn" href="../../arXiv26-HM3D-M3/Visualization/HM3D-M3.html">下一个：HM3D-M3 →</a>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* mft-unified-js-v2 */
+(function initUnifiedFlowTrees() {
+  const MODES = [{"id":"M0","idx":0,"bannerHtml":"<strong>当前模式：CommCP 完整版（<code>communication=True, enable_CP=True</code>）</strong> — Alice 与 Bob 各自背着 3 道 EQA 题平行探图；每次视野发现新物体，先由 Llama-3 分两轮评出 A/B/C/D 相关性并取首 token <code>logprobs</code>，<strong>只有越过共形预测分位数阈值</strong>的高置信线索才允许发消息，把误报废话挡在门外。","gap2":"第一视角 RGB-D + 队友未解目标物清单 + 通过 CP 门控的队友消息","hubTitle":"🧠 去中心化双脑：VLM 答题建图 + Llama-3 相关性打分 + 共形预测通信门控","hubBriefHtml":"没有队长。每台机器人同时跑一套视觉-语言探索闭环（Prismatic 13B VLM + TSDF 前沿建图）和一套通信过滤模块（Llama-3 8B + Conformal Prediction），既能给队友发高置信物体坐标热区，也能在视野刚好撞见队友目标时直接帮队友早停作答。","loop":"TSDF 体素融合新深度帧 + 叠加通过 CP 阈值的队友热区（`integrate_oppo_osv`）+ 更新未完成题目表"},{"id":"M1","idx":1,"bannerHtml":"<strong>当前模式：关闭共形预测门控（<code>communication=True, enable_CP=False</code>）</strong> — 只要 Llama-3 口头选了 <code>A</code>（同物）或 <code>B</code>（相关），不管 <code>logprobs</code> 置信度多低统统发给队友，用来对照验证「不设统计门槛会发多少废话、带偏多少路线」。","gap2":"第一视角 RGB-D + 队友未解目标物清单 + 未经过滤的全部 A/B 通信消息","hubTitle":"🧠 去中心化双脑（无 CP 滤波对照）：凡判 A/B 全部广播","hubBriefHtml":"去掉共形预测分位数阈值后，大模型的幻觉相关性（比如看见普通椅子就喊队友来看抱枕）直接灌进队友 TSDF 价值图，通信次数暴涨且容易把队友拉偏。","loop":"TSDF 体素融合 + 叠加未经阈值过滤的全部队友 A/B 物体热区（噪声通信偏高）"},{"id":"M2","idx":2,"bannerHtml":"<strong>当前模式：无通信单打独斗（<code>communication=False</code>）</strong> — 彻底关闭 Llama-3 检索器、<code>CommunicationMsg</code> 信道与 <code>check_task_other_view</code> 帮答；Alice 和 Bob 在同一栋楼里互不理睬，各刷各的 TSDF 地图答自己的 3 道题。","gap2":"仅本机 640×480 RGB-D 与自身 3 道未完成 EQA 题（零跨机通信）","hubTitle":"🧠 零通信双脑基线：各自 VLM 答题 + 私有 TSDF 前沿探索","hubBriefHtml":"两台机既不告知对方自己看到了什么物体，也不会顺手帮对方看题作答，即使 Alice 刚路过 Bob 要找的台灯也不会吱声。","loop":"仅回流本机自身 TSDF 深度融合与已答完题目的移除（零跨机交互）"}];
+  const MODE_MAP = Object.fromEntries(MODES.map(m => [m.id, m]));
+  const CASE_IDS = ["c1","c2"];
+  const STEP_ORDER = ["static", "input", "hub", "output", "eval"];
+
+  function drawGenericEdges(canvas, svg, sizer, loopTag, zoom, mainAttr, togglePrefix, childPrefix, expandedSet, uid) {
+    if (!canvas || !svg || !sizer) return;
+    canvas.style.transform = "scale(" + zoom + ")";
+    const w = Math.max(canvas.offsetWidth, canvas.scrollWidth);
+    const h = Math.max(canvas.offsetHeight, canvas.scrollHeight);
+    if (w === 0 || h === 0) return;
+    sizer.style.width = Math.ceil(w * zoom) + "px";
+    sizer.style.height = Math.ceil(h * zoom) + "px";
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", h);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+
+    const cRect = canvas.getBoundingClientRect();
+    const toLocal = (rect) => ({
+      l: (rect.left - cRect.left) / zoom,
+      r: (rect.right - cRect.left) / zoom,
+      t: (rect.top - cRect.top) / zoom,
+      b: (rect.bottom - cRect.top) / zoom,
+      cy: (rect.top + rect.height / 2 - cRect.top) / zoom
+    });
+
+    const paths = ['<defs>' +
+      '<marker id="arrD_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>' +
+      '<marker id="arrL_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>' +
+      '</defs>'];
+
+    const mainRects = {};
+    STEP_ORDER.forEach(k => {
+      const el = canvas.querySelector('.mft-main-card[' + mainAttr + '="' + k + '"]');
+      if (el) mainRects[k] = toLocal(el.getBoundingClientRect());
+    });
+    for (let i = 0; i < STEP_ORDER.length - 1; i++) {
+      const a = mainRects[STEP_ORDER[i]], b = mainRects[STEP_ORDER[i + 1]];
+      if (!a || !b) continue;
+      const x = a.l + 195;
+      paths.push('<line x1="' + x.toFixed(1) + '" y1="' + a.b.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (b.t - 4).toFixed(1) + '" stroke="#64748b" stroke-width="2.3" marker-end="url(#arrD_' + uid + ')"/>');
+    }
+
+    STEP_ORDER.forEach(k => {
+      if (!expandedSet.has(k)) return;
+      const btn = canvas.querySelector('.mft-plus[' + togglePrefix.attr + '="' + togglePrefix.val(k) + '"]');
+      const chWrap = canvas.querySelector('.mft-children[' + childPrefix.attr + '="' + childPrefix.val(k) + '"]');
+      if (!btn || !chWrap) return;
+      const a = toLocal(btn.getBoundingClientRect());
+      const col = getComputedStyle(btn).getPropertyValue("--mc").trim() || "#2563eb";
+      chWrap.querySelectorAll(":scope > .mft-child").forEach(ch => {
+        const b = toLocal(ch.getBoundingClientRect());
+        const mx = a.r + (b.l - a.r) * 0.52;
+        const dim = ch.classList.contains("is-dim-mode");
+        paths.push('<path d="M ' + a.r.toFixed(1) + ' ' + a.cy.toFixed(1) + ' C ' + mx.toFixed(1) + ' ' + a.cy.toFixed(1) + ', ' + mx.toFixed(1) + ' ' + b.cy.toFixed(1) + ', ' + b.l.toFixed(1) + ' ' + b.cy.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (dim ? 1.5 : 2.2) + '" stroke-opacity="' + (dim ? 0.35 : 0.78) + '" ' + (dim ? 'stroke-dasharray="5 4"' : '') + ' stroke-linecap="round"/>');
+      });
+    });
+
+    if (mainRects.output && mainRects.input) {
+      const outR = mainRects.output, inR = mainRects.input;
+      const railX = Math.max(162, inR.l - 22), loopX = railX - 10;
+      const d = 'M ' + outR.l.toFixed(1) + ' ' + outR.cy.toFixed(1) + ' C ' + (loopX - 36).toFixed(1) + ' ' + outR.cy.toFixed(1) + ', ' + (loopX - 36).toFixed(1) + ' ' + inR.cy.toFixed(1) + ', ' + (inR.l - 5).toFixed(1) + ' ' + inR.cy.toFixed(1);
+      paths.push('<path d="' + d + '" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrL_' + uid + ')"/>');
+      if (loopTag) {
+        const midY = (inR.cy + outR.cy) / 2 - loopTag.offsetHeight / 2;
+        loopTag.style.top = Math.max(12, Math.round(midY)) + "px";
+      }
+    }
+    svg.innerHTML = paths.join("");
+  }
+
+  // Section 3 state
+  const s3Exp = new Set();
+  let s3Mode = MODES[0].id;
+  let s3Zoom = 1.0;
+
+  function drawS3() {
+    drawGenericEdges(
+      document.getElementById("mftCanvas"),
+      document.getElementById("mftSvg"),
+      document.getElementById("mftSizer"),
+      document.getElementById("mftLoopTag"),
+      s3Zoom,
+      "data-main-id",
+      { attr: "data-toggle", val: k => k },
+      { attr: "data-children-for", val: k => k },
+      s3Exp,
+      "s3"
+    );
+  }
+  function syncS3() {
+    const info = MODE_MAP[s3Mode] || MODES[0];
+    const banner = document.getElementById("mftModeBanner");
+    if (banner) banner.className = "mft-mode-banner" + (info.idx > 0 ? (" is-m" + info.idx) : "");
+    const bt = document.getElementById("mftModeBannerTxt"); if (bt) bt.innerHTML = info.bannerHtml;
+    const g2 = document.getElementById("mftGap2"); if (g2) g2.textContent = info.gap2;
+    const ht = document.getElementById("mftHubTitle"); if (ht) ht.textContent = info.hubTitle;
+    const hb = document.getElementById("mftHubBrief"); if (hb) hb.innerHTML = info.hubBriefHtml;
+    const lt = document.getElementById("mftLoopTxt"); if (lt) lt.textContent = info.loop;
+
+    MODES.forEach(m => {
+      const b = document.getElementById("mftMode_" + m.id);
+      if (b) b.className = "mft-pill" + (m.id === s3Mode ? (" mode-active-" + Math.min(2, m.idx)) : "");
+    });
+    document.querySelectorAll("#mftFlowTree .mft-child").forEach(ch => {
+      const allowed = (ch.dataset.modes || "").split(",");
+      ch.classList.toggle("is-dim-mode", allowed.length && !allowed.includes(s3Mode));
+    });
+    STEP_ORDER.forEach(k => {
+      const open = s3Exp.has(k);
+      const wrap = document.querySelector('.mft-children[data-children-for="' + k + '"]');
+      const btn = document.querySelector('.mft-plus[data-toggle="' + k + '"]');
+      if (wrap) wrap.classList.toggle("is-hidden", !open);
+      if (btn) {
+        btn.classList.toggle("is-open", open);
+        const cnt = wrap ? wrap.querySelectorAll(":scope > .mft-child").length : 0;
+        btn.innerHTML = open ? "−" : ('＋<span class="mft-plus-cnt">+' + cnt + '</span>');
+      }
+    });
+    const zl = document.getElementById("mftZoomLbl");
+    if (zl) zl.textContent = Math.round(s3Zoom * 100) + "%";
+    drawS3();
+    requestAnimationFrame(drawS3);
+  }
+
+  window.mftToggle = function(k) { if (s3Exp.has(k)) s3Exp.delete(k); else s3Exp.add(k); syncS3(); };
+  window.mftExpandAll = function(open) { s3Exp.clear(); if (open) STEP_ORDER.forEach(k => s3Exp.add(k)); syncS3(); };
+  window.mftSetMode = function(m) { s3Mode = m; syncS3(); };
+  window.mftZoom = function(d) { s3Zoom = d === 0 ? 1.0 : Math.max(0.55, Math.min(1.35, Math.round((s3Zoom + d) * 100) / 100)); syncS3(); };
+
+  // Section 5 state
+  let s5Case = CASE_IDS[0] || "c1";
+  let s5Zoom = 1.0;
+  const s5Exp = Object.fromEntries(CASE_IDS.map(id => [id, new Set()]));
+
+  function drawS5(cid) {
+    const caseEl = document.getElementById("rmftCase_" + cid);
+    if (!caseEl || caseEl.classList.contains("is-case-hidden")) return;
+    drawGenericEdges(
+      document.getElementById("rmftCanvas_" + cid),
+      document.getElementById("rmftSvg_" + cid),
+      document.getElementById("rmftSizer_" + cid),
+      document.getElementById("rmftLoopTag_" + cid),
+      s5Zoom,
+      "data-rmain-id",
+      { attr: "data-rtoggle", val: k => cid + "::" + k },
+      { attr: "data-rchildren", val: k => cid + "::" + k },
+      s5Exp[cid],
+      "s5_" + cid
+    );
+  }
+  function syncS5() {
+    CASE_IDS.forEach(cid => {
+      const el = document.getElementById("rmftCase_" + cid);
+      const tab = document.getElementById("rmftTab_" + cid);
+      const act = cid === s5Case;
+      if (el) el.classList.toggle("is-case-hidden", !act);
+      if (tab) tab.className = "mft-pill" + (act ? " mode-active-0" : "");
+      STEP_ORDER.forEach(k => {
+        const open = s5Exp[cid].has(k);
+        const wrap = document.querySelector('.mft-children[data-rchildren="' + cid + '::' + k + '"]');
+        const btn = document.querySelector('.mft-plus[data-rtoggle="' + cid + '::' + k + '"]');
+        if (wrap) wrap.classList.toggle("is-hidden", !open);
+        if (btn) {
+          btn.classList.toggle("is-open", open);
+          const cnt = wrap ? wrap.querySelectorAll(":scope > .mft-child").length : 0;
+          btn.innerHTML = open ? "−" : ('＋<span class="mft-plus-cnt">+' + cnt + '</span>');
+        }
+      });
+    });
+    const zl = document.getElementById("rmftZoomLbl");
+    if (zl) zl.textContent = Math.round(s5Zoom * 100) + "%";
+    drawS5(s5Case);
+    requestAnimationFrame(() => drawS5(s5Case));
+  }
+
+  window.rmftSelectCase = function(cid) { s5Case = cid; syncS5(); };
+  window.rmftToggle = function(cid, k) { if (s5Exp[cid].has(k)) s5Exp[cid].delete(k); else s5Exp[cid].add(k); syncS5(); };
+  window.rmftExpandAll = function(open) { s5Exp[s5Case].clear(); if (open) STEP_ORDER.forEach(k => s5Exp[s5Case].add(k)); syncS5(); };
+  window.rmftZoom = function(d) { s5Zoom = d === 0 ? 1.0 : Math.max(0.55, Math.min(1.35, Math.round((s5Zoom + d) * 100) / 100)); syncS5(); };
+
+  window.addEventListener("resize", () => { drawS3(); drawS5(s5Case); });
+  function boot() {
+    syncS3();
+    if (CASE_IDS.length) syncS5();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  ["flow", "real-records"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new MutationObserver(() => {
+      if (!el.classList.contains("is-collapsed")) setTimeout(() => { drawS3(); if (CASE_IDS.length) drawS5(s5Case); }, 30);
+    }).observe(el, { attributes: true, attributeFilter: ["class"] });
+  });
+})();
+</script>
+</body>
+</html>

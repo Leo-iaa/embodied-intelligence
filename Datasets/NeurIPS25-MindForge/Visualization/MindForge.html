@@ -1,0 +1,4894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindForge — 图解版 I/O 与 Ground Truth 评估说明</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-sec: #334155;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 14.5px;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.back-btn:hover { background: #1e293b; text-decoration: none; }
+.crumb { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.topbar-nav { display: flex; gap: 13px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+.topbar-nav a { color: var(--text-sec); }
+.topbar-nav a:hover { color: var(--blue); }
+.topbar-ext { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ext-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.ext-pill.gh { background: #0f172a; color: #fff; border-color: #0f172a; }
+.ext-pill.hf { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.ext-pill.png { background: var(--green); color: #fff; border-color: var(--green); }
+.ext-pill.png:hover { background: #047857; text-decoration: none; }
+
+.container {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 26px 24px 72px;
+}
+
+/* Badges */
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+.badge-blue { background: var(--blue-soft); color: #1d4ed8; border: 1px solid var(--blue-border); }
+.badge-purple { background: var(--purple-soft); color: #5b21b6; border: 1px solid var(--purple-border); }
+.badge-green { background: var(--green-soft); color: #047857; border: 1px solid var(--green-border); }
+.badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+.badge-dark { background: #0f172a; color: #fff; font-family: var(--mono); }
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 12px rgba(15,23,42,0.03);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { margin: 0 0 4px; font-size: 27px; letter-spacing: -0.02em; }
+.hero-title { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+.poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(5,150,105,0.22);
+}
+.poster-cta:hover { filter: brightness(1.06); text-decoration: none; }
+.one-liner {
+  background: linear-gradient(90deg, var(--blue-soft), #f8fafc);
+  border-left: 4px solid var(--blue);
+  padding: 12px 16px;
+  border-radius: 0 10px 10px 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+  gap: 10px;
+}
+.meta-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+}
+.meta-k { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meta-v { font-size: 13.5px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.note-box {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: #78350f;
+}
+
+/* Section Card */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.025);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 700;
+}
+.sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+}
+.num-slate { background: #0f172a; }
+.num-blue { background: var(--blue); }
+.num-purple { background: var(--purple); }
+.num-green { background: var(--green); }
+.num-amber { background: #d97706; }
+.num-teal { background: #0d9488; }
+.sec-sub { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+
+/* SVG diagram frame */
+.svg-frame {
+  border-radius: 14px;
+  overflow: visible;
+  margin-bottom: 18px;
+  background: #f8fafc;
+}
+.svg-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #f1f5f9;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+.fig-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.fig-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+.fig-img-wrap {
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  height: 280px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.fig-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: #fafcff;
+  font-size: 13px;
+  color: var(--text-sec);
+}
+.fig-src {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Flow strip */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+@media (max-width: 920px) { .flow-grid { grid-template-columns: 1fr; } }
+.flow-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+.flow-card.fc-0 { border-top: 3px solid var(--blue); background: #fafcff; }
+.flow-card.fc-1 { border-top: 3px solid #4f46e5; background: #fafaff; }
+.flow-card.fc-2 { border-top: 3px solid var(--purple); background: #fcfaff; }
+.flow-card.fc-3 { border-top: 3px solid var(--green); background: #f7fefb; }
+.flow-card.fc-4 { border-top: 3px solid #d97706; background: #fffdf5; }
+.flow-step { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; }
+.flow-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.flow-detail { font-size: 12.5px; color: var(--text-sec); line-height: 1.5; }
+
+/* Two columns */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+.sub-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fbfdff;
+}
+.sub-card.blue-box { border-color: var(--blue-border); background: #f8fbff; }
+.sub-card.purple-box { border-color: var(--purple-border); background: #faf8ff; }
+.sub-card.green-box { border-color: var(--green-border); background: #f6fdf9; }
+.sub-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.src-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  word-break: break-all;
+}
+
+/* Tables */
+table.clean-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.clean-tbl th, table.clean-tbl td {
+  text-align: left;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+table.clean-tbl th {
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+table.clean-tbl tr:last-child td { border-bottom: none; }
+
+/* Modality list */
+.io-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.io-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.mod-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 6px;
+  background: var(--blue-soft);
+  color: #1d4ed8;
+}
+.mod-tag.out { background: var(--purple-soft); color: #5b21b6; }
+
+/* Loop Steps */
+.loop-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.loop-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #fcfcfd;
+}
+.loop-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.step-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.loop-step strong { font-size: 13.5px; }
+.loop-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.comm-banner {
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin-bottom: 16px;
+}
+.final-out-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 100%);
+  border: 1px solid var(--purple-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.final-out-box h3 { margin: 0 0 8px; font-size: 15px; color: #4c1d95; }
+.final-out-box p { margin: 0; font-size: 14px; color: var(--text); }
+
+/* Eval section highlight */
+.eval-section {
+  border: 2px solid var(--green-border);
+  background: linear-gradient(180deg, #f9fefb 0%, #ffffff 120px);
+}
+.gt-banner {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+.gt-banner h3 { margin: 0 0 6px; font-size: 15.5px; color: #065f46; }
+.gt-banner p { margin: 6px 0 0; font-size: 14px; color: #064e3b; }
+
+.match-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.match-step {
+  background: #fff;
+  border: 1px solid var(--green-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+.match-num {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.match-step strong { display: block; font-size: 14px; margin-bottom: 4px; color: #065f46; }
+.match-step p { margin: 0; font-size: 13px; color: var(--text-sec); }
+
+.formula-code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: #f0fdf4;
+  color: #065f46;
+  padding: 3px 7px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* Worked Example */
+.worked-head {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+.worked-head .wh-title { font-size: 16px; font-weight: 700; color: #78350f; }
+.worked-head .wh-meta { font-family: var(--mono); font-size: 12px; color: #92400e; margin-top: 3px; }
+
+.worked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+@media (max-width: 860px) { .worked-grid { grid-template-columns: 1fr; } }
+.wk-col {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  background: #fcfcfd;
+}
+.wk-col.wk-in { border-top: 3px solid var(--blue); }
+.wk-col.wk-out { border-top: 3px solid var(--purple); }
+.wk-col.wk-gt { border-top: 3px solid var(--green); }
+.wk-col h4 { margin: 0 0 8px; font-size: 14px; }
+.wk-col ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-sec); }
+.wk-col li { margin-bottom: 6px; }
+
+.score-box {
+  border: 1px solid var(--green-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.score-box-head {
+  background: #065f46;
+  color: #fff;
+  padding: 9px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.verdict-strip {
+  background: var(--green-soft);
+  border-top: 1px solid var(--green-border);
+  padding: 11px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #065f46;
+}
+
+/* Collapsible Code & Raw Data */
+details.code-acc {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+details.code-acc summary {
+  cursor: pointer;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13.5px;
+  background: #f8fafc;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+details.code-acc[open] summary { border-bottom: 1px solid var(--border); }
+pre.code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  max-height: 400px;
+}
+
+/* Lightbox Modal with Zoom & Pan */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.lb-backdrop.open { display: flex; }
+.lb-box {
+  background: #fff;
+  border-radius: 14px;
+  width: 96vw;
+  height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.lb-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 38vw;
+}
+.lb-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lb-zoom-grp {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.lb-zbtn {
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-zbtn:hover { background: rgba(255,255,255,0.18); }
+.lb-zval {
+  min-width: 62px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6ee7b7;
+  padding: 0 6px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  border-right: 1px solid rgba(255,255,255,0.16);
+}
+.lb-btn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+}
+.lb-btn:hover { background: #047857; text-decoration: none; }
+.lb-btn.sec {
+  background: #2563eb;
+}
+.lb-btn.sec:hover { background: #1d4ed8; }
+.lb-close {
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.14); }
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+  background: #1e293b;
+  display: flex;
+  position: relative;
+  user-select: none;
+}
+.lb-body img {
+  margin: auto;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
+}
+.lb-body.mode-fit img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.lb-body.mode-zoom img {
+  max-width: none;
+  max-height: none;
+  cursor: grab;
+}
+.lb-body.mode-zoom.dragging img {
+  cursor: grabbing;
+}
+
+/* Footer nav */
+.footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.nav-btn {
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+/* Section 4: Section-0-Style Zero-Whitespace Architectural Flow Diagram (v2) */
+.wk-arch-frame {
+  border: 1.5px solid #fde68a;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f8fafc 100%);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.wk-arch-inner { padding: 15px 16px 14px; }
+.wk-arch-banner {
+  background: linear-gradient(90deg, #fef3c7 0%, #fffbeb 100%);
+  border: 1px solid #fcd34d;
+  border-radius: 11px;
+  padding: 10px 14px;
+  margin-bottom: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-arch-title { font-size: 14px; font-weight: 800; color: #78350f; line-height: 1.4; }
+.wk-arch-meta {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  font-family: var(--mono); font-size: 11.2px; color: #92400e;
+}
+.wk-arch-meta-pill {
+  background: rgba(255, 255, 255, 0.85); border: 1px solid #fcd34d;
+  padding: 2px 8px; border-radius: 6px; word-break: break-all;
+}
+.wk-arch-top3 {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.96fr) 26px minmax(340px, 1.38fr) 26px minmax(250px, 1.02fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1020px) {
+  .wk-arch-top3 { grid-template-columns: 1fr; gap: 10px; }
+  .wk-arch-arrow-h { transform: rotate(90deg); height: 22px !important; }
+}
+.wk-arch-arrow-h { display: flex; align-items: center; justify-content: center; }
+.wk-arch-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+.wk-arch-panel.p-blue { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.wk-arch-panel.p-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.5px solid #a78bfa; }
+.wk-arch-panel.p-green { background: #ecfdf5; border: 1.5px solid #6ee7b7; }
+.wk-arch-panel.p-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border: 1.5px solid #047857;
+  color: #ffffff;
+}
+.wk-arch-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.p-blue .wk-arch-phead { background: #2563eb; }
+.p-purple .wk-arch-phead { background: #6d28d9; }
+.p-green .wk-arch-phead { background: #059669; }
+.p-dark .wk-arch-phead {
+  background: rgba(255, 255, 255, 0.07);
+  color: #6ee7b7;
+  border-bottom: 1px solid rgba(110, 231, 183, 0.22);
+}
+.wk-arch-pbody {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.wk-subcard {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8.5px 11px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  word-break: break-word;
+}
+.p-blue .wk-subcard { border: 1px solid #bfdbfe; }
+.p-purple .wk-subcard { border: 1px solid #c4b5fd; }
+.p-green .wk-subcard { border: 1px solid #a7f3d0; }
+.wk-sub-head {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap;
+}
+.wk-sub-pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.p-blue .wk-sub-pill { background: #dbeafe; color: #1d4ed8; }
+.p-purple .wk-sub-pill { background: #6d28d9; color: #ffffff; border-radius: 999px; min-width: 20px; text-align: center; }
+.p-green .wk-sub-pill { background: #d1fae5; color: #047857; }
+.wk-sub-title { font-size: 12.1px; font-weight: 800; color: #0f172a; }
+.p-blue .wk-sub-title { color: #1e3a8a; }
+.p-purple .wk-sub-title { color: #4c1d95; }
+.p-green .wk-sub-title { color: #065f46; }
+.wk-step-down { display: flex; justify-content: center; align-items: center; height: 14px; margin: -2px 0; }
+.wk-mid-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 0;
+}
+.wk-mid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.4px;
+  font-weight: 800;
+  padding: 3px 13px;
+  border-radius: 999px;
+}
+.wk-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 9px;
+}
+.wk-metric-tile {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wk-metric-k { font-size: 11.8px; font-weight: 800; color: #6ee7b7; }
+.wk-metric-res { font-size: 11.4px; color: #e2e8f0; line-height: 1.48; }
+.wk-metric-v {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 6px;
+  padding: 5px 8px;
+  word-break: break-word;
+}
+.wk-verdict-card {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 12.3px;
+  font-weight: 700;
+  color: #065f46;
+  line-height: 1.55;
+}
+
+/* s0-codeflow-v1 start */
+.cf-frame {
+  border-radius: 14px;
+  border: 1.2px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.cf-canvas {
+  padding: 16px 16px 12px;
+}
+.cf-grid {
+  display: grid;
+  grid-template-columns: minmax(248px, 0.94fr) 26px minmax(470px, 1.88fr) 26px minmax(248px, 0.94fr);
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .cf-grid { grid-template-columns: 1fr; gap: 10px; }
+  .cf-conn-h { transform: rotate(90deg); height: 22px !important; }
+}
+.cf-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-side-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.cf-conn-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-panel {
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+.cf-panel.p-static { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.cf-panel.p-runtime { background: #f0f9ff; border: 1.5px solid #7dd3fc; flex: 1; }
+.cf-panel.p-output { background: #faf5ff; border: 1.5px solid #c4b5fd; }
+.cf-panel.p-eval { background: #ecfdf5; border: 1.5px solid #6ee7b7; flex: 1; }
+.cf-phead {
+  padding: 8px 13px;
+  font-size: 12.4px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+.p-static .cf-phead { background: #2563eb; }
+.p-runtime .cf-phead { background: #0284c7; }
+.p-output .cf-phead { background: #7c3aed; }
+.p-eval .cf-phead { background: #059669; }
+.cf-pbody {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.cf-item {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 7.5px 9.5px;
+  font-size: 11.4px;
+  line-height: 1.48;
+  color: #475569;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.035);
+  word-break: break-word;
+}
+.p-static .cf-item { border: 1px solid #bfdbfe; }
+.p-runtime .cf-item { border: 1px solid #bae6fd; }
+.p-output .cf-item { border: 1px solid #ddd6fe; }
+.p-eval .cf-item { border: 1px solid #a7f3d0; }
+.cf-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.cf-item-top.inline {
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cf-item-name {
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.38;
+  word-break: break-word;
+}
+.p-static .cf-item-name { color: #1e3a8a; font-family: var(--mono); font-size: 11.2px; }
+.p-runtime .cf-item-name { color: #0c4a6e; }
+.p-output .cf-item-name { color: #3b0764; }
+.cf-tag {
+  font-family: var(--mono);
+  font-size: 9.6px;
+  font-weight: 700;
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.p-static .cf-tag { background: #dbeafe; color: #1d4ed8; }
+.p-runtime .cf-tag { background: #e0f2fe; color: #0369a1; }
+.p-output .cf-tag { background: #f3e8ff; color: #6d28d9; }
+.cf-eval-text {
+  font-size: 12px;
+  line-height: 1.58;
+  color: #064e3b;
+  font-weight: 500;
+}
+.cf-eval-gt {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #6ee7b7;
+  font-size: 11.3px;
+  line-height: 1.5;
+  color: #047857;
+}
+.cf-eval-gt strong {
+  display: inline-block;
+  font-size: 11px;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 5px;
+}
+.cf-right-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cf-right-conn span {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+}
+
+/* Center Bespoke Code-Flow Canvas */
+.cf-center {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.cf-center.acc-purple { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); border: 1.6px solid #a78bfa; }
+.cf-center.acc-blue   { background: linear-gradient(180deg, #eff6ff 0%, #f0f9ff 100%); border: 1.6px solid #93c5fd; }
+.cf-center.acc-teal   { background: linear-gradient(180deg, #f0fdfa 0%, #ecfeff 100%); border: 1.6px solid #5eead4; }
+.cf-center.acc-amber  { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); border: 1.6px solid #fcd34d; }
+.cf-center.acc-green  { background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%); border: 1.6px solid #6ee7b7; }
+.cf-center.acc-rose   { background: linear-gradient(180deg, #fff1f2 0%, #fdf2f8 100%); border: 1.6px solid #fda4af; }
+
+.cf-chead {
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.acc-purple .cf-chead { background: rgba(109, 40, 217, 0.07); }
+.acc-blue   .cf-chead { background: rgba(37, 99, 235, 0.07); }
+.acc-teal   .cf-chead { background: rgba(13, 148, 136, 0.08); }
+.acc-amber  .cf-chead { background: rgba(217, 119, 6, 0.10); }
+.acc-green  .cf-chead { background: rgba(5, 150, 105, 0.08); }
+.acc-rose   .cf-chead { background: rgba(225, 29, 72, 0.07); }
+
+.cf-chead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cf-ctitle {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.acc-purple .cf-ctitle { color: #3b0764; }
+.acc-blue   .cf-ctitle { color: #1e3a8a; }
+.acc-teal   .cf-ctitle { color: #134e4a; }
+.acc-amber  .cf-ctitle { color: #78350f; }
+.acc-green  .cf-ctitle { color: #064e3b; }
+.acc-rose   .cf-ctitle { color: #881337; }
+
+.cf-src-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+.cf-csub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.45;
+}
+.cf-cbody {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+/* Code Pill */
+.cf-code {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.1px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 6px;
+  border-radius: 5px;
+  word-break: break-all;
+  line-height: 1.38;
+}
+
+/* Block: Step */
+.cf-step {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-step.c-purple { border-left-color: #7c3aed; border-color: #ddd6fe; border-left-width: 4px; }
+.cf-step.c-blue   { border-left-color: #2563eb; border-color: #bfdbfe; border-left-width: 4px; }
+.cf-step.c-teal   { border-left-color: #0d9488; border-color: #99f6e4; border-left-width: 4px; }
+.cf-step.c-amber  { border-left-color: #d97706; border-color: #fde68a; border-left-width: 4px; }
+.cf-step.c-green  { border-left-color: #059669; border-color: #a7f3d0; border-left-width: 4px; }
+.cf-step.c-rose   { border-left-color: #e11d48; border-color: #fecdd3; border-left-width: 4px; }
+
+.cf-step-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cf-step-badge {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  font-weight: 800;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.c-purple .cf-step-badge { background: #6d28d9; }
+.c-blue   .cf-step-badge { background: #2563eb; }
+.c-teal   .cf-step-badge { background: #0d9488; }
+.c-amber  .cf-step-badge { background: #d97706; }
+.c-green  .cf-step-badge { background: #059669; }
+.c-rose   .cf-step-badge { background: #e11d48; }
+
+.cf-step-title {
+  font-size: 12.2px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-step-desc {
+  font-size: 11.4px;
+  color: #475569;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+.cf-switch-pill {
+  font-family: var(--mono);
+  font-size: 10.2px;
+  font-weight: 700;
+  padding: 2px 7.5px;
+  border-radius: 6px;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+.c-blue .cf-switch-pill  { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+.c-teal .cf-switch-pill  { background: #f0fdfa; color: #0f766e; border-color: #5eead4; }
+.c-amber .cf-switch-pill { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+.c-green .cf-switch-pill { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+.c-rose .cf-switch-pill  { background: #fff1f2; color: #9f1239; border-color: #fda4af; }
+
+/* Block: Parallel Lanes */
+.cf-lanes {
+  display: grid;
+  gap: 8px;
+}
+.cf-lanes.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cf-lanes.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .cf-lanes.cols-2, .cf-lanes.cols-3 { grid-template-columns: 1fr; }
+}
+.cf-lane {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.045);
+}
+.cf-lane.c-purple { border: 1.4px solid #a78bfa; }
+.cf-lane.c-blue   { border: 1.4px solid #60a5fa; }
+.cf-lane.c-teal   { border: 1.4px solid #2dd4bf; }
+.cf-lane.c-amber  { border: 1.4px solid #fbbf24; }
+.cf-lane.c-green  { border: 1.4px solid #34d399; }
+.cf-lane.c-rose   { border: 1.4px solid #fb7185; }
+
+.cf-lane-head {
+  padding: 6px 9px;
+  color: #ffffff;
+  font-size: 11.4px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.c-purple .cf-lane-head { background: #6d28d9; }
+.c-blue   .cf-lane-head { background: #2563eb; }
+.c-teal   .cf-lane-head { background: #0d9488; }
+.c-amber  .cf-lane-head { background: #d97706; }
+.c-green  .cf-lane-head { background: #059669; }
+.c-rose   .cf-lane-head { background: #e11d48; }
+
+.cf-lane-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cf-lane-body {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.2px;
+  line-height: 1.48;
+  color: #334155;
+  flex: 1;
+}
+
+/* Block: Horizontal Pipeline */
+.cf-pipe-h {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .cf-pipe-h { flex-direction: column; }
+  .cf-pipe-arr { transform: rotate(90deg); height: 18px; }
+}
+.cf-pipe-node {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  border-top-width: 3.5px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-pipe-node.c-purple { border-color: #ddd6fe; border-top-color: #7c3aed; }
+.cf-pipe-node.c-blue   { border-color: #bfdbfe; border-top-color: #2563eb; }
+.cf-pipe-node.c-teal   { border-color: #99f6e4; border-top-color: #0d9488; }
+.cf-pipe-node.c-amber  { border-color: #fde68a; border-top-color: #d97706; }
+.cf-pipe-node.c-green  { border-color: #a7f3d0; border-top-color: #059669; }
+.cf-pipe-node.c-rose   { border-color: #fecdd3; border-top-color: #e11d48; }
+.cf-pipe-title {
+  font-size: 11.6px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.cf-pipe-desc {
+  font-size: 11px;
+  line-height: 1.46;
+  color: #475569;
+  word-break: break-word;
+}
+.cf-pipe-arr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+}
+
+/* Block: Split (2-Branch Side-by-Side) */
+.cf-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .cf-split { grid-template-columns: 1fr; }
+}
+.cf-split-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8.5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.cf-split-card.c-purple { border: 1.3px solid #c4b5fd; background: #faf5ff; }
+.cf-split-card.c-blue   { border: 1.3px solid #93c5fd; background: #eff6ff; }
+.cf-split-card.c-teal   { border: 1.3px solid #5eead4; background: #f0fdfa; }
+.cf-split-card.c-amber  { border: 1.3px solid #fcd34d; background: #fffbeb; }
+.cf-split-card.c-green  { border: 1.3px solid #6ee7b7; background: #ecfdf5; }
+.cf-split-card.c-rose   { border: 1.3px solid #fda4af; background: #fff1f2; }
+.cf-split-title {
+  font-size: 11.8px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.c-purple .cf-split-title { color: #4c1d95; }
+.c-blue   .cf-split-title { color: #1e3a8a; }
+.c-teal   .cf-split-title { color: #115e59; }
+.c-amber  .cf-split-title { color: #92400e; }
+.c-green  .cf-split-title { color: #065f46; }
+.c-rose   .cf-split-title { color: #9f1239; }
+.cf-split-desc {
+  font-size: 11.1px;
+  line-height: 1.48;
+  color: #334155;
+  word-break: break-word;
+}
+
+/* Block: Arrow Down */
+.cf-arr-down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 1px 0;
+}
+.cf-arr-pill {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  padding: 2px 10px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+/* Block: Note Callout */
+.cf-note {
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 11.4px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.cf-note.c-amber { background: #fffbeb; border: 1.2px solid #f59e0b; color: #78350f; }
+.cf-note.c-blue  { background: #eff6ff; border: 1.2px solid #60a5fa; color: #1e3a8a; }
+.cf-note.c-rose  { background: #fff1f2; border: 1.2px solid #fb7185; color: #881337; }
+.cf-note.c-teal  { background: #f0fdfa; border: 1.2px solid #2dd4bf; color: #115e59; }
+
+/* Center Sim Footer */
+.cf-sim {
+  margin-top: auto;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  padding: 8.5px 13px;
+  font-size: 11.3px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
+  border-top: 1px solid #334155;
+}
+
+/* Bottom Closed-Loop Feedback Bar */
+.cf-loop-bar {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+}
+.cf-loop-bar::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 36%;
+  top: 50%;
+  border-top: 1.6px dashed #94a3b8;
+  z-index: 0;
+}
+.cf-loop-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 3.5px 14px;
+  border-radius: 999px;
+}
+/* s0-codeflow-v1 end */
+
+/* === Clean 5-Section Spacious Layout v3 === */
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --border: #dde5f0;
+  --border-strong: #c2cfe0;
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+}
+body {
+  font-size: 15px;
+  line-height: 1.72;
+  background: var(--bg);
+}
+.topbar {
+  padding: 11px 24px;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.topbar-left { gap: 10px; flex-shrink: 0; }
+.crumb { font-size: 12px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-nav {
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: nowrap;
+}
+.topbar-nav a {
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.topbar-nav a:hover {
+  background: #eff6ff;
+  text-decoration: none;
+}
+.topbar-ext { gap: 7px; flex-wrap: nowrap; flex-shrink: 0; }
+.ext-pill { padding: 4px 10px; font-size: 12px; white-space: nowrap; }
+@media (max-width: 1280px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar-nav, .topbar-ext { flex-wrap: wrap; }
+}
+
+.container {
+  max-width: 1480px;
+  padding: 34px 36px 92px;
+}
+.hero {
+  padding: 28px 34px 26px;
+  margin-bottom: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+.hero h1 { font-size: 30px; margin-bottom: 6px; }
+.hero-title { font-size: 14px; margin-bottom: 16px; }
+.one-liner {
+  padding: 14px 18px;
+  font-size: 15.8px;
+  line-height: 1.68;
+  margin: 0;
+}
+
+.section {
+  padding: 30px 34px;
+  margin-bottom: 32px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+}
+.sec-head {
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+}
+.sec-title { font-size: 20px; }
+.sec-num { width: 30px; height: 30px; font-size: 14px; }
+
+/* Spacious overrides */
+.gallery-grid {
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 22px;
+}
+.fig-img-wrap { height: 325px; padding: 14px; }
+.fig-cap { padding: 14px 18px; font-size: 13.8px; line-height: 1.6; }
+.cf-canvas { padding: 22px 22px 18px; }
+.cf-pbody { padding: 12px 13px 13px; gap: 10px; }
+.cf-item { padding: 10px 12px; font-size: 12.4px; line-height: 1.56; }
+.cf-item-name { font-size: 12.6px; }
+.cf-cbody { padding: 15px 16px; gap: 12px; }
+.cf-step { padding: 11px 14px; }
+.cf-step-desc, .cf-lane-body, .cf-split-desc { font-size: 12.2px; line-height: 1.56; }
+
+/* Audit pills */
+.audit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 12.4px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+.audit-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.audit-cond { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.audit-warn { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Stat tiles */
+.hub-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.hub-stat-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.hub-stat-tile b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.38;
+}
+.hub-stat-tile span {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Section 2: Source & Classification Rationale */
+.sc-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+@media (max-width: 960px) { .sc-grid-2 { grid-template-columns: 1fr; } }
+.sc-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
+  padding: 20px 24px;
+}
+.sc-box.tint-indigo { background: #faf8ff; border-color: var(--purple-border); }
+.sc-box.tint-blue { background: #f7fbff; border-color: var(--blue-border); }
+.sc-box h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.kv-table th, .kv-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.kv-table th {
+  width: 132px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  background: transparent;
+  white-space: nowrap;
+}
+.kv-table tr:last-child th, .kv-table tr:last-child td { border-bottom: none; }
+
+.why-callout {
+  background: linear-gradient(90deg, #fffbeb 0%, #fefce8 100%);
+  border: 1.5px solid #fcd34d;
+  border-left: 5px solid #d97706;
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+  color: #78350f;
+  line-height: 1.7;
+}
+.why-callout strong { color: #92400e; }
+
+.cat-reason-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cat-reason-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 16px;
+  font-size: 13.8px;
+  line-height: 1.68;
+}
+.cat-reason-item .cr-head {
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.cat-reason-item .cr-sub {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  color: var(--text-sec);
+  font-size: 13.4px;
+}
+
+.axis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.axis-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--blue);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.axis-card.ax-2 { border-top-color: var(--purple); }
+.axis-card.ax-3 { border-top-color: var(--green); }
+.axis-card.ax-4 { border-top-color: #d97706; }
+.axis-label {
+  font-size: 11.8px;
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.axis-val {
+  font-size: 14.8px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 7px;
+}
+.axis-why {
+  font-size: 13.4px;
+  color: var(--text-sec);
+  line-height: 1.65;
+}
+
+.audit-full-banner {
+  border-radius: 13px;
+  padding: 16px 20px;
+  font-size: 14.2px;
+  line-height: 1.7;
+}
+.audit-full-banner.ok { background: #ecfdf5; border: 1.5px solid #86efac; color: #14532d; }
+.audit-full-banner.cond { background: #fffbeb; border: 1.5px solid #fcd34d; color: #78350f; }
+.audit-full-banner.warn { background: #fff1f2; border: 1.5px solid #fda4af; color: #881337; }
+.audit-full-banner .ab-title { font-weight: 800; font-size: 15px; margin-bottom: 6px; }
+
+/* Section 3B: Brief ("一眼看懂") */
+.hub-brief {
+  margin-top: 26px;
+  background: linear-gradient(180deg, #f8fffd 0%, #ffffff 100%);
+  border: 1.5px solid var(--teal-border);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.hub-brief-head {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #115e59;
+  margin: 0 0 10px;
+}
+.hub-brief-task {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.hub-brief-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+}
+@media (max-width: 980px) { .hub-brief-grid { grid-template-columns: 1fr; } }
+.hb-card {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.hb-card h4 {
+  margin: 0;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.hb-card.hb-in h4 { background: #e0f2fe; color: #075985; }
+.hb-card.hb-out h4 { background: #ffedd5; color: #9a3412; }
+.hb-card.hb-eval h4 { background: #ccfbf1; color: #115e59; }
+.hb-card.hb-skip h4 { background: #e2e8f0; color: #1e293b; }
+.hb-card .hb-body { padding: 14px 18px 16px; font-size: 14px; line-height: 1.68; }
+.hb-card table { width: 100%; border-collapse: collapse; font-size: 13.6px; }
+.hb-card th, .hb-card td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+.hb-card th { background: #f8fafc; font-weight: 700; color: #334155; }
+.hb-card ul { margin: 0; padding-left: 1.25rem; }
+.hb-card li { margin: 6px 0; }
+
+/* Section 3C: 5-Dimension True Field Dictionary */
+.dict-wrap { margin-top: 28px; }
+.dict-banner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+.dict-banner-head h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.dict-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+@media (max-width: 960px) { .dict-grid { grid-template-columns: 1fr; } }
+.dict-card {
+  border-radius: 14px;
+  border: 1.2px solid var(--border);
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dict-card.span-2 { grid-column: 1 / -1; }
+.dict-card h4 {
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.dict-card.d-in { border-color: #93c5fd; }
+.dict-card.d-in h4 { background: #e0f2fe; color: #075985; }
+.dict-card.d-out { border-color: #fdba74; }
+.dict-card.d-out h4 { background: #ffedd5; color: #9a3412; }
+.dict-card.d-score { border-color: #6ee7b7; }
+.dict-card.d-score h4 { background: #d1fae5; color: #065f46; }
+.dict-card.d-unused { border-color: #cbd5e1; }
+.dict-card.d-unused h4 { background: #e2e8f0; color: #1e293b; }
+.dict-card.d-aux { border-color: #fcd34d; background: #fffdf7; }
+.dict-card.d-aux h4 { background: #fef3c7; color: #92400e; }
+
+.dict-body {
+  padding: 16px 20px 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1e293b;
+}
+.dict-body ul { margin: 0; padding-left: 1.3rem; }
+.dict-body li { margin: 8px 0; }
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.schema-pill {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+.schema-pill.entry-pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.dict-pre {
+  margin: 10px 0 0;
+  padding: 13px 16px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 12.6px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Section 3D: Complete Code Inference Flow */
+.code-flow-detail {
+  margin-top: 28px;
+  background: #f8fafc;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.code-flow-detail h3 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  font-weight: 800;
+  color: #4c1d95;
+}
+.code-flow-sub {
+  font-size: 14px;
+  color: #475569;
+  margin: 0 0 18px;
+  line-height: 1.68;
+}
+.cf-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cf-step-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.cf-step-idx {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #6d28d9;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cf-step-text {
+  font-size: 14.3px;
+  line-height: 1.72;
+  color: #1e293b;
+}
+
+/* Section 4: Local Assets & Repro */
+.repro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 18px;
+}
+@media (max-width: 920px) { .repro-grid { grid-template-columns: 1fr; } }
+.repro-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
+  padding: 20px 24px;
+}
+.repro-card.warn-card {
+  background: #fffdf5;
+  border-color: #fcd34d;
+}
+.repro-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.repro-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  font-size: 14.2px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.repro-list li { margin: 8px 0; }
+
+/* Section 5: Real Records — exact outer format of Idea7_Benchmarks_Visualization_Hub.html */
+.i7-wrap {
+  --i7-ink: #1c1917;
+  --i7-muted: #78716c;
+  --i7-line: #d6d3d1;
+  --i7-card: #fffdf8;
+  --i7-accent: #0f766e;
+  --i7-in: #075985; --i7-in-soft: #e0f2fe;
+  --i7-out: #9a3412; --i7-out-soft: #ffedd5;
+  --i7-skip: #374151; --i7-skip-soft: #e5e7eb;
+  --i7-ctx: #334155; --i7-ctx-soft: #f1f5f9;
+  --i7-metric: #115e59; --i7-metric-soft: #ccfbf1;
+  --i7-gold: #92400e; --i7-gold-soft: #fef3c7;
+  --i7-pos: #166534; --i7-pos-soft: #dcfce7;
+  --i7-neg: #991b1b; --i7-neg-soft: #fee2e2;
+  --i7-warn: #92400e; --i7-warn-soft: #fef3c7;
+  --i7-gui: #1d4ed8; --i7-gui-soft: #dbeafe;
+  --i7-text: #7c3aed; --i7-text-soft: #ede9fe;
+  color: var(--i7-ink);
+}
+.i7-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.i7-legend div {
+  border-radius: 11px;
+  padding: 0.65rem 0.88rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border: 1px solid var(--i7-line);
+}
+.i7-legend .in { background: var(--i7-in-soft); color: var(--i7-in); }
+.i7-legend .out { background: var(--i7-out-soft); color: var(--i7-out); }
+.i7-legend .skip { background: var(--i7-skip-soft); color: var(--i7-skip); }
+.i7-legend .idea7 { background: var(--i7-gold-soft); color: var(--i7-gold); border-color: #fcd34d; }
+.i7-legend .score { background: var(--i7-metric-soft); color: var(--i7-metric); }
+.i7-legend .ctx { background: var(--i7-ctx-soft); color: var(--i7-ctx); }
+
+.i7-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.i7-controls input[type="search"] {
+  flex: 1 1 260px;
+  border: 1px solid var(--i7-line);
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  background: var(--i7-card);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--i7-ink);
+}
+.i7-chip {
+  border: 1px solid var(--i7-line);
+  background: var(--i7-card);
+  color: var(--i7-ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.92rem;
+  font: inherit;
+  cursor: pointer;
+  font-size: 0.86rem;
+  transition: all 0.14s ease;
+}
+.i7-chip:hover { border-color: var(--i7-accent); }
+.i7-chip.active {
+  background: var(--i7-accent);
+  border-color: var(--i7-accent);
+  color: #ffffff;
+}
+.i7-note {
+  margin: 0.72rem 0 0;
+  color: var(--i7-muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+.i7-layout {
+  margin-top: 0.95rem;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+@media (max-width: 960px) { .i7-layout { grid-template-columns: 1fr; } }
+.i7-list {
+  background: var(--i7-card);
+  border: 1px solid var(--i7-line);
+  border-radius: 16px;
+  overflow: auto;
+  max-height: 82vh;
+  position: sticky;
+  top: 72px;
+}
+.i7-list button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--i7-line);
+  background: transparent;
+  padding: 0.9rem 1.05rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  color: var(--i7-ink);
+  word-break: break-word;
+}
+.i7-list button:last-child { border-bottom: none; }
+.i7-list button:hover, .i7-list button.active {
+  background: #f5f5f4;
+  border-left: 4px solid var(--i7-accent);
+}
+.i7-list .meta {
+  color: var(--i7-muted);
+  font-size: 0.78rem;
+  margin-top: 0.28rem;
+}
+.i7-detail {
+  background: var(--i7-card);
+  border: 1px solid var(--i7-line);
+  border-radius: 16px;
+  padding: 1.25rem 1.45rem 1.55rem;
+  min-height: 62vh;
+}
+.i7-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin: 0.45rem 0 0.95rem;
+}
+.i7-badge {
+  font-size: 0.78rem;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-weight: 600;
+}
+.i7-badge.pos { background: var(--i7-pos-soft); color: var(--i7-pos); }
+.i7-badge.neg { background: var(--i7-neg-soft); color: var(--i7-neg); }
+.i7-badge.warn { background: var(--i7-warn-soft); color: var(--i7-warn); }
+.i7-badge.gui { background: var(--i7-gui-soft); color: var(--i7-gui); }
+.i7-badge.text { background: var(--i7-text-soft); color: var(--i7-text); }
+.i7-badge.tag { background: #ecfccb; color: #3f6212; }
+
+.i7-panel {
+  border: 1px solid var(--i7-line);
+  border-radius: 14px;
+  margin-top: 1rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.i7-panel h4 {
+  margin: 0;
+  padding: 0.66rem 1.1rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+.i7-panel .i7-body {
+  padding: 0.95rem 1.15rem;
+  background: #ffffff;
+  font-size: 0.93rem;
+  line-height: 1.66;
+}
+.i7-panel.input h4 { background: var(--i7-in-soft); color: var(--i7-in); }
+.i7-panel.output h4 { background: var(--i7-out-soft); color: var(--i7-out); }
+.i7-panel.skip { border-color: #cbd5e1; }
+.i7-panel.skip h4 { background: #e2e8f0; color: #1e293b; }
+.i7-panel.idea7 { border: 1.5px solid #f59e0b; }
+.i7-panel.idea7 h4 { background: var(--i7-gold-soft); color: var(--i7-gold); }
+.i7-panel.score h4 { background: var(--i7-metric-soft); color: var(--i7-metric); }
+.i7-panel.ctx h4 { background: var(--i7-ctx-soft); color: var(--i7-ctx); }
+
+.i7-box {
+  background: #fafaf9;
+  border: 1px solid var(--i7-line);
+  border-radius: 12px;
+  padding: 0.88rem 1.05rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--mono);
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: var(--i7-ink);
+  overflow-x: auto;
+}
+.i7-box.kv-wrap {
+  font-family: inherit;
+  font-size: 0.9rem;
+  white-space: normal;
+}
+.i7-kv {
+  display: grid;
+  grid-template-columns: 215px 1fr;
+  gap: 0.55rem 0.95rem;
+}
+@media (max-width: 760px) { .i7-kv { grid-template-columns: 1fr; } }
+.i7-kv b {
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.i7-gt {
+  font-size: 1.03rem;
+  font-weight: 700;
+  margin: 0.1rem 0 0.45rem;
+  color: #7c2d12;
+}
+.i7-muted {
+  color: var(--i7-muted);
+  font-size: 0.87rem;
+}
+.i7-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.i7-shots figure {
+  margin: 0;
+  border: 1px solid var(--i7-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.i7-shots img {
+  display: block;
+  width: 100%;
+  height: 215px;
+  object-fit: contain;
+  background: #f8fafc;
+  padding: 6px;
+  cursor: zoom-in;
+}
+.i7-shots figcaption {
+  background: var(--i7-card);
+  color: var(--i7-muted);
+  font-size: 0.76rem;
+  padding: 0.35rem 0.55rem;
+  border-top: 1px solid var(--i7-line);
+}
+.i7-empty { color: var(--i7-muted); padding: 2rem 0.5rem; }
+/* === Clean 5-Section Spacious Layout v3 End === */
+
+
+/* s0-codeflow-vertical-v2 */
+.cf-canvas {
+  padding: 20px 22px 16px !important;
+}
+.cf-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+.cf-side {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.cf-side-right {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.cf-conn-h {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 28px !important;
+  padding: 2px 0 !important;
+}
+.cf-conn-h svg {
+  transform: rotate(90deg);
+}
+.cf-panel {
+  flex: none !important;
+}
+.cf-panel.p-static .cf-pbody,
+.cf-panel.p-runtime .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-output .cf-pbody {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+}
+.cf-panel.p-eval .cf-pbody {
+  padding: 12px 14px !important;
+}
+@media (max-width: 780px) {
+  .cf-panel.p-static .cf-pbody,
+  .cf-panel.p-runtime .cf-pbody,
+  .cf-panel.p-output .cf-pbody {
+    grid-template-columns: 1fr !important;
+  }
+}
+.cf-phead {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+}
+.cf-item {
+  padding: 10px 13px !important;
+  font-size: 12.6px !important;
+  line-height: 1.58 !important;
+}
+.cf-item-name {
+  font-size: 12.8px !important;
+}
+.cf-center {
+  width: 100% !important;
+}
+.cf-chead {
+  padding: 13px 18px 11px !important;
+}
+.cf-ctitle {
+  font-size: 14.8px !important;
+}
+.cf-csub {
+  font-size: 12.5px !important;
+}
+.cf-cbody {
+  padding: 15px 18px !important;
+  gap: 11px !important;
+}
+.cf-step {
+  padding: 11px 14px !important;
+}
+.cf-step-title {
+  font-size: 13px !important;
+}
+.cf-step-desc {
+  font-size: 12.4px !important;
+}
+.cf-right-conn {
+  padding: 10px 0 !important;
+}
+.cf-eval-text {
+  font-size: 13px !important;
+  line-height: 1.64 !important;
+}
+.cf-eval-gt {
+  font-size: 12.2px !important;
+}
+.cf-loop-bar {
+  margin-top: 14px !important;
+}
+
+
+/* collapsible-sections-v1 */
+.section.is-collapsible > .sec-head {
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  padding: 6px 10px 12px 6px;
+  margin-left: -6px;
+  margin-right: -6px;
+  transition: background 0.14s ease;
+}
+.section.is-collapsible > .sec-head:hover {
+  background: #f8fafc;
+}
+.section.is-collapsible.is-collapsed {
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+.section.is-collapsible.is-collapsed > .sec-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+  border-bottom-color: transparent !important;
+}
+.section.is-collapsible.is-collapsed > .sec-body-wrap {
+  display: none !important;
+}
+.sec-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sec-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+.sec-toggle-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.section.is-collapsed .sec-toggle-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.section.is-collapsed .sec-toggle-btn:hover {
+  background: #dbeafe;
+}
+/* Sub-block collapsible inside Section 3 */
+.sub-coll-head {
+  cursor: pointer;
+  user-select: none;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-coll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sub-coll-btn:hover { background: #f1f5f9; }
+.is-sub-collapsed > .sub-coll-body { display: none !important; }
+.is-sub-collapsed .sub-coll-btn {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+.is-sub-collapsed > .sub-coll-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
+
+/* mft-unified-css-v2 */
+.mft-shell {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  margin-bottom: 22px;
+}
+.mft-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f5f3ff 100%);
+  border-bottom: 1px solid #cbd5e1;
+}
+.mft-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.mft-label { font-size: 12px; font-weight: 800; color: #475569; margin-right: 2px; }
+.mft-pill {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: #334155; font-size: 12.2px; font-weight: 700;
+  cursor: pointer; transition: all 0.14s ease;
+}
+.mft-pill:hover { background: #f1f5f9; border-color: #94a3b8; }
+.mft-pill.mode-active-0 { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+.mft-pill.mode-active-1 { background: #d97706; border-color: #d97706; color: #ffffff; }
+.mft-pill.mode-active-2 { background: #475569; border-color: #475569; color: #ffffff; }
+.mft-btn {
+  padding: 5px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #ffffff; color: #334155; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all 0.14s ease;
+}
+.mft-btn:hover { background: #f1f5f9; }
+.mft-btn.primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+.mft-btn.primary:hover { background: #1d4ed8; }
+.mft-btn.green { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+.mft-btn.green:hover { background: #d1fae5; }
+
+.mft-mode-banner {
+  padding: 9px 16px; font-size: 12.5px; line-height: 1.55;
+  border-bottom: 1px solid #e2e8f0; background: #eef2ff; color: #312e81;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.mft-mode-banner.is-m1 { background: #fffbeb; color: #78350f; }
+.mft-mode-banner.is-m2 { background: #f1f5f9; color: #1e293b; }
+.mft-mode-banner.is-real { background: #f0fdf4; color: #14532d; border-bottom-color: #bbf7d0; }
+.mft-hint-txt { font-size: 11.8px; color: #64748b; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+
+.mft-stage {
+  position: relative; overflow: auto;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 24px 28px 30px; min-height: 480px;
+}
+.mft-sizer { position: relative; display: inline-block; min-width: 100%; }
+.mft-canvas {
+  position: relative; display: inline-block; width: max-content; min-width: 100%;
+  transform-origin: 0 0; padding: 8px 36px 20px 186px;
+}
+.mft-svg { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; z-index: 1; }
+.mft-loop-tag {
+  position: absolute; left: 8px; width: 146px; z-index: 4;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+  border: 1.5px solid #14b8a6; border-radius: 11px; padding: 8px 10px;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+  font-size: 11.4px; line-height: 1.48; color: #134e4a;
+}
+.mft-loop-tag strong { display: block; font-size: 11.8px; color: #0f766e; margin-bottom: 3px; }
+
+.mft-spine { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0; }
+.mft-row { display: flex; align-items: flex-start; position: relative; }
+.mft-spine-gap { height: 46px; position: relative; display: flex; align-items: center; padding-left: 14px; }
+.mft-gap-pill {
+  margin-left: 206px; font-size: 11.5px; font-weight: 700; color: #334155;
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px;
+  padding: 2.5px 11px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); z-index: 3;
+}
+.mft-main-slot { display: flex; align-items: center; flex-shrink: 0; position: relative; }
+.mft-main-card {
+  width: 416px; max-width: 416px; background: #ffffff; border: 1.6px solid #cbd5e1;
+  border-left: 6px solid var(--mc, #2563eb); border-radius: 14px;
+  padding: 14px 20px 13px 16px; box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-main-card:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11); border-color: var(--mc, #2563eb); }
+.mft-main-card.is-hub {
+  width: 432px; max-width: 432px; background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  color: #ffffff; border: 2px solid #8b5cf6; border-left: 6px solid #a78bfa;
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.25);
+}
+.mft-main-card.is-hub .mft-kicker { color: #c4b5fd; }
+.mft-main-card.is-hub .mft-title { color: #ffffff; font-size: 16px; }
+.mft-main-card.is-hub .mft-brief { color: #e2e8f0; }
+.mft-main-card.is-hub .mft-mini-chip {
+  background: rgba(255, 255, 255, 0.14); color: #f5f3ff; border-color: rgba(196, 181, 253, 0.35);
+}
+.mft-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.mft-kicker { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--mc, #2563eb); overflow-wrap: anywhere; }
+.mft-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.32; margin-bottom: 5px; overflow-wrap: anywhere; }
+.mft-brief { font-size: 12.6px; line-height: 1.56; color: #334155; margin-bottom: 8px; overflow-wrap: anywhere; word-break: break-word; }
+.mft-main-card code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+.mft-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.mft-mini-chip {
+  font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--msoft, #eff6ff); color: var(--mc, #1d4ed8); border: 1px solid var(--mbd, #bfdbfe);
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-plus {
+  width: 28px; height: 28px; border-radius: 999px;
+  border: 2.2px solid var(--mc, #2563eb); background: var(--mc, #2563eb); color: #ffffff;
+  font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: -14px; z-index: 5; position: relative;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18); transition: transform 0.14s ease, background 0.14s ease;
+}
+.mft-plus:hover { transform: scale(1.14); }
+.mft-plus.is-open { background: #ffffff; color: var(--mc, #2563eb); }
+.mft-plus-cnt {
+  position: absolute; top: -10px; right: -11px; background: #0f172a; color: #ffffff;
+  font-family: var(--mono); font-size: 9.8px; font-weight: 800; padding: 1px 6px;
+  border-radius: 999px; pointer-events: none;
+}
+.mft-children { display: flex; flex-direction: column; gap: 12px; margin-left: 54px; padding-top: 2px; }
+.mft-children.is-hidden { display: none; }
+.mft-child {
+  width: 580px; max-width: 580px; background: #ffffff; border: 1.4px solid var(--mbd, #cbd5e1);
+  border-left: 4.5px solid var(--mc, #2563eb); border-radius: 12px;
+  padding: 12px 15px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  transition: opacity 0.18s ease, filter 0.18s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
+}
+.mft-child.is-dim-mode { opacity: 0.42; filter: grayscale(0.45); border-style: dashed; }
+.mft-child-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.mft-child-title { font-size: 13.4px; font-weight: 800; color: #0f172a; overflow-wrap: anywhere; }
+.mft-child-tag {
+  font-family: var(--mono); font-size: 10.4px; font-weight: 700; padding: 1.5px 7px;
+  border-radius: 6px; background: var(--msoft, #f1f5f9); color: var(--mc, #334155); border: 1px solid var(--mbd, #cbd5e1);
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.mft-off-badge {
+  display: none; font-size: 10.5px; font-weight: 800; background: #fee2e2; color: #991b1b;
+  border: 1px solid #fca5a5; padding: 1px 7px; border-radius: 999px;
+}
+.mft-child.is-dim-mode .mft-off-badge { display: inline-block; }
+.mft-child-body { font-size: 12.6px; line-height: 1.62; color: #334155; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.mft-child-body code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mft-child-body ul { margin: 4px 0 0; padding-left: 18px; }
+.mft-child-body li { margin: 4px 0; }
+table.mft-kv-table {
+  width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 6px;
+  font-size: 11.8px; line-height: 1.52; background: #ffffff;
+  border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+}
+table.mft-kv-table th, table.mft-kv-table td {
+  padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+}
+table.mft-kv-table th {
+  background: #f8fafc; color: #475569; font-weight: 800; font-size: 11.2px;
+}
+table.mft-kv-table tr:last-child td { border-bottom: none; }
+table.mft-kv-table th:first-child, table.mft-kv-table td:first-child {
+  width: 28%; font-weight: 700; color: #1e3a8a;
+}
+table.mft-kv-table code { font-size: 10.8px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mft-warn-note {
+  margin-top: 6px; padding: 6px 10px; border-radius: 7px;
+  background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; font-size: 12px; line-height: 1.52;
+}
+.mft-eg {
+  margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+  background: #fffbeb; border: 1px solid #fde68a; border-left: 3px solid #d97706;
+  font-size: 12px; line-height: 1.55; color: #78350f;
+}
+.mft-eg strong { color: #92400e; }
+.mft-code-box {
+  margin-top: 18px; border: 1.4px solid #cbd5e1; border-radius: 14px;
+  background: #f8fafc; padding: 16px 20px;
+}
+.mft-code-box > h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 800; color: #0f172a; }
+details.mft-drawer {
+  border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff;
+  margin-bottom: 10px; overflow: hidden;
+}
+details.mft-drawer:last-child { margin-bottom: 0; }
+details.mft-drawer > summary {
+  cursor: pointer; padding: 10px 15px; background: #f8fafc; font-weight: 700; font-size: 13.4px;
+  color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+details.mft-drawer[open] > summary { border-bottom: 1px solid #e2e8f0; }
+.mft-drawer-meta {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; color: #1d4ed8;
+  background: #eff6ff; border: 1px solid #bfdbfe; padding: 1.5px 8px; border-radius: 6px;
+}
+.mft-logic-body { padding: 12px 16px 14px; background: #ffffff; font-size: 13px; line-height: 1.66; color: #1e293b; }
+.mft-logic-steps { margin: 0; padding-left: 20px; }
+.mft-logic-steps li { margin: 6px 0; }
+details.mft-drawer pre {
+  margin: 0; padding: 13px 16px; background: #0f172a; color: #e2e8f0;
+  font-family: var(--mono); font-size: 11.8px; line-height: 1.58; overflow-x: auto; max-height: 380px;
+}
+details.mft-drawer pre code { background: transparent; color: inherit; padding: 0; border: none; font-size: inherit; }
+
+.rmft-case.is-case-hidden { display: none !important; }
+.rmft-extras {
+  padding: 14px 18px 18px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.rmft-fig-strip {
+  display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+  cursor: zoom-in; transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.rmft-fig-strip:hover { border-color: #2563eb; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1); }
+.rmft-fig-strip img {
+  width: 124px; height: 76px; object-fit: cover; border-radius: 7px;
+  border: 1px solid #e2e8f0; flex-shrink: 0; background: #f1f5f9;
+}
+
+
+
+/* asset-tree-css-v1 */
+.fs-tree-card {
+  margin: 18px 0 22px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.045);
+}
+.fst-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+  border-bottom: 1px solid #cbd5e1;
+}
+.fst-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fst-head h3 {
+  margin: 0;
+  font-size: 15.8px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.fst-root-path {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  padding: 2px 9px;
+  border-radius: 7px;
+}
+.fst-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fst-btn {
+  padding: 4.5px 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.fst-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+.fst-btn.active { background: #1d4ed8; border-color: #1d4ed8; color: #ffffff; }
+.fst-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fst-dir.fst-top {
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.fst-dir.fst-top-data { border-color: #86efac; }
+.fst-dir.fst-top-code { border-color: #93c5fd; }
+.fst-dir.fst-top-paper { border-color: #fcd34d; }
+.fst-dir.fst-top-visualization { border-color: #c4b5fd; }
+.fst-dir.fst-top > summary.fst-row {
+  background: #f8fafc;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+.fst-dir.fst-top-data > summary.fst-row { background: #f0fdf4; }
+.fst-dir.fst-top-code > summary.fst-row { background: #eff6ff; }
+.fst-dir.fst-top-paper > summary.fst-row { background: #fffbeb; }
+.fst-dir.fst-top-visualization > summary.fst-row { background: #f5f3ff; }
+.fst-dir > summary { list-style: none; cursor: pointer; }
+.fst-dir > summary::-webkit-details-marker { display: none; }
+.fst-dir > summary .fst-name::before {
+  content: "▸";
+  display: inline-block;
+  width: 14px;
+  color: #64748b;
+  font-size: 12px;
+  transition: transform 0.14s ease;
+}
+.fst-dir[open] > summary .fst-name::before {
+  content: "▾";
+  color: #1d4ed8;
+}
+.fst-row {
+  display: grid;
+  grid-template-columns: minmax(210px, 310px) auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  transition: background 0.12s ease;
+}
+.fst-row:hover { background: #f8fafc; }
+.fst-file.is-core { background: #faf5ff; }
+.fst-file.is-core:hover { background: #f3e8ff; }
+.fst-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  word-break: break-all;
+}
+.fst-name code {
+  font-family: var(--mono);
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #0f172a;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+.fst-ico { flex-shrink: 0; font-size: 13.5px; }
+.fst-pill {
+  font-family: var(--mono);
+  font-size: 10.8px;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fst-pill.data { background: #dcfce7; color: #166534; border-color: #86efac; }
+.fst-pill.file { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+.fst-core-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6d28d9;
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  padding: 0.5px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.fst-desc {
+  color: #334155;
+  font-size: 12.8px;
+}
+.fst-children {
+  margin-left: 18px;
+  padding: 5px 8px 8px 12px;
+  border-left: 1.5px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fst-more {
+  font-size: 12px;
+  color: #64748b;
+  padding: 4px 12px;
+  font-style: italic;
+}
+@media (max-width: 900px) {
+  .fst-row { grid-template-columns: 1fr; gap: 4px; }
+}
+/* asset-tree-css-v1-end */
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-btn" href="../../../main.html">← 返回总入口</a>
+    <span class="crumb">NeurIPS25-MindForge</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="#gallery">① 实拍与架构图</a>
+    <a href="#source-class">② 来源与分类依据</a>
+    <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
+    <a href="#assets-repro">④ 本地资产与复现注意</a>
+    <a href="#real-records">⑤ 真实实录</a>
+  </nav>
+  <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MindForge">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/MindForge.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('MindForge_overview.png', 'MindForge — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/tapri-lab/mindforge" target="_blank">GitHub ↗</a></div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge badge-dark">NeurIPS25-MindForge</span>
+          <span class="badge badge-purple">🧠 方法 (Method)</span>
+          <span class="badge badge-green" title="NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites)">NeurIPS 2025</span>
+          <span class="badge badge-blue">去中心化多脑（心智理论文化学习）</span>
+          <span class="badge">Minecraft 3D (Mineflayer / Voyager 双 Bot 开放世界终身学习)</span>
+          <span class="audit-pill audit-warn">⚠️ 存疑保留 · 导入报错+全局dspy.configure多线程串扰</span>
+        </div>
+        <h1>MindForge</h1>
+        <p class="hero-title">MindForge: Empowering Embodied Agents with Theory of Mind（心智理论，即揣摩队友意图与信念） for Lifelong Cultural Learning · NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites)</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="poster-cta" type="button" onclick="openLightbox('MindForge_overview.png', 'MindForge — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
+        <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="MindForge_overview.png" download="MindForge_overview.png">⬇ 下载 PNG</a>
+      </div>
+    </div>
+    <p class="one-liner">NeurIPS 2025：在 Minecraft 3D 中赋予双机显式心智理论（感知→信念→意图→队友心理模型）与跨机对话文化学习，助力开源小模型达成 3× 科技树里程碑（⚠️ 零信任复核抓出开源版存在断 import、多线程 dspy.configure 全局覆盖与强机视角模型参数传反 bug）。</p>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-teal">1</span>真实场景与论文架构实拍图（本地离线原图）</h2>
+      <span class="sec-sub">点击图片可全屏放大 · 共 3 张</span>
+    </div>
+    <div class="gallery-grid">
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_1_arch.png', 'NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_1_arch.png）')">
+                <img src="assets/fig_1_arch.png" alt="NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_1_arch.png）" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 1：</strong>NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_1_arch.png）</div>
+                <span class="fig-src">来源：Datasets/NeurIPS25-MindForge/Code/assets/ · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('assets/fig_2_lifelong.png', 'NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_2_lifelong.png）')">
+                <img src="assets/fig_2_lifelong.png" alt="NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_2_lifelong.png）" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 2：</strong>NeurIPS25-MindForge 官方开源仓库实拍 / 架构示意图（fig_2_lifelong.png）</div>
+                <span class="fig-src">来源：Datasets/NeurIPS25-MindForge/Code/assets/ · 点击放大查验</span>
+              </figcaption>
+            </figure>
+            <figure class="fig-card" style="margin:0;">
+              <div class="fig-img-wrap" onclick="openLightbox('MindForge_overview.png', 'MindForge — 一页高清全览架构汇报图')">
+                <img src="MindForge_overview.png" alt="MindForge 一页高清全览架构汇报图" loading="lazy">
+              </div>
+              <figcaption class="fig-cap">
+                <div><strong>图 3：</strong>MindForge 高清一页全览架构汇报图（点击缩放查看完整端到端细节）</div>
+                <span class="fig-src">来源：Visualization/MindForge_overview.png · 点击放大查验</span>
+              </figcaption>
+            </figure></div>
+  </section>
+
+  <section class="section" id="source-class">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-amber">2</span>论文来源以及我们的分类和依据</h2>
+      <span class="sec-sub">同步自 main.html 全库谱系 · 多维分类依据 + 八路零信任源码复核</span>
+    </div>
+
+    <div class="sc-grid-2">
+      <div class="sc-box tint-blue">
+        <h3>📚 论文来源与基础档案</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>论文全称</th><td><strong>MindForge: Empowering Embodied Agents with Theory of Mind（心智理论，即揣摩队友意图与信念） for Lifelong Cultural Learning</strong></td></tr>
+            <tr><th>发表出处与年份</th><td>NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites) <span class="badge badge-green" style="margin-left:6px;">NeurIPS 2025 · 顶会</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">Minecraft 心智理论（ToM）与文化终身协作多脑</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>Minecraft 3D (Mineflayer / Voyager 双 Bot 开放世界终身学习)（平台组：<code>Minecraft</code>）</td></tr>
+            <tr><th>智能体团队</th><td>2 台独立线程驱动的 Minecraft Bot（weak 与 strong），各自配备 Action / BeliefCurriculum / Critic / Social / Skill / Episodic 6 个认知子模块与独立对话记忆</td></tr>
+            <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
+            <tr><th>本地目录与导航</th><td>
+              <code>Datasets/NeurIPS25-MindForge</code>
+              <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">
+                <a class="ext-pill" href="../../../main.html#section=method&open=MindForge">🌳 树状图定位 (main.html)</a>
+                <a class="ext-pill" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MindForge">🧭 Hub 总集定位</a>
+                <a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/MindForge.pdf" target="_blank">📄 打开本地原论文 PDF</a>
+              </div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sc-box tint-indigo">
+        <h3>🗂️ 我们的主分类与归类依据</h3>
+        <div class="badge-row" style="margin-bottom:14px;">
+          <span class="badge badge-dark">方法库 (Method)</span>
+          <span class="badge badge-blue">一级类：没队长，大家平起平坐（去中心化多脑）</span>
+          
+        </div>
+
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：NeurIPS 2025，在 Minecraft 3D 中让双智能体通过语言对话实时维护自我与队友双世界模型（注意看上方黄色存疑提示：多线程全局 dspy.configure 串扰且含导入与参数传反 bug）。</div>
+
+        <div class="cat-reason-stack">
+          
+          <div class="cat-reason-item">
+            <div class="cr-head">
+              <span>💬 一级大类：没队长，大家平起平坐（去中心化多脑）</span>
+              <span class="badge badge-blue">完全平级无中心</span><span class="badge badge-blue">局部视野信息隔离</span><span class="badge badge-blue">聊天/滤波/法则/校验/跨模型驾车/群共识</span>
+            </div>
+            <div>代码里没有任何中央队长，每台机器人只看自己眼前、用自己的大脑，靠各自招数打配合（经六轮源码零信任严筛扩充至 18 篇，覆盖家务搬运、双移动机厨房、多性格在线RL、语义导航、空地双VLM、Minecraft 多进程/理论心智、CARLA 异构多车、多四足安全感染与 ARGoS 群体）。</div>
+            <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点做信息隔离（各看各的第一视角、局部传感采样或私有符号图，逼着大家必须自主通信、推演或交叉核验）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 18 篇真去中心化多脑：CoELA / LLawCo / REVECA / ObserveSharePredict / CommCP / LangCoop / MCoCoNav / RoboTalk(8B VLM) / DPGP / CollabBench(在线多脑RL) / InfectBot(多Go2安全) / MINDcraft(多进程) / AGC-VLN(空地双VLM) / PCE ⚠️ / AgenticCache ⚠️ / MindForge ⚠️ / CoTS ⚠️ / LLM2Swarm ⚠️</div>
+            <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「有队长派」：彻底取消全局上帝视角和中央派单器（已剔除仅 1 机调 VLM 的 COMBO 及离线静态图 Huddle）</div>
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:4px 0 12px;font-size:15.5px;font-weight:800;color:#0f172a;">🧭 多维正交分类标签与代码实测依据</h3>
+    <div class="axis-grid">
+      
+        <div class="axis-card ax-1">
+          <div class="axis-label">输入模态维度</div>
+          <div class="axis-val">纯文本符号输入（代码实测无图像进 LLM）</div>
+          <div class="axis-why">反直觉实测：虽然都是在 3D 环境里跑，但翻代码发现规划大模型压根没看图，全靠程序整理好的纯文字清单/状态硬推理！</div>
+        </div>
+      
+        <div class="axis-card ax-2">
+          <div class="axis-label">同步 / 异步调度维度</div>
+          <div class="axis-val">去中心化多脑自主协商/滤波</div>
+          <div class="axis-why">配合节奏：没有队长，每个人各干各的，靠主动发消息、过滤掉没用的废话、或按流程开会投票来达成一致。</div>
+        </div>
+      
+        <div class="axis-card ax-3">
+          <div class="axis-label">动作输出格式维度</div>
+          <div class="axis-val">离散动作编号 / 符号技能调用</div>
+          <div class="axis-why">输出特点：就像做选择题，大模型只吐出动作编号（如 ACTION: 14）或固定格式技能（如 Pick[杯子]），最不容易胡说八道出错。</div>
+        </div>
+      
+    </div>
+
+    <div class="audit-full-banner warn">
+      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · 导入报错+全局dspy.configure多线程串扰</div>
+      <div>零信任二次复核：双线程 Mineflayer（Minecraft 机器人底层控制协议） 角色 + 独立 LangChain ConversationChain 属实；但抓出 4 处严重工程 bug：① agents/__init__.py:1-2 与 skill.py:2 导入报错；② 多线程内直接调全局 dspy.configure(lm=self.lm) 未用 dspy.context() 会令双机 DSPy 调用串扰；③ channel.py:473-479 strong 角色 world_model/other_world_model 参数传反；④ 占位 API key 位于 load_dotenv() 之前。</div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
+      <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
+    </div>
+
+    <div class="mft-shell" id="mftFlowTree">
+      <div class="mft-topbar">
+        <div class="mft-group">
+          <span class="mft-label">对照模式：</span>
+          <button type="button" class="mft-pill mode-active-0" id="mftMode_M0" onclick="mftSetMode('M0')">🤝 双脑强弱指导协作（`cooperation=True, instructive=True`）</button>
+          <button type="button" class="mft-pill" id="mftMode_M1" onclick="mftSetMode('M1')">🔁 双脑平等协同模式（`instructive=False`）</button>
+          <button type="button" class="mft-pill" id="mftMode_M2" onclick="mftSetMode('M2')">🧍 单机独立对照基线（`individual.yaml` / `cooperation=False`）</button>
+        </div>
+        <div class="mft-group">
+          <button type="button" class="mft-btn primary" onclick="mftExpandAll(false)">收起至 5 步主干</button>
+          <button type="button" class="mft-btn green" onclick="mftExpandAll(true)">＋ 全部展开详情</button>
+          <button type="button" class="mft-btn" onclick="mftZoom(-0.1)" title="缩小">－</button>
+          <button type="button" class="mft-btn" id="mftZoomLbl" onclick="mftZoom(0)" title="重置 100%">100%</button>
+          <button type="button" class="mft-btn" onclick="mftZoom(0.1)" title="放大">＋</button>
+        </div>
+      </div>
+
+      <div class="mft-mode-banner" id="mftModeBanner">
+        <span id="mftModeBannerTxt"><strong>🤝 当前模式：MindForge 双脑强弱协作（<code>mindforge_multi_agent.py --instructive</code>）</strong> — <code>weak</code>（端口 3000）与 <code>strong</code>（端口 3001）在各自线程独立连入同一 Minecraft 服务器；第 1 步试错失败后，经 Express 通信服（3002）开启 6 轮「视角采择 + 17 字段 <code>WorldModel</code> 更新」对话，Strong 提供自然语言与代码示例帮 Weak 纠错。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 Minecraft 3D 里弱脑玩家 Weak 合成铁桶反复报错，通过 6 轮视角采择对话向强脑玩家 Strong 求助，双方实时更新对彼此的 17 项世界模型，帮 Weak 写出正确异步 JS 代码</span>
+      </div>
+
+      <div class="mft-stage" id="mftStage">
+        <div class="mft-sizer" id="mftSizer">
+          <div class="mft-canvas" id="mftCanvas">
+            <svg class="mft-svg" id="mftSvg"></svg>
+            <div class="mft-loop-tag" id="mftLoopTag">
+              <strong>↻ 第 t→t+1 轮回流</strong>
+              <span id="mftLoopTxt">新 JS 代码落盘 Mineflayer（Minecraft 机器人底层控制协议） → Critic 验背包与方块 → 失败记入 Episodic 记忆并触发下一轮 6 回合 ToM（心智理论，揣摩队友意图） 沟通</span>
+            </div>
+            <div class="mft-spine">
+              
+      <div class="mft-row" data-step="static">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 静态配置、控制原语与双角色初始化（mindforge.yaml）</span></div>
+            <div class="mft-title">📦 一份 YAML 配置拆出 2 名独立 Mineflayer 角色 + 7 类认知子脑</div>
+            <div class="mft-brief"><code>MasterProcess</code> 读入 YAML 后，给 <code>weak</code>（3000 端口）和 <code>strong</code>（3001 端口）各起一个线程并独立实例化 7 个模块，同时拉起 3002 端口通信线程。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">双线程 weak / strong</span><span class="mft-mini-chip">7 大认知子脑模块</span><span class="mft-mini-chip">8 个基础 JS 控制原语</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🏠 去向 A：连接 Minecraft 3D 体素世界的环境参数</span>
+            <span class="mft-child-tag">configs/mindforge.yaml:1-15</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">指定本地 Minecraft 服务端端口、等待刻数、每任务最大试错步数与终身学习迭代上限。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>静态配置字段</th><th>默认值</th><th>干嘛用的</th></tr></thead>
+        <tbody>
+          <tr><td><code>env.minecraft_port</code></td><td><code>56422</code>（<code>individual.yaml</code> 为 <code>49325</code>）</td><td>双 Mineflayer 机器人共同连入的 Minecraft 局域网世界端口</td></tr><tr><td><code>players.weak/strong.port</code></td><td><code>3000</code> / <code>3001</code></td><td>两台机器人各自独立的 Mineflayer HTTP 桥接端口</td></tr><tr><td><code>env.max_num_steps</code></td><td><code>4</code></td><td>每个子任务最多允许尝试生成并执行 4 轮 JS 代码</td></tr><tr><td><code>env.max_iterations</code></td><td><code>160</code>（<code>env_wait_ticks: 100</code>）</td><td>终身学习 <code>learn()</code> 模式下的最大课程迭代轮数</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Weak 连上 3000 端口桥、Strong 连上 3001 端口桥，两人同时落地在同一张 Minecraft 森林地图里，默认前 15 题设 <code>peaceful</code> 难度。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🧠 去向 B：双角色各自的 7 模块 LLM 简历与可复用原语库</span>
+            <span class="mft-child-tag">mindforge.yaml:16-111 &amp; control_primitives_context/</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">每个玩家可配完全不同的底层大模型（如 Weak 配小模型、Strong 配大模型），且共享 8 个基础 JS 控制原语文档。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>认知模块 / 静态文件</th><th>温度 / 检索设置</th><th>职责说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>action / critic / procedural</code></td><td><code>temperature=0</code>, <code>retrieval_top_k=5</code></td><td>写异步 JS 代码、自动验收成败、Chroma 向量检索已有技能</td></tr><tr><td><code>social / episodic</code></td><td><code>social temp=1.0</code>, <code>episodic top_k=5</code></td><td>从对话提炼队友信念/交互信念、检索过往失败教训</td></tr><tr><td><code>curriculum</code> (<code>BeliefCurriculumAgent</code>)</td><td><code>temp=0.1</code> + 正则匹配核心物品背包</td><td>自主提出下一课程任务或拆解多步 <code>sub_goals</code></td></tr><tr><td><code>control_primitives_context/*.js</code></td><td><code>mineBlock / craftItem / smeltItem / placeItem / killMob / useChest / exploreUntil / mineflayer</code></td><td>规定大模型必须复用这些高级函数，禁写无限循环与作弊找块</td></tr>
+        </tbody>
+      </table>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码开箱即挂预警：① <code>mindforge/agents/__init__.py:1-2</code> 导入了不存在的 <code>.curriculum</code> 与 <code>.memory</code>（实际文件名是 <code>belief_curriculum.py</code> 与 <code>skill.py</code>）；② <code>mindforge/agents/skill.py:2</code> 导入了不存在的 <code>customLLM</code>；③ <code>scripts/mindforge_multi_agent.py:8-13</code> 在 <code>load_dotenv()</code> 前用占位字符串覆写了 <code>OPENAI_API_KEY</code> 环境变量！</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">按 YAML 启动双线程 Mineflayer 角色与 3002 通信桥</span></div>
+              
+      <div class="mft-row" data-step="input">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每轮从 Mineflayer 采样的私有感知与多层记忆</span></div>
+            <div class="mft-title">📥 11 项体素状态先转「感知信念」，再拼进技能库与失败教训</div>
+            <div class="mft-brief">每次执行完 JS 代码后，Mineflayer 返回事件流 <code>events</code>，各机器人先用 DSPy <code>Perceptions</code> 把原始 JSON 摘要成文字感知信念，再混合技能库、失败情节与队友信念喂给代码生成器。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">11 项原始状态转信念</span><span class="mft-mini-chip">Chroma 检索 Top-5 技能</span><span class="mft-mini-chip">纯文本无 RGB 图像</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🗺️ 槽位 1：11 项体素观测 → DSPy `Perceptions` 感知信念</span>
+            <span class="mft-child-tag">mindforge.py:180-220, 351-366</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">MindForge 不给大模型看游戏截图，而是从 <code>last_events</code> 收集 11 项结构化游戏状态并压缩为 <code>perception_beliefs</code>。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>观测字段</th><th>来源（Mineflayer <code>events</code>）</th><th>怎么用</th></tr></thead>
+        <tbody>
+          <tr><td><code>biome / time_of_day / position</code></td><td><code>status.biome</code>, <code>timeOfDay</code>, <code>{x,y,z}</code></td><td>定位当前群系、昼夜与 3D 坐标</td></tr><tr><td><code>nearby_blocks / chest_observation</code></td><td><code>voxels</code> + <code>render_chest_observation()</code></td><td>告知周围可见方块与已记箱子物资</td></tr><tr><td><code>health / food / equipment / inventory</code></td><td><code>status.health/food/equipment</code>, <code>inventory</code></td><td>判断血量饱食度、装备与背包缺啥原料</td></tr><tr><td><code>execution_errors / chat_log</code></td><td><code>onError</code> 与 <code>onChat</code> 事件流</td><td>暴露上轮 JS 为什么报错，也是是否求助的直接依据</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>Weak 试炼铁矿失败后，<code>execution_errors</code> 记下熔炉报错，<code>inventory</code> 显示有 <code>iron_ore</code> 却没 <code>iron_ingot</code>，全部汇总进 <code>perception_beliefs</code>。</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📚 槽位 2：注入 `ActionAgent` 的 8 路综合上下文</span>
+            <span class="mft-child-tag">mindforge.py:248-266</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">写新代码前，机器人同时拼入本机私有经验与刚从对话更新的社交信念：</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>输入键名</th><th>内容来源</th></tr></thead>
+        <tbody>
+          <tr><td><code>procedural_memory</code></td><td>8 个基础原语说明 + Chroma 检索出的 Top-5 已学会技能函数</td></tr><tr><td><code>episodic_memory</code></td><td>检索历史上相似失败记录并由 <code>EpisodicManager</code> 浓缩的避坑总结</td></tr><tr><td><code>task_beliefs</code> / <code>critique</code></td><td>经 <code>ContextUpdate</code> 融合最新对话修正后的任务理解 + 上轮 Critic 差评</td></tr><tr><td><code>interaction_beliefs</code> / <code>partner_beliefs</code></td><td>经 <code>SocialAgent</code> 从最新 6 轮对话中提炼出的互动结论与队友能力画像</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill" id="mftGap2">双机同步到达通信屏障 → 开启 6 轮视角采择与心理世界模型更新</span></div>
+              
+      <div class="mft-row" data-step="hub">
+        <div class="mft-main-slot">
+          <div class="mft-main-card is-hub" data-main-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 3002 通信桥 + 17 字段心理世界模型 + 6 轮视角采择（channel.py）</span></div>
+            <div class="mft-title" id="mftHubTitle">🧠 先「换位思考」再「更新 17 项队友世界模型」的 6 轮对话闭环</div>
+            <div class="mft-brief" id="mftHubBrief">当 <code>num_steps &gt; 0</code>（首轮试错没过）且 <code>cooperation=True</code> 时，双机向 <code>localhost:3002</code> 报到集结，<code>CommunicationRound</code> 驱动两人交替说 6 句——每说一句前都要先揣摩对方视角，再让 DSPy 更新对彼此的 17 项 <code>WorldModel</code>。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">Express 3002 同步屏障</span><span class="mft-mini-chip">17 字段 WorldModel</span><span class="mft-mini-chip">6 轮视角采择对话</span><span class="mft-mini-chip">含 dspy 串扰与传参反 Bug</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="hub" style="--mc:#7c3aed;" onclick="mftToggle('hub')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+          
+        <div class="mft-child" data-modes="M0,M1">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🌉 机制 1：Express 3002 同步屏障与双机集结</span>
+            <span class="mft-child-tag">communication.js:15-63 &amp; mindforge.py:150-173</span>
+            <span class="mft-off-badge">单机模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">双机跑在独立线程，靠 <code>communication.js</code> 这个轻量 Express 服务做同步会合点。</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>HTTP 端点</th><th>触发时机</th><th>同步效果</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /ready-for-communication</code></td><td>任一机完成 1 步且需沟通（或一方先做完在 <code>272</code> 行循环陪聊）</td><td>上报自身 17 项内部状态；当 <code>agentsReady === 2</code> 时自动置 <code>activeConversation = true</code></td></tr><tr><td><code>GET /conversation</code></td><td><code>CommunicationChannel</code> 与双机线程每秒轮询</td><td>阻塞双机继续写代码，直到 6 轮对话结束 <code>active</code> 归 <code>false</code></td></tr><tr><td><code>POST/GET /latest-conversation</code></td><td>6 轮对话结束后回传完整文字记录</td><td>双机各自喂给私有 <code>SocialAgent</code> 提炼 <code>partner_beliefs</code> 与 <code>interaction_beliefs</code></td></tr>
+        </tbody>
+      </table></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🪞 机制 2：每轮对话内的「3 步心智理论（ToM）」流水线</span>
+            <span class="mft-child-tag">channel.py:220-292, 424-520</span>
+            <span class="mft-off-badge">单机模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">在 <code>num_conversation_turns = 6</code> 的每一轮交替发言中，发言者都按严格 3 步更新心理模型：</div>
+
+      <table class="mft-kv-table">
+        <thead><tr><th>轮内子步</th><th>调用模块</th><th>具体输入输出</th></tr></thead>
+        <tbody>
+          <tr><td>① 更新对队友的 <code>WorldModel</code></td><td>DSPy <code>UpdateWorldModelModule</code>（17 进 17 出）</td><td>根据最新对话与上轮视角，刷新对队友的 17 个字段：<code>code / execution_error / biome / time / nearby_blocks / health / hunger / position / equipment / inventory / chests / critique / task / 4类 beliefs</code></td></tr><tr><td>② 视角采择 <code>get_perspective()</code></td><td>独立 <code>weak/strong_perspective_llm</code>（256 tokens）</td><td>强制站在对方角度分析：「对方现在懂了什么、卡在哪里、最需要什么信息」</td></tr><tr><td>③ 生成带代码的精准回复</td><td>各自独立的 LangChain <code>ConversationChain</code></td><td>吃入 <code>world_model</code>（自己）、<code>other_world_model</code>（对队友的心理模型）、<code>perspective</code> 与历史，输出自然语言 + JS 示例</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>第 1 轮 Weak 汇报「有铁矿但熔炉报错」→ Strong 更新 Weak 的 <code>WorldModel(inventory=iron_ore, error=furnace)</code> → 换位分析「Weak 缺煤炭且不会调 <code>smeltItem</code>」→ 第 2 轮直接给出 <code>smeltItem(bot, 'raw_iron', 'coal', 3)</code> 建议！</div></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚠️ 源码实测抓出的 2 处多脑串扰/传参核心 Bug</span>
+            <span class="mft-child-tag">零信任核验关键证据</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">虽然架构设计为双边独立心智建模，但源码实测存在两处会直接干扰多脑隔离的工程缺陷：</div>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>① 多线程全局 DSPy 串扰：<code>agent.py:15,32</code> 与 <code>channel.py:268</code> 在多线程初始化不同角色时直接调用全局 <code>dspy.configure(lm=self.lm)</code> 而非线程安全的 <code>dspy.context(lm=...)</code>，后初始化的线程会把全局 DSPy 默认模型覆写掉，导致双机 DSPy 模块串用同一个 LM！② 参数传反 Bug：<code>channel.py:473-479</code> 在 <code>sender == 'strong'</code> 时把 <code>world_model=self.weak_agent_world_model</code> 和 <code>other_world_model=self.internal_world_model_strong</code> 传反了，让 Strong 误把对 Weak 的猜测当成了自己的世界模型！</div></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">失败后同步至 3002 端口开展 6 轮视角采择对话与 WorldModel 更新</span></div>
+              
+      <div class="mft-row" data-step="output">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 异步 JS 代码生成、沙盒执行与技能入库（action.py &amp; mindforge.py）</span></div>
+            <div class="mft-title">📤 输出三段式 `Explain / Plan / Code`，仅提取异步 JS 函数扔进 Minecraft 执行</div>
+            <div class="mft-brief">大脑不仅吐出对话，真正改变 3D 方块世界的是 <code>ActionAgent</code> 写的异步 JavaScript 代码；文字解释、计划和 6 轮对话本身一概不算分。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">生成 async JS 函数</span><span class="mft-mini-chip">Explain/Plan/对话不计分</span><span class="mft-mini-chip">失败自动回滚/记入 Episodic</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📜 输出结构与「算分 vs 不算分」界限</span>
+            <span class="mft-child-tag">agents/action.py:46-65 &amp; mindforge.py:86-143</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>模型产出物</th><th>系统处理方式</th><th>是否直接算分？</th></tr></thead>
+        <tbody>
+          <tr><td>6 轮 ToM 对话 / 17 字段 <code>WorldModel</code> / <code>perspective</code></td><td>压缩成 <code>interaction_beliefs</code> 更新任务上下文 <code>new_context</code></td><td>❌ 不直接计分</td></tr><tr><td><code>Explain:</code> 与 <code>Plan:</code> 段落</td><td>供大模型自我反思缺了哪一步</td><td>❌ 不直接计分</td></tr><tr><td><code>Code:</code> 中的 <code>async function xxx(bot) {...}</code></td><td><code>parse_action()</code> 提取 <code>program_code + exec_code</code>，经 <code>env.step()</code> 在 Mineflayer 真机运行</td><td>✅ 唯一改变背包与方块状态、决定 Critic 是否判过！</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚙️ 执行结果分流：成功入技能库 / 失败记教训重试</span>
+            <span class="mft-child-tag">mindforge.py:109-143, 308-310</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body"><ul><li><strong>执行成功（<code>success == True</code>）</strong>：在 <code>learn()</code> 模式下把该 JS 函数及其描述存入 Chroma 向量技能库（<code>skill_manager.add_new_skill</code>），以后做更难科技树任务可直接复用；若 <code>cooperation=True</code> 且队友还没做完，会留在 <code>272-285</code> 行循环继续陪队友沟通。</li><li><strong>执行失败（<code>success == False</code>）</strong>：把「任务 + 上下文 + 代码 + Critic 差评」写入 <code>EpisodicManager</code>；若未耗尽 <code>max_num_steps = 4</code>，下一轮立刻进入 3002 通信桥找队友求助！</li></ul></div>
+        </div>
+        </div>
+      </div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">每轮由 Critic 核验背包/方块判成败，累计科技树成功率与技能库</span></div>
+              
+      <div class="mft-row" data-step="eval">
+        <div class="mft-main-slot">
+          <div class="mft-main-card" data-main-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            <div class="mft-card-top"><span class="mft-kicker">STEP 4 · Critic 自动验卷与科技树里程碑评估（original_critic.py &amp; mindforge.py）</span></div>
+            <div class="mft-title">🏆 每步由 Critic 核对真实背包与方块判过关，终局汇总子任务成功率</div>
+            <div class="mft-brief">每次 JS 代码跑完，系统强制读取 Mineflayer 最新 <code>observe</code> 事件里的真实背包、装备、周围方块和报错，交由 <code>CriticAgent</code>（或人工模式）判定 <code>success</code> 并汇总全任务通过率。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">onError 一票否决</span><span class="mft-mini-chip">背包/方块终态核验</span><span class="mft-mini-chip">单机/双机成功率 &amp; 科技树</span></div>
+          </div>
+          <button type="button" class="mft-plus" data-toggle="eval" style="--mc:#059669;" onclick="mftToggle('eval')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
+        </div>
+        <div class="mft-children is-hidden" data-children-for="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+          
+        <div class="mft-child" data-modes="M0,M1,M2">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📊 核心评估规则与公式</span>
+            <span class="mft-child-tag">original_critic.py:26-105 &amp; mindforge.py:338-339</span>
+            <span class="mft-off-badge">当前模式关闭</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>评估项</th><th>源码判定逻辑</th><th>含义说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>报错硬门控</strong></td><td><code>original_critic.py:38-41</code>：只要事件流含任意 <code>onError</code>，直接返回 <code>None → success=False</code></td><td>JS 语法或运行时崩掉一票否决，不给 LLM 裁判蒙混机会</td></tr><tr><td><strong>Critic 状态核验</strong></td><td>把 <code>biome / voxels / health / food / position / equipment / inventory / chests</code> 喂给 <code>CriticAgent</code> 输出 JSON <code>{reasoning, success, critique}</code></td><td>核查真实背包和周围方块是否已达成当前子任务目标</td></tr><tr><td><strong>Inference Success Rate</strong></td><td><code>len(completed_tasks) / (len(completed_tasks) + len(failed_tasks))</code></td><td>指定 <code>sub_goals</code> 清单中，每个智能体在 4 步内达成的任务占比</td></tr><tr><td><strong>Lifelong Tech Tree &amp; Skills</strong></td><td><code>learn()</code> 跑满 160 迭代后统计解锁的科技树深度（木→石→铁→钻）与 <code>skill_manager.skills</code> 数量</td><td>衡量双脑 ToM 辅导在长期开放世界中的加速效果（见 <code>plots/techtree.ipynb</code>）</td></tr>
+        </tbody>
+      </table>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>若 Weak 独自连试 4 轮都造不出铁桶（SR=0），而在 Strong 6 轮 ToM 对话提醒补挖煤炭并给出 <code>smeltItem</code> 后第 2 步背包成功出现 <code>bucket: 1</code>，Critic 判 <code>success=True</code> 并把 <code>craftBucket</code> 入库！</div></div>
+        </div>
+        </div>
+      </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mft-code-box">
+      <h3>🧩 源码核心逻辑按文件拆解（已整理成大白话，附行号可随时对照原仓库）</h3>
+      
+    <details class="mft-drawer">
+      <summary>
+        <span>🧭 1. 双线程编排器与通信线程启动入口</span>
+        <span class="mft-drawer-meta">Code/mindforge/master.py : L5-L52 &amp; Code/scripts/mindforge_multi_agent.py : L1-L35</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 加载配置与启动模式</strong>：CLI 读取 <code>mindforge.yaml</code> 及 <code>--learning</code> / <code>--instructive</code> / <code>--resume</code> 标志，传给 <code>MasterProcess.start()</code>。</li>
+<li><strong>2. 派生独立角色线程</strong>：遍历 <code>players</code>（<code>weak</code> 端口 3000、<code>strong</code> 端口 3001），各开一条 Python <code>Thread</code> 运行 <code>MindForge.inference()</code> 或 <code>learn()</code>。</li>
+<li><strong>3. 拉起通信通道线程</strong>：若 <code>cooperation=True</code>，额外开第 3 条线程启动 <code>CommunicationChannel(num_conversation_turns=6)</code>；注意脚本第 8–13 行占位密钥写在 <code>load_dotenv()</code> 之前，运行前须删除或改用 <code>.env</code>。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="mft-drawer">
+      <summary>
+        <span>🧠 2. 单机 7 模块认知循环与失败触发求助机制</span>
+        <span class="mft-drawer-meta">Code/mindforge/mindforge.py : L86-L290</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 感知信念提炼</strong>：<code>rollout()</code> 每轮把 <code>last_events</code> 的 11 项状态喂给 DSPy <code>Perceptions</code> 生成文字感知信念。</li>
+<li><strong>2. 试错触发沟通</strong>：第 0 步先自己试着写代码执行；若没成功（<code>num_steps &gt; 0 and cooperation</code>），向 <code>localhost:3002/ready-for-communication</code> 报到等待 6 轮对话结束，再由 <code>SocialAgent</code> 与 <code>ContextUpdate</code> 刷新信念与任务上下文。</li>
+<li><strong>3. 生成 JS → 执行 → Critic 判分</strong>：<code>step()</code> 检索 Top-5 技能与失败教训，让 <code>ActionAgent</code> 产出 <code>async function</code>，交给 Mineflayer 真跑，再由 <code>CriticAgent</code> 核验成败并记录失败到 <code>EpisodicManager</code>。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="mft-drawer">
+      <summary>
+        <span>🪞 3. 17 字段心理世界模型与 6 轮视角采择对话引擎</span>
+        <span class="mft-drawer-meta">Code/mindforge/channel.py : L220-L520 &amp; env/mineflayer/communication.js : L1-L69</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 双机屏障会合</strong>：Express 服务在 <code>agentsReady === 2</code> 时激活会话，通知 <code>CommunicationChannel</code> 创建 <code>CommunicationRound</code>。</li>
+<li><strong>2. 6 轮 ToM 交替更新</strong>：动态选出错方为发起者，每轮先调 DSPy <code>UpdateWorldModelModule</code> 刷新 17 字段 <code>WorldModel</code>，再调 <code>get_perspective()</code> 换位推理，最后由各自 <code>ConversationChain</code> 发言。</li>
+<li><strong>3. 两处实测缺陷</strong>：<code>channel.py:268</code> 与 <code>agent.py:15</code> 调全局 <code>dspy.configure()</code> 在多线程下会互相覆盖默认 LM；<code>channel.py:473-479</code> 对 <code>strong</code> 角色把 <code>world_model</code> 与 <code>other_world_model</code> 传反了。</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="mft-drawer">
+      <summary>
+        <span>🏆 4. Critic 报错硬门控与终态验收逻辑</span>
+        <span class="mft-drawer-meta">Code/mindforge/agents/original_critic.py : L9-L115 &amp; mindforge.py : L320-L340</span>
+      </summary>
+      <div class="mft-logic-body">
+        <ol class="mft-logic-steps">
+          <li><strong>1. 报错一票否决</strong>：<code>render_human_message()</code> 扫描整段事件流，只要出现 <code>onError</code> 直接返回 <code>None</code>，无需再调大模型直接判失败。</li>
+<li><strong>2. 状态全量送检</strong>：无执行报错时，把最终 <code>biome / voxels / health / food / position / equipment / inventory / chests</code> 与 <code>task</code> 喂给 Critic LLM 输出 <code>{success, critique}</code>。</li>
+<li><strong>3. 汇总通过率</strong>：<code>inference()</code> 跑完所有 <code>sub_goals</code> 后计算 <code>completed / (completed + failed)</code> 并输出各角色成功率。</li>
+        </ol>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section class="section" id="assets-repro">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-green">4</span>本地资产与复现注意</h2>
+      <span class="sec-sub">Datasets/NeurIPS25-MindForge · 硬盘实测体量与零信任避坑指南</span>
+    </div>
+
+    <div class="hub-stats-row">
+      <div class="hub-stat-tile"><b>103 文件 / 0.97 MB</b><span>本地 Code/ 源码体量</span></div>
+      <div class="hub-stat-tile"><b>2 文件 / 0.03 MB</b><span>本地 Data/ 数据体量</span></div>
+      <div class="hub-stat-tile"><b>方法 · NeurIPS&#39;25 Minecraft 双世界模型理论心智协作</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 导入报错+全局dspy.configure多线程串扰</span></b><span>八路零信任源码复核评级</span></div>
+    </div>
+
+    <!-- asset-tree-v1-start -->
+    <div class="fs-tree-card" id="localAssetTree">
+      <div class="fst-head">
+        <div class="fst-head-left">
+          <h3>🗂️ 本地文件目录树与实际用途清单</h3>
+          <span class="fst-root-path">Datasets/NeurIPS25-MindForge/</span>
+        </div>
+        <div class="fst-controls">
+          <button type="button" class="fst-btn active" onclick="fstFilter(this, 'all')">全部目录</button>
+          <button type="button" class="fst-btn" onclick="fstFilter(this, 'data')">📦 只看 Data/ 数据集</button>
+          <button type="button" class="fst-btn" onclick="fstFilter(this, 'code')">💻 只看 Code/ 源码</button>
+          <button type="button" class="fst-btn" onclick="fstToggleAll(true)">全部展开</button>
+          <button type="button" class="fst-btn" onclick="fstToggleAll(false)">收起子目录</button>
+        </div>
+      </div>
+      <div class="fst-body">
+        
+      <details class="fst-dir fst-top fst-top-data" data-top-kind="data" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📦</span><code>Data/</code></span>
+          <span class="fst-pill data">2 文件 · 32.7 KB</span>
+          <span class="fst-desc">【数据集根目录】Code/mindforge/ 含双线程 Mineflayer 控制器、ConversationChain 对话脑、world_model / other_world_model 与 JS 技能库</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>agent.py</code></span>
+        <span class="fst-pill file">1.0 KB</span>
+        <span class="fst-desc">数据集配套任务定义 / 客观结算评估脚本</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>channel.py</code></span>
+        <span class="fst-pill file">31.7 KB</span>
+        <span class="fst-desc">数据集配套任务定义 / 客观结算评估脚本</span>
+      </div></div>
+      </details>
+
+      <details class="fst-dir fst-top fst-top-code" data-top-kind="code" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">💻</span><code>Code/</code></span>
+          <span class="fst-pill">100 文件 · 985.7 KB</span>
+          <span class="fst-desc">【开源源码根目录】官方 GitHub 仓库完整源码（100 文件，985.7 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>figures/</code></span>
+          <span class="fst-pill">2 文件 · 349.0 KB</span>
+          <span class="fst-desc">官方文档、论文配图与可视化静态资源</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>arch.png</code></span>
+        <span class="fst-pill file">220.4 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>lifelong.png</code></span>
+        <span class="fst-pill file">128.6 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>mindforge/</code></span>
+          <span class="fst-pill">90 文件 · 288.3 KB</span>
+          <span class="fst-desc">代码子模块目录（含 90 个文件，288.3 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>agents/</code></span>
+          <span class="fst-pill">10 文件 · 54.9 KB</span>
+          <span class="fst-desc">多脑智能体规划器、策略与大模型调用核心模块</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">134 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>action.py</code></span>
+        <span class="fst-pill file">13.3 KB</span>
+        <span class="fst-desc">动作空间映射、底层技能执行与导航控制模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>agent.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">1.0 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>belief_curriculum.py</code></span>
+        <span class="fst-pill file">20.8 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>episodic.py</code></span>
+        <span class="fst-pill file">2.5 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>llm.py</code></span>
+        <span class="fst-pill file">3.1 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>original_critic.py</code></span>
+        <span class="fst-pill file">4.6 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>skill.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">4.8 KB</span>
+        <span class="fst-desc">动作空间映射、底层技能执行与导航控制模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>social.py</code></span>
+        <span class="fst-pill file">4.1 KB</span>
+        <span class="fst-desc">模块说明：INTERACTION_BELIEF_PREFIX =</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>structures.py</code></span>
+        <span class="fst-pill file">521 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>configs/</code></span>
+          <span class="fst-pill">2 文件 · 4.1 KB</span>
+          <span class="fst-desc">实验 YAML/JSON 配置文件矩阵（切换模型、通信协议、场景参数）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>individual.yaml</code></span>
+        <span class="fst-pill file">1.5 KB</span>
+        <span class="fst-desc">实验超参数 / 模型端点 / 场景运行配置文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>mindforge.yaml</code></span>
+        <span class="fst-pill file">2.7 KB</span>
+        <span class="fst-desc">实验超参数 / 模型端点 / 场景运行配置文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>control_primitives/</code></span>
+          <span class="fst-pill">13 文件 · 23.7 KB</span>
+          <span class="fst-desc">代码子模块目录（含 13 个文件，23.7 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">570 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>.prettierrc.json</code></span>
+        <span class="fst-pill file">22 B</span>
+        <span class="fst-desc">配置清单 / 场景参数或样例 JSON 文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>craftHelper.js</code></span>
+        <span class="fst-pill file">2.2 KB</span>
+        <span class="fst-desc">通用工具函数与格式解析辅助模块</span>
+      </div><div class="fst-more">⋯ 其余 10 个同类文件已折叠归并（总计 13 文件 · 23.7 KB）</div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>control_primitives_context/</code></span>
+          <span class="fst-pill">10 文件 · 9.5 KB</span>
+          <span class="fst-desc">代码子模块目录（含 10 个文件，9.5 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">591 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🧾</span><code>.prettierrc.json</code></span>
+        <span class="fst-pill file">22 B</span>
+        <span class="fst-desc">配置清单 / 场景参数或样例 JSON 文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>craftItem.js</code></span>
+        <span class="fst-pill file">608 B</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>exploreUntil.js</code></span>
+        <span class="fst-pill file">1.1 KB</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>killMob.js</code></span>
+        <span class="fst-pill file">446 B</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>mineBlock.js</code></span>
+        <span class="fst-pill file">489 B</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>mineflayer.js</code></span>
+        <span class="fst-pill file">2.5 KB</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>placeItem.js</code></span>
+        <span class="fst-pill file">1.1 KB</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>smeltItem.js</code></span>
+        <span class="fst-pill file">913 B</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>useChest.js</code></span>
+        <span class="fst-pill file">1.8 KB</span>
+        <span class="fst-desc">JavaScript/TypeScript 运行模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>env/</code></span>
+          <span class="fst-pill">36 文件 · 93.0 KB</span>
+          <span class="fst-desc">3D 物理仿真器桥接、环境步进与传感渲染封装目录</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>mineflayer/</code></span>
+          <span class="fst-pill">32 文件 · 77.1 KB</span>
+          <span class="fst-desc">3D 物理仿真器桥接、环境步进与传感渲染封装目录</span>
+        </summary>
+        <div class="fst-children"><div class="fst-more">共含 32 个深层文件（77.1 KB），详见本地目录 <code>Code/mindforge/env/mineflayer</code></div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">31 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>bridge.py</code></span>
+        <span class="fst-pill file">8.7 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>minecraft_launcher.py</code></span>
+        <span class="fst-pill file">3.9 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>process_monitor.py</code></span>
+        <span class="fst-pill file">3.2 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>prompts/</code></span>
+          <span class="fst-pill">11 文件 · 19.7 KB</span>
+          <span class="fst-desc">多脑角色设定、通信协议与任务提示词模板库</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">207 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>action_response_format.txt</code></span>
+        <span class="fst-pill file">225 B</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>action_template.txt</code></span>
+        <span class="fst-pill file">2.8 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div><div class="fst-more">⋯ 其余 8 个同类文件已折叠归并（总计 11 文件 · 19.7 KB）</div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>utils/</code></span>
+          <span class="fst-pill">4 文件 · 26.6 KB</span>
+          <span class="fst-desc">基础数据结构与公共工具函数模块</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">92 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>file_utils.py</code></span>
+        <span class="fst-pill file">15.1 KB</span>
+        <span class="fst-desc">通用工具函数与格式解析辅助模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>json_utils.py</code></span>
+        <span class="fst-pill file">7.6 KB</span>
+        <span class="fst-desc">通用工具函数与格式解析辅助模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>record_utils.py</code></span>
+        <span class="fst-pill file">3.8 KB</span>
+        <span class="fst-desc">通用工具函数与格式解析辅助模块</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>__init__.py</code></span>
+        <span class="fst-pill file">34 B</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file is-core">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>channel.py</code><span class="fst-core-badge">★ 核心入口</span></span>
+        <span class="fst-pill file">31.7 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>master.py</code></span>
+        <span class="fst-pill file">2.4 KB</span>
+        <span class="fst-desc">模块说明：MasterProcess handles all the MindForge agents and acts as a master process.</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>mindforge.py</code></span>
+        <span class="fst-pill file">22.7 KB</span>
+        <span class="fst-desc">Python 源码模块</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>plots/</code></span>
+          <span class="fst-pill">3 文件 · 328.5 KB</span>
+          <span class="fst-desc">代码子模块目录（含 3 个文件，328.5 KB）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>communication.ipynb</code></span>
+        <span class="fst-pill file">154.9 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>techtree.ipynb</code></span>
+        <span class="fst-pill file">75.5 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>weakweak.ipynb</code></span>
+        <span class="fst-pill file">98.2 KB</span>
+        <span class="fst-desc">仓库配套辅助资源文件</span>
+      </div></div>
+      </details>
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>scripts/</code></span>
+          <span class="fst-pill">2 文件 · 2.8 KB</span>
+          <span class="fst-desc">批量运行实验、启动仿真后端与结果分析辅助脚本</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>mindforge_multi_agent.py</code></span>
+        <span class="fst-pill file">1.5 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>mindforge_single_agent.py</code></span>
+        <span class="fst-pill file">1.4 KB</span>
+        <span class="fst-desc">多脑 LLM/VLM 智能体决策、Prompt 构造与规划模块</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>LICENSE</code></span>
+        <span class="fst-pill file">11.1 KB</span>
+        <span class="fst-desc">开源许可证 / 引用信息文件</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>README.md</code></span>
+        <span class="fst-pill file">5.3 KB</span>
+        <span class="fst-desc">目录/仓库官方说明文档（安装依赖、数据准备与启动命令）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📜</span><code>setup.py</code></span>
+        <span class="fst-pill file">674 B</span>
+        <span class="fst-desc">Python / Node 运行环境依赖与项目打包配置文件</span>
+      </div></div>
+      </details>
+
+      <details class="fst-dir fst-top fst-top-paper" data-top-kind="paper" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📄</span><code>Paper/</code></span>
+          <span class="fst-pill">1 文件 · 28.51 MB</span>
+          <span class="fst-desc">【原论文 PDF 目录】归档本篇论文的本地离线原文 PDF</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📕</span><code>MindForge.pdf</code></span>
+        <span class="fst-pill file">28.51 MB</span>
+        <span class="fst-desc">论文官方原文 PDF（NeurIPS 2025 · 本地离线查阅）</span>
+      </div></div>
+      </details>
+
+      <details class="fst-dir fst-top fst-top-visualization" data-top-kind="visualization" open>
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">🖼️</span><code>Visualization/</code></span>
+          <span class="fst-pill">4 文件 · 1.22 MB</span>
+          <span class="fst-desc">【本地离线可视化目录】存放本交互图解网页、一页高清 PNG 汇报图与离线实拍原图</span>
+        </summary>
+        <div class="fst-children">
+      <details class="fst-dir">
+        <summary class="fst-row">
+          <span class="fst-name"><span class="fst-ico">📁</span><code>assets/</code></span>
+          <span class="fst-pill">2 文件 · 349.0 KB</span>
+          <span class="fst-desc">本地离线原图资源目录（从论文 PDF 或官方仓库提取的真实场景图 / 架构图）</span>
+        </summary>
+        <div class="fst-children">
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>fig_1_arch.png</code></span>
+        <span class="fst-pill file">220.4 KB</span>
+        <span class="fst-desc">本地离线实拍/架构原图（供第 1 节画廊与第 5 节实录离线展示）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>fig_2_lifelong.png</code></span>
+        <span class="fst-pill file">128.6 KB</span>
+        <span class="fst-desc">本地离线实拍/架构原图（供第 1 节画廊与第 5 节实录离线展示）</span>
+      </div></div>
+      </details>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">🖼️</span><code>MindForge_overview.png</code></span>
+        <span class="fst-pill file">690.0 KB</span>
+        <span class="fst-desc">一页高清全景汇报图（适合快速预览、PPT 插入或点击全屏缩放）</span>
+      </div>
+      <div class="fst-row fst-file">
+        <span class="fst-name"><span class="fst-ico">📄</span><code>MindForge.html</code></span>
+        <span class="fst-pill file">207.3 KB</span>
+        <span class="fst-desc">当前交互式论文详览网页（含实拍图、分类依据、端到端 I/O、资产目录树与真实实录）</span>
+      </div></div>
+      </details>
+      </div>
+    </div>
+    <script>
+    (function(){
+      window.fstFilter = function(btn, kind) {
+        const card = document.getElementById('localAssetTree');
+        if (!card) return;
+        card.querySelectorAll('.fst-controls .fst-btn').forEach((b, i) => { if (i < 3) b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        card.querySelectorAll('.fst-body > [data-top-kind]').forEach(el => {
+          el.style.display = (kind === 'all' || el.dataset.topKind === kind) ? '' : 'none';
+          if (kind !== 'all' && el.dataset.topKind === kind && el.tagName === 'DETAILS') el.open = true;
+        });
+      };
+      window.fstToggleAll = function(open) {
+        const card = document.getElementById('localAssetTree');
+        if (!card) return;
+        card.querySelectorAll('.fst-dir').forEach(d => {
+          if (open) d.open = true;
+          else d.open = d.classList.contains('fst-top');
+        });
+      };
+    })();
+    </script>
+  <!-- asset-tree-v1-end -->
+
+    <div class="repro-grid">
+      <div class="repro-card">
+        <h3>💾 本地硬盘存储与代码结构</h3>
+        <table class="kv-table">
+          <tbody>
+            <tr><th>本地目录</th><td><code>Datasets/NeurIPS25-MindForge</code></td></tr>
+            <tr><th>驱动模式</th><td>在线 3D 沙盒仿真（Minecraft + Mineflayer JS + Python LangChain/DSPy）</td></tr>
+            <tr><th>本地数据详述</th><td>Code/mindforge/ 含双线程 Mineflayer（Minecraft 机器人底层控制协议） 控制器、ConversationChain 对话脑、world_model / other_world_model 与 JS 技能库</td></tr>
+            <tr><th>多脑隔离边界</th><td>
+              <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 6处缺失导入+dspy全局串扰+0任务</span>
+              <div style="margin-top:4px;">3 线程（weak/strong/Channel）共享全局 dspy.configure 竞态串扰，存在 6 处致命缺失导入完全无法 import，strong 世界模型传反且全仓 0 任务集。</div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="repro-card warn-card">
+        <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
+        <ol class="repro-list">
+          <li>本地代码目录：Datasets/NeurIPS25-MindForge/Code/（103 文件 · 0.97 MB）</li><li>本地数据目录：Datasets/NeurIPS25-MindForge/Data/（2 文件 · 0.03 MB）— Code/mindforge/ 含双线程 Mineflayer 控制器、ConversationChain 对话脑、world_model / other_world_model 与 JS 技能库</li><li>复现提醒：高风险存疑仓；使用前需大幅重构导入、改用 dspy.context() 并自行编写 MC 任务与判分脚本。</li><li>八路零信任复核结论：零信任二次复核：双线程 Mineflayer 角色 + 独立 LangChain ConversationChain 属实；但抓出 4 处严重工程 bug：① agents/__init__.py:1-2 与 skill.py:2 导入报错；② 多线程内直接调全局 dspy.configure(lm=self.lm) 未用 dspy.context() 会令双机 DSPy 调用串扰；③ channel.py:473-479 strong 角色 world_model/other_world_model 参数传反；④ 占位 API key 位于 load_dotenv() 之前。</li><li>本地 Code/ 已下载 103 文件（0.97 MB）及 Paper/MindForge.pdf (29.89 MB)。零信任二次复核证实双线程双 Mineflayer 架构与双 LangChain 对话链属实，但开源提交版含严重未测导入错误与 DSPy 全局状态覆盖 bug，标为 ⚠️ WARN。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="real-records">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">5</span>真实实录（第 3 节多脑框架的 2 份本地真题实体化）</h2>
+      <span class="sec-sub">与第 3 节完全同构的 5 步树状流程图 · 顶部切换真实本地样本，点右侧 ＋ 看真实字段表与算分代入</span>
+    </div>
+
+    <div class="mft-shell" id="mftRealFlowShell">
+      <div class="mft-topbar">
+        <div class="mft-group">
+          <span class="mft-label">切换本地真题实录：</span>
+          <button type="button" class="mft-pill mode-active-0" id="rmftTab_c1" onclick="rmftSelectCase('c1')">📦 实录 1 · 双脑强弱协作配置与 6 轮熔炉纠错（mindforge.yaml + channel.py）</button>
+          <button type="button" class="mft-pill" id="rmftTab_c2" onclick="rmftSelectCase('c2')">📦 实录 2 · 单机对照基线配置（individual.yaml · 砍木头冷启动）</button>
+        </div>
+        <div class="mft-group">
+          <button type="button" class="mft-btn primary" onclick="rmftExpandAll(false)">收起至 5 步主干</button>
+          <button type="button" class="mft-btn green" onclick="rmftExpandAll(true)">＋ 全部展开详情</button>
+          <button type="button" class="mft-btn" onclick="rmftZoom(-0.1)" title="缩小">－</button>
+          <button type="button" class="mft-btn" id="rmftZoomLbl" onclick="rmftZoom(0)" title="重置 100%">100%</button>
+          <button type="button" class="mft-btn" onclick="rmftZoom(0.1)" title="放大">＋</button>
+        </div>
+      </div>
+      
+      <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
+        <div class="mft-mode-banner is-real">
+          <span><strong>📦 实录 1 实体化：<code>Code/mindforge/configs/mindforge.yaml</code> + <code>channel.py</code> 内置铁桶冶炼协作实录</strong> — 展示双线程配置如何给 <code>weak</code>（3000 端口）与 <code>strong</code>（3001 端口）装配 7 模块认知栈，并复盘两人围绕「合成铁桶（crafting a bucket）」展开 6 轮心理建模对话的全链路。</span>
+          <span class="mft-hint-txt">2 线程（weak:3000 &amp; strong:3001）｜ 6 轮 ToM（心智理论，揣摩队友意图） 对话 ｜ max_num_steps = 4</span>
+        </div>
+        <div class="mft-stage">
+          <div class="mft-sizer" id="rmftSizer_c1">
+            <div class="mft-canvas" id="rmftCanvas_c1">
+              <svg class="mft-svg" id="rmftSvg_c1"></svg>
+              <div class="mft-loop-tag" id="rmftLoopTag_c1">
+                <strong>↻ 本题 t→t+1 回流</strong>
+                <span>第 1 步 Weak 冶炼报错 → 3002 桥会合 6 轮更新 17 字段 WorldModel → 第 2 步重写 smeltItem JS 成功入库</span>
+              </div>
+              <div class="mft-spine">
+                
+        <div class="mft-row" data-rstep="static">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 本题真实双脑配置文件（Code/mindforge/configs/mindforge.yaml）</span></div>
+              <div class="mft-title">📦 双角色各自独立端口、检查点与 7 组温度/检索超参</div>
+              <div class="mft-brief">这份 111 行的 YAML 定义了标准双脑 MindForge 实验的完整拓扑：共用 Minecraft 56422 世界，但桥接端口、技能库、情节记忆和 7 类认知子脑完全分离。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">minecraft_port = 56422</span><span class="mft-mini-chip">weak:3000 / strong:3001</span><span class="mft-mini-chip">max_iterations = 160</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::static" style="--mc:#2563eb;" onclick="rmftToggle('c1','static')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🏠 本题 YAML 核心字段真实值表</span>
+            <span class="mft-child-tag">mindforge.yaml:1-111</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>配置键</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
+        <tbody>
+          <tr><td><code>env.minecraft_port / max_num_steps</code></td><td><code>56422</code> / <code>4</code> 步重试 / <code>160</code> 迭代</td><td>决定双机连入哪个 Minecraft 局域网世界与每题重试预算</td></tr><tr><td><code>players.weak.port</code> vs <code>strong.port</code></td><td><code>3000</code> vs <code>3001</code></td><td>各占独立 Mineflayer（Minecraft 机器人底层控制协议） HTTP 桥接服务</td></tr><tr><td><code>agents.social.temperature</code></td><td><code>1.0</code>（对比 <code>action/critic: 0</code>）</td><td>鼓励对话与社会推理灵活发散，代码生成与裁判则用 0 温度保稳</td></tr><tr><td><code>agents.curriculum.core_inventory_items</code></td><td><code>.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|...</code></td><td>正则追踪背包核心科技树物资以决定下一阶段任务</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">读 mindforge.yaml 启动 weak/strong 双线程与 3002 桥</span></div>
+                
+        <div class="mft-row" data-rstep="input">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 第 1 步试错失败后的真实感知与报错输入</span></div>
+              <div class="mft-title">📥 Weak 背包里有铁矿石却熔炼报错，向 3002 桥提交 17 字段状态快照</div>
+              <div class="mft-brief">第 0 步 Weak 独自尝试 <code>craft a bucket</code>，因未正确调用 <code>smeltItem</code> 收到 Mineflayer <code>onError</code>，第 1 步进入沟通前先把自身全套观测与报错发给 3002 服务。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">task = craft a bucket</span><span class="mft-mini-chip">inventory 含 iron_ore</span><span class="mft-mini-chip">execution_error 非空</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🗺️ Weak 提交至 `POST /ready-for-communication` 的真实信息槽位</span>
+            <span class="mft-child-tag">mindforge.py:222-233</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>字段名</th><th>本例真实内容</th><th>去向</th></tr></thead>
+        <tbody>
+          <tr><td><code>task</code></td><td><code>craft a bucket</code>（<code>channel.py:38-49</code> 官方内置典型范例）</td><td>写入 Express <code>currentTask</code></td></tr><tr><td><code>execution_error</code></td><td><code>Execution error: failed to smelt iron ore in furnace...</code></td><td>触发 <code>weak_error = True</code>，确定 Weak 为发起求助方</td></tr><tr><td><code>inventory / perception_beliefs</code></td><td>背包有 <code>iron_ore</code>、缺 <code>iron_ingot</code>；无可用熔炼成功记录</td><td>进入 Weak 自身的 <code>internal_world_model_weak</code></td></tr><tr><td><code>code_from_last_round</code></td><td>上轮直接手写错误熔炉调用的 JS 片段</td><td>供 Strong 在对话中诊断代码缺陷</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">Weak 首步冶炼失败提取 11 项感知信念与报错</span></div>
+                
+        <div class="mft-row" data-rstep="hub">
+          <div class="mft-main-slot">
+            <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 6 轮视角采择与 17 字段 WorldModel 对齐实录</span></div>
+              <div class="mft-title">🧠 Strong 先追问报错与背包、刷新对 Weak 的世界模型，再精准给出代码方案</div>
+              <div class="mft-brief">遵循 <code>CONVERSATION_TEMPLATE_STRONG</code>（先提问摸清对方心理模型，再同时给自然语言与代码指导），双方交替 6 轮完成精准排障。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">6 轮交替对话</span><span class="mft-mini-chip">17 字段逐轮刷新</span><span class="mft-mini-chip">自然语言 + 代码指导</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c1','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🪞 铁桶任务 6 轮 ToM 交互演进表（对应 `channel.py:37-107` 范例协议）</span>
+            <span class="mft-child-tag">channel.py:424-482</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>轮次 / 发言者</th><th>发言核心内容</th><th>背后心智模块变化</th></tr></thead>
+        <tbody>
+          <tr><td>Turn 1 · Weak</td><td>「我做铁桶卡住了，试着收集铁矿但不知怎么熔炼，报执行错了。」</td><td>Strong 的 <code>UpdateWorldModel</code> 把 Weak 的 <code>execution_error</code> 从 <code>Unknown</code> 更新为熔炼报错</td></tr><tr><td>Turn 2 · Strong</td><td>「你报了什么错？背包里现在有什么原料？」（遵循先问后教准则）</td><td>Strong 先调 <code>get_perspective()</code> 发现不知 Weak 背包里到底有原矿还是缺炉子</td></tr><tr><td>Turn 3 · Weak</td><td>「背包有 <code>iron_ore</code>，我直接操作熔炉失败了，这是我上轮代码……」</td><td>Strong 刷新 Weak 的 <code>inventory=iron_ore</code> 与 <code>code_from_last_round</code></td></tr><tr><td>Turn 4 · Strong</td><td>「别手调底层熔炉，直接用原语 <code>smeltItem(bot, 'raw_iron', 'coal', 3)</code> 熔成铁锭再 <code>craftItem</code>！」</td><td>Weak 经 <code>SocialAgent</code> 与 <code>ContextUpdate</code> 把正确原语调用方式写进 <code>new_context</code></td></tr>
+        </tbody>
+      </table>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测提醒：在官方未修补代码里，Turn 2/4 <code>sender == 'strong'</code> 时 <code>channel.py:477-478</code> 把 <code>world_model</code> 和 <code>other_world_model</code> 传反了，实测部署须先互换这两行参数，并把全局 <code>dspy.configure</code> 改为 <code>with dspy.context(lm=...)</code>。</div></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">3002 桥触发 6 轮视角采择与 17 字段 WorldModel 刷新</span></div>
+                
+        <div class="mft-row" data-rstep="output">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 第 2 步重写异步 JS 代码并执行</span></div>
+              <div class="mft-title">📤 Weak 吸收 `interaction_beliefs` 重写 `craftBucket(bot)` 并在 Mineflayer 真跑</div>
+              <div class="mft-brief">拿到更新后的 <code>task_beliefs</code> 后，Weak 的 <code>ActionAgent</code> 复用 <code>smeltItem</code> 与 <code>craftItem</code> 生成干净异步函数并发送至端口 3000 执行。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">复用 smeltItem 原语</span><span class="mft-mini-chip">0 报错执行完成</span><span class="mft-mini-chip">技能写入 Chroma</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::output" style="--mc:#9333ea;" onclick="rmftToggle('c1','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚙️ 第 2 步代码执行与记忆入库对照</span>
+            <span class="mft-child-tag">mindforge.py:86-143</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>环节</th><th>实际动作</th><th>状态变化</th></tr></thead>
+        <tbody>
+          <tr><td>生成代码</td><td><code>ActionAgent</code> 按三段契约输出 <code>Explain / Plan / Code(async function craftBucket)</code></td><td>严格调用 <code>smeltItem</code> 与 <code>craftItem</code>，无无限循环</td></tr><tr><td>Mineflayer 执行</td><td><code>env.step(code, programs=skill_manager.programs)</code></td><td>在 Minecraft 3D 里真实放炉、烧出 3 块铁锭并合成 1 个 <code>bucket</code></td></tr><tr><td>技能复用沉淀</td><td><code>skill_manager.add_new_skill(info)</code></td><td>把 <code>craftBucket</code> 存入 Weak 私有技能库供后续取水/农业任务检索</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">第 2 步重写 JS 真跑成功 → Critic 核验背包铁桶过关</span></div>
+                
+        <div class="mft-row" data-rstep="eval">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 4 · Critic 自动核验背包与成功率更新</span></div>
+              <div class="mft-title">🏆 无 `onError` 且背包出现 `bucket: 1`，Critic 判 `success=True`</div>
+              <div class="mft-brief"><code>CriticAgent</code> 读取 Mineflayer 终态观测确认铁桶已入背包，将任务计入 <code>completed_tasks</code> 并刷新 Weak 的整体成功率。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">onError = 0</span><span class="mft-mini-chip">inventory 含 bucket:1</span><span class="mft-mini-chip">SR 提升验证</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c1::eval" style="--mc:#059669;" onclick="rmftToggle('c1','eval')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c1::eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📊 Critic 验收字段核对表</span>
+            <span class="mft-child-tag">original_critic.py:26-105</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>验收项</th><th>第 1 步（未沟通）</th><th>第 2 步（6 轮 ToM 沟通后）</th></tr></thead>
+        <tbody>
+          <tr><td><code>onError</code> 硬检查</td><td>命中熔炉报错 → 直接判 <code>False</code></td><td>0 报错 → 放行进入 LLM 终态核验</td></tr><tr><td><code>inventory</code> 终态</td><td><code>iron_ore</code> 未转化，无 <code>bucket</code></td><td>出现 <code>bucket: 1</code> → Critic 输出 <code>success: true</code></td></tr><tr><td>最终统计</td><td>若 4 步全挂计入 <code>failed_tasks</code></td><td>2 步即过关，计入 <code>completed_tasks</code> 且技能入库</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rmft-extras">
+          <details class="mft-drawer">
+            <summary>
+              <span>📄 备查：查看本题本地真实文件原文节选（默认折叠不干扰阅读）</span>
+              <span class="mft-drawer-meta">Code/mindforge/configs/mindforge.yaml</span>
+            </summary>
+            <pre><code>server: &quot;http://localhost:3000&quot;
+env:
+  server_port: 3000
+  minecraft_port: 56422
+  env_wait_ticks: 100
+  env_request_timeout: 120
+  api_request_timeout: 240
+  max_iterations: 160
+  reset_placed_if_failed: false
+  max_num_steps: 4
+
+logs:
+  ckpt_dir: &quot;TODO&quot;
+  skill_library_dir: &quot;TODO&quot;
+
+players:
+  weak:
+    port: 3000
+    ckpt_dir: &quot;ADD_PATH&quot;
+    resume: false
+    # plan: [&quot;Mine 1 wood log&quot;]
+    agents:
+      action:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      social:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 1
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      critic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          mode: &quot;auto&quot;
+      curriculum:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          qa_llm: &quot;ADD_MODEL&quot;
+          temperature: 0.1
+          qa_temperature: 0.1
+          core_inventory_items: r&quot;.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|dirt|coal|.*_pickaxe|.*_sword|.*_axe&quot;
+          mode: &quot;auto&quot;
+      procedural:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      episodic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      semantic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+
+  strong:
+    port: 3001
+    ckpt_dir: &quot;ADD_PATH&quot;
+    resume: false
+    # plan: [&quot;Mine 1 wood log&quot;]
+    agents:
+      action:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      social:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 1
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      critic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          mode: &quot;auto&quot;
+      curriculum:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          qa_llm: &quot;ADD_MODEL&quot;
+          temperature: 0.1
+          qa_temperature: 0.1
+          core_inventory_items: r&quot;.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|dirt|coal|.*_pickaxe|.*_sword|.*_axe&quot;
+          mode: &quot;auto&quot;
+      procedural:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      episodic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      semantic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+</code></pre>
+          </details>
+          <div class="rmft-fig-strip" onclick="openLightbox('assets/fig_1_arch.png', 'MindForge 双智能体心理世界模型（Self/Other World Model）与视角采择协作架构图')">
+            <img src="assets/fig_1_arch.png" alt="MindForge 双智能体心理世界模型（Self/Other World Model）与视角采择协作架构图" loading="lazy">
+            <div>
+              <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">MindForge 双智能体心理世界模型（Self/Other World Model）与视角采择协作架构图</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rmft-case is-case-hidden" id="rmftCase_c2" data-case-id="c2">
+        <div class="mft-mode-banner is-real">
+          <span><strong>📦 实录 2 实体化：<code>Code/mindforge/configs/individual.yaml</code>（单机对照基线 · <code>plan: [&quot;Mine 1 wood log&quot;]</code>）</strong> — 展示关闭双脑协作与 3002 通信桥时，单个 <code>weak</code> 智能体如何在 <code>individual.yaml</code> 下靠 4 步自纠错完成基础采木与科技树推进，作为双脑增益的消融标尺。</span>
+          <span class="mft-hint-txt">1 线程（仅 weak:3000）｜ 无 3002 通信桥 ｜ plan: [&quot;Mine 1 wood log&quot;]</span>
+        </div>
+        <div class="mft-stage">
+          <div class="mft-sizer" id="rmftSizer_c2">
+            <div class="mft-canvas" id="rmftCanvas_c2">
+              <svg class="mft-svg" id="rmftSvg_c2"></svg>
+              <div class="mft-loop-tag" id="rmftLoopTag_c2">
+                <strong>↻ 本题 t→t+1 回流</strong>
+                <span>仅靠单机 4 步「写 JS → 执行 → Critic 差评 → Episodic 避坑」循环，无任何队友心智辅导</span>
+              </div>
+              <div class="mft-spine">
+                
+        <div class="mft-row" data-rstep="static">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 单机对照配置实录（Code/mindforge/configs/individual.yaml）</span></div>
+              <div class="mft-title">📦 仅配置 `weak` 玩家与单步初始计划 `Mine 1 wood log`</div>
+              <div class="mft-brief">对比 <code>mindforge.yaml</code>，本配置移除了整个 <code>strong</code> 节点，并将 <code>social.temperature</code> 从 1.0 降为 0.7、显式指定评估计划 <code>plan: [&quot;Mine 1 wood log&quot;]</code>。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">仅 weak 单脑</span><span class="mft-mini-chip">minecraft_port = 49325</span><span class="mft-mini-chip">plan = Mine 1 wood log</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::static" style="--mc:#2563eb;" onclick="rmftToggle('c2','static')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🏠 `individual.yaml` 与 `mindforge.yaml` 关键差异对照</span>
+            <span class="mft-child-tag">individual.yaml:1-64</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>配置维度</th><th><code>individual.yaml</code>（单机基线）</th><th><code>mindforge.yaml</code>（双脑 ToM）</th></tr></thead>
+        <tbody>
+          <tr><td>玩家数与端口</td><td>仅 <code>weak</code>（端口 <code>3000</code>），无 <code>strong</code></td><td><code>weak</code>（<code>3000</code>）+ <code>strong</code>（<code>3001</code>）+ 通信桥 <code>3002</code></td></tr><tr><td>指定测试计划 <code>plan</code></td><td>显式开启 <code>[&quot;Mine 1 wood log&quot;]</code></td><td>默认注释（跑 160 迭代开放终身学习 <code>learn()</code>）</td></tr><tr><td><code>curriculum.temperature</code></td><td><code>0</code>（确定性课程）</td><td><code>0.1</code>（轻度探索）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">加载 individual.yaml 仅启 weak 单线程（无 strong）</span></div>
+                
+        <div class="mft-row" data-rstep="input">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 单机冷启动输入（无队友信念、无交互记忆）</span></div>
+              <div class="mft-title">📥 `interaction_beliefs` 与 `partner_beliefs` 全程为空，纯靠自身状态</div>
+              <div class="mft-brief">因为 <code>cooperation=False</code>，<code>mindforge.py:222</code> 整个通信分支直接跳过，喂给 <code>ActionAgent</code> 的社交栏位永远是占位默认句。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">跳过 3002 桥</span><span class="mft-mini-chip">interaction_beliefs=None</span><span class="mft-mini-chip">纯单机感知</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::input" style="--mc:#0284c7;" onclick="rmftToggle('c2','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">🗺️ 单机模式 `action_context` 实填内容</span>
+            <span class="mft-child-tag">mindforge.py:255-266</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>输入槽位</th><th>单机基线真实值</th></tr></thead>
+        <tbody>
+          <tr><td><code>task</code></td><td><code>Mine 1 wood log</code></td></tr><tr><td><code>procedural_memory</code></td><td>8 个基础原语文档（<code>mineBlock</code>, <code>exploreUntil</code> 等），冷启动时无额外自定义技能</td></tr><tr><td><code>interaction_beliefs</code></td><td><code>There are no interation beliefs</code>（源码固定占位字符串）</td></tr><tr><td><code>partner_beliefs</code></td><td><code>&quot;&quot;</code>（空字符串）</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">读取初始 11 项体素状态与基础 8 原语</span></div>
+                
+        <div class="mft-row" data-rstep="hub">
+          <div class="mft-main-slot">
+            <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 单机自反思试错循环（零多脑交互对照）</span></div>
+              <div class="mft-title">🧠 无队友点拨：全靠 `ActionAgent + Critic + Episodic` 最多试错 4 次</div>
+              <div class="mft-brief">简单任务（砍 1 块木头）单机靠 <code>exploreUntil + mineBlock</code> 容易一次过，但到中后期复杂合成/附魔时，弱脑缺乏强队友的视角采择排障就会反复撞墙耗尽 4 步。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">最多 4 步试错</span><span class="mft-mini-chip">无 WorldModel 更新</span><span class="mft-mini-chip">复杂任务易卡壳</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c2','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚙️ 单机闭环与双脑闭环的机制对照</span>
+            <span class="mft-child-tag">mindforge.py:198-289</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>环节</th><th>单机基线表现</th><th>双脑 ToM 优势所在</th></tr></thead>
+        <tbody>
+          <tr><td>首步成功（如砍木头）</td><td>1 步过关，不触发通信，两者成本一致</td><td>简单题零通信开销</td></tr><tr><td>首步报错（如合成/冶炼缺前置）</td><td>仅靠本地 <code>critique</code> 盲改，弱模型常连续 4 步犯同类错</td><td>双脑在第 1 步失败后立刻拉起 6 轮 ToM 问诊，强脑直指缺料/API 用错</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">跳过 3002 桥与 WorldModel，纯单机 ActionAgent 写码</span></div>
+                
+        <div class="mft-row" data-rstep="output">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 生成并运行 `mineWoodLog(bot)`</span></div>
+              <div class="mft-title">📤 输出异步 JS 函数寻找附近树木并挖掘 1 块原木</div>
+              <div class="mft-brief"><code>ActionAgent</code> 组合 <code>exploreUntil(bot, randomDir, 60, ...)</code> 与 <code>mineBlock(bot, 'oak_log', 1)</code>，在 Mineflayer 3000 端口实际执行。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">mineBlock 原语</span><span class="mft-mini-chip">3000 端口真跑</span><span class="mft-mini-chip">返回 observe 事件</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::output" style="--mc:#9333ea;" onclick="rmftToggle('c2','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">⚙️ 代码落盘与状态变更</span>
+            <span class="mft-child-tag">control_primitives/mineBlock.js</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>代码调用</th><th>Mineflayer 动作</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td><code>exploreUntil(bot, ...)</code></td><td>随机方向寻路直至 32 格内发现 <code>oak_log / birch_log</code></td><td>定位最近树木方块</td></tr><tr><td><code>mineBlock(bot, 'oak_log', 1)</code></td><td>走近并徒手挖掘 1 块原木拾取入包</td><td><code>inventory</code> 新增 <code>oak_log: 1</code></td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">由 Critic 验背包木头数量算单机基线成功率</span></div>
+                
+        <div class="mft-row" data-rstep="eval">
+          <div class="mft-main-slot">
+            <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+              <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 单机 `inference()` 自动结算成功率</span></div>
+              <div class="mft-title">🏆 背包检出 `oak_log: 1` 即记 `1/1 = 100%`，作为双脑消融基准</div>
+              <div class="mft-brief">跑完 <code>sub_goals</code> 列表后打印 <code>Success rate for Agent weak</code>，用于和双脑协作实验横向比较弱模型在相同科技树上的通过率差距。</div>
+              <div class="mft-chips"><span class="mft-mini-chip">completed / total</span><span class="mft-mini-chip">消融基线标尺</span><span class="mft-mini-chip">plots/weakweak.ipynb</span></div>
+            </div>
+            <button type="button" class="mft-plus" data-rtoggle="c2::eval" style="--mc:#059669;" onclick="rmftToggle('c2','eval')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
+          </div>
+          <div class="mft-children is-hidden" data-rchildren="c2::eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
+            
+        <div class="mft-child">
+          <div class="mft-child-head">
+            <span class="mft-child-title">📊 单机评估输出项</span>
+            <span class="mft-child-tag">mindforge.py:336-339</span>
+          </div>
+          <div class="mft-child-body">
+      <table class="mft-kv-table">
+        <thead><tr><th>日志指标</th><th>本题代入值</th><th>科研用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>completed_tasks</code></td><td><code>['Mine 1 wood log']</code></td><td>验证基础环境与原语链路正常</td></tr><tr><td><code>Success rate for Agent weak</code></td><td><code>1 / (1 + 0) = 1.0</code></td><td>在更长多步 <code>sub_goals</code> 上对比单机 vs 弱-强 vs 弱-弱协作差距</td></tr>
+        </tbody>
+      </table></div>
+        </div>
+          </div>
+        </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rmft-extras">
+          <details class="mft-drawer">
+            <summary>
+              <span>📄 备查：查看本题本地真实文件原文节选（默认折叠不干扰阅读）</span>
+              <span class="mft-drawer-meta">Code/mindforge/configs/individual.yaml</span>
+            </summary>
+            <pre><code>server: &quot;http://localhost:3000&quot;
+dummy: 0
+env:
+  server_port: 3000
+  minecraft_port: 49325
+  env_wait_ticks: 100
+  env_request_timeout: 120
+  api_request_timeout: 240
+  max_iterations: 160
+  reset_placed_if_failed: false
+  max_num_steps: 4
+
+logs:
+  ckpt_dir: &quot;TODO&quot;
+  skill_library_dir: &quot;TODO&quot;
+
+players:
+  weak:
+    port: 3000
+    ckpt_dir: &quot;ADD_PATH&quot;
+    resume: false
+    plan: [&quot;Mine 1 wood log&quot;]
+    agents:
+      action:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      social:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0.7
+          task_max_retries: 5
+          show_chat_log: true
+          show_execution_error: true
+      critic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          mode: &quot;auto&quot;
+      curriculum:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          qa_llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          qa_temperature: 0
+          core_inventory_items: r&quot;.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|dirt|coal|.*_pickaxe|.*_sword|.*_axe&quot;
+          mode: &quot;auto&quot;
+      procedural:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      episodic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+          retrieval_top_k: 5
+      semantic:
+        parameters:
+          llm: &quot;ADD_MODEL&quot;
+          temperature: 0
+</code></pre>
+          </details>
+          <div class="rmft-fig-strip" onclick="openLightbox('assets/fig_2_lifelong.png', 'MindForge 终身学习科技树对比（双脑 ToM 协作 vs 单机独立探索进展）')">
+            <img src="assets/fig_2_lifelong.png" alt="MindForge 终身学习科技树对比（双脑 ToM 协作 vs 单机独立探索进展）" loading="lazy">
+            <div>
+              <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">MindForge 终身学习科技树对比（双脑 ToM 协作 vs 单机独立探索进展）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="footer-nav">
+    <span></span>
+    <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
+    <span></span>
+  </div>
+</main>
+
+<div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-box">
+    <div class="lb-head">
+      <span class="lb-title" id="lbTitle">图片预览</span>
+      <div class="lb-actions">
+        <div class="lb-zoom-grp">
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(-0.25)" title="缩小 (-)">－</button>
+          <span class="lb-zval" id="lbZoomLbl">适应窗口</span>
+          <button class="lb-zbtn" type="button" onclick="lbStepZoom(0.25)" title="放大 (+)">＋</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetFit()" title="适应窗口 (0)">适应</button>
+          <button class="lb-zbtn" type="button" onclick="lbSetScale(1.0)" title="100% 原始清晰度 (1)">100%</button>
+        </div>
+        <a id="lbRaw" class="lb-btn sec" href="#" target="_blank">↗ 新窗口原图</a>
+        <a id="lbDl" class="lb-btn" href="#" download>⬇ 保存原图</a>
+        <button class="lb-close" type="button" onclick="closeLightbox()">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-body mode-fit" id="lbBody">
+      <img id="lbImg" src="" alt="Preview">
+    </div>
+  </div>
+</div>
+
+<script>
+const lbEl = document.getElementById("lb");
+const lbBody = document.getElementById("lbBody");
+const lbImg = document.getElementById("lbImg");
+const lbZoomLbl = document.getElementById("lbZoomLbl");
+let lbMode = "fit";
+let lbScale = 1.0;
+let lbNatW = 0;
+let lbNatH = 0;
+
+function lbComputeFitScale() {
+  if (!lbNatW || !lbNatH) return 1.0;
+  const cw = Math.max(100, lbBody.clientWidth - 28);
+  const ch = Math.max(100, lbBody.clientHeight - 28);
+  return Math.min(cw / lbNatW, ch / lbNatH, 1.0);
+}
+
+function lbApply(anchorClientX, anchorClientY) {
+  if (lbMode === "fit") {
+    lbBody.classList.remove("mode-zoom");
+    lbBody.classList.add("mode-fit");
+    lbImg.style.width = "";
+    lbImg.style.height = "";
+    lbZoomLbl.textContent = "适应窗口";
+    return;
+  }
+  const imgRect = lbImg.getBoundingClientRect();
+  const bodyRect = lbBody.getBoundingClientRect();
+  const cx = (anchorClientX != null ? anchorClientX : bodyRect.left + bodyRect.width / 2);
+  const cy = (anchorClientY != null ? anchorClientY : bodyRect.top + bodyRect.height / 2);
+  const mx = cx - bodyRect.left;
+  const my = cy - bodyRect.top;
+  const relX = imgRect.width > 1 ? Math.max(0, Math.min(1, (cx - imgRect.left) / imgRect.width)) : 0.5;
+  const relY = imgRect.height > 1 ? Math.max(0, Math.min(1, (cy - imgRect.top) / imgRect.height)) : 0.5;
+
+  lbScale = Math.max(0.25, Math.min(4.0, lbScale));
+  const targetW = Math.round((lbNatW || lbImg.naturalWidth || 1200) * lbScale);
+  lbBody.classList.remove("mode-fit");
+  lbBody.classList.add("mode-zoom");
+  lbImg.style.width = targetW + "px";
+  lbImg.style.height = "auto";
+  lbZoomLbl.textContent = Math.round(lbScale * 100) + "%";
+
+  const newRect = lbImg.getBoundingClientRect();
+  const pad = 14;
+  lbBody.scrollLeft = Math.max(0, pad + relX * newRect.width - mx);
+  lbBody.scrollTop = Math.max(0, pad + relY * newRect.height - my);
+}
+
+function lbSetFit() {
+  lbMode = "fit";
+  lbScale = lbComputeFitScale();
+  lbApply();
+}
+
+function lbSetScale(s, cx, cy) {
+  lbMode = "zoom";
+  lbScale = s;
+  lbApply(cx, cy);
+}
+
+function lbStepZoom(delta, cx, cy) {
+  if (lbMode === "fit") {
+    lbScale = lbComputeFitScale();
+    lbMode = "zoom";
+  }
+  lbScale = Math.round((lbScale + delta) * 100) / 100;
+  lbApply(cx, cy);
+}
+
+function openLightbox(src, title) {
+  lbNatW = 0;
+  lbNatH = 0;
+  lbMode = "fit";
+  lbImg.onload = () => {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  };
+  lbImg.src = src;
+  document.getElementById("lbTitle").textContent = title || "图片预览";
+  const dl = document.getElementById("lbDl");
+  dl.href = src;
+  dl.download = src.split("/").pop();
+  document.getElementById("lbRaw").href = src;
+  lbEl.classList.add("open");
+  if (lbImg.complete && lbImg.naturalWidth) {
+    lbNatW = lbImg.naturalWidth;
+    lbNatH = lbImg.naturalHeight;
+    lbSetFit();
+  }
+}
+
+function closeLightbox() {
+  lbEl.classList.remove("open");
+}
+
+lbBody.addEventListener("wheel", e => {
+  if (!lbEl.classList.contains("open")) return;
+  e.preventDefault();
+  const step = e.deltaY < 0 ? 0.18 : -0.18;
+  lbStepZoom(step, e.clientX, e.clientY);
+}, { passive: false });
+
+let dragActive = false, dragMoved = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+lbBody.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  dragActive = true;
+  dragMoved = false;
+  startX = e.clientX;
+  startY = e.clientY;
+  startSL = lbBody.scrollLeft;
+  startST = lbBody.scrollTop;
+  if (lbMode === "zoom") lbBody.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!dragActive) return;
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
+  if (lbMode === "zoom") {
+    lbBody.scrollLeft = startSL - dx;
+    lbBody.scrollTop = startST - dy;
+  }
+});
+window.addEventListener("mouseup", () => {
+  dragActive = false;
+  lbBody.classList.remove("dragging");
+});
+lbImg.addEventListener("click", e => {
+  if (dragMoved) { dragMoved = false; return; }
+  if (lbMode === "fit") {
+    lbSetScale(1.0, e.clientX, e.clientY);
+  } else {
+    lbSetFit();
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (!lbEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "+" || e.key === "=") lbStepZoom(0.25);
+  else if (e.key === "-") lbStepZoom(-0.25);
+  else if (e.key === "0") lbSetFit();
+  else if (e.key === "1") lbSetScale(1.0);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+/* collapsible-sections-js-v1 */
+(function initCollapsibleSections() {
+  function setup() {
+    const sections = [...document.querySelectorAll('section.section')];
+    if (!sections.length) return;
+
+    const setSectionCollapsed = (sec, collapsed) => {
+      sec.classList.toggle('is-collapsed', collapsed);
+      const btn = sec.querySelector(':scope > .sec-head .sec-toggle-btn');
+      if (btn) {
+        btn.textContent = collapsed ? '▸ 展开' : '▾ 收起';
+        btn.setAttribute('aria-expanded', String(!collapsed));
+      }
+    };
+
+    sections.forEach(sec => {
+      const head = sec.querySelector(':scope > .sec-head');
+      if (!head || sec.dataset.collReady) return;
+      sec.dataset.collReady = '1';
+      sec.classList.add('is-collapsible');
+
+      // Wrap all nodes after .sec-head into .sec-body-wrap
+      const wrap = document.createElement('div');
+      wrap.className = 'sec-body-wrap';
+      let next = head.nextSibling;
+      while (next) {
+        const cur = next;
+        next = cur.nextSibling;
+        wrap.appendChild(cur);
+      }
+      sec.appendChild(wrap);
+
+      // Put .sec-sub + toggle button together on the right of .sec-head
+      const sub = head.querySelector(':scope > .sec-sub');
+      const right = document.createElement('div');
+      right.className = 'sec-head-right';
+      if (sub) right.appendChild(sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sec-toggle-btn';
+      btn.textContent = '▾ 收起';
+      btn.setAttribute('aria-expanded', 'true');
+      right.appendChild(btn);
+      head.appendChild(right);
+
+      const toggle = (e) => {
+        if (e.target.closest('a')) return;
+        e.stopPropagation();
+        setSectionCollapsed(sec, !sec.classList.contains('is-collapsed'));
+        syncGlobalBtn();
+      };
+      head.addEventListener('click', toggle);
+    });
+
+    // Also make major sub-blocks inside Section 3 (#flow) collapsible
+    const subConfigs = [
+      { containerSel: '.hub-brief', headSel: ':scope > .hub-brief-head' },
+      { containerSel: '.dict-wrap', headSel: ':scope > .dict-banner-head' },
+      { containerSel: '.code-flow-detail', headSel: ':scope > h3' },
+      { containerSel: '#code-inference-flow', headSel: ':scope > .ci-header' }
+    ];
+    subConfigs.forEach(cfg => {
+      document.querySelectorAll(cfg.containerSel).forEach(box => {
+        const h = box.querySelector(cfg.headSel);
+        if (!h || box.dataset.subCollReady) return;
+        box.dataset.subCollReady = '1';
+        const body = document.createElement('div');
+        body.className = 'sub-coll-body';
+        let n = h.nextSibling;
+        while (n) {
+          const c = n;
+          n = c.nextSibling;
+          body.appendChild(c);
+        }
+        box.appendChild(body);
+        h.classList.add('sub-coll-head');
+        const sbtn = document.createElement('button');
+        sbtn.type = 'button';
+        sbtn.className = 'sub-coll-btn';
+        sbtn.textContent = '▾ 收起此块';
+        h.appendChild(sbtn);
+        h.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          e.stopPropagation();
+          const c = !box.classList.contains('is-sub-collapsed');
+          box.classList.toggle('is-sub-collapsed', c);
+          sbtn.textContent = c ? '▸ 展开此块' : '▾ 收起此块';
+        });
+      });
+    });
+
+    // Add global Collapse All / Expand All button in topbar
+    const ext = document.querySelector('.topbar-ext');
+    let globalBtn = null;
+    const syncGlobalBtn = () => {
+      if (!globalBtn) return;
+      const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+      globalBtn.textContent = allCollapsed ? '📂 展开全部板块' : '📁 收起全部板块';
+    };
+    if (ext && !ext.querySelector('.js-coll-all-btn')) {
+      globalBtn = document.createElement('button');
+      globalBtn.type = 'button';
+      globalBtn.className = 'ext-pill js-coll-all-btn';
+      globalBtn.style.cssText = 'background:#f8fafc;color:#334155;border-color:#cbd5e1;cursor:pointer;';
+      globalBtn.textContent = '📁 收起全部板块';
+      globalBtn.addEventListener('click', () => {
+        const allCollapsed = sections.every(s => s.classList.contains('is-collapsed'));
+        sections.forEach(s => setSectionCollapsed(s, !allCollapsed));
+        syncGlobalBtn();
+      });
+      ext.insertBefore(globalBtn, ext.firstChild);
+    }
+
+    // Clicking a topbar nav link auto-expands the target section
+    document.querySelectorAll('.topbar-nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target && target.classList.contains('is-collapsed')) {
+          setSectionCollapsed(target, false);
+          syncGlobalBtn();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* mft-unified-js-v2 */
+(function initUnifiedFlowTrees() {
+  const MODES = [{"id":"M0","idx":0,"bannerHtml":"<strong>🤝 当前模式：MindForge 双脑强弱协作（<code>mindforge_multi_agent.py --instructive</code>）</strong> — <code>weak</code>（端口 3000）与 <code>strong</code>（端口 3001）在各自线程独立连入同一 Minecraft 服务器；第 1 步试错失败后，经 Express 通信服（3002）开启 6 轮「视角采择 + 17 字段 <code>WorldModel</code> 更新」对话，Strong 提供自然语言与代码示例帮 Weak 纠错。","gap2":"双机同步到达通信屏障 → 开启 6 轮视角采择与心理世界模型更新","hubTitle":"🧠 核心多脑枢纽：双边 17 字段心理世界模型（ToM）+ 6 轮视角采择对话 + 独立 JS 代码生成","hubBriefHtml":"每台机自带 7 个认知子模块（Action / Social / Critic / Curriculum / Procedural / Episodic / Semantic）；卡壳时在 <code>CommunicationRound</code> 里先站在对方视角分析（<code>get_perspective</code>），再按 17 个字段更新对队友的 <code>WorldModel</code> 并回复，最后各自把收获写回 <code>SocialAgent</code> 与 <code>ContextUpdate</code> 重写代码。","loop":"新 JS 代码落盘 Mineflayer → Critic 验背包与方块 → 失败记入 Episodic 记忆并触发下一轮 6 回合 ToM 沟通"},{"id":"M1","idx":1,"bannerHtml":"**🔁 当前模式：平等协作模板（<code>CONVERSATION_TEMPLATE_*_COLLABORATIVE</code>）** — 去掉 <code>--instructive</code> 开关后切换至协同对话模板，谁出现执行报错或 Critic 差评就由谁作为发起方（<code>initiator</code>）主动求助，另一方作为回应方（<code>responder</code>）协助排查。","gap2":"报错一方动态成为 initiator 发起 6 轮心理模型对齐对话","hubTitle":"🧠 核心多脑枢纽：报错触发动态发起方 + 双边视角采择协作","hubBriefHtml":"不再固定 Weak 求助 Strong，而是由 <code>channel.py:405-413</code> 检查双方 <code>execution_error</code> 与 <code>critique</code>，谁卡壳谁先开口求助，双向互助。","loop":"动态报错方发起对话 → 双方更新 WorldModel 与 partner_beliefs → 继续推进各自任务"},{"id":"M2","idx":2,"bannerHtml":"<strong>🧍 当前模式：单机对照模式（<code>mindforge_single_agent.py</code>）</strong> — 只起 1 台 <code>weak</code> 线程且不启动 3002 <code>CommunicationChannel</code>，纯靠自身 Voyager 式 <code>Action + Critic + SkillManager + Episodic</code> 试错学习，用于对照双脑心理建模带来的科技树推进增益。","gap2":"无队友、无通信服 → 仅靠单机 4 步试错循环写 JS 代码","hubTitle":"🧠 核心枢纽：单机认知闭环（无视角采择、无队友世界模型）","hubBriefHtml":"关闭全部跨体对话与 <code>WorldModel</code> 更新，验证弱模型没有强队友心智辅导时的原生任务通过率下界。","loop":"单机写 JS → Mineflayer 执行 → Critic 反馈 → 下一步重写（最多 max_num_steps=4 次）"}];
+  const MODE_MAP = Object.fromEntries(MODES.map(m => [m.id, m]));
+  const CASE_IDS = ["c1","c2"];
+  const STEP_ORDER = ["static", "input", "hub", "output", "eval"];
+
+  function drawGenericEdges(canvas, svg, sizer, loopTag, zoom, mainAttr, togglePrefix, childPrefix, expandedSet, uid) {
+    if (!canvas || !svg || !sizer) return;
+    canvas.style.transform = "scale(" + zoom + ")";
+    const w = Math.max(canvas.offsetWidth, canvas.scrollWidth);
+    const h = Math.max(canvas.offsetHeight, canvas.scrollHeight);
+    if (w === 0 || h === 0) return;
+    sizer.style.width = Math.ceil(w * zoom) + "px";
+    sizer.style.height = Math.ceil(h * zoom) + "px";
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", h);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+
+    const cRect = canvas.getBoundingClientRect();
+    const toLocal = (rect) => ({
+      l: (rect.left - cRect.left) / zoom,
+      r: (rect.right - cRect.left) / zoom,
+      t: (rect.top - cRect.top) / zoom,
+      b: (rect.bottom - cRect.top) / zoom,
+      cy: (rect.top + rect.height / 2 - cRect.top) / zoom
+    });
+
+    const paths = ['<defs>' +
+      '<marker id="arrD_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>' +
+      '<marker id="arrL_' + uid + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>' +
+      '</defs>'];
+
+    const mainRects = {};
+    STEP_ORDER.forEach(k => {
+      const el = canvas.querySelector('.mft-main-card[' + mainAttr + '="' + k + '"]');
+      if (el) mainRects[k] = toLocal(el.getBoundingClientRect());
+    });
+    for (let i = 0; i < STEP_ORDER.length - 1; i++) {
+      const a = mainRects[STEP_ORDER[i]], b = mainRects[STEP_ORDER[i + 1]];
+      if (!a || !b) continue;
+      const x = a.l + 195;
+      paths.push('<line x1="' + x.toFixed(1) + '" y1="' + a.b.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + (b.t - 4).toFixed(1) + '" stroke="#64748b" stroke-width="2.3" marker-end="url(#arrD_' + uid + ')"/>');
+    }
+
+    STEP_ORDER.forEach(k => {
+      if (!expandedSet.has(k)) return;
+      const btn = canvas.querySelector('.mft-plus[' + togglePrefix.attr + '="' + togglePrefix.val(k) + '"]');
+      const chWrap = canvas.querySelector('.mft-children[' + childPrefix.attr + '="' + childPrefix.val(k) + '"]');
+      if (!btn || !chWrap) return;
+      const a = toLocal(btn.getBoundingClientRect());
+      const col = getComputedStyle(btn).getPropertyValue("--mc").trim() || "#2563eb";
+      chWrap.querySelectorAll(":scope > .mft-child").forEach(ch => {
+        const b = toLocal(ch.getBoundingClientRect());
+        const mx = a.r + (b.l - a.r) * 0.52;
+        const dim = ch.classList.contains("is-dim-mode");
+        paths.push('<path d="M ' + a.r.toFixed(1) + ' ' + a.cy.toFixed(1) + ' C ' + mx.toFixed(1) + ' ' + a.cy.toFixed(1) + ', ' + mx.toFixed(1) + ' ' + b.cy.toFixed(1) + ', ' + b.l.toFixed(1) + ' ' + b.cy.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + (dim ? 1.5 : 2.2) + '" stroke-opacity="' + (dim ? 0.35 : 0.78) + '" ' + (dim ? 'stroke-dasharray="5 4"' : '') + ' stroke-linecap="round"/>');
+      });
+    });
+
+    if (mainRects.output && mainRects.input) {
+      const outR = mainRects.output, inR = mainRects.input;
+      const railX = Math.max(162, inR.l - 22), loopX = railX - 10;
+      const d = 'M ' + outR.l.toFixed(1) + ' ' + outR.cy.toFixed(1) + ' C ' + (loopX - 36).toFixed(1) + ' ' + outR.cy.toFixed(1) + ', ' + (loopX - 36).toFixed(1) + ' ' + inR.cy.toFixed(1) + ', ' + (inR.l - 5).toFixed(1) + ' ' + inR.cy.toFixed(1);
+      paths.push('<path d="' + d + '" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#arrL_' + uid + ')"/>');
+      if (loopTag) {
+        const midY = (inR.cy + outR.cy) / 2 - loopTag.offsetHeight / 2;
+        loopTag.style.top = Math.max(12, Math.round(midY)) + "px";
+      }
+    }
+    svg.innerHTML = paths.join("");
+  }
+
+  // Section 3 state
+  const s3Exp = new Set();
+  let s3Mode = MODES[0].id;
+  let s3Zoom = 1.0;
+
+  function drawS3() {
+    drawGenericEdges(
+      document.getElementById("mftCanvas"),
+      document.getElementById("mftSvg"),
+      document.getElementById("mftSizer"),
+      document.getElementById("mftLoopTag"),
+      s3Zoom,
+      "data-main-id",
+      { attr: "data-toggle", val: k => k },
+      { attr: "data-children-for", val: k => k },
+      s3Exp,
+      "s3"
+    );
+  }
+  function syncS3() {
+    const info = MODE_MAP[s3Mode] || MODES[0];
+    const banner = document.getElementById("mftModeBanner");
+    if (banner) banner.className = "mft-mode-banner" + (info.idx > 0 ? (" is-m" + info.idx) : "");
+    const bt = document.getElementById("mftModeBannerTxt"); if (bt) bt.innerHTML = info.bannerHtml;
+    const g2 = document.getElementById("mftGap2"); if (g2) g2.textContent = info.gap2;
+    const ht = document.getElementById("mftHubTitle"); if (ht) ht.textContent = info.hubTitle;
+    const hb = document.getElementById("mftHubBrief"); if (hb) hb.innerHTML = info.hubBriefHtml;
+    const lt = document.getElementById("mftLoopTxt"); if (lt) lt.textContent = info.loop;
+
+    MODES.forEach(m => {
+      const b = document.getElementById("mftMode_" + m.id);
+      if (b) b.className = "mft-pill" + (m.id === s3Mode ? (" mode-active-" + Math.min(2, m.idx)) : "");
+    });
+    document.querySelectorAll("#mftFlowTree .mft-child").forEach(ch => {
+      const allowed = (ch.dataset.modes || "").split(",");
+      ch.classList.toggle("is-dim-mode", allowed.length && !allowed.includes(s3Mode));
+    });
+    STEP_ORDER.forEach(k => {
+      const open = s3Exp.has(k);
+      const wrap = document.querySelector('.mft-children[data-children-for="' + k + '"]');
+      const btn = document.querySelector('.mft-plus[data-toggle="' + k + '"]');
+      if (wrap) wrap.classList.toggle("is-hidden", !open);
+      if (btn) {
+        btn.classList.toggle("is-open", open);
+        const cnt = wrap ? wrap.querySelectorAll(":scope > .mft-child").length : 0;
+        btn.innerHTML = open ? "−" : ('＋<span class="mft-plus-cnt">+' + cnt + '</span>');
+      }
+    });
+    const zl = document.getElementById("mftZoomLbl");
+    if (zl) zl.textContent = Math.round(s3Zoom * 100) + "%";
+    drawS3();
+    requestAnimationFrame(drawS3);
+  }
+
+  window.mftToggle = function(k) { if (s3Exp.has(k)) s3Exp.delete(k); else s3Exp.add(k); syncS3(); };
+  window.mftExpandAll = function(open) { s3Exp.clear(); if (open) STEP_ORDER.forEach(k => s3Exp.add(k)); syncS3(); };
+  window.mftSetMode = function(m) { s3Mode = m; syncS3(); };
+  window.mftZoom = function(d) { s3Zoom = d === 0 ? 1.0 : Math.max(0.55, Math.min(1.35, Math.round((s3Zoom + d) * 100) / 100)); syncS3(); };
+
+  // Section 5 state
+  let s5Case = CASE_IDS[0] || "c1";
+  let s5Zoom = 1.0;
+  const s5Exp = Object.fromEntries(CASE_IDS.map(id => [id, new Set()]));
+
+  function drawS5(cid) {
+    const caseEl = document.getElementById("rmftCase_" + cid);
+    if (!caseEl || caseEl.classList.contains("is-case-hidden")) return;
+    drawGenericEdges(
+      document.getElementById("rmftCanvas_" + cid),
+      document.getElementById("rmftSvg_" + cid),
+      document.getElementById("rmftSizer_" + cid),
+      document.getElementById("rmftLoopTag_" + cid),
+      s5Zoom,
+      "data-rmain-id",
+      { attr: "data-rtoggle", val: k => cid + "::" + k },
+      { attr: "data-rchildren", val: k => cid + "::" + k },
+      s5Exp[cid],
+      "s5_" + cid
+    );
+  }
+  function syncS5() {
+    CASE_IDS.forEach(cid => {
+      const el = document.getElementById("rmftCase_" + cid);
+      const tab = document.getElementById("rmftTab_" + cid);
+      const act = cid === s5Case;
+      if (el) el.classList.toggle("is-case-hidden", !act);
+      if (tab) tab.className = "mft-pill" + (act ? " mode-active-0" : "");
+      STEP_ORDER.forEach(k => {
+        const open = s5Exp[cid].has(k);
+        const wrap = document.querySelector('.mft-children[data-rchildren="' + cid + '::' + k + '"]');
+        const btn = document.querySelector('.mft-plus[data-rtoggle="' + cid + '::' + k + '"]');
+        if (wrap) wrap.classList.toggle("is-hidden", !open);
+        if (btn) {
+          btn.classList.toggle("is-open", open);
+          const cnt = wrap ? wrap.querySelectorAll(":scope > .mft-child").length : 0;
+          btn.innerHTML = open ? "−" : ('＋<span class="mft-plus-cnt">+' + cnt + '</span>');
+        }
+      });
+    });
+    const zl = document.getElementById("rmftZoomLbl");
+    if (zl) zl.textContent = Math.round(s5Zoom * 100) + "%";
+    drawS5(s5Case);
+    requestAnimationFrame(() => drawS5(s5Case));
+  }
+
+  window.rmftSelectCase = function(cid) { s5Case = cid; syncS5(); };
+  window.rmftToggle = function(cid, k) { if (s5Exp[cid].has(k)) s5Exp[cid].delete(k); else s5Exp[cid].add(k); syncS5(); };
+  window.rmftExpandAll = function(open) { s5Exp[s5Case].clear(); if (open) STEP_ORDER.forEach(k => s5Exp[s5Case].add(k)); syncS5(); };
+  window.rmftZoom = function(d) { s5Zoom = d === 0 ? 1.0 : Math.max(0.55, Math.min(1.35, Math.round((s5Zoom + d) * 100) / 100)); syncS5(); };
+
+  window.addEventListener("resize", () => { drawS3(); drawS5(s5Case); });
+  function boot() {
+    syncS3();
+    if (CASE_IDS.length) syncS5();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  ["flow", "real-records"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new MutationObserver(() => {
+      if (!el.classList.contains("is-collapsed")) setTimeout(() => { drawS3(); if (CASE_IDS.length) drawS5(s5Case); }, 30);
+    }).observe(el, { attributes: true, attributeFilter: ["class"] });
+  });
+})();
+</script>
+</body>
+</html>
