@@ -19,6 +19,7 @@ data/
 checkpoints/
 weights/
 *.pdf
+!qa/论文原文/**/*.pdf
 *.zip
 *.tar
 *.tar.gz

@@ -16,12 +16,10 @@
 
 ## 已整理材料
 
-- **SOTA 调研汇总（精简版离线 HTML）**：`EQA_VQA_Benchmark_SOTA_Report.html`（单页汇总分类、方法路线、18 基准总表、18 张 SOTA 三线表与 26 份外部后续工作）
-- **SOTA 完整底档版（84 表离线 HTML）**：`EQA_VQA_Benchmark_SOTA_Report_Full.html`（含 84 张原始子表、样例图解与源码核查档案）
+- **22 篇基准汇总交互可视化（离线 HTML）**：`数据集可视化/index.html`（覆盖 EQA / VQA / ToM-QA 共 22 篇交互页与本地 `assets/` 配图，本地双击或 `python3 -m http.server` 打开）
+- **SOTA 调研汇总报告（精简版离线 HTML）**：`EQA_VQA_Benchmark_SOTA_Report.html`（单页汇总分类、方法路线、18 基准总表、18 张 SOTA 三线表与 26 份外部后续工作）
+- **核心论文原文（PDF）**：[论文原文/README.md](论文原文/README.md)（按 EQA / 多机与隔空 VQA / ToM-QA / 单系统多视角标尺分类存放）
 - **基准与刷榜论文记录**：[EQA_VQA_基准与刷榜论文记录.md](EQA_VQA_基准与刷榜论文记录.md)
-- **核心 22 篇数据集交互可视化（离线 HTML）**：`数据集可视化/index.html`（覆盖 EQA / VQA / ToM-QA 共 22 篇交互页与本地 `assets/` 配图，本地双击或 `python3 -m http.server` 打开）
 - **核心 22 篇总览**：[多主体具身问答_核心22篇Overview.md](多主体具身问答_核心22篇Overview.md)
-- **三篇代表作组会深度汇报讲稿**：[三篇代表论文组会深度汇报讲稿_CommCP_MaRiO_MuMA-ToM.md](三篇代表论文组会深度汇报讲稿_CommCP_MaRiO_MuMA-ToM.md)（CommCP / MaRiO / MuMA-ToM）
-- **核心论文深度精读笔记（8 篇含配图）**：[深度精读笔记/README.md](深度精读笔记/README.md)
 
 [返回仓库首页](../README.md)
