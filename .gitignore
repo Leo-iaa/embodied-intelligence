@@ -1,0 +1,36 @@
+# Local workspace and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.orca/
+.obsidian/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.sqlite*
+*.canvas
+
+# Research material kept locally
+[Dd]atasets/
+data/
+checkpoints/
+weights/
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.mp4
+*.mov
+*.pt
+*.pth
+*.safetensors
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
