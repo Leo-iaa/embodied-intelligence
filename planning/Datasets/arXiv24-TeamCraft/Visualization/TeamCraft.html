@@ -3125,7 +3125,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <tbody>
             <tr><th>论文全称</th><td><strong>TeamCraft: A Benchmark for Multi-Modal Multi-Agent Systems in Minecraft</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv Preprint (arXiv:2412.05255; UCLA &amp; Amazon AGI) <span class="badge badge-green" style="margin-left:6px;">arXiv 2024 · 预印本</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">3D 沙盒多模态 VLA 基准</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">3D 沙盒多模态 VLA（视觉-语言-动作端到端模型） 基准</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>Minecraft 3D (Mineflayer + Java Server)（平台组：<code>Minecraft</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–4 名独立多模态 Minecraft 智能体（bot1–bot3 作业 + bot4 旁观三视图拍摄）</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
@@ -3207,7 +3207,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     </div>
 
     <div class="audit-full-banner warn">
-      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · 仅 Dec 模式多 VLM 且无通信</div>
+      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · 仅 Dec 模式多 VLM（视觉语言模型） 且无通信</div>
       <div>存疑原因：cen 模式为单脑；dec 模式确为每台 bot 维护独立历史与第一人称图做无状态 VLM 推理，但共享同一 7B 权重、零机间语言通信，且 env_utils.py:394-405 的 get_initial_inp_dec() 首步存在泄露全部队友初始背包的源码 bug。</div>
     </div>
   </section>
@@ -3263,7 +3263,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：只给 Mineflayer 摆考场与拍蓝图（原始绝对坐标不喂模型）</span>
+            <span class="mft-child-title">🏠 去向 A：只给 Mineflayer（Minecraft 机器人底层控制协议） 摆考场与拍蓝图（原始绝对坐标不喂模型）</span>
             <span class="mft-child-tag">{build,break,farm,smelt}_env.py::reset()</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3280,7 +3280,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
         <div class="mft-child" data-modes="M0,M1">
           <div class="mft-child-head">
-            <span class="mft-child-title">🍽️ 去向 B：拼装成 VLA 提示词与目标规则</span>
+            <span class="mft-child-title">🍽️ 去向 B：拼装成 VLA（视觉-语言-动作端到端模型） 提示词与目标规则</span>
             <span class="mft-child-tag">teamcraft/utils/env_utils.py</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3451,8 +3451,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 模型输出契约（单行相对坐标 JS 原语，非自由写大段代码）</span></div>
             <div class="mft-title">📤 输出固定格式的单行 JS 原语调用，不写思考废话、只认物理方块与背包结果</div>
-            <div class="mft-brief">TeamCraft 经过 SFT 微调的 LLaVA-VLA 直接吐出极简的 Mineflayer 高层原语字符串（带相对坐标 <code>Vec3</code>），<strong>不输出长推理、不发聊天消息</strong>，经正则坐标平移后交 Mineflayer 并发 <code>eval</code>。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">📜 单行 JS 原语</span><span class="mft-mini-chip">📍 相对 Vec3 平移</span><span class="mft-mini-chip">🚫 无 CoT / 无聊天分</span></div>
+            <div class="mft-brief">TeamCraft 经过 SFT（监督微调） 微调的 LLaVA-VLA 直接吐出极简的 Mineflayer 高层原语字符串（带相对坐标 <code>Vec3</code>），<strong>不输出长推理、不发聊天消息</strong>，经正则坐标平移后交 Mineflayer 并发 <code>eval</code>。</div>
+            <div class="mft-chips"><span class="mft-mini-chip">📜 单行 JS 原语</span><span class="mft-mini-chip">📍 相对 Vec3 平移</span><span class="mft-mini-chip">🚫 无 CoT（思维链逐步推理） / 无聊天分</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
         </div>
@@ -3620,8 +3620,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>28110 文件 / 1040.45 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>16 文件 / 0.31 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>多视图 VLA 轨迹 + 950 变体 JSON</b><span>数据存储与驱动形态</span></div>
-      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 仅 Dec 模式多 VLM 且无通信</span></b><span>八路零信任源码复核评级</span></div>
+      <div class="hub-stat-tile"><b>多视图 VLA（视觉-语言-动作端到端模型） 轨迹 + 950 变体 JSON</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 仅 Dec 模式多 VLM（视觉语言模型） 且无通信</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
     <!-- asset-tree-v1-start -->
@@ -4447,7 +4447,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题真实相对坐标原语输出与绝对坐标映射</span></div>
               <div class="mft-title">📤 模型吐相对 `Vec3(0,1,0)`，代码自动加上 `[223,70,128]` 变绝对坐标</div>
-              <div class="mft-brief">每台机只输出一行 <code>placeItem(...)</code>，绝不夹杂解释文本，平移后并发给 Mineflayer 执行。</div>
+              <div class="mft-brief">每台机只输出一行 <code>placeItem(...)</code>，绝不夹杂解释文本，平移后并发给 Mineflayer（Minecraft 机器人底层控制协议） 执行。</div>
               <div class="mft-chips"><span class="mft-mini-chip">相对 Vec3 平移</span><span class="mft-mini-chip">Promise.all 并发</span><span class="mft-mini-chip">输出文本本身不算分</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::output" style="--mc:#9333ea;" onclick="rmftToggle('c1','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -5040,7 +5040,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单整理自官方论文 <strong>TeamCraft</strong>（<code>arXiv:2412.05255</code> Table 6–10）。TeamCraft 在 Minecraft 中构建了 55,000+ 多模态示教轨迹，系统评测多智能体 VLA 在中心化（Cen）与去中心化（Dec）控制、零样本闭源大模型（<code>GPT-4o</code>）及特权网格世界状态（<code>TeamCraft-7B-GridWorld</code>）下的任务成功率、子目标完成率、跨场景/跨人数泛化以及动作冗余率。当前尚无独立外部刷榜论文，核心研究缺口集中在去中心化多脑的动作冲突（冗余率高达 0.14–0.15 vs 中心化 0.01）与跨人数泛化崩塌。</p>
+    <p class="lb-intro">本榜单整理自官方论文 <strong>TeamCraft</strong>（<code>arXiv:2412.05255</code> Table 6–10）。TeamCraft 在 Minecraft 中构建了 55,000+ 多模态示教轨迹，系统评测多智能体 VLA（视觉-语言-动作端到端模型） 在中心化（Cen）与去中心化（Dec）控制、零样本闭源大模型（<code>GPT-4o</code>）及特权网格世界状态（<code>TeamCraft-7B-GridWorld</code>）下的任务成功率、子目标完成率、跨场景/跨人数泛化以及动作冗余率。当前尚无独立外部刷榜论文，核心研究缺口集中在去中心化多脑的动作冲突（冗余率高达 0.14–0.15 vs 中心化 0.01）与跨人数泛化崩塌。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · In-Distribution Test Success &amp; Subgoal Rates (100% Data, Table 6–8)</div>

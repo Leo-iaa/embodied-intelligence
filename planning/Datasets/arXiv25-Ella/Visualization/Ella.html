@@ -3285,7 +3285,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 第一视角多模态感知与私有双层记忆</span></div>
-            <div class="mft-title">📥 512×512 RGB-D + 私有 3D 语义体素图 + FAISS 时空情景库</div>
+            <div class="mft-title">📥 512×512 RGB-D（彩色图与深度图） + 私有 3D 语义体素图 + FAISS 时空情景库</div>
             <div class="mft-brief">严格去中心化信息隔离：每个进程只拿自己第一视角 <code>512×512</code> RGB-D 与近距声音事件，绝不读全局状态；每步先更新私有双层记忆再做决策。</div>
             <div class="mft-chips"><span class="mft-mini-chip">512×512 RGB-D</span><span class="mft-mini-chip">0.1m/0.025m 3D 体素</span><span class="mft-mini-chip">FAISS 向量情景库</span><span class="mft-mini-chip">15s 近距对话缓冲</span></div>
           </div>
@@ -3320,7 +3320,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>触发事件</th><th>无 GT 分割 vs 有 GT 分割处理</th><th>存入内容</th></tr></thead>
         <tbody>
-          <tr><td>发现新物体/人物</td><td>无 <code>gt_seg_idxc_to_info</code> 时调用 VLM <code>generate_captioning(img=img_path)</code> 用一句话描述画面；有 GT 时直接拼物体名</td><td>时间、3D 坐标、<code>current_place</code>、关键词、现场 PNG 路径与描述文本</td></tr><tr><td>听到近距语音</td><td>过滤自身发言（<code>event['position'][:2] == self.pose[:2]</code>），追加进 <code>chatting_buffer</code></td><td>记录说话人、位置与原话，供接下来的多轮面对面交谈检索</td></tr>
+          <tr><td>发现新物体/人物</td><td>无 <code>gt_seg_idxc_to_info</code> 时调用 VLM（视觉语言模型） <code>generate_captioning(img=img_path)</code> 用一句话描述画面；有 GT 时直接拼物体名</td><td>时间、3D 坐标、<code>current_place</code>、关键词、现场 PNG 路径与描述文本</td></tr><tr><td>听到近距语音</td><td>过滤自身发言（<code>event['position'][:2] == self.pose[:2]</code>），追加进 <code>chatting_buffer</code></td><td>记录说话人、位置与原话，供接下来的多轮面对面交谈检索</td></tr>
         </tbody>
       </table>
 <div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测提醒：<code>ella.py:L114-L119</code> 专门处理了动作失败回滚——若上步 <code>obs['action_status'] == &quot;FAIL&quot;</code> 且动作是 <code>converse</code>，会自动把刚才那条未发出的自言自语从 <code>chatting_buffer</code> 弹出，防止幻觉以为已经聊上了！</div></div>
@@ -4089,7 +4089,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>角色</th><th>关键感知与记忆输入</th><th>典型难题</th></tr></thead>
         <tbody>
-          <tr><td>派对组织者</td><td>第一视角 RGB-D 识别前方路人 + FAISS 检索「之前是否已聊过此人」+ 对方是否属于本组</td><td>若记忆缺失会反复追着同一个人或本组队友无效推销</td></tr><tr><td>组外普通市民</td><td>听到近距语音 <code>I heard X says: ...</code> + 自身原有 <code>hourly_schedule</code> + 已知派对地点公交时刻表</td><td>若先后收到 A、B 两队邀请，需在记忆中记住正确时间 <code>14:30</code> 与地点</td></tr>
+          <tr><td>派对组织者</td><td>第一视角 RGB-D（彩色图与深度图） 识别前方路人 + FAISS 检索「之前是否已聊过此人」+ 对方是否属于本组</td><td>若记忆缺失会反复追着同一个人或本组队友无效推销</td></tr><tr><td>组外普通市民</td><td>听到近距语音 <code>I heard X says: ...</code> + 自身原有 <code>hourly_schedule</code> + 已知派对地点公交时刻表</td><td>若先后收到 A、B 两队邀请，需在记忆中记住正确时间 <code>14:30</code> 与地点</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4653,7 +4653,7 @@ if __name__ == '__main__':
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Main Community Multi-Agent Benchmark (Influence Battle &amp; Leadership Quest)</div>
-    <p class="lb-subtable-desc">Evaluation across 3 simulated urban communities (New York, London, Detroit). Influence Battle reports party Show-Up Rate (%); Leadership Quest reports quest Completion Rate (%). All models use GPT-4o-1120 backbone; standard RGB-D perception and + Oracle 2D segmentation are separated by section.</p>
+    <p class="lb-subtable-desc">Evaluation across 3 simulated urban communities (New York, London, Detroit). Influence Battle reports party Show-Up Rate (%); Leadership Quest reports quest Completion Rate (%). All models use GPT-4o-1120 backbone; standard RGB-D（彩色图与深度图） perception and + Oracle 2D segmentation are separated by section.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">Influence Battle · Show-Up Rate (%)</th><th colspan="4" class="lb-super-th">Leadership Quest · Completion Rate (%)</th><th rowspan="2" class="lb-col-eff">Avg #Conversations (IB / LQ)</th></tr><tr class="lb-metric-row"><th>New York↑</th><th>London↑</th><th>Detroit↑</th><th>Average↑</th><th>New York↑</th><th>London↑</th><th>Detroit↑</th><th>Average↑</th></tr></thead>
@@ -4674,7 +4674,7 @@ if __name__ == '__main__':
 
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6B · Foundation Model Backbone Comparison (Ella + Oracle Perception)</div>
-    <p class="lb-subtable-desc">Community-averaged performance of Ella with Oracle Perception across closed-source and open-source 14B backbones.</p>
+    <p class="lb-subtable-desc">Community-averaged performance of Ella with Oracle Perception（上帝视角真值感知） across closed-source and open-source 14B backbones.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Influence Battle (3-City Avg)</th><th colspan="2" class="lb-super-th">Leadership Quest (3-City Avg)</th><th rowspan="2" class="lb-col-eff">Backbone Access / Notes</th></tr><tr class="lb-metric-row"><th>Show-Up Rate (%)↑</th><th># Conversations↓</th><th>Completion Rate (%)↑</th><th># Conversations↓</th></tr></thead>

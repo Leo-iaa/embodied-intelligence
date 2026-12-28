@@ -2886,7 +2886,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>VillagerAgent: A Graph-Based Multi-Agent Framework for Coordinating Complex Task Dependencies in Minecraft</strong></td></tr>
             <tr><th>发表出处与年份</th><td>Findings of the Association for Computational Linguistics: ACL 2024, pp. 16290–16314 <span class="badge badge-green" style="margin-left:6px;">ACL 2024 Findings · 顶会</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">DAG 依赖图多脑框架</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">DAG（有向无环图） 依赖图多脑框架</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>Minecraft 1.19.2 (Mineflayer + FastAPI)（平台组：<code>Minecraft</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–4 名具身村民智能体（支持同构/异构工具权限分工）</td></tr>
             <tr><th>多脑架构拓扑</th><td>分层多脑</td></tr>
@@ -2983,7 +2983,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：动态局部 DAG 调度（<code>manage_method = &quot;update&quot;</code>）</strong> — <code>TaskManager</code> 默认按 <code>PART_DECOMPOSE</code> 生成局部子任务 DAG 并直接指定 <code>assigned agents</code>，随后根据 <code>BaseAgent</code> 回传的 <code>AgentFeedback</code> 边跑边动态增改 DAG 节点。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：动态局部 DAG（有向无环图） 调度（<code>manage_method = &quot;update&quot;</code>）</strong> — <code>TaskManager</code> 默认按 <code>PART_DECOMPOSE</code> 生成局部子任务 DAG 并直接指定 <code>assigned agents</code>，随后根据 <code>BaseAgent</code> 回传的 <code>AgentFeedback</code> 边跑边动态增改 DAG 节点。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 3 名村民在 Minecraft 农场合作炖一碗「兔肉煲」——必须先同步去挖煤、采胡萝卜蘑菇、砍树做木碗、烧熟兔肉和烤土豆，再把 5 样食材交到同一个人手里合成（环环相扣的 DAG 依赖链）</span>
       </div>
 
@@ -3116,7 +3116,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 分层输出与 Minecraft 实机执行</span></div>
             <div class="mft-title">📤 DAG/派工 JSON（中央）+ Minecraft 工具调用 &amp; `AgentFeedback`（单机）</div>
             <div class="mft-brief">顶层和中层均开启 <code>json_check=True</code> 输出结构化规划 JSON；底层各村民经 FastAPI/Mineflayer 桥执行具体工具并把反思封装为 <code>AgentFeedback</code> 回传。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">json_check 强校验</span><span class="mft-mini-chip">FastAPI / Mineflayer 桥</span><span class="mft-mini-chip">AgentFeedback 反思</span><span class="mft-mini-chip">规划 JSON 不直接算分</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">json_check 强校验</span><span class="mft-mini-chip">FastAPI / Mineflayer（Minecraft 机器人底层控制协议） 桥</span><span class="mft-mini-chip">AgentFeedback 反思</span><span class="mft-mini-chip">规划 JSON 不直接算分</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
         </div>
@@ -3631,7 +3631,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>本地数据详述</th><td>Data/ 共 17 份 JSON（97.15 MB）：mcData/recipes/blocks 元数据、building_blue_print.json、farm_setting.json、escape_atom.json 与 goal_lib.json</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 已补全rl_env · 须用controller.py</span>
-              <div style="margin-top:4px;">上层 TaskManager/GlobalController 画 DAG 派单，下层每名村民并行独立运行 7 步 LangChain ReAct LLM；本轮已补回 rl_env/ 修复导入崩。</div>
+              <div style="margin-top:4px;">上层 TaskManager/GlobalController 画 DAG（有向无环图） 派单，下层每名村民并行独立运行 7 步 LangChain ReAct LLM；本轮已补回 rl_env/ 修复导入崩。</div>
             </td></tr>
           </tbody>
         </table>
@@ -3640,7 +3640,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ACL24-VillagerBench/Code/（69 文件 · 1.07 MB）</li><li>本地数据目录：Datasets/ACL24-VillagerBench/Data/（18 文件 · 97.15 MB）— Data/ 共 17 份 JSON（97.15 MB）：mcData/recipes/blocks 元数据、building_blue_print.json、farm_setting.json、escape_atom.json 与 goal_lib.json</li><li>复现提醒：已补回 rl_env/（69 代码文件 + 97.15 MB 真实任务 JSON）；注意删除 agent.py:518 的 sleep(100) 提速。</li><li>八路零信任复核结论：八轮零信任复核：已补回缺失的 rl_env/ 修复 agent.py:15 导入崩溃，Data/ 含 97.15 MB 真实蓝图与任务 JSON；复核须知：须用 controller.py（避开 controller_tiny.py:132 bug），并须将 Data/ 还原至 Code/data/ 且新建 img/ 与 logs/ 目录。</li><li>本地 Data/ 已完整包含全部 17 份任务与蓝图 JSON（97.15 MB）；实际在线评测需启动 Minecraft 1.19.2 服务端与 Mineflayer 环境。</li>
+          <li>本地代码目录：Datasets/ACL24-VillagerBench/Code/（69 文件 · 1.07 MB）</li><li>本地数据目录：Datasets/ACL24-VillagerBench/Data/（18 文件 · 97.15 MB）— Data/ 共 17 份 JSON（97.15 MB）：mcData/recipes/blocks 元数据、building_blue_print.json、farm_setting.json、escape_atom.json 与 goal_lib.json</li><li>复现提醒：已补回 rl_env/（69 代码文件 + 97.15 MB 真实任务 JSON）；注意删除 agent.py:518 的 sleep(100) 提速。</li><li>八路零信任复核结论：八轮零信任复核：已补回缺失的 rl_env/ 修复 agent.py:15 导入崩溃，Data/ 含 97.15 MB 真实蓝图与任务 JSON；复核须知：须用 controller.py（避开 controller_tiny.py:132 bug），并须将 Data/ 还原至 Code/data/ 且新建 img/ 与 logs/ 目录。</li><li>本地 Data/ 已完整包含全部 17 份任务与蓝图 JSON（97.15 MB）；实际在线评测需启动 Minecraft 1.19.2 服务端与 Mineflayer（Minecraft 机器人底层控制协议） 环境。</li>
         </ol>
       </div>
     </div>
@@ -3670,7 +3670,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>Data/farm_setting.json</code> 中的 <code>rabbit_stew_15</code>（农场兔肉煲全链条合成）</strong> — 典型多分支并行 + 汇聚 DAG 难题：生兔肉与生土豆在箱子里、胡萝卜和蘑菇在农田、金合欢原木在牧场、煤炭在矿洞，必须并行采集、烧炼、做碗再跨机交接合成终极 <code>rabbit_stew</code>。</span>
+          <span><strong>📦 实录 1 实体化：<code>Data/farm_setting.json</code> 中的 <code>rabbit_stew_15</code>（农场兔肉煲全链条合成）</strong> — 典型多分支并行 + 汇聚 DAG（有向无环图） 难题：生兔肉与生土豆在箱子里、胡萝卜和蘑菇在农田、金合欢原木在牧场、煤炭在矿洞，必须并行采集、烧炼、做碗再跨机交接合成终极 <code>rabbit_stew</code>。</span>
           <span class="mft-hint-txt">target = rabbit_stew · 6 路食材源 · 层级去重检查点树（满分 100）· 含协作度 cooperation</span>
         </div>
         <div class="mft-stage">
@@ -3775,7 +3775,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题单机工具落地与反思回执</span></div>
               <div class="mft-title">📤 `MineBlock` / `SmeltingCooking` / `handoverBlock` / `craftBlock`</div>
-              <div class="mft-brief">底层通过 FastAPI 驱动 Mineflayer 执行真实游戏动作，每完成一个节点返回 <code>AgentFeedback(status=True)</code> 推进 DAG。</div>
+              <div class="mft-brief">底层通过 FastAPI 驱动 Mineflayer（Minecraft 机器人底层控制协议） 执行真实游戏动作，每完成一个节点返回 <code>AgentFeedback(status=True)</code> 推进 DAG。</div>
               <div class="mft-chips"><span class="mft-mini-chip">SmeltingCooking</span><span class="mft-mini-chip">handoverBlock</span><span class="mft-mini-chip">craftBlock</span><span class="mft-mini-chip">AgentFeedback</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::output" style="--mc:#9333ea;" onclick="rmftToggle('c1','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>

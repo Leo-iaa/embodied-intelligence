@@ -3323,7 +3323,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">📥 输入与数据形态</div>
-        <div style="font-size:13px;color:var(--text-sec);">8 组测试分片 JSON（555 份）+ 助手每步第一人称 RGB-D 局部地图与队友历史行为轨迹推断</div>
+        <div style="font-size:13px;color:var(--text-sec);">8 组测试分片 JSON（555 份）+ 助手每步第一人称 RGB-D（彩色图与深度图） 局部地图与队友历史行为轨迹推断</div>
       </div>
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">📤 多脑决策与输出</div>
@@ -3380,7 +3380,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：零通信隐式视觉助人（<code>plan_mode=LLM / VLM</code> + <code>tdw_behavior</code>）</strong> — 受限人类（Agent 0）不开口说话，助手机器人（Agent 1）仅凭第一视角 RGB-D、每 15 帧跑一次的 <code>mmaction</code> 视频行为识别器（判断人类抓取/放置成败）与历史手持记录，反推人类目标与身体短板。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：零通信隐式视觉助人（<code>plan_mode=LLM / VLM</code> + <code>tdw_behavior</code>）</strong> — 受限人类（Agent 0）不开口说话，助手机器人（Agent 1）仅凭第一视角 RGB-D（彩色图与深度图）、每 15 帧跑一次的 <code>mmaction</code> 视频行为识别器（判断人类抓取/放置成败）与历史手持记录，反推人类目标与身体短板。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 轮椅上的 David 知道要把 10 件物品搬到床上，但被地上灭火器挡道又够不着低处；助手机器人 Bob 不知道清单，只能边看图边靠视频识别 David 拿什么、哪里失败，主动帮他清障补位！</span>
       </div>
 
@@ -3408,7 +3408,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：只给 ThreeDWorld 仿真器摆 3D 房间/街景与身体物理限制</span>
+            <span class="mft-child-title">🏠 去向 A：只给 ThreeDWorld（高保真物理三维仿真平台） 仿真器摆 3D 房间/街景与身体物理限制</span>
             <span class="mft-child-tag">tdw_gym.py::reset() (L238-L309)</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3465,7 +3465,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每轮喂给大脑的多模态输入（AgentMemory.update + LLM/VLM.run）</span></div>
             <div class="mft-title">📥 第一人称 RGB-D 建 2D 占据图 + 每 15 帧视频行为识别 + 文本/多图提示词</div>
-            <div class="mft-brief">每次助手机器人结束上一个底层动作（<code>status != 0</code>）并需要重新规划时，先用 RGB-D 刷新局部语义地图，再按 <code>LLM</code> 或 <code>VLM</code> 模式组装包含人类行为历史的提示词。</div>
+            <div class="mft-brief">每次助手机器人结束上一个底层动作（<code>status != 0</code>）并需要重新规划时，先用 RGB-D 刷新局部语义地图，再按 <code>LLM</code> 或 <code>VLM</code>（视觉语言模型） 模式组装包含人类行为历史的提示词。</div>
             <div class="mft-chips"><span class="mft-mini-chip">256×256 RGB-D</span><span class="mft-mini-chip">0.125m 栅格占据图</span><span class="mft-mini-chip">MMAction 8 类行为识别</span><span class="mft-mini-chip">VLM 近 10 帧回溯</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
@@ -3749,7 +3749,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="mft-logic-body">
         <ol class="mft-logic-steps">
           <li><strong>1. 候选计划动态展开</strong>：<code>LLM.run()</code> 与 <code>VLM.run()</code> 读取 <code>valid_plan</code> 与可见 <code>object_info</code>，把泛化的抓取/清障模板展开成带具体类名与 ID 的选项列表；若只剩唯一选项 <code>explore</code> 直接短路返回省 API 费用。</li>
-<li><strong>2. 单步直出 vs 两步 CoT &amp; 多图编码</strong>：<code>LLM</code> 支持 <code>--cot</code> 先输出思维链再二次追问标准选项，并支持 <code>--rm_behavior</code> 消融人类历史；<code>VLM</code> 额外把最近 10 帧本地 PNG 编码为 Base64 多图与文本同送 GPT-4o。</li>
+<li><strong>2. 单步直出 vs 两步 CoT（思维链逐步推理） &amp; 多图编码</strong>：<code>LLM</code> 支持 <code>--cot</code> 先输出思维链再二次追问标准选项，并支持 <code>--rm_behavior</code> 消融人类历史；<code>VLM</code> 额外把最近 10 帧本地 PNG 编码为 Base64 多图与文本同送 GPT-4o。</li>
 <li><strong>3. 合法性校验与底层技能拆解</strong>：<code>PlanAgent.act()</code> 用 <code>parse_answer()</code> 解析出 <code>(PlanStatus, target_id)</code>，若非法自动回退 <code>explore</code>；随后逐帧分派给 <code>gopickup</code>、<code>goputon</code>、<code>putin</code>、<code>remove_obstacle</code>、<code>follow_another_agent</code>、<code>follow_third_agent</code> 等 A* 底层技能执行。</li>
 <li><strong>4. 物理约束与质量/距离硬判分</strong>：<code>tdw_gym.py::reset()</code> 依据 <code>constraint_type</code> 替换 Agent 0 外貌与物理能力；<code>check_goal()</code> 用 200 帧落位冻结机制核验送达件数（<code>outdoor_furniture</code> 改为按 <code>mass_map</code> 质量加权求和）。</li>
         </ol>
@@ -5440,7 +5440,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题第 1 轮起双机真实观测与信息差</span></div>
               <div class="mft-title">📥 David 知道要搬 3 部 iPhone+2 把钥匙，Bob 靠观察他的行为与路障反推</div>
               <div class="mft-brief">虽然两机出生仅隔 0.71m，但 Agent 0 手握精确清单，Agent 1 只能看到房间里的全部候选物体、轮椅队友坐标和 15 帧周期的行为识别结果。</div>
-              <div class="mft-chips"><span class="mft-mini-chip">Agent 0: 精确 5 类清单</span><span class="mft-mini-chip">Agent 1: 宽泛候选+行为识别</span><span class="mft-mini-chip">256×256 RGB-D</span></div>
+              <div class="mft-chips"><span class="mft-mini-chip">Agent 0: 精确 5 类清单</span><span class="mft-mini-chip">Agent 1: 宽泛候选+行为识别</span><span class="mft-mini-chip">256×256 RGB-D（彩色图与深度图）</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
           </div>

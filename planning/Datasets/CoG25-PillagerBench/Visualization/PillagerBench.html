@@ -3237,7 +3237,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <span class="mft-child-tag">voyager/agents/action.py &amp; tacticrafter.py:L146-L175</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">开赛后 Ryn 和 Raze 各自在自己线程里收到本机专属的 Mineflayer 实时状态与纠错反馈。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">开赛后 Ryn 和 Raze 各自在自己线程里收到本机专属的 Mineflayer（Minecraft 机器人底层控制协议） 实时状态与纠错反馈。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>输入字段</th><th>实际内容</th><th>作用</th></tr></thead>
@@ -4452,7 +4452,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-slot">
             <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
               <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 120s 赛中双线程并行写 JS 与在线纠错</span></div>
-              <div class="mft-title">🧠 Ryn 与 Raze 在两个独立 Mineflayer 端口并行跑 JS，卡住或报错 10 秒内重修</div>
+              <div class="mft-title">🧠 Ryn 与 Raze 在两个独立 Mineflayer（Minecraft 机器人底层控制协议） 端口并行跑 JS，卡住或报错 10 秒内重修</div>
               <div class="mft-brief">开赛前两人的首段 JS 就已预热完毕；120 秒里谁的代码先跑完或抛异常，谁就独立走自己的 <code>Critic → Action</code> 改写下一段，互不阻塞队友。</div>
               <div class="mft-chips"><span class="mft-mini-chip">双线程独立重试 ≤10 次</span><span class="mft-mini-chip">重复聊天去重压缩</span><span class="mft-mini-chip">120s 硬停表</span></div>
             </div>

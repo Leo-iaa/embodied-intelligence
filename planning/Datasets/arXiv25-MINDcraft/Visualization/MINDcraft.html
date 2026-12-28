@@ -2865,7 +2865,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <img src="assets/fig_2.png" alt="论文原图 Fig.2：MINDcraft 独立 OS 进程多脑工作流与 Mineflayer 异步指令执行架构" loading="lazy">
           </div>
           <figcaption class="fig-cap">
-            <div><strong>图 2：</strong>论文原图 Fig.2：MINDcraft 独立 OS 进程多脑工作流与 Mineflayer 异步指令执行架构</div>
+            <div><strong>图 2：</strong>论文原图 Fig.2：MINDcraft 独立 OS 进程多脑工作流与 Mineflayer（Minecraft 机器人底层控制协议） 异步指令执行架构</div>
             <span class="fig-src">来源：Paper/MINDcraft.pdf · Fig.2 · 点击放大查验</span>
           </figcaption>
         </figure>
@@ -2993,7 +2993,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
       <div class="mft-mode-banner" id="mftModeBanner">
         <span id="mftModeBannerTxt"><strong>🧩 当前模式：M0 多进程异构协作（<code>mindcraft.js</code> + <code>agent_process.js</code>）</strong> — 每名具身机器人由 <code>child_process.spawn</code> 独立派生为隔离 OS 进程，各自挂载不同 LLM/VLM 模型（GPT / Claude / Gemini / DeepSeek）、私有 <code>History</code> 与可选 <code>VisionInterpreter</code>，通过 <code>!messageBot</code>（普通入队或带 30s 冷却中断）逐动作协商。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 Minecraft 3D 实时服务器里，2 个独立 OS 子进程机器人 Andy（GPT）和 Claude 分工采集铁矿与钻石，Andy 挖出铁锭后通过 `!messageBot` 带中断叫醒队友约定汇合交接，靠 Mineflayer 实景背包真值验分</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 Minecraft 3D 实时服务器里，2 个独立 OS 子进程机器人 Andy（GPT）和 Claude 分工采集铁矿与钻石，Andy 挖出铁锭后通过 `!messageBot` 带中断叫醒队友约定汇合交接，靠 Mineflayer（Minecraft 机器人底层控制协议） 实景背包真值验分</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -4249,7 +4249,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题实时感知输入（双机独立 Mineflayer 视角）</span></div>
               <div class="mft-title">📥 `giver` 眼前是 6 格岩浆深渊与对岸队友坐标，手握 16 块泥土与 3 个面包</div>
-              <div class="mft-brief">两台独立子进程分别在各自 2×2 黑石孤岛上睁眼，通过 Mineflayer 感知脚下岩浆、队友实体距离与自身背包道具。</div>
+              <div class="mft-brief">两台独立子进程分别在各自 2×2 黑石孤岛上睁眼，通过 Mineflayer（Minecraft 机器人底层控制协议） 感知脚下岩浆、队友实体距离与自身背包道具。</div>
               <div class="mft-chips"><span class="mft-mini-chip">两机相距 8 格（6 格岩浆）</span><span class="mft-mini-chip">背包 3 bread + 16 dirt</span><span class="mft-mini-chip">无全局上帝脚本代走</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>

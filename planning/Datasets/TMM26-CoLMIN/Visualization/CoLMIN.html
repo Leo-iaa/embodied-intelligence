@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="IEEE Transactions on Multimedia (2026; arXiv:2609.04807 · InterDrive / CARLA 多候选路径协商)">IEEE TMM 2026</span>
           <span class="badge badge-purple">分层/混合多脑（每车独立 VLM+多策略提议 + 群组批判择优）</span>
-          <span class="badge">CARLA 0.9.10.1 (InterDrive 46 条 2–8 车强冲突闭环路线)</span>
+          <span class="badge">CARLA（开源自动驾驶闭环仿真器） 0.9.10.1 (InterDrive 46 条 2–8 车强冲突闭环路线)</span>
           <span class="audit-pill audit-warn">⚠️ 存疑保留 · 5处开箱即挂路径/配置/缩进bug</span>
         </div>
         <h1>CoLMIN</h1>
@@ -2840,7 +2840,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="CoLMIN_overview.png" download="CoLMIN_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">IEEE TMM 2026：直接刷榜 InterDrive (CARLA 2–8 车)，在每车独立 VLM 意图基础上新增「4 策略多候选协商（comm_multi / sum_action_multi）+ 航点推演评分 + Reflect_Client 深层反思」（⚠️ 零信任复核抓出 5 处开箱崩溃路径/配置 bug 与循环缩进错位）。</p>
+    <p class="one-liner">IEEE TMM 2026：直接刷榜 InterDrive (CARLA 2–8 车)，在每车独立 VLM（视觉语言模型） 意图基础上新增「4 策略多候选协商（comm_multi / sum_action_multi）+ 航点推演评分 + Reflect_Client 深层反思」（⚠️ 零信任复核抓出 5 处开箱崩溃路径/配置 bug 与循环缩进错位）。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -2882,8 +2882,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>CoLMIN: LLM-Based Multi-Decision Path Negotiation for Cooperative Autonomous Driving</strong></td></tr>
             <tr><th>发表出处与年份</th><td>IEEE Transactions on Multimedia (2026; arXiv:2609.04807 · InterDrive / CARLA 多候选路径协商) <span class="badge badge-green" style="margin-left:6px;">IEEE TMM 2026 · 顶刊</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多车 VLM 感知 + 多候选路径协商与深层反思</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>CARLA 0.9.10.1 (InterDrive 46 条 2–8 车强冲突闭环路线)（平台组：<code>CARLA</code>）</td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多车 VLM（视觉语言模型） 感知 + 多候选路径协商与深层反思</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>CARLA（开源自动驾驶闭环仿真器） 0.9.10.1 (InterDrive 46 条 2–8 车强冲突闭环路线)（平台组：<code>CARLA</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–8 辆 CARLA 闭环网联车，每车独立 VLM 前视意图 + 各自 Ego 视角生成 4 候选协商策略，再由群组评估与深层反思器择优落地</td></tr>
             <tr><th>多脑架构拓扑</th><td>分层/混合多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -2917,7 +2917,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             </div>
             <div>代码里有一个“队长”负责拆任务派活，但底下的机器人不是傻瓜执行器，各自也长了独立大模型。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点刻画各机型异构能力（URDF 身高臂展简历、ROS 2 团队配置、任务 DAG 依赖与场景图）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG（有向无环图）+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「没队长派」：多了中央全局调度脑，能提前排 DAG 依赖避免撞活；但底下的队员仍保留独立脑去验能力、写代码和纠错，区别于传统单脑</div>
           </div>
 
@@ -2997,8 +2997,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · InterDrive 46 条冲突路线与 3 端口模型服务</span></div>
-            <div class="mft-title">📦 CARLA 2–8 车强冲突场景 + 协同感知/MotionNet + 3 路 LLM 服务</div>
-            <div class="mft-brief">加载 InterDrive 基准的 46 条强交互路线（2 到 8 辆网联自车，覆盖无 NPC 与 50 车 50 人 NPC），并连接本地 3 个 OpenAI 兼容服务端点（Comm <code>8888</code>、VLM <code>1111</code>、Reflect <code>2222</code>）。</div>
+            <div class="mft-title">📦 CARLA（开源自动驾驶闭环仿真器） 2–8 车强冲突场景 + 协同感知/MotionNet + 3 路 LLM 服务</div>
+            <div class="mft-brief">加载 InterDrive 基准的 46 条强交互路线（2 到 8 辆网联自车，覆盖无 NPC 与 50 车 50 人 NPC），并连接本地 3 个 OpenAI 兼容服务端点（Comm <code>8888</code>、VLM（视觉语言模型） <code>1111</code>、Reflect <code>2222</code>）。</div>
             <div class="mft-chips"><span class="mft-mini-chip">46 条 InterDrive 路线</span><span class="mft-mini-chip">2–8 辆网联自车</span><span class="mft-mini-chip">IC / LM / LC 三大类</span><span class="mft-mini-chip">3 路独立 LLM 服务</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
@@ -3031,7 +3031,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每车独享多模态感知与相对视野协商上下文</span></div>
             <div class="mft-title">📥 前视 RGB + 3D LiDAR/RSU 占据栅格 + 邻车相对方位与历史规则</div>
             <div class="mft-brief">每辆车独立维护 5 帧 <code>perception_memory_bank</code>、各自看自己的前视相机图像做 VLM 推理；一旦进协商群，只喂本车相对坐标系下的邻车距离、方位与意图。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">逐车前视 RGB</span><span class="mft-mini-chip">LiDAR + RSU 协同检测</span><span class="mft-mini-chip">5 帧感知记忆库</span><span class="mft-mini-chip">相对方位/速度</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">逐车前视 RGB</span><span class="mft-mini-chip">LiDAR（激光雷达） + RSU 协同检测</span><span class="mft-mini-chip">5 帧感知记忆库</span><span class="mft-mini-chip">相对方位/速度</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
         </div>
@@ -3244,7 +3244,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>3173 文件 / 26.93 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>2 文件 / 0.12 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · CARLA InterDrive 2–8 车多策略协商与反思</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · CARLA（开源自动驾驶闭环仿真器） InterDrive 2–8 车多策略协商与反思</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 5处开箱即挂路径/配置/缩进bug</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -4692,7 +4692,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/TMM26-CoLMIN</code></td></tr>
             <tr><th>驱动模式</th><td>在线 3D 仿真（CARLA 0.9.10 + OpenCOOD V2X InterDrive）</td></tr>
-            <tr><th>本地数据详述</th><td>Code/simulation/leaderboard/team_code/ 含每车 VLM、4 策略 comm_multi、中心化 sum_action_multi / Nego_Client / Reflect_Client</td></tr>
+            <tr><th>本地数据详述</th><td>Code/simulation/leaderboard/team_code/ 含每车 VLM（视觉语言模型）、4 策略 comm_multi、中心化 sum_action_multi / Nego_Client / Reflect_Client</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 5处开箱即挂配置/路径bug</span>
               <div style="margin-top:4px;">单车 VLM + comm_multi 4 策略提案 + 群组 Nego/Reflect 混合架构属实；但存 5 处 1 行可修的开箱即挂 bug（缺 _hz 文件名、硬编码路径、缩进错位）。</div>
@@ -4774,7 +4774,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">CARLA 加载 r37_town05_ins_chaos（8 辆自车）与协同检测/MotionNet 权重</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">CARLA（开源自动驾驶闭环仿真器） 加载 r37_town05_ins_chaos（8 辆自车）与协同检测/MotionNet 权重</span></div>
                 
         <div class="mft-row" data-rstep="input">
           <div class="mft-main-slot">
@@ -4803,7 +4803,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">8 车各自前视 RGB 跑 VLM 意图，DFS 从 8 车中圈出即将交汇的冲突子群</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">8 车各自前视 RGB 跑 VLM（视觉语言模型） 意图，DFS 从 8 车中圈出即将交汇的冲突子群</span></div>
                 
         <div class="mft-row" data-rstep="hub">
           <div class="mft-main-slot">
@@ -4969,7 +4969,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 高速汇入场景的传感器与 RSU 协同参数</span></div>
-              <div class="mft-title">📥 前 36m LiDAR 检测窗 + 7.5m 高路侧 RSU 协同感知</div>
+              <div class="mft-title">📥 前 36m LiDAR（激光雷达） 检测窗 + 7.5m 高路侧 RSU 协同感知</div>
               <div class="mft-brief">高速匝道存在护栏遮挡，<code>colmdriver_config.yaml</code> 专门配置了高空路侧单元提前 12m 帮自车看到主路来车。</div>
               <div class="mft-chips"><span class="mft-mini-chip">detection_range [36,12,12,12]</span><span class="mft-mini-chip">rsu_height 7.5m</span><span class="mft-mini-chip">skip_frames = 4</span></div>
             </div>

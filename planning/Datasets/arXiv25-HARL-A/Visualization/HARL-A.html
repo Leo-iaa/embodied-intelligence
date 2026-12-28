@@ -3339,7 +3339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   <section class="section" id="io-arch">
     <div class="sec-head">
       <h2><span class="sec-num">2</span>核心多脑协作架构与源码审核结论</h2>
-      <span class="sec-sub">✅ 审核通过 · Isaac Lab 4.5 异构多机 MARL 基准</span>
+      <span class="sec-sub">✅ 审核通过 · Isaac Lab 4.5 异构多机 MARL（多智能体强化学习） 基准</span>
     </div>
     <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--green-border);background:var(--green-soft);margin-bottom:14px;font-size:13.5px;color:#065f46;">
       <strong>🔍 源码实证结论：</strong>源码实证：direct_marl_env.py:L170,L325-329 按 possible_agents 与 teams 独立分发观测/动作，涵盖 H1+ANYmal 异构协作与对抗多任务（透明注明：原生策略为 HARL/HAPPO 非 LLM）。
@@ -3380,7 +3380,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：异构双队对抗训练（<code>happo_adv</code> · <code>train.py:L42-L65</code> &amp; <code>harl_happo_adv_cfg.yaml</code> · 非 LLM）</strong> — 原生为 GPU 并行异构 MARL 神经网络（无大模型）。<code>DirectMARLEnv</code> 通过 <code>cfg.teams</code> 把不同形态的机器人分入 <code>team_0</code> 与 <code>team_1</code>；训练器支持 <code>parallel</code>（双队同步训）、<code>ladder</code>（每满 <code>adversarial_training_iterations</code> 步交替冻结/切换训练方）与 <code>leapfrog</code> 三种对抗课程调度。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：异构双队对抗训练（<code>happo_adv</code> · <code>train.py:L42-L65</code> &amp; <code>harl_happo_adv_cfg.yaml</code> · 非 LLM）</strong> — 原生为 GPU 并行异构 MARL（多智能体强化学习） 神经网络（无大模型）。<code>DirectMARLEnv</code> 通过 <code>cfg.teams</code> 把不同形态的机器人分入 <code>team_0</code> 与 <code>team_1</code>；训练器支持 <code>parallel</code>（双队同步训）、<code>ladder</code>（每满 <code>adversarial_training_iterations</code> 步交替冻结/切换训练方）与 <code>leapfrog</code> 三种对抗课程调度。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 跨形态异构对抗与协同：2 只 ANYmal-C 四足机器狗（12-DOF/66-obs）对抗 2 辆 Leatherback 轮式小车（2-DOF/24-obs）踢 2v2 足球，或 ANYmal-C + Unitree H1 人形协作控球</span>
       </div>
 
@@ -3542,7 +3542,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-child-head">
             <span class="mft-child-title">🤝 分支 B：异构协同顺序更新（`happo` / `hatrpo` / `haa2c`）</span>
             <span class="mft-child-tag">harl_happo_cfg.yaml:L81-L120</span>
-            <span class="mft-off-badge">非协同 HAPPO 模式关闭</span>
+            <span class="mft-off-badge">非协同 HAPPO（异构智能体近端策略优化） 模式关闭</span>
           </div>
           <div class="mft-child-body"><div style="margin-bottom:6px;">在合作型跨形态任务（如 ANYmal-C + H1 联合控球/抬钢琴）里，各形态使用独立不共享的策略参数（<code>share_param: False</code>），按随机轮序完成信任域/裁剪单调改进。</div>
 
@@ -3559,7 +3559,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-child-head">
             <span class="mft-child-title">⚖️ 分支 C：同构基线对照（`mappo` / `mappo_unshare`）</span>
             <span class="mft-child-tag">train.py:L60-L65</span>
-            <span class="mft-off-badge">非同构 MAPPO 模式关闭</span>
+            <span class="mft-off-badge">非同构 MAPPO（多智能体近端策略优化） 模式关闭</span>
           </div>
           <div class="mft-child-body"><div style="margin-bottom:6px;">针对同形态队友任务（如 2×ANYmal-C 协同抬 5m 长杆、2v2 同构足球），提供参数共享与不共享两档 MAPPO 基线。</div>
 
@@ -5339,7 +5339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">同步构造异构字典 {'robot_0': (N,48), 'robot_1': (N,72)} 送入两个独立维度 HAPPO Actor</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">同步构造异构字典 {'robot_0': (N,48), 'robot_1': (N,72)} 送入两个独立维度 HAPPO（异构智能体近端策略优化） Actor</span></div>
                 
         <div class="mft-row" data-rstep="hub">
           <div class="mft-main-slot">
@@ -6264,7 +6264,7 @@ class MinitankAdversarialEnvCfg(DirectMARLEnvCfg):
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code> 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO / QTRAN 等多算法刷榜提供标准起点。</p>
+    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code>（异构智能体近端策略优化） 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO（多智能体近端策略优化） / QTRAN 等多算法刷榜提供标准起点。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Official HARL-A Adversarial Training Regimes &amp; Convergence Findings (arXiv:2510.01264v2, Fig. 6 &amp; Sec. V)</div>

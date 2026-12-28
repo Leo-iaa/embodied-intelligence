@@ -2963,7 +2963,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
                 <img src="assets/fig_1.png" alt="Observe-Share-Predict 多脑协作与 OANA 动作预测架构" loading="lazy">
               </div>
               <figcaption class="fig-cap">
-                <div><strong>图 1：</strong>Observe-Share-Predict 多脑协作与 OANA 动作预测架构</div>
+                <div><strong>图 1：</strong>Observe-Share-Predict 多脑协作与 OANA（仅观察队友当前动作） 动作预测架构</div>
                 <span class="fig-src">来源：Code/docs/architecture_figure.png · 点击放大查验</span>
               </figcaption>
             </figure>
@@ -3097,7 +3097,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：OAS + KE + OANA 全开</strong> — <code>robot_asymmetry=True</code> 与 <code>agent_asymmetry=True</code> 严格解耦双机私有图；只有同房间才共享物体记忆（KE）并解锁队友动作历史（OAS），重规划时再用双 EBNF 语法先猜队友下一步再定自己动作。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：OAS（同室状态观测共享） + KE + OANA（仅观察队友当前动作） 全开</strong> — <code>robot_asymmetry=True</code> 与 <code>agent_asymmetry=True</code> 严格解耦双机私有图；只有同房间才共享物体记忆（KE）并解锁队友动作历史（OAS），重规划时再用双 EBNF（扩展巴科斯范式语法约束） 语法先猜队友下一步再定自己动作。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 机器狗 Spot（Agent 0）与仿真人类（Agent 1）分房整理卧室，两阶段把 4 件物品成对摆上不同桌子</span>
       </div>
 
@@ -3107,7 +3107,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">技能执行回执 + 同室才触发的 WorldGraph 并集交换（KE）+ 同室可见的 OAS 队友动作流</span>
+              <span id="mftLoopTxt">技能执行回执 + 同室才触发的 WorldGraph（层次化世界场景图） 并集交换（KE）+ 同室可见的 OAS 队友动作流</span>
             </div>
             <div class="mft-spine">
               
@@ -3125,7 +3125,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：Habitat 3.0 场景摆盘（复刻 PARTNR 考场，不直接喂给 LLM）</span>
+            <span class="mft-child-title">🏠 去向 A：Habitat 3.0（Meta 人机协作三维仿真平台） 场景摆盘（复刻 PARTNR 考场，不直接喂给 LLM）</span>
             <span class="mft-child-tag">val_mini.json.gz → environment_interface.py</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3134,7 +3134,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>考卷字段</th><th>控制内容</th><th>备注</th></tr></thead>
         <tbody>
-          <tr><td><code>scene_id</code></td><td>HSSD 3D 家庭房屋场景编号（如 <code>102817140</code>）</td><td>Habitat 加载静态家具与房间拓扑</td></tr><tr><td><code>info.initial_state</code></td><td>待搬物体与干扰物体初始落在哪个房间、哪张家具</td><td>决定开局必须去哪探索</td></tr><tr><td><code>name_to_receptacle</code></td><td>物体句柄到初始家具句柄的真值映射表</td><td>只放进 <code>full_world_graph</code>，不直接露给单机</td></tr>
+          <tr><td><code>scene_id</code></td><td>HSSD（合成住宅三维场景数据集） 3D 家庭房屋场景编号（如 <code>102817140</code>）</td><td>Habitat 加载静态家具与房间拓扑</td></tr><tr><td><code>info.initial_state</code></td><td>待搬物体与干扰物体初始落在哪个房间、哪张家具</td><td>决定开局必须去哪探索</td></tr><tr><td><code>name_to_receptacle</code></td><td>物体句柄到初始家具句柄的真值映射表</td><td>只放进 <code>full_world_graph</code>，不直接露给单机</td></tr>
         </tbody>
       </table>
 <div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>经 SHA-256 逐字节实测，<code>Data/v0_0/{val,val_mini}.json.gz</code> 与原版 PARTNR 完全一致（0 道新题）；本工作属于建立在 PARTNR 之上的「伙伴信息解耦方法」。</div>
@@ -3164,7 +3164,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <span class="mft-child-tag">evaluation_propositions &amp; constraints</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">考卷后台藏着物理命题、先后顺序 DAG 和同桌绑定约束，同时 YAML 锁定了机器狗与人类的异构工具权限。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">考卷后台藏着物理命题、先后顺序 DAG（有向无环图） 和同桌绑定约束，同时 YAML 锁定了机器狗与人类的异构工具权限。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>后台字段</th><th>作用</th><th>具体机制</th></tr></thead>
@@ -3226,7 +3226,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">🧰 双方工具说明书与 ReAct 行动历史</span>
+            <span class="mft-child-title">🧰 双方工具说明书与 ReAct（推理与行动交替提示范式） 行动历史</span>
             <span class="mft-child-tag">zero_shot_prompt_predict_oana.yaml</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3248,7 +3248,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-main-slot">
           <div class="mft-main-card is-hub" data-main-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
             <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 去中心化双脑协作核心（EnvironmentInterface + DecentralizedEvaluationRunner）</span></div>
-            <div class="mft-title" id="mftHubTitle">🧠 去中心化双脑：解耦私有图 + 同室 KE/OAS + 双 CFG 预测队友</div>
+            <div class="mft-title" id="mftHubTitle">🧠 去中心化双脑：解耦私有图 + 同室 KE/OAS + 双 CFG（上下文无关文法约束） 预测队友</div>
             <div class="mft-brief" id="mftHubBrief">Spot（Agent 0）与仿真人类（Agent 1）各跑一套独立的规划器实例，完全平级无队长。每步先由环境接口严格按房间隔离或交换记忆，再在事件触发时各自用双语法约束推理「猜队友 + 定自己」。</div>
             <div class="mft-chips"><span class="mft-mini-chip">2 套独立 LLM 实例</span><span class="mft-mini-chip">无自由聊天 · 靠看/换/猜协作</span><span class="mft-mini-chip">事件驱动异步 Replan</span></div>
           </div>
@@ -4814,7 +4814,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-ObserveSharePredict/Code/（620 文件 · 32.37 MB）</li><li>本地数据目录：Datasets/arXiv26-ObserveSharePredict/Data/（4 文件 · 0.85 MB）— Data/v0_0/{val,val_mini}.json.gz（0.85 MB，与 PARTNR SHA-256 一致）+ Data/HF_Dataset_README_partnr_episodes.md + Code/habitat_llm/conf/ 下 42 份析因 YAML 与 15 份提示词 YAML</li><li>复现提醒：与 PARTNR 共享同一套 Habitat 3.0 + HSSD 外部依赖，须先拉取 3 个空子模块。</li><li>八路零信任复核结论：源码复核说明：SHA-256 实测 Data/v0_0/{val,val_mini}.json.gz 与 PARTNR 逐字节一致（0 道新题），已从基准移入方法库；代码确为修复非对称感知泄漏的真解耦去中心化双脑（纯文本 WorldGraph）。</li><li>🧭 分类与复现提示（源码复核已迁入方法库）：SHA-256 实测其 Data/v0_0/{val,val_mini}.json.gz 与 PARTNR 逐字节完全一致（0 新题），实为构建在 PARTNR 上的解耦去中心化双脑方法，故在 main.html 中归入「方法 → 去中心化多脑」。本地 Data/ 已包含完整 PARTNR val.json.gz（1,000 题）与 val_mini.json.gz（369 题），Code/ 含全套解耦配置、含噪/带来源标签 KE 及 OANA/协作诊断脚本；跑仿真需配置 Habitat 3.0。</li>
+          <li>本地代码目录：Datasets/arXiv26-ObserveSharePredict/Code/（620 文件 · 32.37 MB）</li><li>本地数据目录：Datasets/arXiv26-ObserveSharePredict/Data/（4 文件 · 0.85 MB）— Data/v0_0/{val,val_mini}.json.gz（0.85 MB，与 PARTNR SHA-256 一致）+ Data/HF_Dataset_README_partnr_episodes.md + Code/habitat_llm/conf/ 下 42 份析因 YAML 与 15 份提示词 YAML</li><li>复现提醒：与 PARTNR 共享同一套 Habitat 3.0（Meta 人机协作三维仿真平台） + HSSD（合成住宅三维场景数据集） 外部依赖，须先拉取 3 个空子模块。</li><li>八路零信任复核结论：源码复核说明：SHA-256 实测 Data/v0_0/{val,val_mini}.json.gz 与 PARTNR 逐字节一致（0 道新题），已从基准移入方法库；代码确为修复非对称感知泄漏的真解耦去中心化双脑（纯文本 WorldGraph）。</li><li>🧭 分类与复现提示（源码复核已迁入方法库）：SHA-256 实测其 Data/v0_0/{val,val_mini}.json.gz 与 PARTNR 逐字节完全一致（0 新题），实为构建在 PARTNR 上的解耦去中心化双脑方法，故在 main.html 中归入「方法 → 去中心化多脑」。本地 Data/ 已包含完整 PARTNR val.json.gz（1,000 题）与 val_mini.json.gz（369 题），Code/ 含全套解耦配置、含噪/带来源标签 KE 及 OANA/协作诊断脚本；跑仿真需配置 Habitat 3.0。</li>
         </ol>
       </div>
     </div>
@@ -4844,7 +4844,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>val_mini.json.gz :: episode_id=&quot;0&quot;</code> + 全要素析因 YAML</strong> — 房屋 <code>102817140</code> 中，蜡烛、烛台和盆栽开局全堆在走廊 <code>hallway_0</code> 的 <code>table_5</code> 上，Spot 与人类要零聊天把 3 样东西搬去客厅白桌，靠同室 KE+OAS+OANA 避免重复搜房和撞拿同一件。</span>
+          <span><strong>📦 实录 1 实体化：<code>val_mini.json.gz :: episode_id=&quot;0&quot;</code> + 全要素析因 YAML</strong> — 房屋 <code>102817140</code> 中，蜡烛、烛台和盆栽开局全堆在走廊 <code>hallway_0</code> 的 <code>table_5</code> 上，Spot 与人类要零聊天把 3 样东西搬去客厅白桌，靠同室 KE+OAS（同室状态观测共享）+OANA（仅观察队友当前动作） 避免重复搜房和撞拿同一件。</span>
           <span class="mft-hint-txt">scene=102817140 ｜ 3 条无序物理命题 ｜ 8 个场景物体 ｜ OAS+KE+OANA 全开</span>
         </div>
         <div class="mft-stage">
@@ -4871,14 +4871,14 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             
         <div class="mft-child">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：Habitat 3.0 考场真实摆设字段（不喂模型）</span>
+            <span class="mft-child-title">🏠 去向 A：Habitat 3.0（Meta 人机协作三维仿真平台） 考场真实摆设字段（不喂模型）</span>
             <span class="mft-child-tag">val_mini.json.gz :: episodes[0]</span>
           </div>
           <div class="mft-child-body">
       <table class="mft-kv-table">
         <thead><tr><th>字段名</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>episode_id / scene_id</code></td><td><code>&quot;0&quot;</code> / <code>&quot;102817140&quot;</code></td><td>指定加载 HSSD 住宅场景 102817140</td></tr><tr><td><code>candle</code> 句柄</td><td><code>9dfbc1df2349093e0444dfabb8789296c83561cf_:0000</code></td><td>初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td><code>candle_holder</code> 句柄</td><td><code>B075HR7LD2_:0000</code></td><td>同样初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td><code>plant_container</code> 句柄</td><td><code>Ecoforms_Plant_Pot_GP9AAvocado_:0000</code></td><td>同样初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td>干扰物体</td><td><code>Box_15</code>、墨盒等 5 件常识物体（全屋共 8 件）</td><td>防止模型盲抓，必须先探索辨认</td></tr>
+          <tr><td><code>episode_id / scene_id</code></td><td><code>&quot;0&quot;</code> / <code>&quot;102817140&quot;</code></td><td>指定加载 HSSD（合成住宅三维场景数据集） 住宅场景 102817140</td></tr><tr><td><code>candle</code> 句柄</td><td><code>9dfbc1df2349093e0444dfabb8789296c83561cf_:0000</code></td><td>初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td><code>candle_holder</code> 句柄</td><td><code>B075HR7LD2_:0000</code></td><td>同样初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td><code>plant_container</code> 句柄</td><td><code>Ecoforms_Plant_Pot_GP9AAvocado_:0000</code></td><td>同样初始摆在 <code>hallway_0</code> 的 <code>table_5</code></td></tr><tr><td>干扰物体</td><td><code>Box_15</code>、墨盒等 5 件常识物体（全屋共 8 件）</td><td>防止模型盲抓，必须先探索辨认</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4975,7 +4975,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-row" data-rstep="output">
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
-              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题双 EBNF 约束输出与技能落地</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题双 EBNF（扩展巴科斯范式语法约束） 约束输出与技能落地</span></div>
               <div class="mft-title">📤 预测队友类别级技能 + 下发己方实例级技能 → Habitat 执行</div>
               <div class="mft-brief">每一轮 Replan 必须严格满足 <code>predict_oaa_obj_class</code> 语法，模型既要交出对队友的猜测，又要给出自己可被仿真器直接执行的实例级技能。</div>
               <div class="mft-chips"><span class="mft-mini-chip">类别级预测 + 实例级执行</span><span class="mft-mini-chip">Assigned! 截断</span><span class="mft-mini-chip">不误停机制</span></div>
@@ -5022,7 +5022,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>评分项</th><th>本题核验方式</th><th>达标/优秀示范</th></tr></thead>
         <tbody>
-          <tr><td><code>task_percent_complete</code></td><td>查 3 件物品句柄是否都在白桌 <code>0239c03b..._:0000</code> 上</td><td>3/3 = <code>1.0</code>（放对 2 件则为 <code>0.667</code>）</td></tr><tr><td><code>task_state_success</code></td><td>3 条命题全为真 + 无 DAG 违约 + 终态满足</td><td><code>1</code>（全过才为 1）</td></tr><tr><td><code>oaa_pred_action_principal_accuracy_curr_next</code></td><td>把人类真实实例 <code>Pick[candle_holder_0]</code> 剥离成类别 <code>Pick[candle_holder]</code> 与 Spot 预测比对</td><td>动作 <code>Pick</code> + 物体类 <code>candle_holder</code> 双双命中 → 计为精确预测</td></tr><tr><td><code>exploration_efficiency</code> &amp; <code>ratio_agent_{0,1}</code></td><td>统计首次成功 <code>Pick</code> 步数与 3 件物品各自完成数</td><td>人类完成 2 件（66.7%）+ Spot 完成 1 件（33.3%），废动作率 0%</td></tr>
+          <tr><td><code>task_percent_complete</code></td><td>查 3 件物品句柄是否都在白桌 <code>0239c03b..._:0000</code> 上</td><td>3/3 = <code>1.0</code>（放对 2 件则为 <code>0.667</code>）</td></tr><tr><td><code>task_state_success</code></td><td>3 条命题全为真 + 无 DAG（有向无环图） 违约 + 终态满足</td><td><code>1</code>（全过才为 1）</td></tr><tr><td><code>oaa_pred_action_principal_accuracy_curr_next</code></td><td>把人类真实实例 <code>Pick[candle_holder_0]</code> 剥离成类别 <code>Pick[candle_holder]</code> 与 Spot 预测比对</td><td>动作 <code>Pick</code> + 物体类 <code>candle_holder</code> 双双命中 → 计为精确预测</td></tr><tr><td><code>exploration_efficiency</code> &amp; <code>ratio_agent_{0,1}</code></td><td>统计首次成功 <code>Pick</code> 步数与 3 件物品各自完成数</td><td>人类完成 2 件（66.7%）+ Spot 完成 1 件（33.3%），废动作率 0%</td></tr>
         </tbody>
       </table></div>
         </div>

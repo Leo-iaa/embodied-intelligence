@@ -2974,7 +2974,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="DroneCATS_overview.png" download="DroneCATS_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">arXiv 2026.09（NAVER AI）：面向 3D 广域航拍搜索与多机协同的 VLM 无人机基准，支持 1 个 Commander VLM + 4 个独立线程单机 VLM 的 Head-Body 分层多脑与无队长去中心化对照，覆盖 AirSim、Isaac Sim 与 Tello 真机。</p>
+    <p class="one-liner">arXiv 2026.09（NAVER AI）：面向 3D 广域航拍搜索与多机协同的 VLM（视觉语言模型） 无人机基准，支持 1 个 Commander VLM + 4 个独立线程单机 VLM 的 Head-Body 分层多脑与无队长去中心化对照，覆盖 AirSim、Isaac Sim 与 Tello 真机。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -3070,7 +3070,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <span>🔖 二级子类：向外撒开 · 多机协同搜寻目标</span>
               <span class="badge badge-purple">🏡 大住宅三模态寻宝 (HM3D-M3)</span><span class="badge badge-purple">🚁 城市空地异构寻车 (AGOS-Bench)</span><span class="badge badge-purple">🛸 4 机分层/去中心化航拍搜索 (DroneCATS)</span>
             </div>
-            <div><strong>归类依据：</strong>多机分工向外搜索未知大空间里的目标物：HM3D-M3 考 2–4 机在大宅中分头找齐多模态目标，AGOS-Bench 考 UAV 与六视角 UGV 严格隔离接力搜车，DroneCATS 考 1 Commander + 4 独立线程无人机分层/去中心化广域寻标与汇总。</div>
+            <div><strong>归类依据：</strong>多机分工向外搜索未知大空间里的目标物：HM3D-M3 考 2–4 机在大宅中分头找齐多模态目标，AGOS-Bench 考 UAV（无人机） 与六视角 UGV（无人地面车） 严格隔离接力搜车，DroneCATS 考 1 Commander + 4 独立线程无人机分层/去中心化广域寻标与汇总。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「向内聚拢 · 碰头派」：协同方向完全相反——本派考的是「向外撒开、不重复扫图、异构接力确认目标」，找到目标即完工。</div>
           </div>
         </div>
@@ -3156,7 +3156,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 场景与 4 机初始化</span></div>
             <div class="mft-title">📦 加载回合 JSON + YAML 多脑配置</div>
             <div class="mft-brief">先读 <code>episodes/airsim/multi-drone/*.json</code>（目标物、干扰牌、高墙与 4 机出生位姿）和 <code>multi-drone-with-subagents/*.yaml</code>（Head/Body 模型与飞控物理参数），再起 2N 条线程隔离 RPC 连接。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">30 题 4 机回合</span><span class="mft-mini-chip">Blocks / NH 地图</span><span class="mft-mini-chip">2N 条独立 RPC</span><span class="mft-mini-chip">AirSim / Isaac / Tello</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">30 题 4 机回合</span><span class="mft-mini-chip">Blocks / NH 地图</span><span class="mft-mini-chip">2N 条独立 RPC</span><span class="mft-mini-chip">AirSim（微软无人机/车辆物理仿真器） / Isaac / Tello</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
         </div>
@@ -4350,7 +4350,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-DroneCATS/Code/（227 文件 · 3.55 MB）</li><li>本地数据目录：Datasets/arXiv26-DroneCATS/Data/（4 文件 · 0.23 MB）— Code/episodes/airsim/multi-drone/ 含 30 题 4 机回合（blocks-hard 10 / blocks-sum 10 / nh 10，占全套 30/138=21.7%）+ 108 单机回合（80 AirSim + 28 Isaac）+ 11 套 multi-drone-with-subagents YAML</li><li>复现提醒：99 .py 零语法/密钥/pdb 错误；30 题多机 JSON + 11 套分层 YAML 已全部就绪，支持 AirSim / Isaac / Real Tello。</li><li>八路零信任复核结论：八轮零信任复核：99 `.py` 0 语法/密钥/pdb 错，稀疏检出仅跳演示媒体零代码丢失；实测多机回合共 30 题（3×10，占全套 30/138=21.7%），单机 108 题（80 AirSim + 28 Isaac）；复核须知：须用 agent_mode: head_body（multi-drone-with-subagents/ YAML）才为真多脑，multi-drone/ 默认为单脑对照。</li><li>本地 Code/ 已下载 227 文件（99 `.py` 0 语法错、0 硬编码密钥/pdb，3.55 MB）及 Paper/DroneCATS.pdf (8.72 MB, %%EOF 校验通过)。本地零信任复核给出 ✅ COND：agent_mission.py + body_policy.py + head_policy.py 工程极严谨，实证 4 机独立线程/独立 RPC/独立 VlmPolicy；复核提醒：① 须选 agent_mode: head_body（multi-drone-with-subagents/ YAML）方为真多脑，multi-drone/ 默认锁步配置为集中式单脑对照；② episodes/airsim/ 中 15/95 回合为多机（multi-drone/）；③ mission.py:40 默认录像目录为 Linux 路径 /home/airsim/Documents/AirSim。</li>
+          <li>本地代码目录：Datasets/arXiv26-DroneCATS/Code/（227 文件 · 3.55 MB）</li><li>本地数据目录：Datasets/arXiv26-DroneCATS/Data/（4 文件 · 0.23 MB）— Code/episodes/airsim/multi-drone/ 含 30 题 4 机回合（blocks-hard 10 / blocks-sum 10 / nh 10，占全套 30/138=21.7%）+ 108 单机回合（80 AirSim + 28 Isaac）+ 11 套 multi-drone-with-subagents YAML</li><li>复现提醒：99 .py 零语法/密钥/pdb 错误；30 题多机 JSON + 11 套分层 YAML 已全部就绪，支持 AirSim（微软无人机/车辆物理仿真器） / Isaac / Real Tello。</li><li>八路零信任复核结论：八轮零信任复核：99 `.py` 0 语法/密钥/pdb 错，稀疏检出仅跳演示媒体零代码丢失；实测多机回合共 30 题（3×10，占全套 30/138=21.7%），单机 108 题（80 AirSim + 28 Isaac）；复核须知：须用 agent_mode: head_body（multi-drone-with-subagents/ YAML）才为真多脑，multi-drone/ 默认为单脑对照。</li><li>本地 Code/ 已下载 227 文件（99 `.py` 0 语法错、0 硬编码密钥/pdb，3.55 MB）及 Paper/DroneCATS.pdf (8.72 MB, %%EOF 校验通过)。本地零信任复核给出 ✅ COND：agent_mission.py + body_policy.py + head_policy.py 工程极严谨，实证 4 机独立线程/独立 RPC/独立 VlmPolicy；复核提醒：① 须选 agent_mode: head_body（multi-drone-with-subagents/ YAML）方为真多脑，multi-drone/ 默认锁步配置为集中式单脑对照；② episodes/airsim/ 中 15/95 回合为多机（multi-drone/）；③ mission.py:40 默认录像目录为 Linux 路径 /home/airsim/Documents/AirSim。</li>
         </ol>
       </div>
     </div>
@@ -4421,7 +4421,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">AirSim Blocks 地图刷出 3 红牌 + 8 对蓝门/终牌 + 9 堵隔墙</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">AirSim（微软无人机/车辆物理仿真器） Blocks 地图刷出 3 红牌 + 8 对蓝门/终牌 + 9 堵隔墙</span></div>
                 
         <div class="mft-row" data-rstep="input">
           <div class="mft-main-slot">
@@ -5879,7 +5879,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单数据全部严格摘录自官方论文 DroneCATS (arXiv:2609.01404, 2026) 原文 Table 1（AirSim 双地图 160 次闭环单机评测，覆盖 Approach / Search / Track / Search+Track 四类动态任务及 OSR / NE / 推理延迟）与 Table 2（4 机集群多脑协同主榜：对比单一智能体直控 4 机 Multi-drone 与分层指挥官+4 个 Gemini Robotics-ER 2 子脑 Commander+sub-agents 在 Easy/Medium/Hard 三档共 30 题上的成功率与增益 Δ），并在备注栏附带 Table 13 跨仿真器 Isaac Sim 迁移均值。截至 2026-12-28 尚无独立外部刷榜论文。</p>
+    <p class="lb-intro">本榜单数据全部严格摘录自官方论文 DroneCATS (arXiv:2609.01404, 2026) 原文 Table 1（AirSim 双地图 160 次闭环单机评测，覆盖 Approach / Search / Track / Search+Track 四类动态任务及 OSR / NE / 推理延迟）与 Table 2（4 机集群多脑协同主榜：对比单一智能体直控 4 机 Multi-drone 与分层指挥官+4 个 Gemini Robotics-ER 2 子脑 Commander+sub-agents 在 Easy/Medium/Hard 三档共 30 题上的成功率与增益 Δ），并在备注栏附带 Table 13 跨仿真器 Isaac Sim（NVIDIA 光追机器人仿真平台） 迁移均值。截至 2026-12-28 尚无独立外部刷榜论文。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Single-Drone Closed-Loop Benchmark in AirSim (Official Table 1)</div>

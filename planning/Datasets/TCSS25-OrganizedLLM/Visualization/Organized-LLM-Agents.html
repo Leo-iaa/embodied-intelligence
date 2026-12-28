@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="IEEE Transactions on Computational Social Systems (Vol. 13, No. 2, pp. 2514–2530, 2025 · arXiv:2403.12482 · Princeton)">IEEE TCSS 2025</span>
           <span class="badge badge-purple">有队长带队（分层/组织拓扑演化多脑）</span>
-          <span class="badge">VirtualHome 3D（多机扩展版 C-WAH · 支持 N≥3–4 名具身智能体）</span>
+          <span class="badge">VirtualHome（虚拟家庭多机家务仿真器） 3D（多机扩展版 C-WAH · 支持 N≥3–4 名具身智能体）</span>
           <span class="audit-pill audit-warn">⚠️ 存疑保留 · comms.py缺break连调3次API+28处pdb</span>
         </div>
         <h1>Organized-LLM-Agents</h1>
@@ -2892,7 +2892,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>论文全称</th><td><strong>Embodied LLM Agents Learn to Cooperate in Organized Teams</strong></td></tr>
             <tr><th>发表出处与年份</th><td>IEEE Transactions on Computational Social Systems (Vol. 13, No. 2, pp. 2514–2530, 2025 · arXiv:2403.12482 · Princeton) <span class="badge badge-green" style="margin-left:6px;">IEEE TCSS 2025 · 期刊</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多组织结构（&gt;3 人）具身 LLM 团队与 Criticize-Reflect 自动演化</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>VirtualHome 3D（多机扩展版 C-WAH · 支持 N≥3–4 名具身智能体）（平台组：<code>VirtualHome</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>VirtualHome（虚拟家庭多机家务仿真器） 3D（多机扩展版 C-WAH · 支持 N≥3–4 名具身智能体）（平台组：<code>VirtualHome</code>）</td></tr>
             <tr><th>智能体团队</th><td>N ≥ 3–4 名具身 LLM 智能体（每名各自独立 LLM_agent + AutoGen AssistantAgentCoT 对话代理，按指定组织拓扑分工协作）</td></tr>
             <tr><th>多脑架构拓扑</th><td>分层/组织多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -2926,7 +2926,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             </div>
             <div>代码里有一个“队长”负责拆任务派活，但底下的机器人不是傻瓜执行器，各自也长了独立大模型。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点刻画各机型异构能力（URDF 身高臂展简历、ROS 2 团队配置、任务 DAG 依赖与场景图）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG（有向无环图）+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「没队长派」：多了中央全局调度脑，能提前排 DAG 依赖避免撞活；但底下的队员仍保留独立脑去验能力、写代码和纠错，区别于传统单脑</div>
           </div>
 
@@ -2989,7 +2989,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
       <div class="mft-mode-banner" id="mftModeBanner">
         <span id="mftModeBannerTxt"><strong>当前模式：固定组织结构模式（<code>test_symbolic_multi-LLMs.py</code> + <code>--organization_code 0~4</code>）</strong> — 开局从 <code>organization_instructions.csv</code> 选中一条人类组织章程（无组织 / 选举队长 / 去中心化 / Agent_1 当队长 / 队长+下属可纠偏），整局固定注入每名智能体的通信与决策 Prompt。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 3 名具身智能体（Agent_1~Agent_3）在 VirtualHome 3D 公寓里合作摆茶几（放 2 份布丁 + 2 瓶果汁 + 拿书坐沙发）：从无组织乱喊，演化到“Agent_1 统筹 + 队友汇报纠偏”的高效团队</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 3 名具身智能体（Agent_1~Agent_3）在 VirtualHome（虚拟家庭多机家务仿真器） 3D 公寓里合作摆茶几（放 2 份布丁 + 2 瓶果汁 + 拿书坐沙发）：从无组织乱喊，演化到“Agent_1 统筹 + 队友汇报纠偏”的高效团队</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3273,7 +3273,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>104 文件 / 41.33 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.04 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · VirtualHome N≥3 组织结构与反思演化</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · VirtualHome（虚拟家庭多机家务仿真器） N≥3 组织结构与反思演化</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · comms.py缺break连调3次API+28处pdb</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -3608,7 +3608,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
               <svg class="mft-svg" id="rmftSvg_c1"></svg>
               <div class="mft-loop-tag" id="rmftLoopTag_c1">
                 <strong>↻ 本题 t→t+1 回流</strong>
-                <span>每步：3 人按 speak_order 经 select_target 定向汇报/派活 → 各自执行 1 步 VirtualHome 动作 → 更新局部 progress 与通信图</span>
+                <span>每步：3 人按 speak_order 经 select_target 定向汇报/派活 → 各自执行 1 步 VirtualHome（虚拟家庭多机家务仿真器） 动作 → 更新局部 progress 与通信图</span>
               </div>
               <div class="mft-spine">
                 

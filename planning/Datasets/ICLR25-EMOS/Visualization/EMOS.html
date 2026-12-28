@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="Thirteenth International Conference on Learning Representations (ICLR 2025)">ICLR 2025</span>
           <span class="badge badge-purple">分层多脑</span>
-          <span class="badge">Habitat 3.0 / Habitat-MAS (HSSD + Matterport3D)</span>
+          <span class="badge">Habitat 3.0（Meta 人机协作三维仿真平台） / Habitat-MAS (HSSD + Matterport3D)</span>
           <span class="audit-pill audit-ok">✅ 审核通过 · 分层多脑(0%固定臂·已补全825源码)</span>
         </div>
         <h1>EMOS (Habitat-MAS)</h1>
@@ -2892,7 +2892,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>论文全称</th><td><strong>EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents</strong></td></tr>
             <tr><th>发表出处与年份</th><td>Thirteenth International Conference on Learning Representations (ICLR 2025) <span class="badge badge-green" style="margin-left:6px;">ICLR 2025 · 顶会</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">具身简历 + 代码自验算系统</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>Habitat 3.0 / Habitat-MAS (HSSD + Matterport3D)（平台组：<code>Habitat</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>Habitat 3.0（Meta 人机协作三维仿真平台） / Habitat-MAS (HSSD + Matterport3D)（平台组：<code>Habitat</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–6 台异构移动/操作/空中机器人（Spot / Fetch / Stretch / DJI 无人机）</td></tr>
             <tr><th>多脑架构拓扑</th><td>分层多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -2926,7 +2926,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             </div>
             <div>代码里有一个“队长”负责拆任务派活，但底下的机器人不是傻瓜执行器，各自也长了独立大模型。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点刻画各机型异构能力（URDF 身高臂展简历、ROS 2 团队配置、任务 DAG 依赖与场景图）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG（有向无环图）+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「没队长派」：多了中央全局调度脑，能提前排 DAG 依赖避免撞活；但底下的队员仍保留独立脑去验能力、写代码和纠错，区别于传统单脑</div>
           </div>
 
@@ -3069,7 +3069,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <span class="mft-child-tag">multi_llm_policy.py:L42-177 &amp; crab_agent.py:L9-115</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">虽然 Habitat 底层传感器会采 RGB-D 图用于录像与 Oracle 技能，但送进 LLM 大脑的全部是结构化文本与精确数值坐标。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">虽然 Habitat 底层传感器会采 RGB-D（彩色图与深度图） 图用于录像与 Oracle 技能，但送进 LLM 大脑的全部是结构化文本与精确数值坐标。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>阶段 / 角色</th><th>实际送入 LLM 的输入槽位</th><th>关键格式细节</th></tr></thead>
@@ -3162,7 +3162,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill">各机 Function Calling 驱动底层 Oracle/RL 技能落地 → Habitat 3.0 实时判 PDDL 谓词 pddl_success</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">各机 Function Calling 驱动底层 Oracle/RL 技能落地 → Habitat 3.0（Meta 人机协作三维仿真平台） 实时判 PDDL 谓词 pddl_success</span></div>
               
       <div class="mft-row" data-step="eval">
         <div class="mft-main-slot">
@@ -4610,7 +4610,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ICLR25-EMOS/Code/（825 文件 · 106.43 MB）</li><li>本地数据目录：Datasets/ICLR25-EMOS/Data/（31 文件 · 0.24 MB）— Data/ 共 30 文件（0.24 MB）：8 份 URDF 模型、8 份预生成 robot_resume JSON、14 份 multi_rearrange_configs YAML</li><li>复现提醒：稀疏检出已完全解除（825 文件 / 106.4 MB），核心 llm_policy.py 与异构机器人文件全部到位。</li><li>八路零信任复核结论：八轮零信任复核：已解除稀疏检出补全全部 825 文件（含核心 llm_policy.py、dji_drone.py、stretch_robot.py 与全部多机 YAML）；确认 Habitat 3.0 真分层多脑且 0% 固定臂（外部 HSSD 场景与回合包需按说明另行下载）。</li><li>本地 Data/ 已收录全部 8 份机器人能力简历 JSON、8 份 URDF 与 14 份多机评测配置 YAML；完整 3D 场景与评估回合包（hssd_height_per/man.json.gz、mobility_episodes_1.json.gz、mp3d_episodes_1.json.gz）需按 Code/habitat-mas/README.md 从 Google Drive 与 Habitat 官方下载。</li>
+          <li>本地代码目录：Datasets/ICLR25-EMOS/Code/（825 文件 · 106.43 MB）</li><li>本地数据目录：Datasets/ICLR25-EMOS/Data/（31 文件 · 0.24 MB）— Data/ 共 30 文件（0.24 MB）：8 份 URDF 模型、8 份预生成 robot_resume JSON、14 份 multi_rearrange_configs YAML</li><li>复现提醒：稀疏检出已完全解除（825 文件 / 106.4 MB），核心 llm_policy.py 与异构机器人文件全部到位。</li><li>八路零信任复核结论：八轮零信任复核：已解除稀疏检出补全全部 825 文件（含核心 llm_policy.py、dji_drone.py、stretch_robot.py 与全部多机 YAML）；确认 Habitat 3.0（Meta 人机协作三维仿真平台） 真分层多脑且 0% 固定臂（外部 HSSD 场景与回合包需按说明另行下载）。</li><li>本地 Data/ 已收录全部 8 份机器人能力简历 JSON、8 份 URDF 与 14 份多机评测配置 YAML；完整 3D 场景与评估回合包（hssd_height_per/man.json.gz、mobility_episodes_1.json.gz、mp3d_episodes_1.json.gz）需按 Code/habitat-mas/README.md 从 Google Drive 与 Habitat 官方下载。</li>
         </ol>
       </div>
     </div>
@@ -4767,7 +4767,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">Habitat 3.0 执行 Oracle 导航与抓取技能，实时核验 pddl_success</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">Habitat 3.0（Meta 人机协作三维仿真平台） 执行 Oracle 导航与抓取技能，实时核验 pddl_success</span></div>
                 
         <div class="mft-row" data-rstep="eval">
           <div class="mft-main-slot">
@@ -4775,7 +4775,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
               <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 本关 PDDL 自动判分与录像留痕</span></div>
               <div class="mft-title">🏆 `pddl_success` 硬判定 + `video_multi/spot_drone` 实录</div>
               <div class="mft-brief">Habitat 3.0 实时检查所有目标谓词是否成真，并按 YAML 配置把 <code>third_rgb_sensor</code> 第三视角视频存盘至 <code>video_multi/spot_drone</code>。</div>
-              <div class="mft-chips"><span class="mft-mini-chip">pddl_success ∈ {0,1}</span><span class="mft-mini-chip">30 FPS 视频留痕</span><span class="mft-mini-chip">纯物理谓词</span></div>
+              <div class="mft-chips"><span class="mft-mini-chip">pddl_success ∈ {0,1}</span><span class="mft-mini-chip">30 FPS（每秒仿真帧率） 视频留痕</span><span class="mft-mini-chip">纯物理谓词</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::eval" style="--mc:#059669;" onclick="rmftToggle('c1','eval')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
           </div>

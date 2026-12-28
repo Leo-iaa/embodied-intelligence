@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="arXiv:2609.03483 (Sep 2026 · HKUST-GZ · AirSim UAV + CARLA UGV 免训练空地双 VLM 协作)">arXiv 2026</span>
           <span class="badge badge-blue">去中心化多脑（异构空地双 VLM 协同）</span>
-          <span class="badge">AirSim (UAV) + CARLA Town10HD (UGV) 联合 3D 城市仿真（CarlaAir）</span>
+          <span class="badge">AirSim (UAV) + CARLA（开源自动驾驶闭环仿真器） Town10HD (UGV) 联合 3D 城市仿真（CarlaAir）</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 并行空地双VLM(GT投影+UGV 10m阈值偏差)</span>
         </div>
         <h1>AGC-VLN</h1>
@@ -2840,7 +2840,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="AGC-VLN_overview.png" download="AGC-VLN_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">arXiv 2026.09（HKUST-GZ）：全库首个开源 AirSim UAV + CARLA UGV 并行双 VLM 脑免训练空地协同导航闭环方法，无人机将「空中看得见」转化为标注鸟瞰图，赋能地面车 VLM 在复杂街区零训练规划路线直达目标。</p>
+    <p class="one-liner">arXiv 2026.09（HKUST-GZ）：全库首个开源 AirSim UAV（无人机） + CARLA UGV（无人地面车） 并行双 VLM 脑免训练空地协同导航闭环方法，无人机将「空中看得见」转化为标注鸟瞰图，赋能地面车 VLM 在复杂街区零训练规划路线直达目标。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -2900,8 +2900,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>AGC-VLN: Air-Ground Collaborative Vision-and-Language Navigation via Shared Bird&#39;s-Eye Maps</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv:2609.03483 (Sep 2026 · HKUST-GZ · AirSim UAV + CARLA UGV 免训练空地双 VLM 协作) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">空地异构双线程并行 VLM 协同视觉语言导航</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>AirSim (UAV) + CARLA Town10HD (UGV) 联合 3D 城市仿真（CarlaAir）（平台组：<code>AirSim + CARLA 空地联合</code>）</td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">空地异构双线程并行 VLM（视觉语言模型） 协同视觉语言导航</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>AirSim (UAV) + CARLA（开源自动驾驶闭环仿真器） Town10HD (UGV) 联合 3D 城市仿真（CarlaAir）（平台组：<code>AirSim + CARLA 空地联合</code>）</td></tr>
             <tr><th>智能体团队</th><td>1 架高空侦察无人机（AirSim UAV · 独立 vlm_uav 脑）+ 1 辆地面无人车（CARLA UGV · 独立 vlm_ugv 脑），双线程并行闭环协同</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -2969,7 +2969,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
     <div class="audit-full-banner cond">
       <div class="ab-title">🛡️ 八路零信任源码复核结论：✅ 条件通过 · 并行空地双VLM(GT投影+UGV 10m阈值偏差)</div>
-      <div>八轮零信任复核：AirSim UAV + CARLA UGV 双线程并行 VLM 属实；透明注明：① 鸟瞰图 GOAL 标记使用真值坐标投影；② 新检出 UGV follow_path:531 实际按 10.0m 判成功而非声明的 5.0m；③ 本地稀疏检出跳过 50 张 episodes/photos/（主 JSON 未引用不崩）。</div>
+      <div>八轮零信任复核：AirSim UAV（无人机） + CARLA UGV（无人地面车） 双线程并行 VLM 属实；透明注明：① 鸟瞰图 GOAL 标记使用真值坐标投影；② 新检出 UGV follow_path:531 实际按 10.0m 判成功而非声明的 5.0m；③ 本地稀疏检出跳过 50 张 episodes/photos/（主 JSON 未引用不崩）。</div>
     </div>
   </section>
 
@@ -2996,8 +2996,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>🚁 当前模式：M0 完整标注空地双 VLM 并行闭环（<code>collab_UAV_UGV/scripts/run_collab.py</code>）</strong> — <code>uav_th</code> 与 <code>ugv_th</code> 两条独立线程共享带锁 <code>SharedState</code> 并发运行：UAV 调 <code>vlm_uav</code> 自己寻标飞行，同时把标好蓝圈 <code>CAR</code>、红圈 <code>GOAL</code>、黄参考线、绿十字与距离标签的鸟瞰图喂给 UGV，UGV 独立调 <code>vlm_ugv</code> 规划 10 航点沿路驾驶。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 CARLA Town10HD 街区里，地面无人车被高楼挡住完全看不到 48m 外的蓝色目标卡车；60m 高空 AirSim 无人机每 3 秒拍一张标注 CAR/GOAL 的鸟瞰图放进 SharedState，双 VLM 线程并行飞控+规划 10 航点直达目标</span>
+        <span id="mftModeBannerTxt"><strong>🚁 当前模式：M0 完整标注空地双 VLM（视觉语言模型） 并行闭环（<code>collab_UAV_UGV/scripts/run_collab.py</code>）</strong> — <code>uav_th</code> 与 <code>ugv_th</code> 两条独立线程共享带锁 <code>SharedState</code> 并发运行：UAV（无人机） 调 <code>vlm_uav</code> 自己寻标飞行，同时把标好蓝圈 <code>CAR</code>、红圈 <code>GOAL</code>、黄参考线、绿十字与距离标签的鸟瞰图喂给 UGV（无人地面车），UGV 独立调 <code>vlm_ugv</code> 规划 10 航点沿路驾驶。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 CARLA（开源自动驾驶闭环仿真器） Town10HD 街区里，地面无人车被高楼挡住完全看不到 48m 外的蓝色目标卡车；60m 高空 AirSim（微软无人机/车辆物理仿真器） 无人机每 3 秒拍一张标注 CAR/GOAL 的鸟瞰图放进 SharedState，双 VLM 线程并行飞控+规划 10 航点直达目标</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3296,7 +3296,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>161 文件 / 8.48 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>2 文件 / 0.38 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · AirSim UAV + CARLA UGV 并行双 VLM 导航</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · AirSim（微软无人机/车辆物理仿真器） UAV（无人机） + CARLA（开源自动驾驶闭环仿真器） UGV（无人地面车） 并行双 VLM（视觉语言模型） 导航</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-cond">✅ 条件通过 · 并行空地双VLM(GT投影+UGV 10m阈值偏差)</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -3909,7 +3909,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>town10hd_001</code>（<code>town10hd_annotated.json</code> + <code>results.csv</code> L2-3）</strong> — 48.0m 城市十字路口寻找斑马线上的蓝色卡车，本地 2 次实测 UAV（2.6m / 3.0m）与 UGV（6.3m / 3.4m）全部精准抵达，全程仅耗 <strong>9 次 VLM 调用</strong>！</span>
+          <span><strong>📦 实录 1 实体化：<code>town10hd_001</code>（<code>town10hd_annotated.json</code> + <code>results.csv</code> L2-3）</strong> — 48.0m 城市十字路口寻找斑马线上的蓝色卡车，本地 2 次实测 UAV（2.6m / 3.0m）与 UGV（6.3m / 3.4m）全部精准抵达，全程仅耗 <strong>9 次 VLM（视觉语言模型） 调用</strong>！</span>
           <span class="mft-hint-txt">距离 48.0m · Run1 155.8s / Run2 172.3s · 仅 9 次 VLM 调用 · 双脑 2/2 全胜</span>
         </div>
         <div class="mft-stage">
@@ -3944,7 +3944,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>真实字段</th><th>本题真实值</th><th>给谁用 / 干嘛用</th></tr></thead>
         <tbody>
-          <tr><td><code>instruction</code></td><td>宽阔城市街道十字路口斑马线上的蓝色卡车，正后方是有中央喷泉与长椅的矩形小公园，右侧有跨街天桥，周边有绿顶楼与黄色工程车</td><td>直接填入 <code>vlm_uav</code> 的 Prompt 帮助空中认车</td></tr><tr><td><code>ugv_spawn</code></td><td><code>index: 28</code>, <code>(-15.1, 69.7, 0.6)</code>, <code>yaw: 0.1°</code></td><td>CARLA 地面 Mini Cooper 起点，视野被沿街高楼与常青树遮挡</td></tr><tr><td><code>uav_spawn</code></td><td><code>(-33.6, 85.0, 50.0)</code>, <code>yaw: 0.0°</code></td><td>AirSim 无人机位于车与目标正中点 50m 高空，108° FOV 一次囊括车与目标</td></tr><tr><td><code>goal</code></td><td><code>(-52.1, 100.2, 0.6)</code>（平面距离 <code>48.0m</code>）</td><td>静态目标蓝卡车真值位置，用于坐标投影与终局距离判定</td></tr>
+          <tr><td><code>instruction</code></td><td>宽阔城市街道十字路口斑马线上的蓝色卡车，正后方是有中央喷泉与长椅的矩形小公园，右侧有跨街天桥，周边有绿顶楼与黄色工程车</td><td>直接填入 <code>vlm_uav</code> 的 Prompt 帮助空中认车</td></tr><tr><td><code>ugv_spawn</code></td><td><code>index: 28</code>, <code>(-15.1, 69.7, 0.6)</code>, <code>yaw: 0.1°</code></td><td>CARLA（开源自动驾驶闭环仿真器） 地面 Mini Cooper 起点，视野被沿街高楼与常青树遮挡</td></tr><tr><td><code>uav_spawn</code></td><td><code>(-33.6, 85.0, 50.0)</code>, <code>yaw: 0.0°</code></td><td>AirSim（微软无人机/车辆物理仿真器） 无人机位于车与目标正中点 50m 高空，108° FOV 一次囊括车与目标</td></tr><tr><td><code>goal</code></td><td><code>(-52.1, 100.2, 0.6)</code>（平面距离 <code>48.0m</code>）</td><td>静态目标蓝卡车真值位置，用于坐标投影与终局距离判定</td></tr>
         </tbody>
       </table></div>
         </div>

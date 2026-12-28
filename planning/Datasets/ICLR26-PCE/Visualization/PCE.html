@@ -2840,7 +2840,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="PCE_overview.png" download="PCE_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">ICLR 2026（REVECA 团队续作）：在 C-WAH 与 TDW-MAT 双基准上将 LLM 的隐式猜测显式化为「假设→不确定性评估→按需通信→行动」，双机各自运行独立 LLM 规划与多轮 CoT 收敛（⚠️ 零信任复核抓出开源版 cwah/LLM/LLM.py:1041 少右花括号 SyntaxError 及 TDW-MAT self.roatated 拼写错）。</p>
+    <p class="one-liner">ICLR 2026（REVECA 团队续作）：在 C-WAH 与 TDW-MAT 双基准上将 LLM 的隐式猜测显式化为「假设→不确定性评估→按需通信→行动」，双机各自运行独立 LLM 规划与多轮 CoT（思维链逐步推理） 收敛（⚠️ 零信任复核抓出开源版 cwah/LLM/LLM.py:1041 少右花括号 SyntaxError 及 TDW-MAT self.roatated 拼写错）。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -2896,7 +2896,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>From Assumptions to Actions: Turning LLM Reasoning into Uncertainty-Aware Planning for Embodied Agents</strong></td></tr>
             <tr><th>发表出处与年份</th><td>ICLR 2026 Poster (arXiv:2602.04326 · Korea Univ / REVECA 原班团队 · 8 Cites) <span class="badge badge-green" style="margin-left:6px;">ICLR 2026 · 顶会</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">不确定性感知假设推理与多轮 CoT 收敛多脑</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">不确定性感知假设推理与多轮 CoT（思维链逐步推理） 收敛多脑</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>VirtualHome (C-WAH 多房间家务) &amp; ThreeDWorld (TDW-MAT 多房间搬运)（平台组：<code>VirtualHome / ThreeDWorld</code>）</td></tr>
             <tr><th>智能体团队</th><td>2 台去中心化移动人形智能体（Alice &amp; Bob），各持独立 LLM_agent / lm_agent + Ours_LLM 大脑（无共享内存作弊）</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
@@ -3030,7 +3030,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>静态字段</th><th>作用说明</th><th>谁来读取</th></tr></thead>
         <tbody>
-          <tr><td><code>scene / layout / seed</code></td><td>指定 3D 公寓户型（<code>2a</code> 或 <code>5a</code>）、6 套家具布局（<code>0_0</code>~<code>2_1</code>）与种子 <code>2824</code></td><td><code>tdw_gym.py::reset()</code></td></tr><tr><td><code>task</code> (<code>food</code> / <code>stuff</code>)</td><td>决定本局搬运哪类物品（食物 10 件或日用品 10 件 + 5 个容器）</td><td><code>challenge.py:57</code></td></tr><tr><td><code>0 / 1</code> 坐标 <code>{x, y, z}</code></td><td>Alice（0 号）与 Bob（1 号）的 3D 初始出生位置</td><td>TDW 物理引擎</td></tr><tr><td><code>test_env_set_help.pik</code></td><td>C-WAH 侧的 6.54 MB VirtualHome 场景图与任务目标包（另配 <code>env_to_pred.json</code>）</td><td><code>cwah/algos/arena_mp2.py</code></td></tr>
+          <tr><td><code>scene / layout / seed</code></td><td>指定 3D 公寓户型（<code>2a</code> 或 <code>5a</code>）、6 套家具布局（<code>0_0</code>~<code>2_1</code>）与种子 <code>2824</code></td><td><code>tdw_gym.py::reset()</code></td></tr><tr><td><code>task</code> (<code>food</code> / <code>stuff</code>)</td><td>决定本局搬运哪类物品（食物 10 件或日用品 10 件 + 5 个容器）</td><td><code>challenge.py:57</code></td></tr><tr><td><code>0 / 1</code> 坐标 <code>{x, y, z}</code></td><td>Alice（0 号）与 Bob（1 号）的 3D 初始出生位置</td><td>TDW 物理引擎</td></tr><tr><td><code>test_env_set_help.pik</code></td><td>C-WAH 侧的 6.54 MB VirtualHome（虚拟家庭多机家务仿真器） 场景图与任务目标包（另配 <code>env_to_pred.json</code>）</td><td><code>cwah/algos/arena_mp2.py</code></td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>选定 <code>2a_0_0</code> 的 <code>stuff</code> 任务：在 2a 公寓的客厅/办公室/厨房散落鼠标、计算器、手机、签字笔、篮子，卧室放 1 张目标大床。</div></div>
@@ -3085,7 +3085,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <span class="mft-child-tag">lm_agent.py &amp; LLM.py::progress2text()</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">每台机仅靠自身 RGB-D 与分割掩码（<code>gt_mask=True</code> 或 Mask R-CNN 检测）维护私有 <code>object_map</code> 与 <code>obj_per_room</code>。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">每台机仅靠自身 RGB-D（彩色图与深度图） 与分割掩码（<code>gt_mask=True</code> 或 Mask R-CNN 检测）维护私有 <code>object_map</code> 与 <code>obj_per_room</code>。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>输入片段</th><th>实际内容来源</th><th>隔离情况</th></tr></thead>
@@ -4689,7 +4689,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
       <div class="rmft-case is-case-hidden" id="rmftCase_c2" data-case-id="c2">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 2 实体化：<code>Code/cwah/dataset/env_to_pred.json</code>（任务 ID <code>0</code> · VirtualHome C-WAH）</strong> — 双智能体在 3D 公寓里合作搜寻散落在橱柜/冰箱里的纸杯蛋糕与苹果并摆上咖啡桌，同时完成拿书与坐沙发目标。</span>
+          <span><strong>📦 实录 2 实体化：<code>Code/cwah/dataset/env_to_pred.json</code>（任务 ID <code>0</code> · VirtualHome（虚拟家庭多机家务仿真器） C-WAH）</strong> — 双智能体在 3D 公寓里合作搜寻散落在橱柜/冰箱里的纸杯蛋糕与苹果并摆上咖啡桌，同时完成拿书与坐沙发目标。</span>
           <span class="mft-hint-txt">2 机（VirtualHome）｜ max_episode_length = 250 ｜ 4 类 5 项谓词目标</span>
         </div>
         <div class="mft-stage">

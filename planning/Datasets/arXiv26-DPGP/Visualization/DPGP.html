@@ -2915,7 +2915,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           
         </div>
 
-        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：arXiv 2026，源码极洁净零作弊，在 HiddenCoop C-WAH 100 题与 TDW-MAT 48 题上以私有 FactGraph 差分 + 交替单轮领航 LLM 先验联合 A* 刷新效率。</div>
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：arXiv 2026，源码极洁净零作弊，在 HiddenCoop（隐藏强双人协作约束变体） C-WAH 100 题与 TDW-MAT 48 题上以私有 FactGraph 差分 + 交替单轮领航 LLM 先验联合 A* 刷新效率。</div>
 
         <div class="cat-reason-stack">
           
@@ -3006,7 +3006,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（HiddenCoop C-WAH 100 题 &amp; TDW-MAT 48 题）</span></div>
             <div class="mft-title">📦 开考前拆出「公开基线 / 隐藏协作真值 / 物理计时标尺」</div>
-            <div class="mft-brief">DPGP 在 C-WAH 和 TDW-MAT 上扩展出 <strong>HiddenCoop</strong>：物体是否需要双人搬运（<code>coop=2</code>）开局对两台机器人<strong>完全保密</strong>，只留在仿真器后台，直到有机器人亲手去抓失败后才会暴露。</div>
+            <div class="mft-brief">DPGP 在 C-WAH 和 TDW-MAT 上扩展出 <strong>HiddenCoop（隐藏强双人协作约束变体）</strong>：物体是否需要双人搬运（<code>coop=2</code>）开局对两台机器人<strong>完全保密</strong>，只留在仿真器后台，直到有机器人亲手去抓失败后才会暴露。</div>
             <div class="mft-chips"><span class="mft-mini-chip">C-WAH 100 题 × 3 次</span><span class="mft-mini-chip">TDW-MAT 48 题（24 配对）</span><span class="mft-mini-chip">隐藏 coop=2 零泄漏</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
@@ -3221,7 +3221,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 每轮输出契约与底层执行（MethodExecutor + ActionProtocol）</span></div>
             <div class="mft-title">📤 LLM 只输出结构化评分 JSON，真实动作由 A* 前缀逐拍送仿真器</div>
-            <div class="mft-brief">DPGP 把「大模型语义推理」和「底层动作控制」切得极干净：<strong>LLM 从不直接吐底层控制指令</strong>，只吐 <code>0..4</code> 发现支持度 JSON；真正驱动 VirtualHome / TDW 角色的是 A* 产出的离散动作前缀包 <code>envelope</code>。</div>
+            <div class="mft-brief">DPGP 把「大模型语义推理」和「底层动作控制」切得极干净：<strong>LLM 从不直接吐底层控制指令</strong>，只吐 <code>0..4</code> 发现支持度 JSON；真正驱动 VirtualHome（虚拟家庭多机家务仿真器） / TDW 角色的是 A* 产出的离散动作前缀包 <code>envelope</code>。</div>
             <div class="mft-chips"><span class="mft-mini-chip">LLM 输出 JSON 0..4 分</span><span class="mft-mini-chip">Envelope={physical_action, message}</span><span class="mft-mini-chip">LLM 文本不直接计分</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
@@ -3393,7 +3393,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>131 文件 / 28.47 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.04 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · HiddenCoop C-WAH 100 题 &amp; TDW-MAT 48 题</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · HiddenCoop（隐藏强双人协作约束变体） C-WAH 100 题 &amp; TDW-MAT 48 题</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-cond">✅ 条件通过 · 零作弊但为交替单轮领航联合A*</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -4843,7 +4843,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <img src="assets/fig_2_teaser.png" alt="DPGP HiddenCoop 隐藏协作任务示意图（单人子目标与隐藏双人子目标并行调度）" loading="lazy">
             <div>
               <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
-              <div style="font-size:12.5px;color:#475569;margin-top:3px;">DPGP HiddenCoop 隐藏协作任务示意图（单人子目标与隐藏双人子目标并行调度）</div>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">DPGP HiddenCoop（隐藏强双人协作约束变体） 隐藏协作任务示意图（单人子目标与隐藏双人子目标并行调度）</div>
             </div>
           </div>
         </div>

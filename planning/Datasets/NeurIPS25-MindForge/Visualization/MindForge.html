@@ -2833,7 +2833,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="audit-pill audit-warn">⚠️ 存疑保留 · 导入报错+全局dspy.configure多线程串扰</span>
         </div>
         <h1>MindForge</h1>
-        <p class="hero-title">MindForge: Empowering Embodied Agents with Theory of Mind for Lifelong Cultural Learning · NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites)</p>
+        <p class="hero-title">MindForge: Empowering Embodied Agents with Theory of Mind（心智理论，即揣摩队友意图与信念） for Lifelong Cultural Learning · NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites)</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="poster-cta" type="button" onclick="openLightbox('MindForge_overview.png', 'MindForge — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
@@ -2889,7 +2889,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <h3>📚 论文来源与基础档案</h3>
         <table class="kv-table">
           <tbody>
-            <tr><th>论文全称</th><td><strong>MindForge: Empowering Embodied Agents with Theory of Mind for Lifelong Cultural Learning</strong></td></tr>
+            <tr><th>论文全称</th><td><strong>MindForge: Empowering Embodied Agents with Theory of Mind（心智理论，即揣摩队友意图与信念） for Lifelong Cultural Learning</strong></td></tr>
             <tr><th>发表出处与年份</th><td>NeurIPS 2025 (arXiv:2411.12977 · TU Delft / TAPRI Lab · 5 Cites) <span class="badge badge-green" style="margin-left:6px;">NeurIPS 2025 · 顶会</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">Minecraft 心智理论（ToM）与文化终身协作多脑</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>Minecraft 3D (Mineflayer / Voyager 双 Bot 开放世界终身学习)（平台组：<code>Minecraft</code>）</td></tr>
@@ -2960,7 +2960,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
     <div class="audit-full-banner warn">
       <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · 导入报错+全局dspy.configure多线程串扰</div>
-      <div>零信任二次复核：双线程 Mineflayer 角色 + 独立 LangChain ConversationChain 属实；但抓出 4 处严重工程 bug：① agents/__init__.py:1-2 与 skill.py:2 导入报错；② 多线程内直接调全局 dspy.configure(lm=self.lm) 未用 dspy.context() 会令双机 DSPy 调用串扰；③ channel.py:473-479 strong 角色 world_model/other_world_model 参数传反；④ 占位 API key 位于 load_dotenv() 之前。</div>
+      <div>零信任二次复核：双线程 Mineflayer（Minecraft 机器人底层控制协议） 角色 + 独立 LangChain ConversationChain 属实；但抓出 4 处严重工程 bug：① agents/__init__.py:1-2 与 skill.py:2 导入报错；② 多线程内直接调全局 dspy.configure(lm=self.lm) 未用 dspy.context() 会令双机 DSPy 调用串扰；③ channel.py:473-479 strong 角色 world_model/other_world_model 参数传反；④ 占位 API key 位于 load_dotenv() 之前。</div>
     </div>
   </section>
 
@@ -2998,7 +2998,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">新 JS 代码落盘 Mineflayer → Critic 验背包与方块 → 失败记入 Episodic 记忆并触发下一轮 6 回合 ToM 沟通</span>
+              <span id="mftLoopTxt">新 JS 代码落盘 Mineflayer（Minecraft 机器人底层控制协议） → Critic 验背包与方块 → 失败记入 Episodic 记忆并触发下一轮 6 回合 ToM（心智理论，揣摩队友意图） 沟通</span>
             </div>
             <div class="mft-spine">
               
@@ -3779,7 +3779,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/NeurIPS25-MindForge</code></td></tr>
             <tr><th>驱动模式</th><td>在线 3D 沙盒仿真（Minecraft + Mineflayer JS + Python LangChain/DSPy）</td></tr>
-            <tr><th>本地数据详述</th><td>Code/mindforge/ 含双线程 Mineflayer 控制器、ConversationChain 对话脑、world_model / other_world_model 与 JS 技能库</td></tr>
+            <tr><th>本地数据详述</th><td>Code/mindforge/ 含双线程 Mineflayer（Minecraft 机器人底层控制协议） 控制器、ConversationChain 对话脑、world_model / other_world_model 与 JS 技能库</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 6处缺失导入+dspy全局串扰+0任务</span>
               <div style="margin-top:4px;">3 线程（weak/strong/Channel）共享全局 dspy.configure 竞态串扰，存在 6 处致命缺失导入完全无法 import，strong 世界模型传反且全仓 0 任务集。</div>
@@ -3822,7 +3822,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
           <span><strong>📦 实录 1 实体化：<code>Code/mindforge/configs/mindforge.yaml</code> + <code>channel.py</code> 内置铁桶冶炼协作实录</strong> — 展示双线程配置如何给 <code>weak</code>（3000 端口）与 <code>strong</code>（3001 端口）装配 7 模块认知栈，并复盘两人围绕「合成铁桶（crafting a bucket）」展开 6 轮心理建模对话的全链路。</span>
-          <span class="mft-hint-txt">2 线程（weak:3000 &amp; strong:3001）｜ 6 轮 ToM 对话 ｜ max_num_steps = 4</span>
+          <span class="mft-hint-txt">2 线程（weak:3000 &amp; strong:3001）｜ 6 轮 ToM（心智理论，揣摩队友意图） 对话 ｜ max_num_steps = 4</span>
         </div>
         <div class="mft-stage">
           <div class="mft-sizer" id="rmftSizer_c1">
@@ -3855,7 +3855,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>配置键</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>env.minecraft_port / max_num_steps</code></td><td><code>56422</code> / <code>4</code> 步重试 / <code>160</code> 迭代</td><td>决定双机连入哪个 Minecraft 局域网世界与每题重试预算</td></tr><tr><td><code>players.weak.port</code> vs <code>strong.port</code></td><td><code>3000</code> vs <code>3001</code></td><td>各占独立 Mineflayer HTTP 桥接服务</td></tr><tr><td><code>agents.social.temperature</code></td><td><code>1.0</code>（对比 <code>action/critic: 0</code>）</td><td>鼓励对话与社会推理灵活发散，代码生成与裁判则用 0 温度保稳</td></tr><tr><td><code>agents.curriculum.core_inventory_items</code></td><td><code>.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|...</code></td><td>正则追踪背包核心科技树物资以决定下一阶段任务</td></tr>
+          <tr><td><code>env.minecraft_port / max_num_steps</code></td><td><code>56422</code> / <code>4</code> 步重试 / <code>160</code> 迭代</td><td>决定双机连入哪个 Minecraft 局域网世界与每题重试预算</td></tr><tr><td><code>players.weak.port</code> vs <code>strong.port</code></td><td><code>3000</code> vs <code>3001</code></td><td>各占独立 Mineflayer（Minecraft 机器人底层控制协议） HTTP 桥接服务</td></tr><tr><td><code>agents.social.temperature</code></td><td><code>1.0</code>（对比 <code>action/critic: 0</code>）</td><td>鼓励对话与社会推理灵活发散，代码生成与裁判则用 0 温度保稳</td></tr><tr><td><code>agents.curriculum.core_inventory_items</code></td><td><code>.*_log|.*_planks|stick|crafting_table|furnace|cobblestone|...</code></td><td>正则追踪背包核心科技树物资以决定下一阶段任务</td></tr>
         </tbody>
       </table></div>
         </div>

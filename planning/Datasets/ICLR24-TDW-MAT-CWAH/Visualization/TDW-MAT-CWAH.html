@@ -3054,7 +3054,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-purple">二级子类：看图干活 · 一步一齐走</span>
         </div>
 
-        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：549 引用、被 10+ 顶会直接刷榜的 3D 去中心化双脑搬运（TDW-MAT）与家务沟通（C-WAH）鼻祖基准，每机看局部 RGB-D 建图并自然语言协商。</div>
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：549 引用、被 10+ 顶会直接刷榜的 3D 去中心化双脑搬运（TDW-MAT）与家务沟通（C-WAH）鼻祖基准，每机看局部 RGB-D（彩色图与深度图） 建图并自然语言协商。</div>
 
         <div class="cat-reason-stack">
           
@@ -3073,7 +3073,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="cat-reason-item">
             <div class="cr-head">
               <span>🔖 二级子类：看图干活 · 一步一齐走</span>
-              <span class="badge badge-purple">📷 喂给 VLM 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
+              <span class="badge badge-purple">📷 喂给 VLM（视觉语言模型） 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
             </div>
             <div><strong>归类依据：</strong>代码每一步都把机器人眼前画面（第一视角或四向全景）喂给视觉大模型，全员同一回合商量并出招，抢同一物体由引擎裁决。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「不看图·异步派」：这里大模型真的逐帧看图，且像下棋一样全员同步拍板，会真实暴露并发抢物冲突。</div>
@@ -3141,7 +3141,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：TDW-MAT 物理搬运双脑（<code>--communication</code> 开启）</strong> — Alice &amp; Bob 各持 90° FOV 512×512 RGB-D 独立建 240×120 语义占用图，双手可抓容器实现“1 篮装 3 物”，每步先拟定发言草稿再单选 A/B/C 高层计划，3,000 帧预算内比拼搬运率 <code>TR</code>。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：TDW-MAT 物理搬运双脑（<code>--communication</code> 开启）</strong> — Alice &amp; Bob 各持 90° FOV 512×512 RGB-D（彩色图与深度图） 独立建 240×120 语义占用图，双手可抓容器实现“1 篮装 3 物”，每步先拟定发言草稿再单选 A/B/C 高层计划，3,000 帧预算内比拼搬运率 <code>TR</code>。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 Alice 和 Bob 在 6 居室大房子里分头找 10 样食物，先拿篮子/托盘“一趟装 3 件”再沟通分工搬回卧室床边（3m 内）</span>
       </div>
 
@@ -3169,7 +3169,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：摆进 ThreeDWorld / VirtualHome 考场的真实布局与出生点</span>
+            <span class="mft-child-title">🏠 去向 A：摆进 ThreeDWorld（高保真物理三维仿真平台） / VirtualHome（虚拟家庭多机家务仿真器） 考场的真实布局与出生点</span>
             <span class="mft-child-tag">tdw_gym.py::reset() &amp; test_env_set_help.pik</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3336,7 +3336,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 离散选项解析、底层 A* 执行与计分边界（LLM.py::parse_answer + tdw_gym.py）</span></div>
-            <div class="mft-title">📤 字母单选 + 4 级容错解析 → 7 类物理原语落地：话术与 CoT 全不直接算分</div>
+            <div class="mft-title">📤 字母单选 + 4 级容错解析 → 7 类物理原语落地：话术与 CoT（思维链逐步推理） 全不直接算分</div>
             <div class="mft-brief">大模型只需挑出字母 <code>A / B / C...</code>，<code>parse_answer()</code> 带精确→选项号→模糊→随机 4 级兜底，再经 A* 翻译成 7 种底层物理指令；得分完全看物理世界里搬到了几件货。</div>
             <div class="mft-chips"><span class="mft-mini-chip">4 级容错解析</span><span class="mft-mini-chip">7 类底层物理原语</span><span class="mft-mini-chip">CoT/消息不直接计分</span></div>
           </div>
@@ -3815,7 +3815,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             
         <div class="mft-child">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：摆进 ThreeDWorld 物理考场的真实房间、物件与出生点</span>
+            <span class="mft-child-title">🏠 去向 A：摆进 ThreeDWorld（高保真物理三维仿真平台） 物理考场的真实房间、物件与出生点</span>
             <span class="mft-child-tag">5a_0_0_metadata.json &amp; room_types.json</span>
           </div>
           <div class="mft-child-body">
@@ -3849,7 +3849,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题搜索中途喂给 Alice 的真实上下文</span></div>
               <div class="mft-title">📥 Alice 扫完客厅后看到成堆苹果与托盘，菜单自动浮现“发消息”与“抓容器”</div>
-              <div class="mft-brief">随着 512×512 RGB-D 反投影填满客厅栅格，Alice 的进度文案立刻列出已定位的苹果、橘子、碗和茶盘，而厨房里的 2 个面包此时在 Alice 的私有地图里仍是空白。</div>
+              <div class="mft-brief">随着 512×512 RGB-D（彩色图与深度图） 反投影填满客厅栅格，Alice 的进度文案立刻列出已定位的苹果、橘子、碗和茶盘，而厨房里的 2 个面包此时在 Alice 的私有地图里仍是空白。</div>
               <div class="mft-chips"><span class="mft-mini-chip">512×512 局部视觉建图</span><span class="mft-mini-chip">动态装箱菜单</span><span class="mft-mini-chip">未知房间需探索</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4450,7 +4450,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
       <div class="rmft-case is-case-hidden" id="rmftCase_c3" data-case-id="c3">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 3 实体化：<code>Data/cwah_dataset/env_to_pred.json</code>（Task <code>20</code> · <code>put_dishwasher</code>，配套 <code>test_env_set_help.pik</code>）</strong> — C-WAH 代表性家务：Alice &amp; Bob 在 VirtualHome 4 居室公寓里翻柜找齐 1 个红酒杯、2 把餐叉和 2 个水杯，全部放进厨房洗碗机。</span>
+          <span><strong>📦 实录 3 实体化：<code>Data/cwah_dataset/env_to_pred.json</code>（Task <code>20</code> · <code>put_dishwasher</code>，配套 <code>test_env_set_help.pik</code>）</strong> — C-WAH 代表性家务：Alice &amp; Bob 在 VirtualHome（虚拟家庭多机家务仿真器） 4 居室公寓里翻柜找齐 1 个红酒杯、2 把餐叉和 2 个水杯，全部放进厨房洗碗机。</span>
           <span class="mft-hint-txt">2 机（Alice &amp; Bob）｜ 5 条目标谓词 ｜ 需翻闭门橱柜 ｜ 算 SR 与步数 L</span>
         </div>
         <div class="mft-stage">
@@ -4861,11 +4861,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">TDW-MAT &amp; C-WAH（CoELA, ICLR 2024, arXiv:2307.02485）是多智能体具身规划领域最具代表性的长期刷榜基准（累计 556 引、已核实 14 篇外部刷榜/扩展方法）。下表严格按评测协议拆分为 6 张三线子表，避免跨设定混比：Table 6A 汇总 TDW-MAT 标准 2 机搬运（24 题、3000 帧预算）在 w/o Oracle 与 w/ Oracle Perception 下的 Food/Stuff/Avg 搬运率，来源涵盖 CoELA Table 1、CaPo (ICLR'25) Table 1、CoTS (CVPR'25) Table 1、LIET (arXiv'25) Table 2、REVECA (AAAI'25) Table 2、CoBel-World (arXiv'25) Table 1、ELHPlan (IROS'26) Table I、PCE (ICLR'26) Table 2、LLawCo (ICML'26) Table 2 与 AgenticCache (MLSys'26) Table 2–3；Table 6B 汇总 C-WAH 标准 2 机通信家务（10 题、250 步上限）在 Symbolic/Visual 双观测下的平均完成步数与移动距离，来源涵盖 CoELA Table 2、CaPo Table 2、CoTS Table 2、LIET Table 1、CoBel-World Table 2、REVECA Table 1、ELHPlan Table II 与 PCE Table 1；Table 6C–6F 分别单列四类协议扩展变体：HiddenCoop 隐藏强协作搬运（DPGP, arXiv'26 Table 1）、N≥3 团队规模与组织结构演化（Organized-LLM-Agents, IEEE TCSS'25 App. Table 1–2；LIET Table 4；CoBel-World Table 4；PCE Table 13）、C-WAH-MultiPlayer 多性格伙伴协作（CollabBench, ICML'26 Table 1）以及 ThreeDWorld 零通信视觉世界模型协作（COMBO, ICLR'25 Table 1）。</p>
+    <p class="lb-intro">TDW-MAT &amp; C-WAH（CoELA, ICLR 2024, arXiv:2307.02485）是多智能体具身规划领域最具代表性的长期刷榜基准（累计 556 引、已核实 14 篇外部刷榜/扩展方法）。下表严格按评测协议拆分为 6 张三线子表，避免跨设定混比：Table 6A 汇总 TDW-MAT 标准 2 机搬运（24 题、3000 帧预算）在 w/o Oracle 与 w/ Oracle Perception（上帝视角真值感知） 下的 Food/Stuff/Avg 搬运率，来源涵盖 CoELA Table 1、CaPo (ICLR'25) Table 1、CoTS (CVPR'25) Table 1、LIET (arXiv'25) Table 2、REVECA (AAAI'25) Table 2、CoBel-World (arXiv'25) Table 1、ELHPlan (IROS'26) Table I、PCE (ICLR'26) Table 2、LLawCo (ICML'26) Table 2 与 AgenticCache (MLSys'26) Table 2–3；Table 6B 汇总 C-WAH 标准 2 机通信家务（10 题、250 步上限）在 Symbolic/Visual 双观测下的平均完成步数与移动距离，来源涵盖 CoELA Table 2、CaPo Table 2、CoTS Table 2、LIET Table 1、CoBel-World Table 2、REVECA Table 1、ELHPlan Table II 与 PCE Table 1；Table 6C–6F 分别单列四类协议扩展变体：HiddenCoop（隐藏强双人协作约束变体） 隐藏强协作搬运（DPGP, arXiv'26 Table 1）、N≥3 团队规模与组织结构演化（Organized-LLM-Agents, IEEE TCSS'25 App. Table 1–2；LIET Table 4；CoBel-World Table 4；PCE Table 13）、C-WAH-MultiPlayer 多性格伙伴协作（CollabBench, ICML'26 Table 1）以及 ThreeDWorld（高保真物理三维仿真平台） 零通信视觉世界模型协作（COMBO, ICLR'25 Table 1）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · TDW-MAT 标准 2 机搬运榜（24 题 · 3000 帧预算 · Transport Rate % ↑）</div>
-    <p class="lb-subtable-desc">所有数值统一换算为百分制 Transport Rate (%)；左右两组分别对应 RGB-D 实测感知（w/o Oracle）与真值分割/API 状态观测（w/ Oracle）。</p>
+    <p class="lb-subtable-desc">所有数值统一换算为百分制 Transport Rate (%)；左右两组分别对应 RGB-D（彩色图与深度图） 实测感知（w/o Oracle）与真值分割/API 状态观测（w/ Oracle）。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">w/o Oracle Perception (RGB-D)</th><th colspan="3" class="lb-super-th">w/ Oracle Perception (GT / API)</th><th rowspan="2" class="lb-col-eff">Base Model · Efficiency / Comm.</th></tr><tr class="lb-metric-row"><th>Food (%) ↑</th><th>Stuff (%) ↑</th><th>Avg (%) ↑</th><th>Food (%) ↑</th><th>Stuff (%) ↑</th><th>Avg (%) ↑</th></tr></thead>
@@ -4905,7 +4905,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote">数据核验注：① 原表以 [0,1] 小数报告的 CoELA (Table 1)、REVECA (Table 2) 与 LLawCo (Table 2) 均等价换算为百分制 (%) 以便同量纲对照；② CoTS 高层 MCTS 仅在 Alice 端全局运行，严格去中心化双脑中 PCE (GPT-4o-mini, 87.50%)、LIET (GPT-4o, 87.1%) 与 CoBel-World (GPT-4o, 85.14%, Low/High-cap 均值) 表现最强；③ AgenticCache (Table 2) 报告 CoELA@TDW-MAT 在 GPT-5 下的温启动任务成功率（冷启动标准集 Table 3 达 93.3% / 2.63h）。切勿跨不同底座模型直接比较裸分。</div>
+    <div class="lb-footnote">数据核验注：① 原表以 [0,1] 小数报告的 CoELA (Table 1)、REVECA (Table 2) 与 LLawCo (Table 2) 均等价换算为百分制 (%) 以便同量纲对照；② CoTS 高层 MCTS（蒙特卡洛树搜索） 仅在 Alice 端全局运行，严格去中心化双脑中 PCE (GPT-4o-mini, 87.50%)、LIET (GPT-4o, 87.1%) 与 CoBel-World (GPT-4o, 85.14%, Low/High-cap 均值) 表现最强；③ AgenticCache (Table 2) 报告 CoELA@TDW-MAT 在 GPT-5 下的温启动任务成功率（冷启动标准集 Table 3 达 93.3% / 2.63h）。切勿跨不同底座模型直接比较裸分。</div>
   </div>
 
   <div class="lb-subtable-block">

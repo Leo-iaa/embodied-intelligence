@@ -3128,7 +3128,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tr><td><code>is_other_visit = True</code> + 近期对话提及厨房</td><td>队友在我上次看见苹果之后进过厨房，且苹果对双方都是 <code>Strong relevance</code> → 选 <code>B</code>（轨迹重叠，返回 <code>True</code>）</td><td><strong>否决原计划！</strong> 跳过该物体切换次优子目标，或触发 <code>run_request</code> 向队友核实</td></tr><tr><td><code>is_other_visit = False</code> 且无冲突对话</td><td>队友没进过该房间、轨迹不重叠 → 选 <code>A</code>（返回 <code>False</code>）</td><td><strong>放行执行！</strong> 直接去抓或检查该容器，零通信开销</td></tr>
         </tbody>
       </table>
-<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测 Bug 提醒：<code>Ours_LLM.py:L955</code> 和 <code>REVECA_LLM/LLM.py:L1318</code> 在 <code>self.cot == False</code> 的 <code>else</code> 分支里误写了 <code>prompt = &quot;Choose from the two answers below...&quot;</code>（覆盖掉了前面的房间/访问/通信上下文）；<code>Ours_LLM.py:L841</code> 的 <code>planning()</code> 也有同样覆盖问题。<strong>实跑 REVECA 务必保持 <code>--cot</code> 开启</strong>，走 L922 的完整 CoT 路径！</div></div>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测 Bug 提醒：<code>Ours_LLM.py:L955</code> 和 <code>REVECA_LLM/LLM.py:L1318</code> 在 <code>self.cot == False</code> 的 <code>else</code> 分支里误写了 <code>prompt = &quot;Choose from the two answers below...&quot;</code>（覆盖掉了前面的房间/访问/通信上下文）；<code>Ours_LLM.py:L841</code> 的 <code>planning()</code> 也有同样覆盖问题。<strong>实跑 REVECA 务必保持 <code>--cot</code> 开启</strong>，走 L922 的完整 CoT（思维链逐步推理） 路径！</div></div>
         </div>
 
         <div class="mft-child" data-modes="M0">
@@ -3173,7 +3173,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>子模块输出</th><th>格式与解析方式</th><th>是否直接算任务分？</th></tr></thead>
         <tbody>
-          <tr><td><code>run_efficiency_weight</code> 输出</td><td>单选字母 <code>A/B/C/D</code> → 映射为浮点 <code>{1, 0.5, 0, -1}</code></td><td><strong>否</strong>：仅作内部排序权重</td></tr><tr><td><code>planning</code> 输出</td><td>单选字母 <code>A/B/C...</code> → 取出 <code>sorted_sub_tasks[idx]</code> 候选子目标</td><td><strong>间接决定</strong>：仍须过 <code>belief_validation</code> 闸门</td></tr><tr><td><code>belief_validation</code> 输出</td><td>二选一 <code>A</code>（放行 <code>False</code>）/ <code>B</code>（拦截 <code>True</code>）；解析异常默认安全拦截 <code>True</code></td><td><strong>否</strong>：仅决定放行还是改道，防撞活省步数</td></tr><tr><td><code>run_request</code> / <code>run_response</code> 文本</td><td>经 <code>Message: &quot;...&quot;</code> 抽取发给队友，再由对方 <code>run_parse_*</code> 解析回结构化状态</td><td><strong>否（不直接加分）</strong>：通过减少撞房间接压缩总步数</td></tr><tr><td>最终落地物理动作</td><td>送 VirtualHome 或 TDW-MAT 底层技能执行器推进 3D 物理状态</td><td><strong>是</strong>：直接推进谓词完成与床边搬运率 TR</td></tr>
+          <tr><td><code>run_efficiency_weight</code> 输出</td><td>单选字母 <code>A/B/C/D</code> → 映射为浮点 <code>{1, 0.5, 0, -1}</code></td><td><strong>否</strong>：仅作内部排序权重</td></tr><tr><td><code>planning</code> 输出</td><td>单选字母 <code>A/B/C...</code> → 取出 <code>sorted_sub_tasks[idx]</code> 候选子目标</td><td><strong>间接决定</strong>：仍须过 <code>belief_validation</code> 闸门</td></tr><tr><td><code>belief_validation</code> 输出</td><td>二选一 <code>A</code>（放行 <code>False</code>）/ <code>B</code>（拦截 <code>True</code>）；解析异常默认安全拦截 <code>True</code></td><td><strong>否</strong>：仅决定放行还是改道，防撞活省步数</td></tr><tr><td><code>run_request</code> / <code>run_response</code> 文本</td><td>经 <code>Message: &quot;...&quot;</code> 抽取发给队友，再由对方 <code>run_parse_*</code> 解析回结构化状态</td><td><strong>否（不直接加分）</strong>：通过减少撞房间接压缩总步数</td></tr><tr><td>最终落地物理动作</td><td>送 VirtualHome（虚拟家庭多机家务仿真器） 或 TDW-MAT 底层技能执行器推进 3D 物理状态</td><td><strong>是</strong>：直接推进谓词完成与床边搬运率 TR</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4499,7 +4499,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
       <div class="rmft-case is-case-hidden" id="rmftCase_c2" data-case-id="c2">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 2 实体化：<code>Code/cwah/LLM/Ours_LLM.py</code> + <code>scripts/symbolic_obs_llm_llm.sh</code>（C-WAH 四房结构化问答与轨迹校验实录）</strong> — 展示 Alice 与 Bob 在 VirtualHome 4 间房（<code>livingroom / kitchen / bedroom / bathroom</code>）如何用 <code>run_request → run_parse_request → run_response → run_parse_response</code> 四连协议替代自由聊天，并在 <code>--cot</code> 下执行 <code>belief_validation</code>。</span>
+          <span><strong>📦 实录 2 实体化：<code>Code/cwah/LLM/Ours_LLM.py</code> + <code>scripts/symbolic_obs_llm_llm.sh</code>（C-WAH 四房结构化问答与轨迹校验实录）</strong> — 展示 Alice 与 Bob 在 VirtualHome（虚拟家庭多机家务仿真器） 4 间房（<code>livingroom / kitchen / bedroom / bathroom</code>）如何用 <code>run_request → run_parse_request → run_response → run_parse_response</code> 四连协议替代自由聊天，并在 <code>--cot</code> 下执行 <code>belief_validation</code>。</span>
           <span class="mft-hint-txt">C-WAH 4 房间协议 ｜ gpt-4o-mini + --cot ｜ 缺 cwah/dataset 须自 CoELA 补拷</span>
         </div>
         <div class="mft-stage">
@@ -4536,7 +4536,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tr><td>启动命令</td><td><code>--communication --lm_id gpt-4o-mini-2024-07-18 --t 0.7 --max_tokens 1024 --cot</code></td><td>官方明确打开 <code>--cot</code> 与 <code>--communication</code></td></tr><tr><td>4 类房间分类枚举</td><td><code>A. livingroom</code> · <code>B. kitchen</code> · <code>C. bedroom</code> · <code>D. bathroom</code>（<code>Ours_LLM.py:L445-448</code>）</td><td><code>run_parse_request()</code> 将所有通信请求严格规整到这 4 个房间桶里</td></tr><tr><td>本地数据缺口提醒</td><td><code>Code/cwah/dataset/</code> 目录在本仓库缺失</td><td>本地复跑须将 CoELA 的 <code>test_env_set_help.pik</code> 拷入该目录</td></tr>
         </tbody>
       </table>
-<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>切勿去掉脚本里的 <code>--cot</code> 参数！源码 <code>Ours_LLM.py:L841</code> 与 <code>L955</code> 在非 CoT 分支误用 <code>prompt = ...</code> 覆盖了前文上下文。</div></div>
+<div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>切勿去掉脚本里的 <code>--cot</code> 参数！源码 <code>Ours_LLM.py:L841</code> 与 <code>L955</code> 在非 CoT（思维链逐步推理） 分支误用 <code>prompt = ...</code> 覆盖了前文上下文。</div></div>
         </div>
           </div>
         </div>

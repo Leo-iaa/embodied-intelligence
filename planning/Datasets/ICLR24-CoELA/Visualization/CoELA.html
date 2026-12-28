@@ -3046,7 +3046,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>模块实例</th><th>每机私有内容</th><th>隔离边界</th></tr></thead>
         <tbody>
-          <tr><td>视觉/记忆模块 <code>agent_memory</code></td><td>各自第一视角 RGB-D + Mask R-CNN（或 <code>--no_gt_mask</code> 对照）重建私有语义与占用地图</td><td>绝不合并全局上帝地图，只记自己亲眼看过的房间与物体</td></tr><tr><td>规划与通信模板</td><td><code>prompt_com.csv</code> 含两行：<code>base</code>（选动作）与 <code>gen</code>（起草消息），替换各自 <code>$AGENT_NAME$</code> / <code>$OPPO_NAME$</code></td><td>双方各自走独立 <code>LLM.run()</code>，互不偷看对方思考链</td></tr><tr><td>C-WAH 双平台适配</td><td><code>Code/cwah/LLM/LLM.py</code> 复用完全相同的 <code>gen → available_plans → base</code> 双阶段范式</td><td>仅将任务目标从“运回床边”切换为公寓家务谓词</td></tr>
+          <tr><td>视觉/记忆模块 <code>agent_memory</code></td><td>各自第一视角 RGB-D（彩色图与深度图） + Mask R-CNN（或 <code>--no_gt_mask</code> 对照）重建私有语义与占用地图</td><td>绝不合并全局上帝地图，只记自己亲眼看过的房间与物体</td></tr><tr><td>规划与通信模板</td><td><code>prompt_com.csv</code> 含两行：<code>base</code>（选动作）与 <code>gen</code>（起草消息），替换各自 <code>$AGENT_NAME$</code> / <code>$OPPO_NAME$</code></td><td>双方各自走独立 <code>LLM.run()</code>，互不偷看对方思考链</td></tr><tr><td>C-WAH 双平台适配</td><td><code>Code/cwah/LLM/LLM.py</code> 复用完全相同的 <code>gen → available_plans → base</code> 双阶段范式</td><td>仅将任务目标从“运回床边”切换为公寓家务谓词</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>🌰 TDW-MAT 题 0（<code>5a_0_0</code>, <code>food</code>）开局：Alice 与 Bob 在客厅不同角落出生，各自 <code>goal_desc</code> 都是把 10 份食物运回床边，但谁也不知道厨房和办公室里藏着什么食物和篮子。</div></div>
@@ -3156,7 +3156,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 答案抽取容错、底层技能映射与不计分字段拆解</span></div>
             <div class="mft-title">📤 输出单选字母/宏动作文本，经 3 级解析落盘为 6 类底层控制器动作</div>
-            <div class="mft-brief">Planning LLM 的自然语言回复先经 3 级 <code>parse_answer()</code> 抽成唯一宏动作，再由 <code>lm_agent.py</code> 解包为 A* 导航/抓取/发消息等底层动作；CoT 推理文字与消息文本本身不直接计分。</div>
+            <div class="mft-brief">Planning LLM 的自然语言回复先经 3 级 <code>parse_answer()</code> 抽成唯一宏动作，再由 <code>lm_agent.py</code> 解包为 A* 导航/抓取/发消息等底层动作；CoT（思维链逐步推理） 推理文字与消息文本本身不直接计分。</div>
             <div class="mft-chips"><span class="mft-mini-chip">3 级 parse_answer 兜底</span><span class="mft-mini-chip">6 类底层执行器</span><span class="mft-mini-chip">CoT/聊天文字不直接计分</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="output" style="--mc:#9333ea;" onclick="mftToggle('output')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4347,7 +4347,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ICLR24-CoELA/Code/（164 文件 · 1.3 MB）</li><li>本地数据目录：Datasets/ICLR24-CoELA/Data/（88 文件 · 11.86 MB）— Data/ 共 87 文件（11.86 MB）：cwah_dataset/（test_env_set_help.pik 等 7 文件）+ tdw_mat_dataset/（24 题 test_env.json 与场景布局 80 JSON）</li><li>复现提醒：PASS 标杆；88 份数据文件完整，注意 C-WAH(openai=1) 需分环境运行并补填 API 客户端。</li><li>本地 Data/ 已完整收录 TDW-MAT 全部 24 个测试场景配置与元数据（tdw_mat_dataset/）及 C-WAH 全部 50 个测试任务（test_env_set_help.pik）；在线运行仿真需另配 TDW / VirtualHome Unity 可执行端。</li>
+          <li>本地代码目录：Datasets/ICLR24-CoELA/Code/（164 文件 · 1.3 MB）</li><li>本地数据目录：Datasets/ICLR24-CoELA/Data/（88 文件 · 11.86 MB）— Data/ 共 87 文件（11.86 MB）：cwah_dataset/（test_env_set_help.pik 等 7 文件）+ tdw_mat_dataset/（24 题 test_env.json 与场景布局 80 JSON）</li><li>复现提醒：PASS 标杆；88 份数据文件完整，注意 C-WAH(openai=1) 需分环境运行并补填 API 客户端。</li><li>本地 Data/ 已完整收录 TDW-MAT 全部 24 个测试场景配置与元数据（tdw_mat_dataset/）及 C-WAH 全部 50 个测试任务（test_env_set_help.pik）；在线运行仿真需另配 TDW / VirtualHome（虚拟家庭多机家务仿真器） Unity 可执行端。</li>
         </ol>
       </div>
     </div>
@@ -4805,7 +4805,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · C-WAH 符号技能输出与执行</span></div>
-              <div class="mft-title">📤 输出单选字母 → 拆成 VirtualHome 原子指令（walk/open/grab/putback）</div>
+              <div class="mft-title">📤 输出单选字母 → 拆成 VirtualHome（虚拟家庭多机家务仿真器） 原子指令（walk/open/grab/putback）</div>
               <div class="mft-brief">经 <code>cwah/LLM/LLM.py:L233</code> 同款 3 级 <code>parse_answer()</code> 解析出高层动作，再由底层转为 VirtualHome 原子动作序列。</div>
               <div class="mft-chips"><span class="mft-mini-chip">同款 3 级 parse_answer</span><span class="mft-mini-chip">原子技能展开</span></div>
             </div>

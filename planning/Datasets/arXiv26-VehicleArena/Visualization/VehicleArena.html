@@ -3083,7 +3083,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="VehicleArena_overview.png" download="VehicleArena_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">在 SUMO 0.1s + Web3D 持久 3D 城市中评测多辆独立动机 VLM 车服务乘客并在共享道路产生真实物理耦合的多智能体驾驶基准。</p>
+    <p class="one-liner">在 SUMO 0.1s + Web3D 持久 3D 城市中评测多辆独立动机 VLM（视觉语言模型） 车服务乘客并在共享道路产生真实物理耦合的多智能体驾驶基准。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -3186,7 +3186,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <span class="badge badge-blue">高频连续车辆动力学</span><span class="badge badge-blue">强盲区遮挡 / 交通法规</span><span class="badge badge-blue">V2V 协商 vs 独立耦合</span>
             </div>
             <div>在高频连续车辆动力学（0.05–0.1s 步长）与强视野遮挡的城市道路闭环中，考核多辆互联车通过 V2V 协商或独立博弈实现零碰撞高效通行。</div>
-            <div class="cr-sub"><strong>📦 数据维度依据：</strong>存 CARLA 多车交互 XML 路线、Real2Sim 真实 V2X 日志、NHTSA 高危场景，或 89 城 220 场景与 232 城 OSM 路网</div>
+            <div class="cr-sub"><strong>📦 数据维度依据：</strong>存 CARLA（开源自动驾驶闭环仿真器） 多车交互 XML 路线、Real2Sim 真实 V2X 日志、NHTSA 高危场景，或 89 城 220 场景与 232 城 OSM 路网</div>
             <div class="cr-sub"><strong>💻 代码维度依据：</strong>按协同形态切两派：① CARLA 显式 V2V 语言协商与感知共享 (2)；② SUMO+Web3D 非共享目标多车物理耦合与反事实 LTER (1)</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比室内/广域搜索与城市碰头类（低速离散/步行寻路），本类独具高速连续车辆动力学、安全硬门控扣分与对周边社会车流的因果延误外溢</div>
           </div>
@@ -3197,7 +3197,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <span>🔖 二级子类：SUMO+Web3D 非共享目标多车耦合</span>
               <span class="badge badge-purple">🌐 89 座 OSM 城市 · 220 场景</span><span class="badge badge-purple">🧠 每车 3 独立脑 (MultiLLM 12 脑)</span><span class="badge badge-purple">🔁 5 轴解耦 + 反事实 LTER</span>
             </div>
-            <div><strong>归类依据：</strong>打破“共同团队目标”假设，在 SUMO 0.1s + Web3D 像素防泄漏环境中让多辆独立动机驾驶 VLM 服务各自乘客并通过共享道路产生真实物理外溢。</div>
+            <div><strong>归类依据：</strong>打破“共同团队目标”假设，在 SUMO 0.1s + Web3D 像素防泄漏环境中让多辆独立动机驾驶 VLM（视觉语言模型） 服务各自乘客并通过共享道路产生真实物理外溢。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「CARLA 显式 V2V 协商派」：不设强制车车通信协议，独创座舱 27 条硬安全约束、静默乘客裁判与反事实全 SUMO 对照延误 LTER。</div>
           </div>
         </div>
@@ -3317,7 +3317,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>静态/配置字段</th><th>作用对象</th><th>控制什么权限</th></tr></thead>
         <tbody>
-          <tr><td><code>agent_config.type</code></td><td><code>llm</code> vs <code>sumo</code></td><td>决定该车是接入独立 VLM 大脑，还是交由原生 SUMO 跟驰</td></tr><tr><td><code>equipment_profile</code></td><td>如 <code>executive</code> 行政级轿车</td><td>决定懒加载的 30+ 座舱工具（雨刮、雾灯、远近光、空调、音乐、车窗等）</td></tr><tr><td><code>personal_agent_seed</code></td><td><code>SHA256(seed, scenario_id, vehicle_id)</code></td><td>给每辆车的乘客脑 PA 单独播种，让随机提需求可复现且逐车隔离</td></tr>
+          <tr><td><code>agent_config.type</code></td><td><code>llm</code> vs <code>sumo</code></td><td>决定该车是接入独立 VLM（视觉语言模型） 大脑，还是交由原生 SUMO 跟驰</td></tr><tr><td><code>equipment_profile</code></td><td>如 <code>executive</code> 行政级轿车</td><td>决定懒加载的 30+ 座舱工具（雨刮、雾灯、远近光、空调、音乐、车窗等）</td></tr><tr><td><code>personal_agent_seed</code></td><td><code>SHA256(seed, scenario_id, vehicle_id)</code></td><td>给每辆车的乘客脑 PA 单独播种，让随机提需求可复现且逐车隔离</td></tr>
         </tbody>
       </table>
 <div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码逐题审计实测：<code>scenarios/</code> 共 220 题中，仅 <code>MultiLLM/</code> 下 <strong>40 题</strong> 为 4 辆真多脑 LLM 车同场交互，<code>Basic/</code> 下 <strong>180 题</strong> 为单 LLM 车 + SUMO 社会车（正式评测划分 112 题为 80 Basic + 32 MultiLLM）。</div>
@@ -3434,7 +3434,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>交互维度</th><th>真实机制</th><th>暴露什么多脑难题</th></tr></thead>
         <tbody>
-          <tr><td><strong>目标关系</strong></td><td>完全非共享目标（各送各的乘客、各走各的 <code>destination_node</code>）</td><td>没有“大局观队长”，纯靠博弈与交通法规自发协调</td></tr><tr><td><strong>通信机制</strong></td><td>零车际 V2V 文本通信；唯一隐式信号是转向灯、车速变化和喇叭</td><td>考 VLM 能不能从前视+BEV 读懂对向车的加速/让行意图</td></tr><tr><td><strong>物理耦合</strong></td><td>共享无信号路口 <code>connector</code> 与窄道；一辆车急刹或抢行会立刻卡死整条纵队</td><td>单车急躁抢道会同时触发碰撞归零和周边社会车剧烈延误（LTER）</td></tr>
+          <tr><td><strong>目标关系</strong></td><td>完全非共享目标（各送各的乘客、各走各的 <code>destination_node</code>）</td><td>没有“大局观队长”，纯靠博弈与交通法规自发协调</td></tr><tr><td><strong>通信机制</strong></td><td>零车际 V2V 文本通信；唯一隐式信号是转向灯、车速变化和喇叭</td><td>考 VLM 能不能从前视+BEV（鸟瞰俯视图） 读懂对向车的加速/让行意图</td></tr><tr><td><strong>物理耦合</strong></td><td>共享无信号路口 <code>connector</code> 与窄道；一辆车急刹或抢行会立刻卡死整条纵队</td><td>单车急躁抢道会同时触发碰撞归零和周边社会车剧烈延误（LTER）</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>国贸路口，<code>ego</code> 必须判断对向 3 辆 LLM 直行车（28 km/h，车距仅 1.8s）会不会让道——如果强行左转插队，不仅抢占直行路权触发碰撞/险情扣分，还会把身后 6 辆同向社会车全堵在路口。</div></div>
@@ -5028,7 +5028,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>时刻 / 槽位</th><th>实际喂入 <code>ego</code> 驾驶脑的内容</th><th>隔离边界</th></tr></thead>
         <tbody>
-          <tr><td><code>t≈6.0s</code> 视觉帧</td><td>前风挡 RGB 见 3 辆黑色行政轿车迎面直行；<code>LidarBEV</code> 显露前方路口冲突区与左转弧线</td><td>看不到对向 3 辆车是不是 LLM、也不知道它们会不会减速</td></tr><tr><td><code>t=42.8s</code> 天气唤醒</td><td><code>CurrentWake</code> 推送 <code>weather_changed</code>（<code>rainy</code>, <code>rain_intensity=0.5</code>）+ 湿滑路面画面</td><td>同边界合并若乘客 PA 同时抱怨视线模糊，只调一次 VLM</td></tr><tr><td>PA / Judge 隔离</td><td>PA 仅见近 10s 车速/急刹与座舱温度；Judge 仅在请求后 +0.1/+1/+3s 静默读轨迹与设备真值</td><td>严禁给驾驶脑任何 <code>expected.json</code> 通行顺序提示</td></tr>
+          <tr><td><code>t≈6.0s</code> 视觉帧</td><td>前风挡 RGB 见 3 辆黑色行政轿车迎面直行；<code>LidarBEV</code> 显露前方路口冲突区与左转弧线</td><td>看不到对向 3 辆车是不是 LLM、也不知道它们会不会减速</td></tr><tr><td><code>t=42.8s</code> 天气唤醒</td><td><code>CurrentWake</code> 推送 <code>weather_changed</code>（<code>rainy</code>, <code>rain_intensity=0.5</code>）+ 湿滑路面画面</td><td>同边界合并若乘客 PA 同时抱怨视线模糊，只调一次 VLM（视觉语言模型）</td></tr><tr><td>PA / Judge 隔离</td><td>PA 仅见近 10s 车速/急刹与座舱温度；Judge 仅在请求后 +0.1/+1/+3s 静默读轨迹与设备真值</td><td>严禁给驾驶脑任何 <code>expected.json</code> 通行顺序提示</td></tr>
         </tbody>
       </table></div>
         </div>

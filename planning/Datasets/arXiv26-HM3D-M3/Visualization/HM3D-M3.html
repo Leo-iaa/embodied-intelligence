@@ -2734,6 +2734,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 
 
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
+
 
 /* asset-tree-css-v1 */
 .fs-tree-card {
@@ -2911,139 +3044,6 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
-
-/* leaderboard-sota-css-v1 */
-.topbar { flex-wrap: wrap; row-gap: 6px; }
-.topbar-nav { flex-wrap: wrap; }
-#leaderboard { scroll-margin-top: 78px; }
-.lb-meta-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
-  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
-  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
-}
-.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.lb-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
-  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
-}
-.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
-.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
-.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-.lb-total-link {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
-  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
-  transition: opacity 0.15s ease;
-}
-.lb-total-link:hover { opacity: 0.88; }
-.lb-intro {
-  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
-}
-.lb-intro code {
-  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
-  border-radius: 5px; padding: 1px 6px; color: #0f172a;
-}
-.lb-subtable-block { margin-bottom: 24px; }
-.lb-subtable-block:last-child { margin-bottom: 0; }
-.lb-subtable-title {
-  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-}
-.lb-subtable-desc {
-  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
-}
-.lb-table-wrap {
-  width: 100%; overflow-x: auto; background: #ffffff;
-  border-radius: 4px; margin-bottom: 8px;
-}
-table.lb-table {
-  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
-  color: #1e293b; background: #ffffff;
-  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
-}
-table.lb-table thead tr.lb-group-row th {
-  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
-  text-align: center; vertical-align: middle; background: #ffffff;
-}
-table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
-table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
-table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
-table.lb-table thead tr.lb-group-row th.lb-super-th {
-  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
-}
-table.lb-table thead tr.lb-metric-row th {
-  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
-  text-align: center; vertical-align: bottom; background: #ffffff;
-  border-bottom: 1.5px solid #334155; white-space: nowrap;
-}
-table.lb-table thead tr.lb-single-row th {
-  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
-  text-align: center; vertical-align: middle; background: #ffffff;
-  border-bottom: 1.5px solid #334155;
-}
-table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
-table.lb-table tbody tr.lb-cat-row td {
-  padding: 7px 12px; background: #f1f5f9; color: #334155;
-  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
-  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
-}
-table.lb-table tbody tr.lb-data-row td {
-  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
-}
-table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
-table.lb-table tbody tr.lb-data-row td.lb-td-method {
-  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
-}
-table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
-table.lb-table tbody tr.lb-data-row td.lb-td-num {
-  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
-}
-table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
-  font-weight: 800; color: #0f172a;
-}
-table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
-  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
-}
-table.lb-table tbody tr.lb-data-row td.lb-td-eff {
-  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
-}
-.lb-dash { color: #94a3b8; }
-.lb-src-pill {
-  display: inline-block; padding: 2px 9px; border-radius: 6px;
-  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
-  font-size: 11.3px; font-weight: 600; white-space: nowrap;
-}
-.lb-src-pill.is-ext {
-  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
-}
-.lb-src-pill.is-human {
-  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
-}
-table.lb-table tbody tr.lb-sota-row {
-  background: #fefce8 !important;
-}
-table.lb-table tbody tr.lb-sota-row td {
-  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
-}
-table.lb-table tbody tr.lb-sota-row td.lb-td-method {
-  font-weight: 800; color: #0f172a;
-}
-table.lb-table tbody tr.lb-ours-row {
-  background: #ecfdf5 !important;
-}
-table.lb-table tbody tr.lb-ours-row td {
-  border-top: 1.6px dashed #10b981; border-bottom: none;
-  color: #065f46; font-weight: 800; padding: 10px 9px;
-}
-table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
-table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
-.lb-footnote {
-  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
-}
-.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -3169,7 +3169,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             </div>
             <div>不操作物体，专考多机在大尺度未知空间（36 套大宅、6 城空地路网或 AirSim/Isaac 广域街区）向外分工覆盖、接力定位并确认目标物。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>存分散出生坐标与三模态目标（HM3D-M3）、6 城 2,125 题空地索引（AGOS-Bench），或 30 题 4 机广域航拍搜索/求和回合与 11 套多脑 YAML（DroneCATS）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>HM3D-M3 为 2–4 机异步全景寻标；AGOS-Bench 为 UAV/UGV 严格相机隔离接力确认；DroneCATS 为 1 Commander VLM + 4 独立线程子机 VLM 分层/无队长双模式搜寻</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>HM3D-M3 为 2–4 机异步全景寻标；AGOS-Bench 为 UAV/UGV 严格相机隔离接力确认；DroneCATS 为 1 Commander VLM（视觉语言模型） + 4 独立线程子机 VLM 分层/无队长双模式搜寻</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比开放城市汇合碰头类（向内聚拢找队友，无外部目标物），本类协同方向正好相反——考「向外撒开、不重复扫图、异构互补找目标」</div>
           </div>
 
@@ -3179,7 +3179,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <span>🔖 二级子类：向外撒开 · 多机协同搜寻目标</span>
               <span class="badge badge-purple">🏡 大住宅三模态寻宝 (HM3D-M3)</span><span class="badge badge-purple">🚁 城市空地异构寻车 (AGOS-Bench)</span><span class="badge badge-purple">🛸 4 机分层/去中心化航拍搜索 (DroneCATS)</span>
             </div>
-            <div><strong>归类依据：</strong>多机分工向外搜索未知大空间里的目标物：HM3D-M3 考 2–4 机在大宅中分头找齐多模态目标，AGOS-Bench 考 UAV 与六视角 UGV 严格隔离接力搜车，DroneCATS 考 1 Commander + 4 独立线程无人机分层/去中心化广域寻标与汇总。</div>
+            <div><strong>归类依据：</strong>多机分工向外搜索未知大空间里的目标物：HM3D-M3 考 2–4 机在大宅中分头找齐多模态目标，AGOS-Bench 考 UAV（无人机） 与六视角 UGV（无人地面车） 严格隔离接力搜车，DroneCATS 考 1 Commander + 4 独立线程无人机分层/去中心化广域寻标与汇总。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「向内聚拢 · 碰头派」：协同方向完全相反——本派考的是「向外撒开、不重复扫图、异构接力确认目标」，找到目标即完工。</div>
           </div>
         </div>
@@ -3244,8 +3244,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：LaViRA full（<code>--control-mode full</code> → <code>k2-async-keep-goals-pa</code>）</strong> — 严格关闭团队俯视图（<code>--no-team-topdown-map</code>）和目标公告板，各机只维护自己确认的 FOUND 列表，靠共享带步龄的队友 <code>progress_analysis</code> 文本摘要隐式避让重叠搜索。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 2–4 台机器人分散出生在 148㎡ HM3D 豪宅里，合力找齐“地毯(类别) + 白色洗碗机(文本) + 参考图冰箱(图像)”等 3–5 个三模态目标，比谁的最慢那台走得最短（Makespan）</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：LaViRA full（<code>--control-mode full</code> → <code>k2-async-keep-goals-pa</code>）</strong> — 严格关闭团队俯视图（<code>--no-team-topdown-map</code>）和目标公告板，各机只维护自己确认的 FOUND（已确认寻获）列表，靠共享带步龄的队友 <code>progress_analysis</code>（每台机基于本机初始全景与历史帧生成的探索进度摘要，用于广播避让重搜，严禁抄写当下画面或队友声明）隐式避让重叠搜索。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 2–4 台机器人分散出生在 148㎡ HM3D（照片级室内三维住宅数据集） 豪宅里，合力找齐“地毯(类别) + 白色洗碗机(文本) + 参考图冰箱(图像)”等 3–5 个三模态目标，比谁的最慢那台走得最短（Makespan）</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3254,7 +3254,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">FMM 沿 3D 路点走离散步 → 触发 `needs_decision` 原地旋转刷新 4 向全景 → 刷新 `progress_analysis` 与步龄</span>
+              <span id="mftLoopTxt">FMM（快速行进法）沿 3D 路点走离散步 → 触发 `needs_decision`（重规划信号）原地旋转刷新 4 向全景 → 刷新 `progress_analysis`（历史探索摘要）与步龄</span>
             </div>
             <div class="mft-spine">
               
@@ -3262,7 +3262,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（Data/ma_official_{val_1000,mini_100}_*.json.gz）</span></div>
-            <div class="mft-title">📦 HM3D-M3 考卷拆成 3 路：分散出生多机、三模态混合目标集、预存精确 Oracle Makespan</div>
+            <div class="mft-title">📦 HM3D-M3 考卷拆成 3 路：分散出生多机、三模态混合目标集、预存精确 Oracle Makespan（团队最慢成员耗时或路程）</div>
             <div class="mft-brief">本地收录 <code>Val-1000</code> 与 <code>Mini-100</code>（横跨 36 个照片级 HM3D 场景，<code>K∈{2,3,4}</code> 机找 <code>M∈{3,4,5}</code> 个目标），每道题都在离线生成阶段预算好精确最优多机路径与测地距离矩阵。</div>
             <div class="mft-chips"><span class="mft-mini-chip">Val-1000 / Mini-100</span><span class="mft-mini-chip">K=2–4 机 × M=3–5 目标</span><span class="mft-mini-chip">ON + TN + IIN 三模态</span></div>
           </div>
@@ -3281,7 +3281,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>静态字段</th><th>装的啥东西</th><th>仿真器怎么用</th></tr></thead>
         <tbody>
-          <tr><td><code>scene_id</code></td><td>HM3D 照片级扫描网格（如 <code>00876-mv2HUxq3B53.basis.glb</code>）</td><td>加载高保真多房间 3D 住宅与 NavMesh 可走网格</td></tr><tr><td><code>agents[0..K-1]</code></td><td>每台机的 <code>start_position</code> 与 <code>start_rotation</code> 四元数</td><td>把 <code>K</code> 台机器人放到分散起点（间距从 <code>0.1m</code> 到 <code>17.8m+</code>）</td></tr><tr><td><code>goals_set[].instance_reach_points</code></td><td>每个真实目标周围 5–8 个可达 3D 采样点</td><td>严禁喂给模型，专留到回合结束后算精确测地距离</td></tr>
+          <tr><td><code>scene_id</code></td><td>HM3D 照片级扫描网格（如 <code>00876-mv2HUxq3B53.basis.glb</code>）</td><td>加载高保真多房间 3D 住宅与 NavMesh（可行走三维导航网格） 可走网格</td></tr><tr><td><code>agents[0..K-1]</code></td><td>每台机的 <code>start_position</code> 与 <code>start_rotation</code> 四元数</td><td>把 <code>K</code> 台机器人放到分散起点（间距从 <code>0.1m</code> 到 <code>17.8m+</code>）</td></tr><tr><td><code>goals_set[].instance_reach_points</code></td><td>每个真实目标周围 5–8 个可达 3D 采样点</td><td>严禁喂给模型，专留到回合结束后算精确测地距离</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>加载 <code>147.95 m²</code> 的 <code>00876</code> 大住宅，把 Agent 0 和 Agent 1 出生在相距 <code>17.83m</code> 的房子两端，谁也看不到谁。</div></div>
@@ -3315,20 +3315,20 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>后台字段</th><th>装的啥东西</th><th>评判怎么用</th></tr></thead>
         <tbody>
-          <tr><td><code>routing.oracle_makespan</code> (<code>d*</code>)</td><td>最优多机分工下“最慢那台”的最短路径长度（米）</td><td>作为 <code>MSPL</code> 分子基准；另有 <code>oracle_assignment</code> 与 <code>start_goal_geo / goal_goal_geo</code> 矩阵</td></tr><tr><td><code>difficulty.allocation_critical</code></td><td>标记贪心最近分配与最优分配差距巨大的难题（<code>allocation_gap</code>）</td><td>单独切出「强依赖分工」子集检验多脑协同真实价值</td></tr><tr><td><code>budget_geo</code> / <code>success_distance</code></td><td>每机测地路径预算（约 <code>3 × d*</code>）与达标距离阈值 <code>1.0m</code>（默认步上限 <code>500</code>）</td><td>超步数/超预算强停；终局用 <code>≤1.0m</code> 硬判声明真假</td></tr>
+          <tr><td><code>routing.oracle_makespan</code> (<code>d*</code>)</td><td>最优多机分工下“最慢那台”的最短路径长度（米）</td><td>作为 <code>MSPL</code>（最慢机路径加权成功率） 分子基准；另有 <code>oracle_assignment</code> 与 <code>start_goal_geo / goal_goal_geo</code> 矩阵</td></tr><tr><td><code>difficulty.allocation_critical</code></td><td>标记贪心最近分配与最优分配差距巨大的难题（<code>allocation_gap</code>）</td><td>单独切出「强依赖分工」子集检验多脑协同真实价值</td></tr><tr><td><code>budget_geo</code> / <code>success_distance</code></td><td>每机测地路径预算（约 <code>3 × d*</code>）与达标距离阈值 <code>1.0m</code>（默认步上限 <code>500</code>）</td><td>超步数/超预算强停；终局用 <code>≤1.0m</code> 硬判声明真假</td></tr>
         </tbody>
       </table></div>
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill">加载 HM3D 照片级 3D 场景、分散出生位与三模态目标集（ON / TN / IIN）</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">加载 HM3D（照片级三维住宅数据集）3D 场景、分散出生位与三模态目标集（ON 类别导航 / TN 文本导航 / IIN 实例图导航）</span></div>
               
       <div class="mft-row" data-step="input">
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
-            <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 异步唤醒时的三段 VLM 多模态输入（ma_decision.py + async_board_pa.py）</span></div>
+            <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 异步唤醒时的三段 VLM（视觉语言模型） 多模态输入（ma_decision.py + async_board_pa.py）</span></div>
             <div class="mft-title">📥 三段 VLM 各吃各的图：LA 看全景+参考图+历史帧+队友摘要，VA 专看单视 RGB+深度</div>
-            <div class="mft-brief">当某台机器人走到目标路点（≤0.75m）或卡死/自旋触发重规划时，先原地 360° 拍 4 向（或 8 向）RGB-D 全景，再分别喂给 Verifier-V2、LA 和 VA 三个分工明确的 VLM 模块。</div>
+            <div class="mft-brief">当某台机器人走到目标路点（≤0.75m）或卡死/自旋触发重规划时，先原地 360° 拍 4 向（或 8 向）RGB-D（彩色图与深度图） 全景，再分别喂给 Verifier-V2（无真值泄漏的独立视觉到点复核器）、LA 和 VA 三个分工明确的 VLM 模块。</div>
             <div class="mft-chips"><span class="mft-mini-chip">📷 4 向 RGB-D 全景</span><span class="mft-mini-chip">🖼️ IIN 参考图 + 历史帧</span><span class="mft-mini-chip">🗣️ 带步龄队友摘要</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
@@ -3346,7 +3346,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>输入槽位</th><th>实际喂入内容</th><th>防幻觉/防作弊硬规则</th></tr></thead>
         <tbody>
-          <tr><td><code>CURRENT 4-DIRECTIONAL VIEWS</code></td><td>当前原地旋转采集的 4 向（0°/90°/180°/270°）RGB 图（也支持 8 向 45°）</td><td>严禁抄进 <code>progress_analysis</code>，仅供决策当前走哪边</td></tr><tr><td><code>NAVIGATION HISTORY</code></td><td>本机沿途走过的历史关键帧图像队列</td><td>唯一允许用于改写 <code>progress_analysis</code> 的视觉素材</td></tr><tr><td><code>target_reference_images</code></td><td>尚未被本机确认的 <code>IIN</code> 目标 512×512 参考图</td><td>显式提醒模型“参考图只是示例，不是当前已找到证据”</td></tr><tr><td>队友 <code>progress_analysis</code></td><td><code>- agent_k (N steps ago): ...</code> 带步龄的队友最新全文摘要</td><td>标注已过期步数，提醒大脑队友情报可能有滞后；且<strong>不给团队俯视图</strong></td></tr>
+          <tr><td><code>CURRENT 4-DIRECTIONAL VIEWS</code></td><td>当前原地旋转采集的 4 向（0°/90°/180°/270°）RGB 图（也支持 8 向 45°）</td><td>严禁抄进 <code>progress_analysis</code>，仅供决策当前走哪边</td></tr><tr><td><code>NAVIGATION HISTORY</code></td><td>本机沿途走过的历史关键帧图像队列</td><td>唯一允许用于改写 <code>progress_analysis</code> 的视觉素材</td></tr><tr><td><code>target_reference_images</code></td><td>尚未被本机确认的 <code>IIN</code> 目标 512×512 参考图</td><td>显式提醒模型“参考图只是示例，不是当前已找到证据”</td></tr><tr><td>队友 <code>progress_analysis</code>（队友探索进度摘要）</td><td><code>- agent_k (N steps ago): ...</code> 带步龄（<code>current_step - last_step</code>）的队友最新全文摘要，对应论文 Table III 的 <code>SP</code>（Shared Progress）信道</td><td>标注已过期步数，提醒大脑队友情报可能有滞后；<strong>只用于避让已搜区域，严禁抄进自己的 <code>progress_analysis</code>，也不能当宣称找到目标（<code>claim_goal_id</code>）的证据</strong>；且<strong>不给团队俯视图</strong></td></tr>
         </tbody>
       </table>
 <div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测提醒：虽然底层 FMM 导航使用了 <code>SharedMappingPlanner</code> 维护可行走地图，但在论文主模式 <code>full</code>（<code>--no-team-topdown-map</code>）下，<strong>绝不把团队俯视图或队友位置坐标喂给 VLM</strong>，且每机也不直接共享彼此的 FOUND 列表，全靠队友文字摘要协调。</div></div>
@@ -3370,7 +3370,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill" id="mftGap2">单机异步触发全景 → 喂入全量目标 + 仅本机已找清单 + 队友带步龄 progress_analysis 摘要</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill" id="mftGap2">单机异步触发全景 → 喂入全量目标 + 仅本机已找清单 + 队友带步龄 progress_analysis（历史探索摘要）</span></div>
               
       <div class="mft-row" data-step="hub">
         <div class="mft-main-slot">
@@ -3403,16 +3403,16 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
         <div class="mft-child" data-modes="M0">
           <div class="mft-child-head">
-            <span class="mft-child-title">🗣️ 轻量通信机制：仅靠带步龄的 `progress_analysis` 摘要避让重搜</span>
-            <span class="mft-child-tag">async_board_pa.py : L143-L200</span>
+            <span class="mft-child-title">🗣️ 轻量通信机制：仅靠带步龄的 `progress_analysis`（第一人称历史探索摘要）避让重搜</span>
+            <span class="mft-child-tag">async_board_pa.py : L143-L200 &amp; prompts_real.py : L382-L429</span>
             <span class="mft-off-badge">团队看板模式额外开目标板</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">没有多轮来回嘴炮，每台机每次重规划时顺手把自己的历史探索总结成一段 <code>progress_analysis</code> 贴到公开槽位，附上距今步龄给队友参考。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;"><code>progress_analysis</code>（第一人称历史探索进度摘要，对应论文 Table III 消融项 <code>SP / Shared Progress</code>）是每台机器人在 LA（高层语言决策）输出 JSON 中的第一个字段。没有多轮来回嘴炮，每台机重规划时顺手更新自己的公开槽位，队友异步唤醒时会收到带步龄（<code>age = current_step - last_step</code>）的文本摘要用于避让已搜区域。</div>
 
       <table class="mft-kv-table">
-        <thead><tr><th>字段规则</th><th>设计意图</th><th>防作弊约束</th></tr></thead>
+        <thead><tr><th>字段规则</th><th>实际格式 / 设计意图</th><th>防作弊与防幻觉硬约束</th></tr></thead>
         <tbody>
-          <tr><td>只总结历史帧，禁抄当前 4 向图</td><td>汇报“我已经搜过客厅西侧看到沙发，正进厨房找洗碗机”</td><td>防止模型把眼前一闪而过的误判当成已探索定论</td></tr><tr><td>附带步龄 <code>(N steps ago)</code></td><td>让队友判断这条情报是不是 30 步前的老黄历</td><td>体现异步搜索下的真实信息延迟</td></tr>
+          <tr><td>① 只总结历史帧，禁抄当前 4 向图</td><td>JSON 输出 <code>{&quot;progress_analysis&quot;: &quot;已搜客厅西侧见沙发，正进厨房...&quot;, &quot;reasoning&quot;: ..., &quot;action&quot;: ..., &quot;claim_goal_id&quot;: &quot;&quot;}</code></td><td>只允许基于本机 <code>Initial Panorama</code>（初始全景）+ <code>Navigation History</code>（历史帧）撰写，防止把眼前一闪而过的误判当成定论</td></tr><tr><td>② 附带步龄 <code>(N steps ago)</code> 广播</td><td>队友收到的格式：<code>- agent_0 (4 steps ago): 从走廊向南进入厨房，已排查灶台与橱柜...</code></td><td>让异步队友判断情报新鲜度，且<strong>严禁把队友的 <code>progress_analysis</code> 抄进自己的 <code>progress_analysis</code></strong>（防传话滚雪球）</td></tr><tr><td>③ 仅作避让参考，非寻获证据</td><td>同时传给本机下游 <code>VA</code>（视觉落点模块）辅助结合历史定位</td><td><strong>绝对不能</strong>拿队友的 <code>progress_analysis</code> 当作 <code>claim_goal_id</code>（宣称找到目标）的依据</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -3444,19 +3444,19 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>阶段</th><th>谁来判</th><th>碰不碰仿真器 GT</th></tr></thead>
         <tbody>
-          <tr><td>① LA 提案到达</td><td>LA 认为某目标在 1 米内，输出 <code>stop=true, claim_goal_id=&quot;goal_1&quot;</code></td><td>❌ 不碰 GT：先让机器人走近该点（<code>stop_approach=True</code>）</td></tr><tr><td>② DCS 视觉复核（Verifier-V2）</td><td>抵近后原地拍全景，由 Verifier-V2 独立看图+深度核验目标是否在眼前且距离合理</td><td>❌ 不碰 GT：通过则写入 <code>policy_claim_records</code>（记录当时 3D 坐标 <code>claim_position</code>）</td></tr><tr><td>③ 回合结束统一验卷</td><td>全员停表后才调用 <code>score_policy_claims_at_episode_end()</code></td><td>✅ <strong>唯一碰 GT 时刻</strong>：用测地距离逐条核验每条 <code>claim_position</code> 是否真的 <code>≤1.0m</code>！</td></tr>
+          <tr><td>① LA 提案到达</td><td>LA 认为某目标在 1 米内，输出 <code>stop=true, claim_goal_id=&quot;goal_1&quot;</code></td><td>❌ 不碰 GT：先让机器人走近该点（<code>stop_approach=True</code>）</td></tr><tr><td>② DCS 视觉复核（Verifier-V2）</td><td>抵近后原地拍全景，由 Verifier-V2 独立看图+深度核验目标是否在眼前且距离合理</td><td>❌ 不碰 GT：通过则写入 <code>policy_claim_records</code>（记录当时 3D 坐标 <code>claim_position</code>）</td></tr><tr><td>③ 回合结束统一验卷</td><td>全员停表后才调用 <code>score_policy_claims_at_episode_end()</code></td><td>✅ <strong>唯一碰 GT 时刻</strong>：用测地距离逐条核验每条 <code>claim_position</code>（宣称找到目标时的 3D 坐标） 是否真的 <code>≤1.0m</code>！</td></tr>
         </tbody>
       </table></div>
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill">多机同帧触发时线程池并发跑 DCS 核验 → LA 方向决策 → VA 像素框定位三段 VLM</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">多机同帧触发时线程池并发跑 DCS（到点视觉验真）→ LA（高层语言宏观选向）→ VA（下游视觉像素框定位）三段 VLM（视觉语言模型）</span></div>
               
       <div class="mft-row" data-step="output">
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 三段 JSON 输出、像素→3D 反投影与计分边界（ma_decision.py）</span></div>
-            <div class="mft-title">📤 LA 选方向 + 写摘要 → VA 吐 `bbox_2d` 投影 3D 路点 → 终局只认备案坐标的真实测地距离</div>
+            <div class="mft-title">📤 LA 选方向 + 写摘要 → VA 吐 `bbox_2d（二维图像检测框坐标）` 投影 3D 路点 → 终局只认备案坐标的真实测地距离</div>
             <div class="mft-brief">大模型全程不直接输出底层按键，而是由 LA 出高层 JSON、VA 出图像框，代码用相机内参与深度把像素框反投影到 Habitat 世界坐标并吸附 NavMesh，交给 FMM 走出离散步伐。</div>
             <div class="mft-chips"><span class="mft-mini-chip">3 段严格 JSON</span><span class="mft-mini-chip">bbox_2d → 3D 路点反投影</span><span class="mft-mini-chip">只认终局测地距离 ≤1m</span></div>
           </div>
@@ -3475,7 +3475,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>阶段</th><th>严格 JSON 输出字段</th><th>下游执行器如何落地</th></tr></thead>
         <tbody>
-          <tr><td>LA 宏观决策</td><td><code>progress_analysis</code>（广播摘要）、<code>action</code>（如 <code>navigate to left</code> / <code>BACKTRACK</code>）、<code>stop</code>、<code>claim_goal_id</code></td><td>选 <code>BACKTRACK</code> 则弹出历史路点回退；选方向则把该方向视图送进 VA；<code>stop=true</code> 标记抵达后触发 DCS</td></tr><tr><td>VA 微观定位</td><td><code>{&quot;action&quot;: &quot;NAVIGATE&quot;, &quot;bbox_2d&quot;: [x1, y1, x2, y2]}</code>（<code>0..999</code> 归一化）</td><td>取框底中点像素 + 中值深度 + 相机内参矩阵 <code>K</code>，反投影出 Habitat <code>(x, z)</code> 并由 FMM 生成 <code>MOVE_FORWARD / TURN_LEFT / TURN_RIGHT</code></td></tr><tr><td>Verifier-V2 复核</td><td>核验通过标志 + <code>view_index</code> + 目标 <code>bbox_2d</code>（测内缩中值深度）</td><td>通过即把 <code>(agent_id, goal_index, claim_position)</code> 记入 <code>policy_claim_records</code></td></tr>
+          <tr><td>LA 宏观决策</td><td><code>progress_analysis</code>（广播摘要）、<code>action</code>（如 <code>navigate to left</code> / <code>BACKTRACK</code>（回溯至历史分叉点））、<code>stop</code>、<code>claim_goal_id</code>（机器人宣称已找到的目标编号）</td><td>选 <code>BACKTRACK</code> 则弹出历史路点回退；选方向则把该方向视图送进 VA；<code>stop=true</code> 标记抵达后触发 DCS</td></tr><tr><td>VA 微观定位</td><td><code>{&quot;action&quot;: &quot;NAVIGATE&quot;, &quot;bbox_2d&quot;: [x1, y1, x2, y2]}</code>（<code>0..999</code> 归一化）</td><td>取框底中点像素 + 中值深度 + 相机内参矩阵 <code>K</code>，反投影出 Habitat <code>(x, z)</code> 并由 FMM 生成 <code>MOVE_FORWARD / TURN_LEFT / TURN_RIGHT</code></td></tr><tr><td>Verifier-V2 复核</td><td>核验通过标志 + <code>view_index</code> + 目标 <code>bbox_2d</code>（测内缩中值深度）</td><td>通过即把 <code>(agent_id, goal_index, claim_position)</code> 记入 <code>policy_claim_records</code>（运行期备案的目标寻获声明记录）</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -3497,7 +3497,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill">VA 输出 0..999 归一化 bbox_2d → 深度反投影成 3D 路点 → FMM 走离散步；到达目标交 Verifier-V2 备案</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">VA 输出 0..999 归一化 bbox_2d（二维检测框）→ 深度反投影成 3D 路点 → FMM 走离散步；到达目标交 Verifier-V2（独立视觉复核器）备案</span></div>
               
       <div class="mft-row" data-step="eval">
         <div class="mft-main-slot">
@@ -3505,7 +3505,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 团队效率、公平性与协作增益全套指标（benchmark/metrics.py）</span></div>
             <div class="mft-title">🏆 不仅算 SR 和最慢机路径 MSPL，还独创 Gini 公平性、协作增益 CG 与冗余度</div>
             <div class="mft-brief">HM3D-M3 的评测脚本 <code>metrics.py</code> 是纯字典输入、零 GPU 依赖的精密数学模块，一口气衡量「找没找齐」「最慢那台走多远」「有没有一人干活三人摸鱼」「是不是比单机快」。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">SR &amp; SRAT</span><span class="mft-mini-chip">MSPL（最慢机效率）</span><span class="mft-mini-chip">Gini 公平性 &amp; 协作增益 CG</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">SR &amp; SRAT（团队全部目标达标率）</span><span class="mft-mini-chip">MSPL（最慢机效率）</span><span class="mft-mini-chip">Gini 公平性 &amp; 协作增益 CG</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="eval" style="--mc:#059669;" onclick="mftToggle('eval')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
         </div>
@@ -4457,7 +4457,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-HM3D-M3/Code/（635 文件 · 5.19 MB）</li><li>本地数据目录：Datasets/arXiv26-HM3D-M3/Data/（7 文件 · 1.52 MB）— Data/ 含 Val-1000 与 Mini-100 回合 .json.gz（36 场景，预存 oracle_makespan）+ Data/HF_Dataset_README.md（HF 13.54 GB 存 Train-16k 与 100K 教师样本，仅归档 README 未下大包）</li><li>复现提醒：1,000 Val + 100 Mini SHA256 校验通过；实跑需另下 HM3D 场景与 SHA256SUMS 列的 3 个 IIN 目标图包。</li><li>本地 Data/ 已完整下载官方 1,000 验证回合与 Mini-100 压缩包；实际运行仿真还需 HM3D 3D 场景文件、IIN 目标参考图包及 VLM API Key（论文默认 Qwen3.5-27B）。</li>
+          <li>本地代码目录：Datasets/arXiv26-HM3D-M3/Code/（635 文件 · 5.19 MB）</li><li>本地数据目录：Datasets/arXiv26-HM3D-M3/Data/（7 文件 · 1.52 MB）— Data/ 含 Val-1000 与 Mini-100 回合 .json.gz（36 场景，预存 oracle_makespan）+ Data/HF_Dataset_README.md（HF 13.54 GB 存 Train-16k 与 100K 教师样本，仅归档 README 未下大包）</li><li>复现提醒：1,000 Val + 100 Mini SHA256 校验通过；实跑需另下 HM3D（照片级室内三维住宅数据集） 场景与 SHA256SUMS 列的 3 个 IIN 目标图包。</li><li>本地 Data/ 已完整下载官方 1,000 验证回合与 Mini-100 压缩包；实际运行仿真还需 HM3D 3D 场景文件、IIN 目标参考图包及 VLM（视觉语言模型） API Key（论文默认 Qwen3.5-27B）。</li>
         </ol>
       </div>
     </div>
@@ -4496,7 +4496,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <svg class="mft-svg" id="rmftSvg_c1"></svg>
               <div class="mft-loop-tag" id="rmftLoopTag_c1">
                 <strong>↻ 本题 t→t+1 回流</strong>
-                <span>两机在 148㎡ 大宅各自异步探索：Agent 0 清扫南侧厨房+客厅 4 目标，Agent 1 直奔北侧浴室找淋浴玻璃，通过带步龄 progress_analysis 互通区域</span>
+                <span>两机在 148㎡ 大宅各自异步探索：Agent 0 清扫南侧厨房+客厅 4 目标，Agent 1 直奔北侧浴室找淋浴玻璃，通过带步龄 progress_analysis（第一人称历史探索进度摘要，用于广播避让重搜） 互通区域</span>
               </div>
               <div class="mft-spine">
                 
@@ -4541,7 +4541,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">加载 147.95㎡ HM3D 大宅 00876，两机相距 17.83m 异地出生</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">加载 147.95㎡ HM3D（照片级室内三维住宅数据集） 大宅 00876，两机相距 17.83m 异地出生</span></div>
                 
         <div class="mft-row" data-rstep="input">
           <div class="mft-main-slot">
@@ -4575,9 +4575,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-row" data-rstep="hub">
           <div class="mft-main-slot">
             <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
-              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 异步三段 VLM 实战推演</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 异步三段 VLM（视觉语言模型） 实战推演</span></div>
               <div class="mft-title">🧠 读懂队友摘要是关键：Agent 1 得知南侧厨房已有队友在扫，果断留在北翼深挖浴室！</div>
-              <div class="mft-brief">厨房里挤着冰箱、洗碗机、微波炉 3 个目标（彼此间距仅 <code>1.6m–3.5m</code>）；如果 Agent 1 没读队友摘要也跑 16 米去厨房，整队 Makespan 立刻爆炸。</div>
+              <div class="mft-brief">厨房里挤着冰箱、洗碗机、微波炉 3 个目标（彼此间距仅 <code>1.6m–3.5m</code>）；如果 Agent 1 没读队友摘要也跑 16 米去厨房，整队 Makespan（团队最慢成员耗时或路程） 立刻爆炸。</div>
               <div class="mft-chips"><span class="mft-mini-chip">空间自然聚类</span><span class="mft-mini-chip">摘要避让重搜</span><span class="mft-mini-chip">DCS 视觉自检</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c1','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4586,14 +4586,14 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             
         <div class="mft-child">
           <div class="mft-child-head">
-            <span class="mft-child-title">🤝 两机异步决策与 Verifier-V2 零 GT 备案实录</span>
+            <span class="mft-child-title">🤝 两机异步决策与 Verifier-V2（无真值泄漏的独立视觉到点复核器） 零 GT 备案实录</span>
             <span class="mft-child-tag">ma_search.py &amp; ma_decision.py</span>
           </div>
           <div class="mft-child-body">
       <table class="mft-kv-table">
         <thead><tr><th>节点 / 角色</th><th>干了啥</th><th>协同与核验机制</th></tr></thead>
         <tbody>
-          <tr><td>Agent 0（厨房三连击）</td><td>借 5.5m 近距优势依次走到 <code>refrigerator(goal_3)</code>、<code>dishwasher(goal_1)</code>、<code>microwave(goal_2)</code> 前喊 <code>STOP</code></td><td>每喊一次 <code>stop=true</code> 便触发 <code>Verifier-V2</code> 对照 TN 文案/IIN 图独立复核，通过即备案 <code>claim_position</code></td></tr><tr><td>Agent 1（北翼狙击）</td><td>读到 Agent 0 摘要写着“正在厨房与客厅清扫家电”，放弃南下，专注拐进北侧浴室定位 <code>shower glass(goal_4)</code></td><td>对照 IIN 参考图 #2 匹配淋浴玻璃纹理，抵近 1m 内过 Verifier-V2 备案</td></tr>
+          <tr><td>Agent 0（厨房三连击）</td><td>借 5.5m 近距优势依次走到 <code>refrigerator(goal_3)</code>、<code>dishwasher(goal_1)</code>、<code>microwave(goal_2)</code> 前喊 <code>STOP</code></td><td>每喊一次 <code>stop=true</code> 便触发 <code>Verifier-V2</code> 对照 TN 文案/IIN 图独立复核，通过即备案 <code>claim_position</code>（宣称找到目标时的 3D 坐标）</td></tr><tr><td>Agent 1（北翼狙击）</td><td>读到 Agent 0 摘要写着“正在厨房与客厅清扫家电”，放弃南下，专注拐进北侧浴室定位 <code>shower glass(goal_4)</code></td><td>对照 IIN 参考图 #2 匹配淋浴玻璃纹理，抵近 1m 内过 Verifier-V2 备案</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4605,7 +4605,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题关键 JSON 输出与 3D 路点落地</span></div>
-              <div class="mft-title">📤 LA 绑定 `claim_goal_id` + VA 吐 `bbox_2d` 贴近洗碗机 1 米内</div>
+              <div class="mft-title">📤 LA 绑定 `claim_goal_id（机器人宣称已找到的目标编号）` + VA 吐 `bbox_2d（二维图像检测框坐标）` 贴近洗碗机 1 米内</div>
               <div class="mft-brief">展示 Agent 0 识别 TN 目标 <code>goal_1 (white dishwasher)</code> 时的真实两段 JSON 协作输出与深度投影。</div>
               <div class="mft-chips"><span class="mft-mini-chip">claim_goal_id='goal_1'</span><span class="mft-mini-chip">bbox_2d → 3D 路点</span><span class="mft-mini-chip">零 GT 泄漏备案</span></div>
             </div>
@@ -4622,7 +4622,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>模块</th><th>输出字段样例</th><th>引擎落地动作</th></tr></thead>
         <tbody>
-          <tr><td>LA</td><td><code>action: &quot;navigate to forward&quot;</code>, <code>stop: true</code>, <code>claim_goal_id: &quot;goal_1&quot;</code>, <code>progress_analysis: &quot;In kitchen, spotted white dishwasher right of wooden cabinet...&quot;</code></td><td>置 <code>stop_approach=True</code> 并更新公开摘要供 Agent 1 阅读</td></tr><tr><td>VA</td><td><code>action: &quot;NAVIGATE&quot;</code>, <code>bbox_2d: [360, 510, 620, 820]</code></td><td>反投影洗碗机前方 0.6m NavMesh 坐标，FMM 走近</td></tr><tr><td>Verifier-V2</td><td>复核正面视图确为白色洗碗机且中值深度 <code>0.78m ≤ 1m</code></td><td>写入 <code>policy_claim_records</code>（<code>goal_index=1, agent_id=0, claim_position=...</code>）</td></tr>
+          <tr><td>LA</td><td><code>action: &quot;navigate to forward&quot;</code>, <code>stop: true</code>, <code>claim_goal_id: &quot;goal_1&quot;</code>, <code>progress_analysis: &quot;In kitchen, spotted white dishwasher right of wooden cabinet...&quot;</code></td><td>置 <code>stop_approach=True</code> 并更新公开摘要供 Agent 1 阅读</td></tr><tr><td>VA</td><td><code>action: &quot;NAVIGATE&quot;</code>, <code>bbox_2d: [360, 510, 620, 820]</code></td><td>反投影洗碗机前方 0.6m NavMesh（可行走三维导航网格） 坐标，FMM（快速行进法局部路径规划） 走近</td></tr><tr><td>Verifier-V2</td><td>复核正面视图确为白色洗碗机且中值深度 <code>0.78m ≤ 1m</code></td><td>写入 <code>policy_claim_records</code>（<code>goal_index=1, agent_id=0, claim_position=...</code>）</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4634,7 +4634,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 本题终局开封 GT 算分代入（SR / MSPL / Gini / CG）</span></div>
-              <div class="mft-title">🏆 5 条备案坐标全落在 `≤1.0m` 内才算 `SR=1`，再代入 `d*=20.26m` 算 MSPL 与公平度</div>
+              <div class="mft-title">🏆 5 条备案坐标全落在 `≤1.0m` 内才算 `SR=1`，再代入 `d*=20.26m` 算 MSPL（最慢机路径加权成功率） 与公平度</div>
               <div class="mft-brief">有趣的是本题由于目标分布极不对称，就算理论最优分配也是 <code>4:1</code>（<code>Gini = 0.30</code>），直观展示效率与公平指标的联动解读！</div>
               <div class="mft-chips"><span class="mft-mini-chip">d* = 20.26m</span><span class="mft-mini-chip">单机最优 ≈ 36.4m</span><span class="mft-mini-chip">Gini 反映负载分布</span></div>
             </div>
@@ -4922,11 +4922,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单全部数据均严格提取自 HM3D-M³ 官方论文（arXiv:2610.20121，2026 年 10 月发布）原文 TABLE II 与 TABLE III，在 1,000 局 HM3D 多房间开放词表三模态（ObjectNav ON / TextNav TN / InstanceImageNav IIN）无序多目标导航验证集上，完整对比 4 类经典多机导航基线（VLFM、EGO-Swarm、Co-NavGPT2、DM³-Nav）与官方提出的 HiGA（学习型目标分配）及 LaViRA-M³（共享目标板 + 进度分析），并附核心协同机制消融表。截至 2026-12-28 OpenAlex 实时检索，HM3D-M³ 引用量为 0，外部独立刷榜方法数为 0。</p>
+    <p class="lb-intro">本榜单全部数据均严格提取自 HM3D-M³ 官方论文（arXiv:2610.20121，2026 年 10 月发布）原文 TABLE II 与 TABLE III，在 1,000 局 HM3D（照片级室内三维住宅数据集） 多房间开放词表三模态（ObjectNav ON / TextNav TN / InstanceImageNav IIN）无序多目标导航验证集上，完整对比 4 类经典多机导航基线（VLFM、EGO-Swarm、Co-NavGPT2、DM³-Nav）与官方提出的 HiGA（学习型目标分配）及 LaViRA-M³（共享目标板 + 进度分析），并附核心协同机制消融表。截至 2026-12-28 OpenAlex 实时检索，HM3D-M³ 引用量为 0，外部独立刷榜方法数为 0。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Main Multi-Agent Multi-Modal Navigation Results (TABLE II)</div>
-    <p class="lb-subtable-desc">Evaluation on the HM3D-M³ validation split (1,000 episodes). SR = goal-level success rate (%), SPL = makespan-normalized SPL (%), ON / TN / IIN = per-modality found rates (%).</p>
+    <p class="lb-subtable-desc">在 HM3D-M³ 验证集（1,000 局）上的主评测结果。<code>SR</code>（目标级成功率 %）、<code>SPL</code>（最慢机路径归一化成功率 %）、<code>ON</code>（ObjectNav 类别物体导航找回率 %）、<code>TN</code>（TextNav 细粒度文本导航找回率 %）、<code>IIN</code>（InstanceImageNav 实例参考图导航找回率 %）。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Overall Performance (%)</th><th colspan="3" class="lb-super-th">Per-Modality Found Rate (%)</th><th rowspan="2" class="lb-col-eff">Coordination Mechanism</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>SPL (%)↑</th><th>ON (%)↑</th><th>TN (%)↑</th><th>IIN (%)↑</th></tr></thead>
@@ -4948,7 +4948,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6B · Assignment Strategy &amp; Coordination Channel Ablations (TABLE III)</div>
-    <p class="lb-subtable-desc">Component ablations on HM3D-M³ val split quantifying HiGA goal-assignment learning (random / rule / BC / DAgger) and LaViRA-M³ shared goal board (SG) &amp; shared progress (SP) channels.</p>
+    <p class="lb-subtable-desc">在 HM3D-M³ 验证集上量化 HiGA（分层目标分配基线）的目标分配策略（random 随机 / rule-based 规则 / BC 行为克隆 / DAgger 在线数据集聚合模仿学习）与 LaViRA-M³ 的两大协同信道：<code>SG</code>（Shared Goal，共享目标寻获看板）与 <code>SP</code>（Shared Progress，即各机共享的带步龄 <code>progress_analysis</code> 历史探索进度摘要）。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Overall Performance (%)</th><th colspan="3" class="lb-super-th">Per-Modality Found Rate (%)</th><th rowspan="2" class="lb-col-eff">Ablation Component Note</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>SPL (%)↑</th><th>ON (%)↑</th><th>TN (%)↑</th><th>IIN (%)↑</th></tr></thead>
@@ -5298,10 +5298,12 @@ document.addEventListener("keydown", e => {
 
 
 
+
+
 <script>
 /* mft-unified-js-v2 */
 (function initUnifiedFlowTrees() {
-  const MODES = [{"id":"M0","idx":0,"bannerHtml":"<strong>当前模式：LaViRA full（<code>--control-mode full</code> → <code>k2-async-keep-goals-pa</code>）</strong> — 严格关闭团队俯视图（<code>--no-team-topdown-map</code>）和目标公告板，各机只维护自己确认的 FOUND 列表，靠共享带步龄的队友 <code>progress_analysis</code> 文本摘要隐式避让重叠搜索。","gap2":"单机异步触发全景 → 喂入全量目标 + 仅本机已找清单 + 队友带步龄 progress_analysis 摘要","hubTitle":"🧠 去中心化三段 VLM（DCS 核验 → LA 宏观选向 → VA 微观框点）+ 零 GT 泄漏备案","hubBriefHtml":"多台机异步移动，哪台到了路点或卡住就单独转圈拍全景、并发调 VLM：先由 Verifier-V2 核验上一步到达声明，再由 LA 结合队友历史摘要选方向并改写自己的 <code>progress_analysis</code>，最后由 VA 在选中单视图里画 <code>bbox_2d</code> 投影出 3D 路点。","loop":"FMM 沿 3D 路点走离散步 → 触发 `needs_decision` 原地旋转刷新 4 向全景 → 刷新 `progress_analysis` 与步龄"},{"id":"M1","idx":1,"bannerHtml":"<strong>当前模式：团队目标看板对照（<code>async_board_pa.py::build_object_board</code>）</strong> — 在保留 Verifier-V2 零 GT 核验的前提下，把每台机经 V2 核验通过的 <code>found_by[j]</code> 公开写成团队共享清单（标注 <code>found by agent_k</code> 或 <code>unresolved</code>），便于量化「显式共享已找到状态」的协同增益。","gap2":"单机异步触发全景 → 额外附带团队共享 V2 目标看板（标注谁已找到哪件目标）","hubTitle":"🧠 带团队 V2 看板的异步多脑：即时注销队友已确认目标，专注剩余目标","hubBriefHtml":"除共享 <code>progress_analysis</code> 外，任一机通过 Verifier-V2 核验后立刻在共享文本看板上把该目标标为 <code>found by agent_k</code> 并撤下其 IIN 参考图，避免其他机器人继续苦找已被队友找到的目标。","loop":"FMM 离散步进 → 刷新全景 + 团队 V2 目标看板状态 + 队友进度摘要"}];
+  const MODES = [{"id":"M0","idx":0,"bannerHtml":"<strong>当前模式：LaViRA full（<code>--control-mode full</code> → <code>k2-async-keep-goals-pa</code>）</strong> — 严格关闭团队俯视图（<code>--no-team-topdown-map</code>）和目标公告板，各机只维护自己确认的 FOUND（已确认寻获）列表，靠共享带步龄的队友 <code>progress_analysis</code>（每台机基于本机初始全景与历史帧生成的探索进度摘要，用于广播避让重搜，严禁抄写当下画面或队友声明）隐式避让重叠搜索。","gap2":"单机异步触发全景 → 喂入全量目标 + 仅本机已找清单 + 队友带步龄 progress_analysis（历史探索摘要）","hubTitle":"🧠 去中心化三段 VLM（DCS 核验 → LA 宏观选向 → VA 微观框点）+ 零 GT（真值）泄漏备案","hubBriefHtml":"多台机异步移动，哪台到了路点或卡住就单独转圈拍全景、并发调 VLM（视觉语言模型）：先由 Verifier-V2（无真值泄漏的独立视觉复核器）核验上一步到达声明，再由 LA（高层语言规划器）结合队友历史摘要选方向并改写自己的 <code>progress_analysis</code>（本机第一人称探索进度摘要），最后由 VA（视觉落点定位器）在选中单视图里画 <code>bbox_2d</code>（二维检测框）投影出 3D 路点。","loop":"FMM（快速行进法）沿 3D 路点走离散步 → 触发 `needs_decision`（重规划信号）原地旋转刷新 4 向全景 → 刷新 `progress_analysis`（历史探索摘要）与步龄"},{"id":"M1","idx":1,"bannerHtml":"<strong>当前模式：团队目标看板对照（<code>async_board_pa.py::build_object_board</code>）</strong> — 在保留 Verifier-V2 零 GT 核验的前提下，把每台机经 V2 核验通过的 <code>found_by[j]</code> 公开写成团队共享清单（标注 <code>found by agent_k</code> 或 <code>unresolved</code>），便于量化「显式共享已找到状态」的协同增益。","gap2":"单机异步触发全景 → 额外附带团队共享 V2 目标看板（标注谁已找到哪件目标）","hubTitle":"🧠 带团队 V2 看板的异步多脑：即时注销队友已确认目标，专注剩余目标","hubBriefHtml":"除共享 <code>progress_analysis</code> 外，任一机通过 Verifier-V2 核验后立刻在共享文本看板上把该目标标为 <code>found by agent_k</code> 并撤下其 IIN 参考图，避免其他机器人继续苦找已被队友找到的目标。","loop":"FMM 离散步进 → 刷新全景 + 团队 V2 目标看板状态 + 队友进度摘要"}];
   const MODE_MAP = Object.fromEntries(MODES.map(m => [m.id, m]));
   const CASE_IDS = ["c1","c2"];
   const STEP_ORDER = ["static", "input", "hub", "output", "eval"];

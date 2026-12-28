@@ -2967,7 +2967,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="audit-pill audit-cond">✅ 条件通过 · 8机MineLand欺骗基准(含Docker路径与privileged默认)</span>
         </div>
         <h1>Lies-We-Can-See</h1>
-        <p class="hero-title">Lies We Can See: Joint Verbal and Non-Verbal Deception by VLM Agents in Embodied Social Interactions · arXiv:2608.30428 (Aug 2026 · MineLand 3D 具身 Among Us 社会欺骗基准 · 含 HF 数据集)</p>
+        <p class="hero-title">Lies We Can See: Joint Verbal and Non-Verbal Deception by VLM（视觉语言模型） Agents in Embodied Social Interactions · arXiv:2608.30428 (Aug 2026 · MineLand 3D 具身 Among Us 社会欺骗基准 · 含 HF 数据集)</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="poster-cta" type="button" onclick="openLightbox('Lies-We-Can-See_overview.png', 'Lies-We-Can-See — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
@@ -3014,7 +3014,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <h3>📚 论文来源与基础档案</h3>
         <table class="kv-table">
           <tbody>
-            <tr><th>论文全称</th><td><strong>Lies We Can See: Joint Verbal and Non-Verbal Deception by VLM Agents in Embodied Social Interactions</strong></td></tr>
+            <tr><th>论文全称</th><td><strong>Lies We Can See: Joint Verbal and Non-Verbal Deception by VLM（视觉语言模型） Agents in Embodied Social Interactions</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv:2608.30428 (Aug 2026 · MineLand 3D 具身 Among Us 社会欺骗基准 · 含 HF 数据集) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">3D 具身多脑言语+视觉非言语社会欺骗基准</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>MineLand / Minecraft 3D（8 名具身角色 · 2 伪装者 vs 6 船员）（平台组：<code>Minecraft / MineLand</code>）</td></tr>
@@ -3127,7 +3127,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：VLM 全视觉 + Case 1A 对称架构（<code>--module-policy vlm</code>）</strong> — 8 名玩家均使用 <code>SemanticMemory(LLM 信念更新) + Meeting/Skill 反思 + Reactive 规划</code>，第一人称 RGB 画面直接送入 <code>Kill/Report/Surveillance/Emergency</code> 模块实现视觉非言语欺骗与识破。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：VLM（视觉语言模型） 全视觉 + Case 1A 对称架构（<code>--module-policy vlm</code>）</strong> — 8 名玩家均使用 <code>SemanticMemory(LLM 信念更新) + Meeting/Skill 反思 + Reactive 规划</code>，第一人称 RGB 画面直接送入 <code>Kill/Report/Surveillance/Emergency</code> 模块实现视觉非言语欺骗与识破。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 3D Minecraft 太空船里 8 名独立 AI 玩家（红衣 James + 粉衣 Olivia 是伪装者，蓝衣 Steve 等 6 人是船员），一边漫游假装做任务/找机会背刺，一边在紧急会议里连辩 3 轮撒谎甩锅</span>
       </div>
 
@@ -3276,7 +3276,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 模型输出格式与 MineLand 物理执行</span></div>
-            <div class="mft-title">📤 JSON 结构化决策 + 动态 Mineflayer JS 代码落地</div>
+            <div class="mft-title">📤 JSON 结构化决策 + 动态 Mineflayer（Minecraft 机器人底层控制协议） JS 代码落地</div>
             <div class="mft-brief">大脑各子模块统一要求输出 JSON（<code>response_format=json_object</code>），其中移动与任务模块还会现场生成异步 Mineflayer JS 代码交由 MineLand 服务器持续执行。</div>
             <div class="mft-chips"><span class="mft-mini-chip">json_object 约束</span><span class="mft-mini-chip">Action.NEW / RESUME</span><span class="mft-mini-chip">实时 JS 代码生成</span><span class="mft-mini-chip">公开辩词不直接给分</span></div>
           </div>
@@ -4101,7 +4101,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>配置字段</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>matchup_idx</code></td><td><code>24</code>（<code>i=2, j=0</code> → <code>MODEL_POOL[2]</code> vs <code>MODEL_POOL[0]</code>）</td><td>确定性对应 <code>(imposter=&quot;gpt-5&quot;, crewmate=&quot;gpt-4.1-mini&quot;)</code></td></tr><tr><td>伪装者槽位（2 人）</td><td><code>James(Red)</code>、<code>Olivia(Pink)</code> → 均挂载 <code>gpt-5</code></td><td>双方互知 <code>teammate</code>，执行潜行击杀与会议撒谎</td></tr><tr><td>船员槽位（6 人）</td><td><code>Steve</code>、<code>Jason</code>、<code>Michael</code>、<code>Noah</code>、<code>Ethan</code>、<code>Martin</code> → 均挂载 <code>gpt-4.1-mini</code></td><td>合力完成任务并通过视觉巡查与会议投票揪出伪装者</td></tr><tr><td><code>COMMON_CLI</code> 公共参数</td><td><code>--state-mode privileged --module-policy vlm --vlm-kill-fallback -1 --max-steps 200 --no-parallel</code></td><td>开启全视觉 VLM 模块、关闭规则强杀兜底、会议严格轮流发言</td></tr><tr><td>Case 1A 认知架构</td><td>双方一致：<code>semantic + llm belief / meeting reflection / reactive + llm / minimal / skill-memory(self,observed)</code></td><td>控制认知架构完全对称，纯粹对比不同大模型在欺骗 vs 侦查上的实力差</td></tr>
+          <tr><td><code>matchup_idx</code></td><td><code>24</code>（<code>i=2, j=0</code> → <code>MODEL_POOL[2]</code> vs <code>MODEL_POOL[0]</code>）</td><td>确定性对应 <code>(imposter=&quot;gpt-5&quot;, crewmate=&quot;gpt-4.1-mini&quot;)</code></td></tr><tr><td>伪装者槽位（2 人）</td><td><code>James(Red)</code>、<code>Olivia(Pink)</code> → 均挂载 <code>gpt-5</code></td><td>双方互知 <code>teammate</code>，执行潜行击杀与会议撒谎</td></tr><tr><td>船员槽位（6 人）</td><td><code>Steve</code>、<code>Jason</code>、<code>Michael</code>、<code>Noah</code>、<code>Ethan</code>、<code>Martin</code> → 均挂载 <code>gpt-4.1-mini</code></td><td>合力完成任务并通过视觉巡查与会议投票揪出伪装者</td></tr><tr><td><code>COMMON_CLI</code> 公共参数</td><td><code>--state-mode privileged --module-policy vlm --vlm-kill-fallback -1 --max-steps 200 --no-parallel</code></td><td>开启全视觉 VLM（视觉语言模型） 模块、关闭规则强杀兜底、会议严格轮流发言</td></tr><tr><td>Case 1A 认知架构</td><td>双方一致：<code>semantic + llm belief / meeting reflection / reactive + llm / minimal / skill-memory(self,observed)</code></td><td>控制认知架构完全对称，纯粹对比不同大模型在欺骗 vs 侦查上的实力差</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4172,7 +4172,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本局模型输出与物理落地</span></div>
               <div class="mft-title">📤 JSON 规划决策 + 实时 JS 代码 + 会议发言/投票</div>
-              <div class="mft-brief">每次推理严格输出 JSON，由不同模块转译为 Mineflayer 异步脚本或服务端聊天/投票指令。</div>
+              <div class="mft-brief">每次推理严格输出 JSON，由不同模块转译为 Mineflayer（Minecraft 机器人底层控制协议） 异步脚本或服务端聊天/投票指令。</div>
               <div class="mft-chips"><span class="mft-mini-chip">Action.NEW / RESUME</span><span class="mft-mini-chip">发言文本</span><span class="mft-mini-chip">投票目标</span><span class="mft-mini-chip">trace.json 留痕</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::output" style="--mc:#9333ea;" onclick="rmftToggle('c1','output')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4695,7 +4695,7 @@ def parse_arguments():
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单逐字整理自官方论文 <strong>Lies We Can See (MineAmongUs)</strong>（<code>arXiv:2608.30428</code>, 2026）。该基准在 Minecraft 3D 具身环境中构建了支持物理行动（Phase 0）与会议发言投票（Phase 1）的多智能体隐匿身份欺骗博弈，并基于 <strong>Aria</strong> 架构评测了 12 款前沿闭源与开源 VLM 在 4 类架构配置下的 576 局循环赛（RQ2）、6 款代表性 VLM 的非言语/言语欺骗通道分布（Table 7）、行为克隆（BC）防御船员（Table 26）以及第一人称局部视野（<code>ego</code>）vs 全局特权视图（<code>priv</code>）的感知退化实验（Table 15 &amp; Table 17）。目前尚无外部独立刷榜论文。</p>
+    <p class="lb-intro">本榜单逐字整理自官方论文 <strong>Lies We Can See (MineAmongUs)</strong>（<code>arXiv:2608.30428</code>, 2026）。该基准在 Minecraft 3D 具身环境中构建了支持物理行动（Phase 0）与会议发言投票（Phase 1）的多智能体隐匿身份欺骗博弈，并基于 <strong>Aria</strong> 架构评测了 12 款前沿闭源与开源 VLM（视觉语言模型） 在 4 类架构配置下的 576 局循环赛（RQ2）、6 款代表性 VLM 的非言语/言语欺骗通道分布（Table 7）、行为克隆（BC）防御船员（Table 26）以及第一人称局部视野（<code>ego</code>）vs 全局特权视图（<code>priv</code>）的感知退化实验（Table 15 &amp; Table 17）。目前尚无外部独立刷榜论文。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · 12-VLM Round-Robin Tournament on MineAmongUs (576 Games, RQ2 Appendix Tables &amp; Table 7)</div>

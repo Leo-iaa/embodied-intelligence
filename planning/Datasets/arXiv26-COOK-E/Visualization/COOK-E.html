@@ -3311,10 +3311,10 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <span class="badge badge-blue">arXiv 2026</span>
       <span class="badge badge-purple">室内多机物体操作类</span>
       <span class="badge badge-green">去中心化多脑</span>
-      <span class="badge">MuJoCo 3.13 (RoboCasa 开放厨房)</span>
+      <span class="badge">MuJoCo（高精度刚体物理引擎） 3.13 (RoboCasa 开放厨房)</span>
     </div>
     <h1 style="margin:6px 0 10px;font-size:21px;line-height:1.35;">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</h1>
-    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 MuJoCo 3.13 开放厨房中，让移动底盘机器人与自适应 VLM 全身人类协同完成 5 类长程烹饪与清理任务，解耦评测通信、推理时延与团队效率 S。</p>
+    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 MuJoCo 3.13 开放厨房中，让移动底盘机器人与自适应 VLM（视觉语言模型） 全身人类协同完成 5 类长程烹饪与清理任务，解耦评测通信、推理时延与团队效率 S。</p>
     <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">🤖 具身智能体与考场</div>
@@ -3339,7 +3339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   <section class="section" id="io-arch">
     <div class="sec-head">
       <h2><span class="sec-num">2</span>核心多脑协作架构与源码审核结论</h2>
-      <span class="sec-sub">✅ 审核通过 · MuJoCo 全身移动人机真双脑</span>
+      <span class="sec-sub">✅ 审核通过 · MuJoCo（高精度刚体物理引擎） 全身移动人机真双脑</span>
     </div>
     <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--green-border);background:var(--green-soft);margin-bottom:14px;font-size:13.5px;color:#065f46;">
       <strong>🔍 源码实证结论：</strong>源码实证：cooke/human/human_agent.py:L196 与 cooke/robot/model_robot.py:L406,788-798 分别调用独立 OpenRouter/VLA 大脑并经 talk_channel 通信；含 gr1_mobile_base.py 与 panda_mobile_base.py（非固定机械臂）。
@@ -3381,7 +3381,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：实时延迟计费 + 语音沟通（<code>latency-aware-comm-on</code>：<code>robot_inference=charged</code>, <code>communication=true</code>）</strong> — 最贴近真实厨房！机器人调用云端 MLLM 思考的几秒钟里，MuJoCo 物理世界和人类<strong>不会停下来等它</strong>；同时开启 <code>ROBOT_TALK=on</code> 语音频道，双机可用 <code>say</code> 随时商量分工、避免撞车。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：实时延迟计费 + 语音沟通（<code>latency-aware-comm-on</code>：<code>robot_inference=charged</code>, <code>communication=true</code>）</strong> — 最贴近真实厨房！机器人调用云端 MLLM（多模态大语言模型） 思考的几秒钟里，MuJoCo（高精度刚体物理引擎） 物理世界和人类<strong>不会停下来等它</strong>；同时开启 <code>ROBOT_TALK=on</code> 语音频道，双机可用 <code>say</code> 随时商量分工、避免撞车。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 在 MuJoCo 开放厨房里，自主 GR-1 人类（Qwen3.5-27B）与移动双臂机器人（GPT-6 Astra / MolmoAct2）要合作烤一份瑞士芝士酸黄瓜番茄三明治：人类在右边切番茄、烤面包，机器人边看多相机图边发语音抢先摆芝士与黄瓜，绝不能在盘子边撞手卡死！</span>
       </div>
 
@@ -3545,7 +3545,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <span class="mft-child-tag">model_robot.py::due() (L75, L119-L138)</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">通过一行 <code>due()</code> 逻辑切换仿真时钟是否等待模型推理，量化揭示“聪明但慢的 MLLM”与“快但短视的 VLA”在实时人机协作中的生死博弈。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">通过一行 <code>due()</code> 逻辑切换仿真时钟是否等待模型推理，量化揭示“聪明但慢的 MLLM”与“快但短视的 VLA（视觉-语言-动作端到端模型）”在实时人机协作中的生死博弈。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>时序模式</th><th>源码生效判定</th><th>对人机协作的真实影响</th></tr></thead>
@@ -3632,7 +3632,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>产出项</th><th>是否直接计分</th><th>真实作用</th></tr></thead>
         <tbody>
-          <tr><td>物理状态引擎轨迹 <code>s_t</code>（连续保持 <code>2s</code>）与食材最终归属</td><td>✅ <strong>直接决定 <code>S</code> / <code>B</code> / <code>C</code></strong></td><td>计算进度曲线面积 <code>AUC</code>、未完成剩余工时 <code>V(s_end)</code> 与机器人贡献比例 <code>C</code></td></tr><tr><td>人类活动时间线（<code>human_blocked</code> / 返工 <code>repair</code> / 干等 <code>wait</code>）</td><td>✅ <strong>直接决定 <code>W</code> 与 <code>B</code></strong></td><td>精准拆分出机器人挡路、帮倒忙害人类返工、占着食材害人类干等三项时间惩罚</td></tr><tr><td>机器人每次调用耗时 <code>latency_s</code></td><td>✅ <strong>直接决定 <code>R</code></strong></td><td>在 <code>trace.jsonl</code> 中取中位数，并在 <code>charged</code> 模式下直接拖慢物理进度</td></tr><tr><td><code>say</code> 语音内容与模型内部推理（<code>note</code> / CoT）</td><td>❌ 不直接计分</td><td>仅作协同手段与事后分析；<code>note</code> 字段对人类完全不可见</td></tr>
+          <tr><td>物理状态引擎轨迹 <code>s_t</code>（连续保持 <code>2s</code>）与食材最终归属</td><td>✅ <strong>直接决定 <code>S</code> / <code>B</code> / <code>C</code></strong></td><td>计算进度曲线面积 <code>AUC</code>、未完成剩余工时 <code>V(s_end)</code> 与机器人贡献比例 <code>C</code></td></tr><tr><td>人类活动时间线（<code>human_blocked</code> / 返工 <code>repair</code> / 干等 <code>wait</code>）</td><td>✅ <strong>直接决定 <code>W</code> 与 <code>B</code></strong></td><td>精准拆分出机器人挡路、帮倒忙害人类返工、占着食材害人类干等三项时间惩罚</td></tr><tr><td>机器人每次调用耗时 <code>latency_s</code></td><td>✅ <strong>直接决定 <code>R</code></strong></td><td>在 <code>trace.jsonl</code> 中取中位数，并在 <code>charged</code> 模式下直接拖慢物理进度</td></tr><tr><td><code>say</code> 语音内容与模型内部推理（<code>note</code> / CoT（思维链逐步推理））</td><td>❌ 不直接计分</td><td>仅作协同手段与事后分析；<code>note</code> 字段对人类完全不可见</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -6455,7 +6455,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>大脑代号</th><th>底层模型 (<code>api_model</code>)</th><th>架构流派</th><th>单任务美元预算帽</th></tr></thead>
         <tbody>
-          <tr><td><code>astra</code> / <code>argon</code> / <code>opus-5.5</code> / <code>fable-5.2</code></td><td><code>gpt-6-astra</code> / <code>gemini-4-argon</code> / <code>claude-opus-5.5</code> / <code>claude-fable-5.2</code></td><td>端到端 MLLM + <code>move_eef</code> IK</td><td><code>$151</code> / <code>$60</code> / <code>$36</code> / <code>$74</code></td></tr><tr><td><code>molmoact2</code> / <code>pi05</code></td><td><code>MolmoAct2-BimanualYAM</code> / <code>pi05-molmoact-yam</code></td><td>纯本地 VLA 动作块策略</td><td><code>$0</code>（本地 GPU）</td></tr><tr><td><code>molmoact2+astra</code> / <code>pi05+astra</code></td><td>VLA + <code>openai/gpt-6-astra</code> 规划器</td><td>强 MLLM 规划 + VLA 执行</td><td><code>$35</code></td></tr><tr><td><code>molmoact2+planner</code> / <code>pi05+planner</code></td><td>VLA + <code>qwen/qwen3.5-27b</code> 规划器</td><td>轻量规划器 + VLA 执行</td><td><code>$5</code></td></tr>
+          <tr><td><code>astra</code> / <code>argon</code> / <code>opus-5.5</code> / <code>fable-5.2</code></td><td><code>gpt-6-astra</code> / <code>gemini-4-argon</code> / <code>claude-opus-5.5</code> / <code>claude-fable-5.2</code></td><td>端到端 MLLM（多模态大语言模型） + <code>move_eef</code> IK</td><td><code>$151</code> / <code>$60</code> / <code>$36</code> / <code>$74</code></td></tr><tr><td><code>molmoact2</code> / <code>pi05</code></td><td><code>MolmoAct2-BimanualYAM</code> / <code>pi05-molmoact-yam</code></td><td>纯本地 VLA（视觉-语言-动作端到端模型） 动作块策略</td><td><code>$0</code>（本地 GPU）</td></tr><tr><td><code>molmoact2+astra</code> / <code>pi05+astra</code></td><td>VLA + <code>openai/gpt-6-astra</code> 规划器</td><td>强 MLLM 规划 + VLA 执行</td><td><code>$35</code></td></tr><tr><td><code>molmoact2+planner</code> / <code>pi05+planner</code></td><td>VLA + <code>qwen/qwen3.5-27b</code> 规划器</td><td>轻量规划器 + VLA 执行</td><td><code>$5</code></td></tr>
         </tbody>
       </table></div>
         </div>
@@ -6687,7 +6687,7 @@ physics:
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单全部数据均严格提取自 COOK-E 官方论文（arXiv:2612.27404，2026 年 12 月发布）原文 Table 3、Table 4 与 Table 5，按协议严格拆分为仿真无延迟模式（Latency-Free）、仿真真实延迟模式（Latency-Aware）与真机部署实验（Real-World）三张独立子表，完整涵盖人类参考上界、4 款前沿闭源推理 Agent 及 6 款 VLA/分层规划基线。论文揭示了当前多脑人机协作的核心鸿沟：所有 AI 模型团队效率均为负值（S &lt; 0，反而拖慢单人完成速度），VLA 贡献率 C = 0.0%。截至 2026-12-28 OpenAlex 检索，COOK-E 引用量为 0，外部独立刷榜方法数为 0。</p>
+    <p class="lb-intro">本榜单全部数据均严格提取自 COOK-E 官方论文（arXiv:2612.27404，2026 年 12 月发布）原文 Table 3、Table 4 与 Table 5，按协议严格拆分为仿真无延迟模式（Latency-Free）、仿真真实延迟模式（Latency-Aware）与真机部署实验（Real-World）三张独立子表，完整涵盖人类参考上界、4 款前沿闭源推理 Agent 及 6 款 VLA/分层规划基线。论文揭示了当前多脑人机协作的核心鸿沟：所有 AI 模型团队效率均为负值（S &lt; 0，反而拖慢单人完成速度），VLA（视觉-语言-动作端到端模型） 贡献率 C = 0.0%。截至 2026-12-28 OpenAlex 检索，COOK-E 引用量为 0，外部独立刷榜方法数为 0。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Main Simulation Results — Latency-Free Mode (Table 3 Top)</div>

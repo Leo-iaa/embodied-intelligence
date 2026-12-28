@@ -3311,7 +3311,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <span class="badge badge-blue">arXiv 2026</span>
       <span class="badge badge-purple">室内多机物体操作类</span>
       <span class="badge badge-green">去中心化多脑</span>
-      <span class="badge">Habitat 3.0 / HSSD (2–4 台 Spot)</span>
+      <span class="badge">Habitat 3.0（Meta 人机协作三维仿真平台） / HSSD (2–4 台 Spot)</span>
     </div>
     <h1 style="margin:6px 0 10px;font-size:21px;line-height:1.35;">EnactToM: An Evolving Benchmark for Functional Theory of Mind in Embodied Agents</h1>
     <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 Habitat 3.0 3D 住宅中让 2–4 台 Spot 各自掌握私有信息与隐藏约束，通过受限定向通信完成 300 道功能心智理论（ToM）协作重排任务。</p>
@@ -3323,7 +3323,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">📥 输入与数据形态</div>
-        <div style="font-size:13px;color:var(--text-sec);">HF 300 题 JSON + 每机独立局部 WorldGraph 文本视图、私有 agent_secrets 与收件箱定向消息</div>
+        <div style="font-size:13px;color:var(--text-sec);">HF 300 题 JSON + 每机独立局部 WorldGraph（层次化世界场景图） 文本视图、私有 agent_secrets 与收件箱定向消息</div>
       </div>
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">📤 多脑决策与输出</div>
@@ -3339,7 +3339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   <section class="section" id="io-arch">
     <div class="sec-head">
       <h2><span class="sec-num">2</span>核心多脑协作架构与源码审核结论</h2>
-      <span class="sec-sub">✅ 审核通过 · Habitat 3.0 2-4 机私有信息真多脑</span>
+      <span class="sec-sub">✅ 审核通过 · Habitat 3.0（Meta 人机协作三维仿真平台） 2-4 机私有信息真多脑</span>
     </div>
     <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--green-border);background:var(--green-soft);margin-bottom:14px;font-size:13.5px;color:#065f46;">
       <strong>🔍 源码实证结论：</strong>源码实证：enacttom/runner/benchmark.py:L311-345,L542-556 为每台机器实例化独立 EmtomPlanner(LLMPlanner) 并隔离私有 agent_secrets；支持 DM/群聊/广播 Communicate 工具且 HF 300 题公开可下。
@@ -3398,7 +3398,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（Data/hf_samples/{standard,hard}.jsonl + 300 题 PDDL 定义）</span></div>
-            <div class="mft-title">📦 300 道心智推理真题分流：摆 3D 公寓与隐藏机关、分发私有秘密、挂终局 PDDL+ToM 探针</div>
+            <div class="mft-title">📦 300 道心智推理真题分流：摆 3D 公寓与隐藏机关、分发私有秘密、挂终局 PDDL+ToM（心智理论，揣摩队友意图） 探针</div>
             <div class="mft-brief">EnactToM 公开集含 <code>150</code> 道 Standard 与 <code>150</code> 道 Hard（共 <code>289</code> 道唯一题，覆盖 <code>2–6</code> 机、<code>cooperative</code> 与 <code>mixed</code> 两类，论文主表评测其中 40 题子集：22 合作 + 18 混合）；开局严格把物理世界、私有信息与嵌套信念探针分三路装载。</div>
             <div class="mft-chips"><span class="mft-mini-chip">300 题(150 Std + 150 Hard)</span><span class="mft-mini-chip">2–6 机去中心化</span><span class="mft-mini-chip">PDDL + 1–3 阶 ToM 探针</span></div>
           </div>
@@ -3408,11 +3408,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：只给 Habitat 3.0 与 GameStateManager 摆场景、机关与门禁</span>
+            <span class="mft-child-title">🏠 去向 A：只给 Habitat 3.0（Meta 人机协作三维仿真平台） 与 GameStateManager 摆场景、机关与门禁</span>
             <span class="mft-child-tag">benchmark.py::setup() &amp; _task_to_mechanics_dict() (L130-L300)</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">底层的 Habitat 3.0 加载 HSSD 3D 住宅与 2–6 台机器人出生位姿，上层叠加 <code>GameStateManager</code> 规则机关与权限门禁。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">底层的 Habitat 3.0 加载 HSSD（合成住宅三维场景数据集） 3D 住宅与 2–6 台机器人出生位姿，上层叠加 <code>GameStateManager</code> 规则机关与权限门禁。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>静态字段</th><th>装的啥东西</th><th>仿真器/机关层怎么用</th></tr></thead>
@@ -5663,7 +5663,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：12（OpenAlex / S2 · 2026-12）</span>
         <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
-        <span class="lb-chip">📏 核心评测划分：300 Multi-Agent ToM Tasks (Matched Standard &amp; Hard Subsets · n=3 Runs)</span>
+        <span class="lb-chip">📏 核心评测划分：300 Multi-Agent ToM（心智理论，揣摩队友意图） Tasks (Matched Standard &amp; Hard Subsets · n=3 Runs)</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>

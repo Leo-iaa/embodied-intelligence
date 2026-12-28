@@ -3167,7 +3167,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <span class="mft-child-tag">mineland/tasks/*.py::reset()</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">启动 Minecraft 1.19 Fabric 服务器、按人数拉起 Mineflayer 角色、执行开局系统指令（如召唤猪或切 normal 难度）并分发初始道具。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">启动 Minecraft 1.19 Fabric 服务器、按人数拉起 Mineflayer（Minecraft 机器人底层控制协议） 角色、执行开局系统指令（如召唤猪或切 normal 难度）并分发初始道具。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>静态 YAML 字段</th><th>真实内容示例</th><th>初始化时干嘛用</th></tr></thead>
@@ -3189,7 +3189,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>静态字段</th><th>喂入对象</th><th>影响什么行为</th></tr></thead>
         <tbody>
-          <tr><td><code>goal</code> / <code>guidance</code> / <code>script</code></td><td>写入 <code>TaskInfo</code>，传给 <code>LongtermPlanner</code> 与 <code>AssociativeMemory</code></td><td>决定角色长期目标（如“活过 1 天”或“按剧本换剪刀铁剑”）</td></tr><tr><td><code>personalities</code></td><td>大五人格（如 <code>Openness</code> / <code>Neuroticism</code> / <code>Conscientiousness</code>）</td><td>注入每台 Alex 的记忆与规划提示词，塑造截然不同的社交反应</td></tr><tr><td><code>blueprint.png</code>（仅建造）</td><td>通过 <code>get_blueprint_base64()</code> 编码传给 VLM</td><td>告诉建造团队要把草原上的白桦别墅建成什么样子</td></tr>
+          <tr><td><code>goal</code> / <code>guidance</code> / <code>script</code></td><td>写入 <code>TaskInfo</code>，传给 <code>LongtermPlanner</code> 与 <code>AssociativeMemory</code></td><td>决定角色长期目标（如“活过 1 天”或“按剧本换剪刀铁剑”）</td></tr><tr><td><code>personalities</code></td><td>大五人格（如 <code>Openness</code> / <code>Neuroticism</code> / <code>Conscientiousness</code>）</td><td>注入每台 Alex 的记忆与规划提示词，塑造截然不同的社交反应</td></tr><tr><td><code>blueprint.png</code>（仅建造）</td><td>通过 <code>get_blueprint_base64()</code> 编码传给 VLM（视觉语言模型）</td><td>告诉建造团队要把草原上的白桦别墅建成什么样子</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>建造第 8 题把 <code>construction_task_8_blueprint.png</code> 白色别墅照片喂给多脑团队，让它们用 256 块白桦木板和 64 块玻璃协同还原。</div></div>
@@ -4459,7 +4459,7 @@ stage_performance_2_exchange_items:
       <table class="mft-kv-table">
         <thead><tr><th>字段 / 文件</th><th>本题真实值</th><th>作用</th></tr></thead>
         <tbody>
-          <tr><td><code>goal</code></td><td><code>Construct a white villa far away on a vast, endless grassland.</code></td><td>自然语言建筑主题，同时作为可选 MineCLIP 文本编码提示</td></tr><tr><td><code>initial_inventory</code></td><td><code>Birch Planks: 256</code>, <code>Birch Slab: 64</code>, <code>Spruce Slab: 64</code>, <code>Glass: 64</code>, <code>Birch Leaves: 64</code>, <code>Birch Door: 16</code>（共 480 件）</td><td>创造模式初始建材库（还允许用 <code>/give</code> 补充）</td></tr><tr><td><code>construction_task_8_blueprint.png</code></td><td>目标白色别墅参考渲染图（位于 <code>Data/task_descriptions/construction_tasks_pictures/</code>）</td><td>编码为 base64 喂给 VLM，并作为后台 ORB 图像比对基准</td></tr><tr><td><code>construction_task_8_baseline.png</code></td><td>施工前的空草原基线图</td><td>开局先算空地 <code>baseline_score</code>，用于终局归一化分母</td></tr>
+          <tr><td><code>goal</code></td><td><code>Construct a white villa far away on a vast, endless grassland.</code></td><td>自然语言建筑主题，同时作为可选 MineCLIP 文本编码提示</td></tr><tr><td><code>initial_inventory</code></td><td><code>Birch Planks: 256</code>, <code>Birch Slab: 64</code>, <code>Spruce Slab: 64</code>, <code>Glass: 64</code>, <code>Birch Leaves: 64</code>, <code>Birch Door: 16</code>（共 480 件）</td><td>创造模式初始建材库（还允许用 <code>/give</code> 补充）</td></tr><tr><td><code>construction_task_8_blueprint.png</code></td><td>目标白色别墅参考渲染图（位于 <code>Data/task_descriptions/construction_tasks_pictures/</code>）</td><td>编码为 base64 喂给 VLM（视觉语言模型），并作为后台 ORB 图像比对基准</td></tr><tr><td><code>construction_task_8_baseline.png</code></td><td>施工前的空草原基线图</td><td>开局先算空地 <code>baseline_score</code>，用于终局归一化分母</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4488,7 +4488,7 @@ stage_performance_2_exchange_items:
       <table class="mft-kv-table">
         <thead><tr><th>输入通道</th><th>具体内容</th></tr></thead>
         <tbody>
-          <tr><td>视觉蓝图 + 实时画面</td><td><code>blueprint_img_base64</code>（白色别墅）+ 本机第一人称 RGB（看清队友刚立起的墙体与门洞）</td></tr><tr><td>文本观测</td><td>当前坐标、朝向、背包剩余白桦木板/玻璃/台阶数、50 格内队友喊话</td></tr><tr><td>JS 建造原语文档</td><td><code>placeItem.js</code> 等 10 个高阶 Mineflayer 原语示例，支持写循环批量铺墙</td></tr>
+          <tr><td>视觉蓝图 + 实时画面</td><td><code>blueprint_img_base64</code>（白色别墅）+ 本机第一人称 RGB（看清队友刚立起的墙体与门洞）</td></tr><tr><td>文本观测</td><td>当前坐标、朝向、背包剩余白桦木板/玻璃/台阶数、50 格内队友喊话</td></tr><tr><td>JS 建造原语文档</td><td><code>placeItem.js</code> 等 10 个高阶 Mineflayer（Minecraft 机器人底层控制协议） 原语示例，支持写循环批量铺墙</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -5086,7 +5086,7 @@ survival_0.2_days_with_1_diamond_sword_and_1_shield:
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote"><strong>Source</strong>: <code>MineLand</code> (<code>arXiv:2403.19267</code>, 2024) Tables 4, 6, 10–13, 16. Additional Alex case-study scores: Construction (Table 4, 1–5 scale) — Monument VLM <code>4/3/3</code> vs Human <code>3</code>, Stone Stele VLM <code>1/1/1</code> vs Human <code>1</code>; Stage Performance (Tables 11–13) — Make Friends (3 agents) Keypoint <code>0.98</code> / Approp. <code>0.67</code> / Human <code>3</code>, Exchange Items (2 agents) <code>0.99</code> / <code>0.59</code> / <code>4</code>, Cook Food (1 agent) <code>1.00</code> / <code>1.00</code> / <code>5</code>.</div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MineLand</code> (<code>arXiv:2403.19267</code>, 2024) Tables 4, 6, 10–13, 16. Additional Alex case-study scores: Construction (Table 4, 1–5 scale) — Monument VLM（视觉语言模型） <code>4/3/3</code> vs Human <code>3</code>, Stone Stele VLM <code>1/1/1</code> vs Human <code>1</code>; Stage Performance (Tables 11–13) — Make Friends (3 agents) Keypoint <code>0.98</code> / Approp. <code>0.67</code> / Human <code>3</code>, Exchange Items (2 agents) <code>0.99</code> / <code>0.59</code> / <code>4</code>, Cook Food (1 agent) <code>1.00</code> / <code>1.00</code> / <code>5</code>.</div>
   </div>
 
   <div class="lb-subtable-block">
@@ -5115,7 +5115,7 @@ survival_0.2_days_with_1_diamond_sword_and_1_shield:
   </div>
 
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6C · External Related Minecraft Multi-Agent Protocol: MindForge Multi-Round ToM Collaboration (NeurIPS 2025, Table 4, 7, 8)</div>
+    <div class="lb-subtable-title">Table 6C · External Related Minecraft Multi-Agent Protocol: MindForge Multi-Round ToM（心智理论，揣摩队友意图） Collaboration (NeurIPS 2025, Table 4, 7, 8)</div>
     <p class="lb-subtable-desc">外部跨协议参照：<strong>MindForge</strong>（<code>arXiv:2411.12977</code>）在自定义 Mineflayer/Voyager 多轮对话协作任务上汇报第 0–3 轮通信后的任务完成率（SR, %），量化结构化心智理论（Structured ToM）与视角采择（Perspective-Taking）的增益。⚠️ 非 MineLand 官方 Alex 任务划分，仅作跨基准参考。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">

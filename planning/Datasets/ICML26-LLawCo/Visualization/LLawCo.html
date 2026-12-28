@@ -2978,7 +2978,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：LLawCo 完整法则对齐模式（Stage 0–4 离线提炼 + SFT 微调 → 在线双脑部署）</strong> — 离线从失败局归纳 5 条协作法则（<code>principles.json</code> / <code>law.json</code>），把成功轨迹的每一步重写成显式援引法则的精炼思维链 <code>Thought:</code> 做 SFT 微调；在线部署时，两台去中心化智能体无需中心指挥，就能自觉按法则先沟通分工、再少撞活高效执行。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：LLawCo 完整法则对齐模式（Stage 0–4 离线提炼 + SFT 微调 → 在线双脑部署）</strong> — 离线从失败局归纳 5 条协作法则（<code>principles.json</code> / <code>law.json</code>），把成功轨迹的每一步重写成显式援引法则的精炼思维链 <code>Thought:</code> 做 SFT（监督微调） 微调；在线部署时，两台去中心化智能体无需中心指挥，就能自觉按法则先沟通分工、再少撞活高效执行。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 离线先从海量翻车录像里归纳出 5 条“协作法则”（如“开局先报计划”“先抢篮子装货”“禁止两人抢同一件物品”），再把成功轨迹改写成“先背法则再动手”的 SFT 数据微调小模型，最后让双机去中心化上岗干活</span>
       </div>
 
@@ -3046,7 +3046,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 在线部署时每步喂给各机大脑的纯文本输入</span></div>
             <div class="mft-title">📥 私有世界图 / 房间记忆 + 5 条协作法则块 + 可行技能清单 + 队友对话</div>
             <div class="mft-brief">双平台在线推理均为纯文本符号输入（无图像直进 LLM），核心升级是在系统指令区显式嵌入 <code>Principles to follow:</code> 或 <code>$LLAWCO_LAWS$</code> 法则区块。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">纯文本 WorldGraph / 记忆</span><span class="mft-mini-chip">$LLAWCO_LAWS$ 注入</span><span class="mft-mini-chip">双机完全私有记忆</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">纯文本 WorldGraph（层次化世界场景图） / 记忆</span><span class="mft-mini-chip">$LLAWCO_LAWS$ 注入</span><span class="mft-mini-chip">双机完全私有记忆</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
         </div>
@@ -3142,7 +3142,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>输出部分</th><th>格式与去向</th><th>是否直接计入任务得分？</th></tr></thead>
         <tbody>
-          <tr><td>精炼推理 <code>Thought: ...</code></td><td>已清理 <code>&lt;think&gt;</code> 标签的简洁思维链，常显式提及法则名（如 <code>Following Coordinate Object Possession...</code>）</td><td><strong>否（不直接加 SR/TR）</strong>；但会被 <code>stage4_principle_reference_stats.py</code> 统计法则引用率</td></tr><tr><td>PARTNR 技能指令（如 <code>Explore[kitchen_1]</code> / <code>Pick[cup]</code> / <code>Talk[...]</code>）</td><td>送入 Habitat 3.0 PARTNR MotorSkill 执行器推进物理仿真</td><td><strong>物理技能直接决定 <code>task_state_success</code> 与 <code>task_percent_complete</code></strong>；<code>Talk</code> 仅通过协作间接提效</td></tr><tr><td>TDW-MAT 选项动作（A/B/C 宏动作或 <code>send a message</code>）</td><td>经 <code>LLawCo_tdw/LLM/LLM.py</code> 解析并由 <code>lm_agent</code> 多帧展开至 3D 物理引擎</td><td><strong>物理搬运直接决定床边 <code>TR</code></strong>；发消息不直接加分</td></tr>
+          <tr><td>精炼推理 <code>Thought: ...</code></td><td>已清理 <code>&lt;think&gt;</code> 标签的简洁思维链，常显式提及法则名（如 <code>Following Coordinate Object Possession...</code>）</td><td><strong>否（不直接加 SR/TR）</strong>；但会被 <code>stage4_principle_reference_stats.py</code> 统计法则引用率</td></tr><tr><td>PARTNR 技能指令（如 <code>Explore[kitchen_1]</code> / <code>Pick[cup]</code> / <code>Talk[...]</code>）</td><td>送入 Habitat 3.0（Meta 人机协作三维仿真平台） PARTNR MotorSkill 执行器推进物理仿真</td><td><strong>物理技能直接决定 <code>task_state_success</code> 与 <code>task_percent_complete</code></strong>；<code>Talk</code> 仅通过协作间接提效</td></tr><tr><td>TDW-MAT 选项动作（A/B/C 宏动作或 <code>send a message</code>）</td><td>经 <code>LLawCo_tdw/LLM/LLM.py</code> 解析并由 <code>lm_agent</code> 多帧展开至 3D 物理引擎</td><td><strong>物理搬运直接决定床边 <code>TR</code></strong>；发消息不直接加分</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4597,7 +4597,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/ICML26-LLawCo</code></td></tr>
-            <tr><th>驱动模式</th><td>离线失败归因法则提炼 + SFT 微调 → PARTNR-Dialog / TDW-MAT 在线双脑评测</td></tr>
+            <tr><th>驱动模式</th><td>离线失败归因法则提炼 + SFT（监督微调） 微调 → PARTNR-Dialog / TDW-MAT 在线双脑评测</td></tr>
             <tr><th>本地数据详述</th><td>Code/LLawCo_partnr/llm_align/ 含 stage0–stage4 脚本与 principles.json；LLawCo_tdw/ 含 law.json 与 TDW 测试集；Data/ 已提取核心法则 JSON</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-ok" style="margin-bottom:6px;">✅ 零缺陷真去中心化双脑标杆</span>
@@ -4610,7 +4610,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ICML26-LLawCo/Code/（771 文件 · 33.39 MB）</li><li>本地数据目录：Datasets/ICML26-LLawCo/Data/（3 文件 · 0.04 MB）— Code/LLawCo_partnr/llm_align/ 含 stage0–stage4 脚本与 principles.json；LLawCo_tdw/ 含 law.json 与 TDW 测试集；Data/ 已提取核心法则 JSON</li><li>复现提醒：PASS 标杆；TDW-MAT 29 题与全套反思/微调代码齐全，PARTNR 轨需另配 Habitat 3.0 场景。</li><li>八路零信任复核结论：源码实证：完整包含 LLawCo_partnr/llm_align/stage0-stage4 法则提炼微调管线与 LLawCo_tdw/law.json 双 3D 平台真去中心化双脑实现。</li><li>本地 Code/ 已完整下载 771 文件（268 个 .py，33.39 MB），含完整双轨实现：LLawCo_partnr/llm_align/stage0–stage4 法则归纳微调管线与 LLawCo_tdw/law.json 评测代码。</li>
+          <li>本地代码目录：Datasets/ICML26-LLawCo/Code/（771 文件 · 33.39 MB）</li><li>本地数据目录：Datasets/ICML26-LLawCo/Data/（3 文件 · 0.04 MB）— Code/LLawCo_partnr/llm_align/ 含 stage0–stage4 脚本与 principles.json；LLawCo_tdw/ 含 law.json 与 TDW 测试集；Data/ 已提取核心法则 JSON</li><li>复现提醒：PASS 标杆；TDW-MAT 29 题与全套反思/微调代码齐全，PARTNR 轨需另配 Habitat 3.0（Meta 人机协作三维仿真平台） 场景。</li><li>八路零信任复核结论：源码实证：完整包含 LLawCo_partnr/llm_align/stage0-stage4 法则提炼微调管线与 LLawCo_tdw/law.json 双 3D 平台真去中心化双脑实现。</li><li>本地 Code/ 已完整下载 771 文件（268 个 .py，33.39 MB），含完整双轨实现：LLawCo_partnr/llm_align/stage0–stage4 法则归纳微调管线与 LLawCo_tdw/law.json 评测代码。</li>
         </ol>
       </div>
     </div>
@@ -4640,7 +4640,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>Data/principles.json</code> + <code>llm_align/stage0..stage4</code>（Habitat 3.0 PARTNR-Dialog 5 条实测法则）</strong> — 针对 Spot 机器狗与仿真人双脑在 Habitat 3.0 住宅中常见的远程空抓、抢物撞车与前置步骤颠倒，Stage 0 实测提炼出 5 条结构化协作法则并驱动 Stage 4 SFT 推理。</span>
+          <span><strong>📦 实录 1 实体化：<code>Data/principles.json</code> + <code>llm_align/stage0..stage4</code>（Habitat 3.0 PARTNR-Dialog 5 条实测法则）</strong> — 针对 Spot 机器狗与仿真人双脑在 Habitat 3.0（Meta 人机协作三维仿真平台） 住宅中常见的远程空抓、抢物撞车与前置步骤颠倒，Stage 0 实测提炼出 5 条结构化协作法则并驱动 Stage 4 SFT（监督微调） 推理。</span>
           <span class="mft-hint-txt">PARTNR-Dialog ｜ 2 机异步重规划 ｜ 5 条实测法则 ｜ 指标：SR / PC / sim_steps / replanning</span>
         </div>
         <div class="mft-stage">

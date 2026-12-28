@@ -3097,7 +3097,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
                 <img src="assets/fig_1.png" alt="PARTNR 100k 大规模 Habitat 3.0 人机/多机家庭任务总览" loading="lazy">
               </div>
               <figcaption class="fig-cap">
-                <div><strong>图 1：</strong>PARTNR 100k 大规模 Habitat 3.0 人机/多机家庭任务总览</div>
+                <div><strong>图 1：</strong>PARTNR 100k 大规模 Habitat 3.0（Meta 人机协作三维仿真平台） 人机/多机家庭任务总览</div>
                 <span class="fig-src">来源：Code/docs/cover_fig.png · 点击放大查验</span>
               </figcaption>
             </figure>
@@ -3179,7 +3179,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <span>🔖 二级子类：不看图读文字 · 干完再找大脑</span>
               <span class="badge badge-purple">📝 纯文字清单（零图像进 LLM）</span><span class="badge badge-purple">⚡ 干完/失败才单独重排</span>
             </div>
-            <div><strong>归类依据：</strong>两篇共用同一份 Habitat 住宅题目包，但源码实测大模型不看图，只读程序整理好的文字 WorldGraph 清单；手头多步技能结束后才单独调用大脑。</div>
+            <div><strong>归类依据：</strong>两篇共用同一份 Habitat 住宅题目包，但源码实测大模型不看图，只读程序整理好的文字 WorldGraph（层次化世界场景图） 清单；手头多步技能结束后才单独调用大脑。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「看图·齐走派」：没有图像进规划 LLM，也不用每步互相干等，核心考长程技能异步接力与局部信息隔离。</div>
           </div>
         </div>
@@ -3244,7 +3244,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：去中心化异构双脑（<code>DecentralizedEvaluationRunner</code>）</strong> — 机器人（Agent 0，仅搬运）与仿真人类（Agent 1，含清洁/注水/通电）各持独立 <code>LLMPlanner</code> 与私有局部 <code>WorldGraph</code>，技能一结束各自异步唤醒重规划。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：去中心化异构双脑（<code>DecentralizedEvaluationRunner</code>）</strong> — 机器人（Agent 0，仅搬运）与仿真人类（Agent 1，含清洁/注水/通电）各持独立 <code>LLMPlanner</code> 与私有局部 <code>WorldGraph</code>（层次化世界场景图），技能一结束各自异步唤醒重规划。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 机器人只能搬东西、人类能接水通电擦桌，两人异步协作“先把水壶和水罐搬进厨房 → 接水通电 → 最后擦净餐桌”</span>
       </div>
 
@@ -3262,7 +3262,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（Data/v0_0/val.json.gz &amp; val_mini.json.gz）</span></div>
-            <div class="mft-title">📦 10 万级 HSSD 家务考卷拆成 3 路：摆多房间住宅、定异构技能、留时空 DAG 裁判</div>
+            <div class="mft-title">📦 10 万级 HSSD（合成住宅三维场景数据集） 家务考卷拆成 3 路：摆多房间住宅、定异构技能、留时空 DAG（有向无环图） 裁判</div>
             <div class="mft-brief">本地收录 <code>val.json.gz</code>（1,000 回合）与 <code>val_mini.json.gz</code>（369 回合）及 ConceptGraphs 场景图；每条 Episode 严格区分「场景初始化」「任务指令与工具箱」「后台时空谓词与约束」。</div>
             <div class="mft-chips"><span class="mft-mini-chip">val 1,000 / val_mini 369 题</span><span class="mft-mini-chip">人机能力不对称</span><span class="mft-mini-chip">时空 DAG + 状态约束</span></div>
           </div>
@@ -3272,7 +3272,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：只给 Habitat 3.0 仿真器摆多房间 3D 住宅与杂物（不喂模型）</span>
+            <span class="mft-child-title">🏠 去向 A：只给 Habitat 3.0（Meta 人机协作三维仿真平台） 仿真器摆多房间 3D 住宅与杂物（不喂模型）</span>
             <span class="mft-child-tag">dataset.py &amp; environment_interface.py</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3329,8 +3329,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每轮唤醒大脑时的纯文本输入（LLMPlanner.prepare_prompt + ZeroShotReactPlanner）</span></div>
             <div class="mft-title">📥 代码实测无图进 LLM：靠局部符号 WorldGraph + 工具清单 + 技能回执驱动</div>
-            <div class="mft-brief">一个极易被误解的关键事实：PARTNR 虽是 3D Habitat 仿真，但底层 RGB-D 只给视觉感知和底层 NN 技能用，<strong>送进大模型大脑的全是纯文本符号描述</strong>！</div>
-            <div class="mft-chips"><span class="mft-mini-chip">🚫 纯文本无 RGB 进 LLM</span><span class="mft-mini-chip">🗺️ 局部符号 WorldGraph</span><span class="mft-mini-chip">🔒 可选 EBNF 语法约束</span></div>
+            <div class="mft-brief">一个极易被误解的关键事实：PARTNR 虽是 3D Habitat 仿真，但底层 RGB-D（彩色图与深度图） 只给视觉感知和底层 NN 技能用，<strong>送进大模型大脑的全是纯文本符号描述</strong>！</div>
+            <div class="mft-chips"><span class="mft-mini-chip">🚫 纯文本无 RGB 进 LLM</span><span class="mft-mini-chip">🗺️ 局部符号 WorldGraph</span><span class="mft-mini-chip">🔒 可选 EBNF（扩展巴科斯范式语法约束） 语法约束</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
         </div>
@@ -3347,7 +3347,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>文本内容</th><th>怎么生成的</th><th>部分可观测边界</th></tr></thead>
         <tbody>
-          <tr><td>房间与家具列表</td><td><code>world_graph[agent.uid]</code> 转写为 <code>room -&gt; furniture</code> 文本</td><td>房间与大件家具结构可见，但小物体必须走近/探索或开柜门才会上图</td></tr><tr><td>物体位置与状态（<code>Objects:</code>）</td><td>每次技能结束时若开启 <code>objects_response=True</code>，自动附带当前已知物体及脏污/开关/注水状态</td><td>去中心化下 Agent 0 没去过的房间，其私有 <code>world_graph[0]</code> 里查不到里面的物体</td></tr><tr><td>RAG 示范轨迹（可选）</td><td>开启 <code>enable_rag</code> 时按指令检索 Top-1 历史成功轨迹拼进 Prompt</td><td>给模型提供 Few-shot ReAct 格式与分工思路参考</td></tr>
+          <tr><td>房间与家具列表</td><td><code>world_graph[agent.uid]</code> 转写为 <code>room -&gt; furniture</code> 文本</td><td>房间与大件家具结构可见，但小物体必须走近/探索或开柜门才会上图</td></tr><tr><td>物体位置与状态（<code>Objects:</code>）</td><td>每次技能结束时若开启 <code>objects_response=True</code>，自动附带当前已知物体及脏污/开关/注水状态</td><td>去中心化下 Agent 0 没去过的房间，其私有 <code>world_graph[0]</code> 里查不到里面的物体</td></tr><tr><td>RAG（检索增强生成） 示范轨迹（可选）</td><td>开启 <code>enable_rag</code> 时按指令检索 Top-1 历史成功轨迹拼进 Prompt</td><td>给模型提供 Few-shot ReAct（推理与行动交替提示范式） 格式与分工思路参考</td></tr>
         </tbody>
       </table>
 <div class="mft-warn-note"><strong>⚠️ 源码实测提醒：</strong>源码实测提醒：核查 <code>LLMPlanner.prepare_prompt()</code> 与 <code>ZeroShotReactPlanner</code> 全部实现，没有任何图像/Base64 帧送入 LLM！仿真器的 RGB-D 摄像头仅供给底层 NN 技能（如 <code>nn_rearrange_agent</code>）及感知器更新符号 <code>WorldGraph</code>。</div></div>
@@ -3452,7 +3452,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
         </div>
       </div>
-              <div class="mft-spine-gap"><span class="mft-gap-pill">双脑各自用纯文本符号图 + 可选 CFG 语法约束做异步 ReAct 决策（隐式配合）</span></div>
+              <div class="mft-spine-gap"><span class="mft-gap-pill">双脑各自用纯文本符号图 + 可选 CFG（上下文无关文法约束） 语法约束做异步 ReAct 决策（隐式配合）</span></div>
               
       <div class="mft-row" data-step="output">
         <div class="mft-main-slot">
@@ -4935,7 +4935,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ICLR25-PARTNR/Code/（491 文件 · 12.47 MB）</li><li>本地数据目录：Datasets/ICLR25-PARTNR/Data/（9 文件 · 1.49 MB）— Data/v0_0/ 含 val.json.gz（1,000 回合）与 val_mini.json.gz（369 回合）+ Data/conceptgraphs/ + Data/HF_Dataset_README.md（HF 全集 996.6 MB：111,652 HITL 训练集 + 5 技能 TorchScript 权重）</li><li>复现提醒：1,000 Val + 369 Mini 压缩包完好；运行前须补拉 3 个空子模块并下载外部 HSSD-Hab 3D 场景与人形 URDF。</li><li>八路零信任复核结论：使用提醒：默认演示是单脑，要切去中心化配置才是真双脑；另外默认图模式下两人的地图记忆会悄悄合在一起。</li><li>本地 Data/ 已完整下载官方 val.json.gz（1,000 题，12 场景）与 val_mini.json.gz（369 题）及示例 ConceptGraphs；运行闭环仿真需额外配置 Habitat 3.0 与 HSSD 3D 场景资产。</li>
+          <li>本地代码目录：Datasets/ICLR25-PARTNR/Code/（491 文件 · 12.47 MB）</li><li>本地数据目录：Datasets/ICLR25-PARTNR/Data/（9 文件 · 1.49 MB）— Data/v0_0/ 含 val.json.gz（1,000 回合）与 val_mini.json.gz（369 回合）+ Data/conceptgraphs/ + Data/HF_Dataset_README.md（HF 全集 996.6 MB：111,652 HITL 训练集 + 5 技能 TorchScript 权重）</li><li>复现提醒：1,000 Val + 369 Mini 压缩包完好；运行前须补拉 3 个空子模块并下载外部 HSSD-Hab 3D 场景与人形 URDF。</li><li>八路零信任复核结论：使用提醒：默认演示是单脑，要切去中心化配置才是真双脑；另外默认图模式下两人的地图记忆会悄悄合在一起。</li><li>本地 Data/ 已完整下载官方 val.json.gz（1,000 题，12 场景）与 val_mini.json.gz（369 题）及示例 ConceptGraphs；运行闭环仿真需额外配置 Habitat 3.0（Meta 人机协作三维仿真平台） 与 HSSD（合成住宅三维场景数据集） 3D 场景资产。</li>
         </ol>
       </div>
     </div>
@@ -4966,7 +4966,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
           <span><strong>📦 实录 1 实体化：<code>val_mini.json.gz</code> · <code>episode_id=357</code>（<code>scene_id=102344529</code>，<code>task_gen=object_states</code>）</strong> — 典型异构人机 + 强时序考题：搬水壶与水罐进厨房 → 给水壶注水并通电 → 最后擦净餐厅餐桌（5 条命题 + 6 条 DAG 时序边，机器人搬运、人类专攻状态技能）。</span>
-          <span class="mft-hint-txt">2 异构体 ｜ 5 条命题 ｜ 6 条 DAG 先后边 ｜ 配套 conceptgraphs/scene_102344529.json</span>
+          <span class="mft-hint-txt">2 异构体 ｜ 5 条命题 ｜ 6 条 DAG（有向无环图） 先后边 ｜ 配套 conceptgraphs/scene_102344529.json</span>
         </div>
         <div class="mft-stage">
           <div class="mft-sizer" id="rmftSizer_c1">
@@ -4974,7 +4974,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <svg class="mft-svg" id="rmftSvg_c1"></svg>
               <div class="mft-loop-tag" id="rmftLoopTag_c1">
                 <strong>↻ 本题 t→t+1 回流</strong>
-                <span>每完成一项多步技能（如 Rearrange/Fill/Clean）即刷新该机局部 WorldGraph 状态与 Result 回执，异步唤醒重规划</span>
+                <span>每完成一项多步技能（如 Rearrange/Fill/Clean）即刷新该机局部 WorldGraph（层次化世界场景图） 状态与 Result 回执，异步唤醒重规划</span>
               </div>
               <div class="mft-spine">
                 
@@ -4992,14 +4992,14 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             
         <div class="mft-child">
           <div class="mft-child-head">
-            <span class="mft-child-title">🏠 去向 A：摆进 Habitat 3.0 考场的真实场景与初始物品</span>
+            <span class="mft-child-title">🏠 去向 A：摆进 Habitat 3.0（Meta 人机协作三维仿真平台） 考场的真实场景与初始物品</span>
             <span class="mft-child-tag">scene_id &amp; info.initial_state</span>
           </div>
           <div class="mft-child-body">
       <table class="mft-kv-table">
         <thead><tr><th>字段名</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>scene_id</code></td><td><code>102344529</code>（本地同步附 <code>Data/conceptgraphs/scene_102344529.json</code>）</td><td>加载带餐厅与厨房的多房间 HSSD 3D 住宅</td></tr><tr><td><code>initial_state[0]</code></td><td><code>1 × kettle</code> 位于 <code>dining_room_0 / table_1</code></td><td>待搬去厨房并注水通电的水壶（句柄 <code>5a2d4315...</code>）</td></tr><tr><td><code>initial_state[1]</code></td><td><code>1 × jug</code> 位于 <code>dining_room_0 / table_1</code></td><td>待搬去厨房的水罐（句柄 <code>2b429c57...</code>）</td></tr><tr><td><code>rigid_objs_len</code></td><td><code>4</code>（含 2 件常识干扰杂物）</td><td>增加场景视觉与搜索干扰，防止盲抓</td></tr>
+          <tr><td><code>scene_id</code></td><td><code>102344529</code>（本地同步附 <code>Data/conceptgraphs/scene_102344529.json</code>）</td><td>加载带餐厅与厨房的多房间 HSSD（合成住宅三维场景数据集） 3D 住宅</td></tr><tr><td><code>initial_state[0]</code></td><td><code>1 × kettle</code> 位于 <code>dining_room_0 / table_1</code></td><td>待搬去厨房并注水通电的水壶（句柄 <code>5a2d4315...</code>）</td></tr><tr><td><code>initial_state[1]</code></td><td><code>1 × jug</code> 位于 <code>dining_room_0 / table_1</code></td><td>待搬去厨房的水罐（句柄 <code>2b429c57...</code>）</td></tr><tr><td><code>rigid_objs_len</code></td><td><code>4</code>（含 2 件常识干扰杂物）</td><td>增加场景视觉与搜索干扰，防止盲抓</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -5041,7 +5041,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题喂给两台大脑的纯文本输入对比</span></div>
               <div class="mft-title">📥 两台机都读纯文本 WorldGraph，但“工具箱菜单”和“已发现物体”各不相同</div>
               <div class="mft-brief">开局两机都在未知小物体位置的局部视角下起步；随着探索餐厅与厨房，两机的 <code>WorldGraph</code> 逐步补充水壶、水罐和水槽/电源台面，但机器人菜单里永远不会出现 <code>Fill</code>、<code>PowerOn</code>、<code>Clean</code>。</div>
-              <div class="mft-chips"><span class="mft-mini-chip">零 RGB 进 LLM</span><span class="mft-mini-chip">动态 EBNF 语法锁</span><span class="mft-mini-chip">不对称工具箱</span></div>
+              <div class="mft-chips"><span class="mft-mini-chip">零 RGB 进 LLM</span><span class="mft-mini-chip">动态 EBNF（扩展巴科斯范式语法约束） 语法锁</span><span class="mft-mini-chip">不对称工具箱</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
           </div>
@@ -5056,7 +5056,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>输入槽位</th><th>Agent 0（机器人）</th><th>Agent 1（人类）</th></tr></thead>
         <tbody>
-          <tr><td><code>Task</code></td><td>原句英文长程家务指令</td><td>同左</td></tr><tr><td><code>tool_descriptions</code></td><td>仅含搬运与感知工具（无状态技能）</td><td>完整搬运 + <code>Fill / PowerOn / Clean</code> 等 5 项状态技能</td></tr><tr><td><code>Objects</code>（探索餐厅后）</td><td><code>kettle_0 on table_1 (dining_room_0)</code>、<code>jug_0 on table_1</code></td><td>除位置外还能看到 <code>is_filled=False</code>、<code>is_clean=False</code> 等状态属性</td></tr><tr><td>CFG 动态实体约束</td><td>仅允许对本机 <code>world_graph[0]</code> 里已发现的家具/物体调合法搬运工具</td><td>允许对已发现水壶调 <code>Fill / PowerOn</code>，对餐桌调 <code>Clean</code></td></tr>
+          <tr><td><code>Task</code></td><td>原句英文长程家务指令</td><td>同左</td></tr><tr><td><code>tool_descriptions</code></td><td>仅含搬运与感知工具（无状态技能）</td><td>完整搬运 + <code>Fill / PowerOn / Clean</code> 等 5 项状态技能</td></tr><tr><td><code>Objects</code>（探索餐厅后）</td><td><code>kettle_0 on table_1 (dining_room_0)</code>、<code>jug_0 on table_1</code></td><td>除位置外还能看到 <code>is_filled=False</code>、<code>is_clean=False</code> 等状态属性</td></tr><tr><td>CFG（上下文无关文法约束） 动态实体约束</td><td>仅允许对本机 <code>world_graph[0]</code> 里已发现的家具/物体调合法搬运工具</td><td>允许对已发现水壶调 <code>Fill / PowerOn</code>，对餐桌调 <code>Clean</code></td></tr>
         </tbody>
       </table></div>
         </div>
@@ -5096,7 +5096,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-row" data-rstep="output">
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
-              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题真实 ReAct 技能序列与执行映射</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题真实 ReAct（推理与行动交替提示范式） 技能序列与执行映射</span></div>
               <div class="mft-title">📤 机器人吐搬运技能 + 提前 Done，人类依次吐 Fill → PowerOn → Clean</div>
               <div class="mft-brief">每个多步技能执行几十帧物理步进后才吐一次 <code>Result:</code> 回执，唤醒大脑继续吐下一条 ReAct 指令。</div>
               <div class="mft-chips"><span class="mft-mini-chip">Thought + Skill[args]</span><span class="mft-mini-chip">机器人先 Done</span><span class="mft-mini-chip">人类压轴收尾</span></div>
@@ -5423,7 +5423,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0 与 HSSD 的 10 万级室内人机协作基准（累计 176 引、已核实 6 篇外部刷榜与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
+    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0（Meta 人机协作三维仿真平台） 与 HSSD（合成住宅三维场景数据集） 的 10 万级室内人机协作基准（累计 176 引、已核实 6 篇外部刷榜与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct（推理与行动交替提示范式） 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · 标准 PARTNR 评测榜（官方基线 × 外部刷榜与实证方法）</div>

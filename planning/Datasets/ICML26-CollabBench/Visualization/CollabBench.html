@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="ICML 2026 (ECNU / Shanghai Innovation Institute / Tencent · 含 3D CWAH-MultiPlayer 与 verl-agent GiGPO RL)">ICML 2026</span>
           <span class="badge badge-blue">去中心化多脑（多轮 RL 后训练）</span>
-          <span class="badge">VirtualHome 3D Unity (CWAH-MultiPlayer · 32 路并行 Ray 强化学习与多样队友评测)</span>
+          <span class="badge">VirtualHome（虚拟家庭多机家务仿真器） 3D Unity (CWAH-MultiPlayer · 32 路并行 Ray 强化学习与多样队友评测)</span>
           <span class="audit-pill audit-warn">⚠️ 存疑保留 · 已补全verl训练码(含CWD路径矛盾+参数错位)</span>
         </div>
         <h1>CollabBench (CWAH-MultiPlayer)</h1>
@@ -2891,8 +2891,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>CollabBench: Benchmarking and Unleashing Collaborative Ability of LLMs with Diverse Players via Proactive Engagement</strong></td></tr>
             <tr><th>发表出处与年份</th><td>ICML 2026 (ECNU / Shanghai Innovation Institute / Tencent · 含 3D CWAH-MultiPlayer 与 verl-agent GiGPO RL) <span class="badge badge-green" style="margin-left:6px;">ICML 2026 · 顶会</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多样人格队友主动协作 + GiGPO 多轮 RL 后训练</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>VirtualHome 3D Unity (CWAH-MultiPlayer · 32 路并行 Ray 强化学习与多样队友评测)（平台组：<code>VirtualHome</code>）</td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多样人格队友主动协作 + GiGPO（组内分组策略优化在线强化学习） 多轮 RL 后训练</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>VirtualHome（虚拟家庭多机家务仿真器） 3D Unity (CWAH-MultiPlayer · 32 路并行 Ray 强化学习与多样队友评测)（平台组：<code>VirtualHome</code>）</td></tr>
             <tr><th>智能体团队</th><td>2 台独立 LLM 智能体（被训主动协作策略/Alice + 30 类人格画像独立 LLM 队友/Bob），训练阶段另配第 3 个在线交互度 LLM 裁判</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -2987,7 +2987,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>🏋️ 当前模式：M0 三脑在线 RL 训练（<code>Training/CWAH-MultiPlayer</code>）</strong> — Ray 并发拉起多路 3D VirtualHome（<code>env_num × group_n</code>），每局同时驱动 <strong>待训策略脑（Alice）+ 人格画像队友脑（Bob）+ 在线交互裁判脑（<code>InteractivityMetric</code>）</strong>，用 GiGPO 回合+步级两级优势反向更新策略。</span>
+        <span id="mftModeBannerTxt"><strong>🏋️ 当前模式：M0 三脑在线 RL 训练（<code>Training/CWAH-MultiPlayer</code>）</strong> — Ray 并发拉起多路 3D VirtualHome（<code>env_num × group_n</code>），每局同时驱动 <strong>待训策略脑（Alice）+ 人格画像队友脑（Bob）+ 在线交互裁判脑（<code>InteractivityMetric</code>）</strong>，用 GiGPO（组内分组策略优化在线强化学习） 回合+步级两级优势反向更新策略。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 在 3D 房间找 1 份布丁、1 瓶果汁、1 个苹果和 2 个纸杯蛋糕摆上茶几，策略脑 Alice 必须随机适配「高效分工专家」或「原地焦虑犹豫」等 30 种人格队友 Bob</span>
       </div>
 
@@ -3186,7 +3186,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <span class="mft-child-tag">gigpo/core_gigpo.py:L87-160</span>
             <span class="mft-off-badge">M1 评测模式冻结参数不做更新</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">普通 GRPO 只能把回合末的总分粗暴摊给每一步，分不清哪句消息发得好；CollabBench 用 GiGPO 同时算“整局相对好不好”和“相同处境下这一步好不好”。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">普通 GRPO（组相对策略优化） 只能把回合末的总分粗暴摊给每一步，分不清哪句消息发得好；CollabBench 用 GiGPO 同时算“整局相对好不好”和“相同处境下这一步好不好”。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>优势层级</th><th>源码实现机制</th><th>解决什么训练痛点</th></tr></thead>
@@ -3374,7 +3374,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>3294 文件 / 176.5 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>2 文件 / 0.03 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · 32 路 Ray VirtualHome 在线多脑 RL (GiGPO)</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · 32 路 Ray VirtualHome（虚拟家庭多机家务仿真器） 在线多脑 RL (GiGPO)</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 已补全verl训练码(含CWD路径矛盾+参数错位)</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -3885,7 +3885,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/ICML26-CollabBench/Code/（3294 文件 · 176.5 MB）</li><li>本地数据目录：Datasets/ICML26-CollabBench/Data/（2 文件 · 0.03 MB）— Code/Evaluation/ 与 Code/Training/（CWAH-MultiPlayer + GiGPO + Judge + 30 性格簇队友）</li><li>复现提醒：3,294 文件已补齐；实跑前须修复 LLM.py 路径、env_manager.py:610 并从 CoELA 补入 test_env_set_help.pik。</li><li>八路零信任复核结论：八轮零信任复核（cond→warn）：已解除稀疏检出补全 3,294 文件（含全部 314 个 verl/ RL 训练源码与 Cook-MultiPlayer）；仍保留 WARN 因上游存在真实 bug：① LLM.py:10 (&#39;cwah.csv&#39;) 与 :53 (&#39;LLM/prompt_Agent.txt&#39;) 相对路径自相矛盾必报 FileNotFoundError；② env_manager.py:610 参数错位；③ 缺 test_env_set_help.pik。</li><li>本地 Code/ 已稀疏检出 CWAH-MultiPlayer 3D 评测、GiGPO 训练与 Judge 全部核心源码（381 文件、146 个 .py，41.35 MB，跳过超大 GIF 与无关单机环境），Paper/CollabBench.pdf (16.2 MB) 已同步落地。</li>
+          <li>本地代码目录：Datasets/ICML26-CollabBench/Code/（3294 文件 · 176.5 MB）</li><li>本地数据目录：Datasets/ICML26-CollabBench/Data/（2 文件 · 0.03 MB）— Code/Evaluation/ 与 Code/Training/（CWAH-MultiPlayer + GiGPO + Judge + 30 性格簇队友）</li><li>复现提醒：3,294 文件已补齐；实跑前须修复 LLM.py 路径、env_manager.py:610 并从 CoELA 补入 test_env_set_help.pik。</li><li>八路零信任复核结论：八轮零信任复核（cond→warn）：已解除稀疏检出补全 3,294 文件（含全部 314 个 verl/ RL 训练源码与 Cook-MultiPlayer）；仍保留 WARN 因上游存在真实 bug：① LLM.py:10 (&#39;cwah.csv&#39;) 与 :53 (&#39;LLM/prompt_Agent.txt&#39;) 相对路径自相矛盾必报 FileNotFoundError；② env_manager.py:610 参数错位；③ 缺 test_env_set_help.pik。</li><li>本地 Code/ 已稀疏检出 CWAH-MultiPlayer 3D 评测、GiGPO（组内分组策略优化在线强化学习） 训练与 Judge 全部核心源码（381 文件、146 个 .py，41.35 MB，跳过超大 GIF 与无关单机环境），Paper/CollabBench.pdf (16.2 MB) 已同步落地。</li>
         </ol>
       </div>
     </div>
@@ -3950,7 +3950,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>真实字段</th><th>本题真实值</th><th>流向与作用</th></tr></thead>
         <tbody>
-          <tr><td><code>Task</code></td><td><code>0_read_book</code>（在 <code>&lt;coffeetable&gt; (268)</code> 放 1 pudding、1 juice、1 apple、2 cupcakes）</td><td>双机共享的任务目标，决定 VirtualHome 场景与子目标数</td></tr><tr><td><code>Cluster</code></td><td><code>0</code>（Efficient Collaboration Expert）</td><td>标识该队友属于“高效协作专家”簇</td></tr><tr><td><code>Profile</code></td><td>倾向通过清晰沟通与公平分工合作，注重效率并严格信守约定</td><td>仅注入队友脑的 <code>$ASSIGNED_PERSONALITY</code> 槽位，不透给 Alice</td></tr><tr><td><code>BigFive</code></td><td><code>Conscientiousness: high</code>, <code>Agreeableness: high</code>（其余 <code>unknown</code>）</td><td>解释队友为何喜欢短消息定契约、且极看重履约</td></tr>
+          <tr><td><code>Task</code></td><td><code>0_read_book</code>（在 <code>&lt;coffeetable&gt; (268)</code> 放 1 pudding、1 juice、1 apple、2 cupcakes）</td><td>双机共享的任务目标，决定 VirtualHome（虚拟家庭多机家务仿真器） 场景与子目标数</td></tr><tr><td><code>Cluster</code></td><td><code>0</code>（Efficient Collaboration Expert）</td><td>标识该队友属于“高效协作专家”簇</td></tr><tr><td><code>Profile</code></td><td>倾向通过清晰沟通与公平分工合作，注重效率并严格信守约定</td><td>仅注入队友脑的 <code>$ASSIGNED_PERSONALITY</code> 槽位，不透给 Alice</td></tr><tr><td><code>BigFive</code></td><td><code>Conscientiousness: high</code>, <code>Agreeableness: high</code>（其余 <code>unknown</code>）</td><td>解释队友为何喜欢短消息定契约、且极看重履约</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4119,7 +4119,7 @@ This behavior reflects a preference for efficiency and a low tolerance for ambig
 
       <div class="rmft-case is-case-hidden" id="rmftCase_c2" data-case-id="c2">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 2 实体化：<code>prompt_Human.txt</code> + <code>player_profiles.json</code> Cluster 4（高焦虑犹豫型队友）</strong> — 队友拿不定主意、狂发确认消息怕拿错东西，最能把只会单刷的基线 LLM 逼到崩溃，也最体现 GiGPO 主动引导训练的价值！</span>
+          <span><strong>📦 实录 2 实体化：<code>prompt_Human.txt</code> + <code>player_profiles.json</code> Cluster 4（高焦虑犹豫型队友）</strong> — 队友拿不定主意、狂发确认消息怕拿错东西，最能把只会单刷的基线 LLM 逼到崩溃，也最体现 GiGPO（组内分组策略优化在线强化学习） 主动引导训练的价值！</span>
           <span class="mft-hint-txt">Cluster 4 高焦虑队友 · 最严苛 Empathy &amp; Trustfulness 试金石</span>
         </div>
         <div class="mft-stage">

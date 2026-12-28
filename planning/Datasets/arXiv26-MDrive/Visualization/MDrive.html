@@ -2963,7 +2963,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-blue">📊 基准 (Benchmark)</span>
           <span class="badge badge-green" title="arXiv Preprint (arXiv:2605.10904, May 2026 · UCLA Mobility Lab · 12 引用)">arXiv 2026</span>
           <span class="badge badge-amber">混合范式统一评测台（V2V 语言协商 + V2X 感知共享 + 单车对照）</span>
-          <span class="badge">CARLA 0.9.12 + OpenCOOD V2X 感知融合 + 路侧基础设施 LiDAR（--infra-collab）</span>
+          <span class="badge">CARLA（开源自动驾驶闭环仿真器） 0.9.12 + OpenCOOD V2X 感知融合 + 路侧基础设施 LiDAR（--infra-collab）</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 已补全10,908源码与225场景(46题复用InterDrive)</span>
         </div>
         <h1>MDrive</h1>
@@ -3035,7 +3035,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>论文全称</th><td><strong>MDrive: Benchmarking Closed-Loop Cooperative Driving for End-to-End Multi-agent Systems</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv Preprint (arXiv:2605.10904, May 2026 · UCLA Mobility Lab · 12 引用) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">225 场景端到端多车闭环协同基准</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>CARLA 0.9.12 + OpenCOOD V2X 感知融合 + 双路侧固定 LiDAR（平台组：<code>CARLA</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>CARLA（开源自动驾驶闭环仿真器） 0.9.12 + OpenCOOD V2X 感知融合 + 双路侧固定 LiDAR（平台组：<code>CARLA</code>）</td></tr>
             <tr><th>智能体团队</th><td>多辆互联自动驾驶车（同场对比 V2V 语言协商 / V2X 感知共享 / 单车基线）+ 可选 2 座路口固定 RSU LiDAR</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -3145,7 +3145,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：V2V 语言协商 + 协同感知 <code>--planner colmdriver [--infra-collab]</code></strong> — 在 225 场景大考场调度 CoLMDriver（含规则对照 <code>colmdriver_rulebase</code> 及 <code>_poseerr</code> / <code>_latency</code> 鲁棒压测），在 V2XPnP 路口可额外叠加 2 座固定路侧 LiDAR 点云。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：V2V 语言协商 + 协同感知 <code>--planner colmdriver [--infra-collab]</code></strong> — 在 225 场景大考场调度 CoLMDriver（含规则对照 <code>colmdriver_rulebase</code> 及 <code>_poseerr</code> / <code>_latency</code> 鲁棒压测），在 V2XPnP 路口可额外叠加 2 座固定路侧 LiDAR（激光雷达） 点云。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 在 UCLA Westwood 真实还原路口（89 个交通参与者混行 + 2 座路侧固定 LiDAR），同一考场依次派上「V2V 语言协商」「4 种 V2X 感知融合」和「单车端到端基线」，同时测闭环驾驶分和开环解耦 ADE/AP/CR</span>
       </div>
 
@@ -3164,7 +3164,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 三大套件 225 场景统一装配</span></div>
             <div class="mft-title">📦 加载 `scenarioset/{v2xpnp,interaction,interdrive}` + 39 种规划器预设</div>
-            <div class="mft-brief"><code>tools/run_custom_eval.py</code> 托管 CARLA 0.9.12 场景池，把三大来源的 225 个多车场景（共 7,044 文件）与 39 种 <code>--planner</code> 预设统一到同一评测接口下。</div>
+            <div class="mft-brief"><code>tools/run_custom_eval.py</code> 托管 CARLA（开源自动驾驶闭环仿真器） 0.9.12 场景池，把三大来源的 225 个多车场景（共 7,044 文件）与 39 种 <code>--planner</code> 预设统一到同一评测接口下。</div>
             <div class="mft-chips"><span class="mft-mini-chip">225 场景三大套件</span><span class="mft-mini-chip">V2XPnP 67 / NHTSA 112 / InterDrive 46</span><span class="mft-mini-chip">39 种 --planner 预设</span><span class="mft-mini-chip">CARLA 0.9.12</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
@@ -3213,7 +3213,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 车端 + 路侧多模态观测与扰动注入</span></div>
             <div class="mft-title">📥 多目 RGB + 车端/双路侧 LiDAR + 通信延迟/位姿误差压测</div>
             <div class="mft-brief">不同 <code>--planner</code> 吃同一考场的标准化传感器流，同时内置 <code>_poseerr</code>（定位误差）和 <code>_latency</code>（通信延迟）变体把理想仿真拉回现实。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">多目 RGB + 车端 LiDAR</span><span class="mft-mini-chip">双路侧 RSU 点云</span><span class="mft-mini-chip">位姿误差/时延压测</span><span class="mft-mini-chip">跨车 BEV / 文本协商</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">多目 RGB + 车端 LiDAR</span><span class="mft-mini-chip">双路侧 RSU 点云</span><span class="mft-mini-chip">位姿误差/时延压测</span><span class="mft-mini-chip">跨车 BEV（鸟瞰俯视图） / 文本协商</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+1</span></button>
         </div>
@@ -6488,7 +6488,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/arXiv26-MDrive</code></td></tr>
-            <tr><th>驱动模式</th><td>在线 CARLA 0.9.12 闭环 + 可选开环 REPLAY.xml 解耦评测</td></tr>
+            <tr><th>驱动模式</th><td>在线 CARLA（开源自动驾驶闭环仿真器） 0.9.12 闭环 + 可选开环 REPLAY.xml 解耦评测</td></tr>
             <tr><th>本地数据详述</th><td>Code/scenarioset/ 完整检出全部 225 场景（7,044 文件 / 71.35 MB：46 InterDrive + 67 V2XPnP Real2Sim + 112 Interaction/NHTSA），完整含 simulation/leaderboard 与 colmdriver_agent.py</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 已补全10,908源码 · 46题重叠</span>
@@ -6531,7 +6531,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>scenarioset/v2xpnp/2023-03-17-15-53-02_1_0</code>（UCLA Westwood 实采还原）</strong> — 单一真实城市路口里同时活跃 <strong>2 辆自车 CAV + 15 辆 NPC 车 + 20 辆路边静车 + 49 名行人 + 3 名骑行者（共 89 个实体）</strong>！支持 <code>--infra-collab</code> 挂双路侧固定 LiDAR 与 <code>--openloop</code> 五维解耦评测。</span>
+          <span><strong>📦 实录 1 实体化：<code>scenarioset/v2xpnp/2023-03-17-15-53-02_1_0</code>（UCLA Westwood 实采还原）</strong> — 单一真实城市路口里同时活跃 <strong>2 辆自车 CAV + 15 辆 NPC 车 + 20 辆路边静车 + 49 名行人 + 3 名骑行者（共 89 个实体）</strong>！支持 <code>--infra-collab</code> 挂双路侧固定 LiDAR（激光雷达） 与 <code>--openloop</code> 五维解耦评测。</span>
           <span class="mft-hint-txt">2 CAV + 2 路侧 LiDAR · 89 实景交通实体 · 10.3s (104 帧 REPLAY) · 闭环+开环双测</span>
         </div>
         <div class="mft-stage">
@@ -6608,7 +6608,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 89 实体路口里的四路规划器同场较量</span></div>
               <div class="mft-title">🧠 同场景横评：F-Cooper/AttFuse/Disco/CoBEVT vs CoLMDriver vs VAD</div>
               <div class="mft-brief">在完全一致的 10.3 秒 Real2Sim 交通流里切换 <code>--planner</code>，对比纯感知融合与语言协商在密集弱势交通参与者（VRU）下的表现。</div>
-              <div class="mft-chips"><span class="mft-mini-chip">4 种 BEV 融合器</span><span class="mft-mini-chip">CoLMDriver 协商</span><span class="mft-mini-chip">位姿误差/延迟压测</span></div>
+              <div class="mft-chips"><span class="mft-mini-chip">4 种 BEV（鸟瞰俯视图） 融合器</span><span class="mft-mini-chip">CoLMDriver 协商</span><span class="mft-mini-chip">位姿误差/延迟压测</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c1','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
           </div>
@@ -6652,7 +6652,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>落盘产物</th><th>内容说明</th><th>消费下游</th></tr></thead>
         <tbody>
-          <tr><td><code>ego_vehicle_{0,1}/&lt;step&gt;_pred.npz</code></td><td>每帧 ego-local 未来航点，按 <code>forward=-local_y, left=-local_x</code> 转世界坐标</td><td>与 <code>ucla_v2_custom_ego_vehicle_{0,1}_REPLAY.xml</code> 对齐算 <code>ADE / ADE_path / FDE</code></td></tr><tr><td><code>/tmp/perception_swap_ap_*.json</code></td><td><code>CarlaGTApCollector</code> 逐帧配对的预测 BEV 框与 CARLA GT 框</td><td>算 <code>AP@0.3 / AP@0.5 / AP@0.7</code></td></tr><tr><td><code>infra_fusion_diag.jsonl</code></td><td>记录每步 <code>n_egos_present=2, n_infra_lidars=2, infra_collab_env=true</code></td><td>审计确认路侧点云确实参与了每帧融合</td></tr>
+          <tr><td><code>ego_vehicle_{0,1}/&lt;step&gt;_pred.npz</code></td><td>每帧 ego-local 未来航点，按 <code>forward=-local_y, left=-local_x</code> 转世界坐标</td><td>与 <code>ucla_v2_custom_ego_vehicle_{0,1}_REPLAY.xml</code> 对齐算 <code>ADE / ADE_path / FDE</code></td></tr><tr><td><code>/tmp/perception_swap_ap_*.json</code></td><td><code>CarlaGTApCollector</code> 逐帧配对的预测 BEV 框与 CARLA（开源自动驾驶闭环仿真器） GT 框</td><td>算 <code>AP@0.3 / AP@0.5 / AP@0.7</code></td></tr><tr><td><code>infra_fusion_diag.jsonl</code></td><td>记录每步 <code>n_egos_present=2, n_infra_lidars=2, infra_collab_env=true</code></td><td>审计确认路侧点云确实参与了每帧融合</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -6995,7 +6995,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">MDrive（UCLA, arXiv:2605.10904, May 2026）是面向端到端多车协同闭环驾驶的大规模 CARLA 0.9.12 基准（共 225 个多车场景，系统性拆解“感知共享 Perception Sharing”与“决策协商 Decision Negotiation”在无背景车 <code>MDrive-InterDrive</code> 46 题、NHTSA 交互长尾 <code>MDrive-Interaction</code> 112 题与真实日志 <code>MDrive-V2XPnP</code> Real2Sim 67 题上的真实增益；最新预印本实时统计 0 引，外部刷榜完全空缺）。下表全部数值严格逐字摘录自官方原论文：<strong>Table 6A</strong> 汇总 Table 3 主榜 7 款代表性单车与多车端到端模型在三大子桶与全集平均上的 Driving Score（DS ↑）与 Success Rate（SR % ↑）；<strong>Table 6B</strong> 汇总附录 Tables S4 &amp; S5 在 21 个匹配 <code>MDrive-V2XPnP</code> 场景上的真机可部署性扰动评测（300 ms 系统通信+推理延迟 vs 0.6 m / 0.6° 相对位姿误差），揭示多车协作在时空失配下的脆弱性。</p>
+    <p class="lb-intro">MDrive（UCLA, arXiv:2605.10904, May 2026）是面向端到端多车协同闭环驾驶的大规模 CARLA（开源自动驾驶闭环仿真器） 0.9.12 基准（共 225 个多车场景，系统性拆解“感知共享 Perception Sharing”与“决策协商 Decision Negotiation”在无背景车 <code>MDrive-InterDrive</code> 46 题、NHTSA 交互长尾 <code>MDrive-Interaction</code> 112 题与真实日志 <code>MDrive-V2XPnP</code> Real2Sim 67 题上的真实增益；最新预印本实时统计 0 引，外部刷榜完全空缺）。下表全部数值严格逐字摘录自官方原论文：<strong>Table 6A</strong> 汇总 Table 3 主榜 7 款代表性单车与多车端到端模型在三大子桶与全集平均上的 Driving Score（DS ↑）与 Success Rate（SR % ↑）；<strong>Table 6B</strong> 汇总附录 Tables S4 &amp; S5 在 21 个匹配 <code>MDrive-V2XPnP</code> 场景上的真机可部署性扰动评测（300 ms 系统通信+推理延迟 vs 0.6 m / 0.6° 相对位姿误差），揭示多车协作在时空失配下的脆弱性。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · MDrive Closed-Loop Benchmark Across Three Scenario Buckets (Official Table 3)</div>

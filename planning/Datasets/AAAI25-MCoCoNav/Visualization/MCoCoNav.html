@@ -2833,14 +2833,14 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="audit-pill audit-warn">⚠️ 存疑保留 · 缺失detect/YOLOv10模块+集中删前沿+3处未绑定变量</span>
         </div>
         <h1>MCoCoNav</h1>
-        <p class="hero-title">Enhancing Multi-Robot Semantic Navigation Through Multimodal CoT Score Collaboration · AAAI Conference on Artificial Intelligence (AAAI 2025; arXiv:2412.18292 · 48 Cites)</p>
+        <p class="hero-title">Enhancing Multi-Robot Semantic Navigation Through Multimodal CoT（思维链逐步推理） Score Collaboration · AAAI Conference on Artificial Intelligence (AAAI 2025; arXiv:2412.18292 · 48 Cites)</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="poster-cta" type="button" onclick="openLightbox('MCoCoNav_overview.png', 'MCoCoNav — 高清一页 PNG 汇报图')">🖼️ 预览高清 PNG 一页汇报图</button>
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="MCoCoNav_overview.png" download="MCoCoNav_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">AAAI 2025 高引方法（48 引）：在 Habitat 3D 室内场景中让多台移动机器人各自调用多模态 CoT 概率打分 VLM（Perception VLM + Decision VLM）协同评估探索前沿点，零训练显著提升多机语义目标导航成功率与 SPL。</p>
+    <p class="one-liner">AAAI 2025 高引方法（48 引）：在 Habitat 3D 室内场景中让多台移动机器人各自调用多模态 CoT 概率打分 VLM（Perception VLM + Decision VLM）协同评估探索前沿点，零训练显著提升多机语义目标导航成功率与 SPL（路径长度加权成功率）。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -2865,7 +2865,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <img src="assets/fig_2.png" alt="论文原图 Fig.2：MCoCoNav 两步 CoT 概率打分与共享语义前沿探索框架" loading="lazy">
           </div>
           <figcaption class="fig-cap">
-            <div><strong>图 2：</strong>论文原图 Fig.2：MCoCoNav 两步 CoT 概率打分与共享语义前沿探索框架</div>
+            <div><strong>图 2：</strong>论文原图 Fig.2：MCoCoNav 两步 CoT（思维链逐步推理） 概率打分与共享语义前沿探索框架</div>
             <span class="fig-src">来源：Paper/MCoCoNav.pdf · Fig.2 · 点击放大查验</span>
           </figcaption>
         </figure>
@@ -2894,7 +2894,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <h3>📚 论文来源与基础档案</h3>
         <table class="kv-table">
           <tbody>
-            <tr><th>论文全称</th><td><strong>Enhancing Multi-Robot Semantic Navigation Through Multimodal CoT Score Collaboration</strong></td></tr>
+            <tr><th>论文全称</th><td><strong>Enhancing Multi-Robot Semantic Navigation Through Multimodal CoT（思维链逐步推理） Score Collaboration</strong></td></tr>
             <tr><th>发表出处与年份</th><td>AAAI Conference on Artificial Intelligence (AAAI 2025; arXiv:2412.18292 · 48 引用) <span class="badge badge-green" style="margin-left:6px;">AAAI 2025 · 顶会</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多机多模态 CoT 概率打分语义导航</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>Habitat 3D (HM3D / MP3D 照片级 3D 室内多机导航)（平台组：<code>Habitat</code>）</td></tr>
@@ -2992,8 +2992,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：前沿探索模式（<code>FN_PR[0] &gt;= 0.5 or l_step &lt;= 125</code>）</strong> — 每台机器人先用 <code>CoT2</code> 评估自己眼前画面值不值得探，再由 Decision VLM 看融合俯视图对 <code>frontier_0..3</code> 打出 <code>[A, B, C, D]</code> 连续概率，选完即从共享候选字典里划掉防队友撞点。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 2 台机器人在 HM3D 3D 大房子里协同找 `bed`（床），每 25 步各看自己第一视角 + 共享俯视语义前沿图，用三阶段 CogVLM2 概率打分错开奔向不同前沿点</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：前沿探索模式（<code>FN_PR[0] &gt;= 0.5 or l_step &lt;= 125</code>）</strong> — 每台机器人先用 <code>CoT2</code> 评估自己眼前画面值不值得探，再由 Decision VLM（视觉语言模型） 看融合俯视图对 <code>frontier_0..3</code> 打出 <code>[A, B, C, D]</code> 连续概率，选完即从共享候选字典里划掉防队友撞点。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 2 台机器人在 HM3D（照片级室内三维住宅数据集） 3D 大房子里协同找 `bed`（床），每 25 步各看自己第一视角 + 共享俯视语义前沿图，用三阶段 CogVLM2 概率打分错开奔向不同前沿点</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3002,7 +3002,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">FMM 规划器按选定前沿坐标走 25 步 → RedNet/MaskRCNN 写入局部语义图 → `torch.max` 刷新全局前沿与 360° 历史扇区得分</span>
+              <span id="mftLoopTxt">FMM（快速行进法局部路径规划） 规划器按选定前沿坐标走 25 步 → RedNet/MaskRCNN 写入局部语义图 → `torch.max` 刷新全局前沿与 360° 历史扇区得分</span>
             </div>
             <div class="mft-spine">
               
@@ -3012,7 +3012,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 仿真配置与多机语义建图规格（arguments.py &amp; multi_objectnav_*.yaml）</span></div>
             <div class="mft-title">📦 加载 Habitat 3D 房屋（HM3D / MP3D），配好 2–N 台带 20 通道地图的导航机</div>
             <div class="mft-brief">MCoCoNav 是零样本（Zero-Shot）方法，无需额外微调数据：启动时按命令行参数把 Habitat 多机场景、RedNet/MaskRCNN 分割器、YOLOv10 检测器和本地 CogVLM2 服务连成闭环。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">零训练零样本 ObjectNav</span><span class="mft-mini-chip">24m×24m（5cm/格）语义地图</span><span class="mft-mini-chip">本地 CogVLM2 / GLM-4V 服务</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">零训练零样本 ObjectNav（类别物体导航）</span><span class="mft-mini-chip">24m×24m（5cm/格）语义地图</span><span class="mft-mini-chip">本地 CogVLM2 / GLM-4V 服务</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
         </div>
@@ -3029,7 +3029,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>参数名</th><th>默认值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>num_agents</code> &amp; <code>task_config</code></td><td><code>2</code> 或 <code>3</code> 台 · <code>multi_objectnav_hm3d.yaml</code></td><td>控制同场协同找目标的机器人数量与 HM3D/MP3D 题库</td></tr><tr><td><code>env_frame_width × height</code> / <code>hfov</code></td><td><code>640×480</code> · 水平视场 <code>79°</code> · 相机高 <code>0.88m</code></td><td>每台机第一视角 RGB-D 传感器规格（每步约覆盖 ±39° 扇区）</td></tr><tr><td><code>max_episode_length</code> / <code>num_local_steps</code></td><td>总上限 <code>500</code> 步 · 每 <code>25</code> 步重规划一次</td><td>高频底层走 25 步才唤醒一次 VLM，平衡速度与推理开销</td></tr><tr><td><code>success_dist</code></td><td><code>1.0 m</code></td><td>到达目标语义物体 1 米内判为找到目标</td></tr>
+          <tr><td><code>num_agents</code> &amp; <code>task_config</code></td><td><code>2</code> 或 <code>3</code> 台 · <code>multi_objectnav_hm3d.yaml</code></td><td>控制同场协同找目标的机器人数量与 HM3D/MP3D 题库</td></tr><tr><td><code>env_frame_width × height</code> / <code>hfov</code></td><td><code>640×480</code> · 水平视场 <code>79°</code> · 相机高 <code>0.88m</code></td><td>每台机第一视角 RGB-D（彩色图与深度图） 传感器规格（每步约覆盖 ±39° 扇区）</td></tr><tr><td><code>max_episode_length</code> / <code>num_local_steps</code></td><td>总上限 <code>500</code> 步 · 每 <code>25</code> 步重规划一次</td><td>高频底层走 25 步才唤醒一次 VLM，平衡速度与推理开销</td></tr><tr><td><code>success_dist</code></td><td><code>1.0 m</code></td><td>到达目标语义物体 1 米内判为找到目标</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>在 HM3D 3D 住宅里生成 2 台高 0.88m 的移动机器人，任务目标 <code>goal_name = 'bed'</code>，最多走 500 步，每走 25 步触发一次三阶段 VLM 协同决策。</div></div>
@@ -3063,7 +3063,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>后台字段</th><th>用途</th><th>严苛之处</th></tr></thead>
         <tbody>
-          <tr><td><code>agent[i].Find_Goal</code></td><td>机器人自己基于预测语义认为已找到目标并停下</td><td>单看它只算 <code>multi_Navigation_SR</code>（导航到达率）</td></tr><tr><td><code>agent_GT[i].Find_Goal</code></td><td>对照 Habitat 真实物体语义核验目标确实在附近</td><td>HM3D 上必须两者同为 True 才记为真成功 <code>multi_Total_SR</code></td></tr><tr><td><code>Start_Location</code> &amp; <code>Path_Length</code></td><td>记录每台机起点坐标与累计行走距离</td><td>终局用于计算 <code>SPL</code> 与 <code>multi_SPL</code></td></tr>
+          <tr><td><code>agent[i].Find_Goal</code></td><td>机器人自己基于预测语义认为已找到目标并停下</td><td>单看它只算 <code>multi_Navigation_SR</code>（导航到达率）</td></tr><tr><td><code>agent_GT[i].Find_Goal</code></td><td>对照 Habitat 真实物体语义核验目标确实在附近</td><td>HM3D 上必须两者同为 True 才记为真成功 <code>multi_Total_SR</code></td></tr><tr><td><code>Start_Location</code> &amp; <code>Path_Length</code></td><td>记录每台机起点坐标与累计行走距离</td><td>终局用于计算 <code>SPL</code>（路径长度加权成功率） 与 <code>multi_SPL</code></td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>如果 Agent 0 走到一张大沙发旁误认成 <code>bed</code>，虽然 <code>agent[0].Find_Goal=True</code>，但后台 <code>agent_GT[0].Find_Goal=False</code>，最终 <code>multi_Total_SR</code> 记 0 分！</div></div>
@@ -3298,7 +3298,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>122 文件 / 0.88 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>2 文件 / 0.06 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · Habitat 多机 VLM CoT 打分导航</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · Habitat 多机 VLM（视觉语言模型） CoT（思维链逐步推理） 打分导航</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 缺失detect/YOLOv10模块+集中删前沿+3处未绑定变量</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -3751,8 +3751,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/AAAI25-MCoCoNav</code></td></tr>
-            <tr><th>驱动模式</th><td>在线 Habitat 3D (HM3D / MP3D) 多机零样本 ObjectNav 导航</td></tr>
-            <tr><th>本地数据详述</th><td>Code/ 含 main.py、agents/vlm_agents.py、envs/habitat/multi_agent_env_vlm.py、src/vlm.py 与 FMM 规划器；Data/ 收录核心 VLM 封装模块</td></tr>
+            <tr><th>驱动模式</th><td>在线 Habitat 3D (HM3D / MP3D) 多机零样本 ObjectNav（类别物体导航） 导航</td></tr>
+            <tr><th>本地数据详述</th><td>Code/ 含 main.py、agents/vlm_agents.py、envs/habitat/multi_agent_env_vlm.py、src/vlm.py 与 FMM（快速行进法局部路径规划） 规划器；Data/ 收录核心 VLM 封装模块</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 缺失Code/detect/必崩+共享图</span>
               <div style="margin-top:4px;">每机独立 3 次 CogVLM2 推理属实，但 main.py:63 导入 detect.ultralytics.YOLOv10 而 Code/detect/ 完全缺失，且共享 torch.max 语义图并集中就地删前沿字典。</div>
@@ -3794,7 +3794,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>Data/vlm.py</code>（CogVLM2 概率客户端）+ <code>main.py</code> 三阶段 CoT 联动</strong> — 完整还原 2 台机器人找 <code>bed</code> 时，本地 VLM 接口如何通过 <code>simple_image_chat</code> + <code>CoT2</code> 返回 <code>[Yes, No]</code> 与 <code>[A, B, C, D]</code> 连续概率，并经 <code>Perception_weight_decision</code> 代入算分与前沿划销。</span>
+          <span><strong>📦 实录 1 实体化：<code>Data/vlm.py</code>（CogVLM2 概率客户端）+ <code>main.py</code> 三阶段 CoT（思维链逐步推理） 联动</strong> — 完整还原 2 台机器人找 <code>bed</code> 时，本地 VLM（视觉语言模型） 接口如何通过 <code>simple_image_chat</code> + <code>CoT2</code> 返回 <code>[Yes, No]</code> 与 <code>[A, B, C, D]</code> 连续概率，并经 <code>Perception_weight_decision</code> 代入算分与前沿划销。</span>
           <span class="mft-hint-txt">本地 API 端口 31511 ｜ 3 次 VLM/机/25 步 ｜ [Yes, No] &amp; [A, B, C, D] 连续概率</span>
         </div>
         <div class="mft-stage">
@@ -3897,7 +3897,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-row" data-rstep="output">
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
-              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 从字符串字典抠出二维质心坐标交 FMM</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 从字符串字典抠出二维质心坐标交 FMM（快速行进法局部路径规划）</span></div>
               <div class="mft-title">📤 解析 `&lt;centroid: (182, 240), number: 48&gt;` → 交由 FMM 规划 25 步路径</div>
               <div class="mft-brief">Decision VLM 选出索引后，<code>main.py</code> 从 <code>full_Frontiers_dict_copy</code> 字符串中切分出二维栅格质心坐标，作为本轮 25 步的局部导航目标。</div>
               <div class="mft-chips"><span class="mft-mini-chip">质心坐标提取</span><span class="mft-mini-chip">25 步底层执行</span><span class="mft-mini-chip">零碰撞前沿分工</span></div>
@@ -3921,7 +3921,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">输出 2D 前沿质心坐标交 FMM 执行，终局核验 SR 与 SPL</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">输出 2D 前沿质心坐标交 FMM 执行，终局核验 SR 与 SPL（路径长度加权成功率）</span></div>
                 
         <div class="mft-row" data-rstep="eval">
           <div class="mft-main-slot">
@@ -3944,7 +3944,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>指标</th><th>本局结果示意</th><th>含义</th></tr></thead>
         <tbody>
-          <tr><td><code>multi_Total_SR</code></td><td>Agent 0 满足 <code>Find_Goal and GT.Find_Goal</code> → <code>1</code></td><td>团队成功完成 HM3D ObjectNav</td></tr><tr><td><code>multi_SPL</code></td><td>Agent 0 <code>SPL=0.78</code>, Agent 1 <code>SPL=0</code> → <code>max = 0.78</code></td><td>体现精准选前沿带来的高路径效率</td></tr>
+          <tr><td><code>multi_Total_SR</code></td><td>Agent 0 满足 <code>Find_Goal and GT.Find_Goal</code> → <code>1</code></td><td>团队成功完成 HM3D（照片级室内三维住宅数据集） ObjectNav（类别物体导航）</td></tr><tr><td><code>multi_SPL</code></td><td>Agent 0 <code>SPL=0.78</code>, Agent 1 <code>SPL=0</code> → <code>max = 0.78</code></td><td>体现精准选前沿带来的高路径效率</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4109,7 +4109,7 @@ class CogVLM2:
               <svg class="mft-svg" id="rmftSvg_c2"></svg>
               <div class="mft-loop-tag" id="rmftLoopTag_c2">
                 <strong>↻ 本题 t→t+1 回流</strong>
-                <span>每 1 底层物理步更新：RGB-D 投射 20 通道 local_map → 写入 full_map → 更新 collision_map 与累计 Path_Length</span>
+                <span>每 1 底层物理步更新：RGB-D（彩色图与深度图） 投射 20 通道 local_map → 写入 full_map → 更新 collision_map 与累计 Path_Length</span>
               </div>
               <div class="mft-spine">
                 

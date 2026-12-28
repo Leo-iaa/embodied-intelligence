@@ -2963,7 +2963,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-blue">📊 基准 (Benchmark · 含方法)</span>
           <span class="badge badge-green" title="IEEE/CVF ICCV 2025 (上海交大 + 上海 AI Lab · 43 引用 · 附带 InterDrive 基准)">ICCV 2025</span>
           <span class="badge badge-blue">去中心化协商多脑（Actor-Critic 多轮 V2V 语言协商）</span>
-          <span class="badge">CARLA 0.9.10 + OpenCOOD V2X 协同感知 + vLLM 多模态推理（Town05/06/07）</span>
+          <span class="badge">CARLA（开源自动驾驶闭环仿真器） 0.9.10 + OpenCOOD V2X 协同感知 + vLLM 多模态推理（Town05/06/07）</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · ICCV&#39;25 方法+InterDrive(PDF已修复·含别名bug)</span>
         </div>
         <h1>CoLMDriver (InterDrive)</h1>
@@ -3043,7 +3043,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <tbody>
             <tr><th>论文全称</th><td><strong>CoLMDriver: LLM-based Negotiation Benefits Cooperative Autonomous Driving</strong></td></tr>
             <tr><th>发表出处与年份</th><td>IEEE/CVF ICCV 2025 (上海交大 + 上海 AI Lab · 43 引用 · 附带 InterDrive 基准) <span class="badge badge-green" style="margin-left:6px;">ICCV 2025 · 顶会</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark · 含方法)</span> <span class="badge">CARLA 闭环 V2V 语言协商与 InterDrive 基准</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark · 含方法)</span> <span class="badge">CARLA（开源自动驾驶闭环仿真器） 闭环 V2V 语言协商与 InterDrive 基准</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>CARLA 0.9.10 + OpenCOOD V2X 协同感知 + vLLM 多模态推理（平台组：<code>CARLA</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–3 辆互联自动驾驶车（每车独配前视 VLM + V2V 协商 Actor）+ 可选 RSU + Critic</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
@@ -3126,7 +3126,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <div class="audit-full-banner cond">
       <div class="ab-title">🛡️ 八路零信任源码复核结论：✅ 条件通过 · ICCV&#39;25 方法+InterDrive(PDF已修复·含别名bug)</div>
-      <div>八轮零信任复核（ok→cond）：46 场景 / 175 条 XML 路线与每车独立 VLM+协商均属实，原截断 PDF 已重新下载完整 24.49 MB（%%EOF 校验通过）；复核须知：① 遗留 5 处活跃 pdb/ipdb（离线数据/e2e/遗留池）；② colmdriver_action.py:987 存在 self.comm_bank = self.prev_comm 别名覆写 bug。</div>
+      <div>八轮零信任复核（ok→cond）：46 场景 / 175 条 XML 路线与每车独立 VLM（视觉语言模型）+协商均属实，原截断 PDF 已重新下载完整 24.49 MB（%%EOF 校验通过）；复核须知：① 遗留 5 处活跃 pdb/ipdb（离线数据/e2e/遗留池）；② colmdriver_action.py:987 存在 self.comm_bank = self.prev_comm 别名覆写 bug。</div>
     </div>
   </section>
 
@@ -3164,7 +3164,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">真实推理耗时 comm_time + sum_action_time 累加至 next_comm_time → 延迟生效后驱动 CoDriving 规划网络与 CARLA PID</span>
+              <span id="mftLoopTxt">真实推理耗时 comm_time + sum_action_time 累加至 next_comm_time → 延迟生效后驱动 CoDriving 规划网络与 CARLA（开源自动驾驶闭环仿真器） PID</span>
             </div>
             <div class="mft-spine">
               
@@ -3191,7 +3191,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>静态配置</th><th>真实取值示例</th><th>考场作用</th></tr></thead>
         <tbody>
-          <tr><td>多车 XML 路线集</td><td><code>r27_town06_hw_merge_{0,1,2}.xml</code>（3 车）、<code>r26_town05_ins_chaos_{0..5}.xml</code>（6 车）</td><td>为每辆互联车指定独立起点与终点航点，确保多车在核心冲突区准时相遇</td></tr><tr><td>导航指令枚举 <code>command_dict</code></td><td><code>1:左转</code>、<code>2:右转</code>、<code>3:直行</code>、<code>4:跟道</code>、<code>5:左变道</code>、<code>6:右变道</code></td><td>把全局路径离散化为高层导航意图喂给每车大脑</td></tr><tr><td>OpenCOOD 协同感知 YAML</td><td>每车 4 路相机 + 64 线 LiDAR + 可选路侧 RSU 融合配置</td><td>提供跨车 BEV 协同感知框，消除路口建筑盲区</td></tr><tr><td>真实时延开关 <code>REALTIME_MODE</code></td><td>环境变量 <code>'1'</code> 开启墙钟延迟 / <code>'0'</code> 关闭；<code>local_max_round = 3</code></td><td>控制协商耗时是否真实拖延指令生效，贴近真车通信瓶颈</td></tr>
+          <tr><td>多车 XML 路线集</td><td><code>r27_town06_hw_merge_{0,1,2}.xml</code>（3 车）、<code>r26_town05_ins_chaos_{0..5}.xml</code>（6 车）</td><td>为每辆互联车指定独立起点与终点航点，确保多车在核心冲突区准时相遇</td></tr><tr><td>导航指令枚举 <code>command_dict</code></td><td><code>1:左转</code>、<code>2:右转</code>、<code>3:直行</code>、<code>4:跟道</code>、<code>5:左变道</code>、<code>6:右变道</code></td><td>把全局路径离散化为高层导航意图喂给每车大脑</td></tr><tr><td>OpenCOOD 协同感知 YAML</td><td>每车 4 路相机 + 64 线 LiDAR（激光雷达） + 可选路侧 RSU 融合配置</td><td>提供跨车 BEV（鸟瞰俯视图） 协同感知框，消除路口建筑盲区</td></tr><tr><td>真实时延开关 <code>REALTIME_MODE</code></td><td>环境变量 <code>'1'</code> 开启墙钟延迟 / <code>'0'</code> 关闭；<code>local_max_round = 3</code></td><td>控制协商耗时是否真实拖延指令生效，贴近真车通信瓶颈</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>🌰 在 Town06 高速汇入场景 <code>r27_town06_hw_merge</code> 里，0 号车与 2 号车前后沿主道直行，1 号车从右侧匝道斜插进来，三辆车终点全是 <code>[283.09, 52.34]</code>，不开协商必在汇合点挤成一团！</div></div>
@@ -3204,7 +3204,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 单车视觉 + 冲突群相对态势输入</span></div>
-            <div class="mft-title">📥 前视 RGB 喂单车 VLM · 相对方位/车速/交规喂冲突群 Actor</div>
+            <div class="mft-title">📥 前视 RGB 喂单车 VLM（视觉语言模型） · 相对方位/车速/交规喂冲突群 Actor</div>
             <div class="mft-brief">先由每车独立 <code>VLM_Client</code> 看前视图与自车状态出初版意图；一旦拉进冲突群，再把队友的 8 方位相对位置、相对朝向、车速与历史发言拼进 <code>Comm_Client.comm</code> 提示词。</div>
             <div class="mft-chips"><span class="mft-mini-chip">单车前视 RGB (base64)</span><span class="mft-mini-chip">8 方位 judge_direction</span><span class="mft-mini-chip">5 条优先通行交规</span><span class="mft-mini-chip">Critic 反馈建议槽</span></div>
           </div>
@@ -5179,11 +5179,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/ICCV25-CoLMDriver-InterDrive</code></td></tr>
-            <tr><th>驱动模式</th><td>在线 CARLA 0.9.10 闭环多车交互仿真（Town05/06/07）</td></tr>
+            <tr><th>驱动模式</th><td>在线 CARLA（开源自动驾驶闭环仿真器） 0.9.10 闭环多车交互仿真（Town05/06/07）</td></tr>
             <tr><th>本地数据详述</th><td>Data/data/Interdrive/ 收录 10 类高危交互场景多车 XML 路线（每场景含 2–3 辆车独立 _0/_1/_2.xml）与 OpenCOOD 协同配置 YAML</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ PDF已修复 · 5活跃pdb+别名bug</span>
-              <div style="margin-top:4px;">2–8 辆车每车独立 VLM 前视推理 + 冲突组内逐车独立 LLM 3 轮协商；PDF 已重下完整 24.49 MB，但遗留 5 处活跃 pdb 与 L987 别名 bug。</div>
+              <div style="margin-top:4px;">2–8 辆车每车独立 VLM（视觉语言模型） 前视推理 + 冲突组内逐车独立 LLM 3 轮协商；PDF 已重下完整 24.49 MB，但遗留 5 处活跃 pdb 与 L987 别名 bug。</div>
             </td></tr>
           </tbody>
         </table>
@@ -5262,7 +5262,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">CARLA Town06 加载 _0 / _1 / _2 三车高速汇入 XML 路线</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">CARLA（开源自动驾驶闭环仿真器） Town06 加载 _0 / _1 / _2 三车高速汇入 XML 路线</span></div>
                 
         <div class="mft-row" data-rstep="input">
           <div class="mft-main-slot">
@@ -5615,7 +5615,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">CoLMDriver &amp; InterDrive（上海交通大学 &amp; 上海 AI Lab, ICCV 2025, arXiv:2503.08683）是面向 V2V 语言协商协同驾驶的 CARLA 闭环基准（46 条高冲突交互路线，覆盖路口交叉 IC、汇入 LM 与变道 LC 三大类 10 种场景，2–8 车并行；实时统计 5 引，已核实 2 篇外部刷榜/扩展方法论文）。下表严格按评测协议拆分为三张学术三线表：<strong>Table 6A</strong> 汇总标准 InterDrive（无背景交通参与者）官方主榜（CoLMDriver Table 1）与外部 SOTA 方法 <code>CoLMIN</code>（IEEE TMM 2026, Table I &amp; V，同协议完全对齐，总 DS 达 90.12、高难变道 LC 场景 DS 暴涨 +7.99 至 67.20）；<strong>Table 6B</strong> 汇总带背景交通参与者（50 车 + 50 行人 + 50 骑行者）困难协议榜（CoLMDriver Supp. Table 5 × CoLMIN Table II）；<strong>Table 6C</strong> 独立呈现外部语言协作驾驶方法 <code>LangCoop</code>（CVPR 2025 / arXiv:2504.13406, Tables 4–5）在双车 CARLA 协议下的通信策略消融与多款 LVLM 底座对比。</p>
+    <p class="lb-intro">CoLMDriver &amp; InterDrive（上海交通大学 &amp; 上海 AI Lab, ICCV 2025, arXiv:2503.08683）是面向 V2V 语言协商协同驾驶的 CARLA（开源自动驾驶闭环仿真器） 闭环基准（46 条高冲突交互路线，覆盖路口交叉 IC、汇入 LM 与变道 LC 三大类 10 种场景，2–8 车并行；实时统计 5 引，已核实 2 篇外部刷榜/扩展方法论文）。下表严格按评测协议拆分为三张学术三线表：<strong>Table 6A</strong> 汇总标准 InterDrive（无背景交通参与者）官方主榜（CoLMDriver Table 1）与外部 SOTA 方法 <code>CoLMIN</code>（IEEE TMM 2026, Table I &amp; V，同协议完全对齐，总 DS 达 90.12、高难变道 LC 场景 DS 暴涨 +7.99 至 67.20）；<strong>Table 6B</strong> 汇总带背景交通参与者（50 车 + 50 行人 + 50 骑行者）困难协议榜（CoLMDriver Supp. Table 5 × CoLMIN Table II）；<strong>Table 6C</strong> 独立呈现外部语言协作驾驶方法 <code>LangCoop</code>（CVPR 2025 / arXiv:2504.13406, Tables 4–5）在双车 CARLA 协议下的通信策略消融与多款 LVLM 底座对比。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Standard InterDrive Closed-Loop Benchmark — Without Traffic Participants (CoLMDriver Table 1 × CoLMIN Table I)</div>

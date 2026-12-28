@@ -3314,7 +3314,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <span class="badge">Unreal Engine 5 (SimWorld 3D 城市)</span>
     </div>
     <h1 style="margin:6px 0 10px;font-size:21px;line-height:1.35;">DeliveryBench: Can Agents Earn Profit in Real World?</h1>
-    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 UE5 SimWorld 大规模 3D 城市里，让多名不同 VLM 驱动的具身配送员在时间、体力、电量、食品温度与经济利润约束下既抢单竞争又互助接单。</p>
+    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 UE5 SimWorld 大规模 3D 城市里，让多名不同 VLM（视觉语言模型） 驱动的具身配送员在时间、体力、电量、食品温度与经济利润约束下既抢单竞争又互助接单。</p>
     <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">🤖 具身智能体与考场</div>
@@ -3339,7 +3339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   <section class="section" id="io-arch">
     <div class="sec-head">
       <h2><span class="sec-num">2</span>核心多脑协作架构与源码审核结论</h2>
-      <span class="sec-sub">✅ 条件通过 · 多 VLM 骑手协作/竞争（Gym封装默认单机）</span>
+      <span class="sec-sub">✅ 条件通过 · 多 VLM（视觉语言模型） 骑手协作/竞争（Gym封装默认单机）</span>
     </div>
     <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--green-border);background:var(--green-soft);margin-bottom:14px;font-size:13.5px;color:#065f46;">
       <strong>🔍 源码实证结论：</strong>源码实证：vlm_delivery/input/models.json 为 1..N 号骑手配独立异构 VLM，gameplay/comms.py 与 action_space.py 完整实现多机求助/抢桩协议；注意 gym_like_interface.py:L285 默认设 DELIVERYBENCH_MULTI_AGENT=&quot;0&quot;，跑多脑须开启 experiment_config.json multi_agent:true。
@@ -3380,7 +3380,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：多骑手异构竞合（<code>DELIVERYBENCH_MULTI_AGENT=1</code> + <code>experiment_config.json</code> <code>multi_agent: true, agent_count: N</code> + <code>models.json</code>）</strong> — 2–8 名不同底层 VLM 驱动的骑手同城运营！全员共享订单池与充电桩（先到先得互斥锁），同时解锁 8 条多机专属命令（<code>POST_HELP</code> / <code>ACCEPT_HELP</code> / <code>TempBox</code> 交接 / <code>SAY</code> 私聊与广播），实现“既竞争抢单又付费互助”的开放经济体！</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：多骑手异构竞合（<code>DELIVERYBENCH_MULTI_AGENT=1</code> + <code>experiment_config.json</code> <code>multi_agent: true, agent_count: N</code> + <code>models.json</code>）</strong> — 2–8 名不同底层 VLM（视觉语言模型） 驱动的骑手同城运营！全员共享订单池与充电桩（先到先得互斥锁），同时解锁 8 条多机专属命令（<code>POST_HELP</code> / <code>ACCEPT_HELP</code> / <code>TempBox</code> 交接 / <code>SAY</code> 私聊与广播），实现“既竞争抢单又付费互助”的开放经济体！</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 在 UE5 3D 开放城市里，GPT-5、GPT-4o、Claude 3.7 Sonnet 等 8 名异构 VLM 外卖骑手各自骑电动滑板车/步行/租车/坐公交满城抢单：半路电量快见底、手里还有热咖啡和榴莲怕串味超时，既要抢充电桩，又能在互助悬赏板花 $5 雇空闲队友经 TempBox 接力代送！</span>
       </div>
 
@@ -4984,7 +4984,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
           <span><strong>🤖 实录 1 实体化：<code>Data/vlm_delivery_input/models.json</code>（8 骑手全明星异构 VLM 对决表）</strong> — 一份 JSON 直接给 1–8 号骑手分别挂上 <code>GPT-5</code>、<code>GPT-4o</code>、<code>Claude 3.7 Sonnet</code>、<code>Gemini 2.5 Flash</code>、<code>Qwen2.5-VL-72B/32B</code>、<code>Llama-3.2-90B</code> 与 <code>GPT-4o-mini</code>，全员 <code>temperature=0.0</code> 同城同图抢单互助！</span>
-          <span class="mft-hint-txt">8 台异构 VLM ｜ 全员 T=0.0 ｜ OpenRouter 统一路由 ｜ 共享城市订单池与悬赏板</span>
+          <span class="mft-hint-txt">8 台异构 VLM（视觉语言模型） ｜ 全员 T=0.0 ｜ OpenRouter 统一路由 ｜ 共享城市订单池与悬赏板</span>
         </div>
         <div class="mft-stage">
           <div class="mft-sizer" id="rmftSizer_c1">
@@ -5780,7 +5780,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6C · Context Engineering &amp; Supervised Fine-Tuning (Official Table 5)</div>
-    <p class="lb-subtable-desc">Impact of explicit planning, Agentic Context Engine (ACE), Dynamic Cheatsheet (DC), and trajectory SFT on hourly net profit P̄, gross earnings E, and expenses C ($/h).</p>
+    <p class="lb-subtable-desc">Impact of explicit planning, Agentic Context Engine (ACE), Dynamic Cheatsheet (DC), and trajectory SFT（监督微调） on hourly net profit P̄, gross earnings E, and expenses C ($/h).</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Net Profit P̄ ($/h)↑</th><th>Earnings E ($/h)↑</th><th>Expenses C ($/h)↓</th><th class="lb-col-eff">Adaptation Strategy</th></tr></thead>
@@ -5828,7 +5828,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote">Source: AgentSpec (arXiv:2606.14674) Tables 6–13. Separate protocol from DeliveryBench official Tables 2–5 due to standardized AgentSpec harness and API cost instrumentation. Table 13 reports Mean Hourly Profit only (— indicates token/cost not reported in Table 13). AgentSpec Table 1 also evaluates RL-trained smaller backbones: SUPO + ReAct + DC achieves 8.27 vs GRPO 5.02 and Non-RL -2.89.</div>
+    <div class="lb-footnote">Source: AgentSpec (arXiv:2606.14674) Tables 6–13. Separate protocol from DeliveryBench official Tables 2–5 due to standardized AgentSpec harness and API cost instrumentation. Table 13 reports Mean Hourly Profit only (— indicates token/cost not reported in Table 13). AgentSpec Table 1 also evaluates RL-trained smaller backbones: SUPO + ReAct（推理与行动交替提示范式） + DC achieves 8.27 vs GRPO（组相对策略优化） 5.02 and Non-RL -2.89.</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->

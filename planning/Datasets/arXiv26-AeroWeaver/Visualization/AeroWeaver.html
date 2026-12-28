@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="arXiv:2609.18520 (2026 · 北航/BUAA · 分布式自适应多无人机具身智能体框架)">arXiv 2026</span>
           <span class="badge badge-purple">有队长带队（分层多脑 · 权限硬隔离）</span>
-          <span class="badge">AirSim / PX4+Gazebo 3D 多无人机物理仿真（亦含 Mock 快速控制台模式）</span>
+          <span class="badge">AirSim（微软无人机/车辆物理仿真器） / PX4+Gazebo 3D 多无人机物理仿真（亦含 Mock 快速控制台模式）</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 真分层多脑(追捕须关fast_tactical+切真3D)</span>
         </div>
         <h1>AeroWeaver</h1>
@@ -2840,7 +2840,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="AeroWeaver_overview.png" download="AeroWeaver_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">arXiv 2026：面向多无人机群的分层权限隔离具身框架，以无机身总控脑拆解子任务、各 UAV 独立上下文/独立技能执行与全员独立终止投票驱动自适应集群协作，并支持角色经验在线复用而无需重训权重。</p>
+    <p class="one-liner">arXiv 2026：面向多无人机群的分层权限隔离具身框架，以无机身总控脑拆解子任务、各 UAV（无人机） 独立上下文/独立技能执行与全员独立终止投票驱动自适应集群协作，并支持角色经验在线复用而无需重训权重。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -2892,8 +2892,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>论文全称</th><td><strong>AeroWeaver: An Embodied-Agent Harness for Weaving Aerial Skills into Distributed, Adaptive Swarm Execution</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv:2609.18520 (2026 · 北航/BUAA · 分布式自适应多无人机具身智能体框架) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">分层多脑无人机群编织与无重训经验演化框架</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>AirSim / PX4+Gazebo 3D 多无人机物理仿真（亦含 Mock 快速控制台模式）（平台组：<code>AirSim / Gazebo UAV</code>）</td></tr>
-            <tr><th>智能体团队</th><td>1 个无实体总控指挥脑（COMMANDER）+ N 架独立上下文/独立执行权的四旋翼 UAV 脑（UAV_1..UAV_N），每机独立规划技能并独立投票终止</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>AirSim（微软无人机/车辆物理仿真器） / PX4+Gazebo 3D 多无人机物理仿真（亦含 Mock 快速控制台模式）（平台组：<code>AirSim / Gazebo UAV</code>）</td></tr>
+            <tr><th>智能体团队</th><td>1 个无实体总控指挥脑（COMMANDER）+ N 架独立上下文/独立执行权的四旋翼 UAV（无人机） 脑（UAV_1..UAV_N），每机独立规划技能并独立投票终止</td></tr>
             <tr><th>多脑架构拓扑</th><td>分层/混合多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
               <code>Datasets/arXiv26-AeroWeaver</code>
@@ -2926,7 +2926,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             </div>
             <div>代码里有一个“队长”负责拆任务派活，但底下的机器人不是傻瓜执行器，各自也长了独立大模型。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>重点刻画各机型异构能力（URDF 身高臂展简历、ROS 2 团队配置、任务 DAG 依赖与场景图）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>覆盖 5 篇真分层/混合多脑：能力自检(EMOS)、DAG（有向无环图）+单村民ReAct(VillagerBench)、多车4策略提案+群组协商反思(CoLMIN ⚠️)、无机身总控无人机群(AeroWeaver)与 N≥3 组织结构演化(Organized-LLM-Agents ⚠️)（已剔除纯 2D CoDrivingLLM 与未测必崩 TZPP）</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比「没队长派」：多了中央全局调度脑，能提前排 DAG 依赖避免撞活；但底下的队员仍保留独立脑去验能力、写代码和纠错，区别于传统单脑</div>
           </div>
 
@@ -3007,7 +3007,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 仿真后端配置与总控战前拆解（sim_config.yaml + commander.py）</span></div>
             <div class="mft-title">📦 加载多后端机队配置 + COMMANDER 输出纯任务契约 JSON</div>
-            <div class="mft-brief">先由配置文件确定接入 AirSim / PX4+Gazebo 还是 Mock 后端；操作员一句话指令交给无实体 <code>COMMANDER</code>，只产出「初始摆位、每机子目标、同伴图、共享预算、量化指标、终止条件」，严禁夹带任何具体飞行技能。</div>
+            <div class="mft-brief">先由配置文件确定接入 AirSim（微软无人机/车辆物理仿真器） / PX4+Gazebo 还是 Mock 后端；操作员一句话指令交给无实体 <code>COMMANDER</code>，只产出「初始摆位、每机子目标、同伴图、共享预算、量化指标、终止条件」，严禁夹带任何具体飞行技能。</div>
             <div class="mft-chips"><span class="mft-mini-chip">AirSim / PX4 / Mock 三后端</span><span class="mft-mini-chip">COMMANDER 零机身权</span><span class="mft-mini-chip">shared movement_budget_m</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
@@ -3042,7 +3042,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>JSON 字段</th><th>实际约束与范围</th><th>流向哪里</th></tr></thead>
         <tbody>
-          <tr><td><code>assignments[]</code></td><td>为每架可用 UAV 分配唯一不重复 <code>task</code> + 推断 <code>role</code> + <code>coordination_peers</code></td><td>分别派发给各 <code>UAV_i</code> 的独立上下文</td></tr><tr><td><code>initialization[]</code></td><td>每机一个防碰撞起始 NED 坐标（一次性场景复位）</td><td>仅初始化摆位，源码明禁当作任务中控制指令</td></tr><tr><td><code>movement_budget_m</code></td><td>全局统一单轮位移预算，钳位在 <code>5.0–40.0 m</code>（默认 <code>15m</code>）</td><td>送入 <code>balance_movement_plan()</code> 按比例缩放各机航程</td></tr><tr><td><code>metrics[]</code> &amp; <code>termination_conditions[]</code></td><td>2–5 项可量化指标（如 <code>coverage_pct</code>/<code>minimum_separation_m</code>）+ <code>max_world_steps</code></td><td>送入 <code>MissionProgressTracker</code> 实时计分与共识判定</td></tr>
+          <tr><td><code>assignments[]</code></td><td>为每架可用 UAV（无人机） 分配唯一不重复 <code>task</code> + 推断 <code>role</code> + <code>coordination_peers</code></td><td>分别派发给各 <code>UAV_i</code> 的独立上下文</td></tr><tr><td><code>initialization[]</code></td><td>每机一个防碰撞起始 NED 坐标（一次性场景复位）</td><td>仅初始化摆位，源码明禁当作任务中控制指令</td></tr><tr><td><code>movement_budget_m</code></td><td>全局统一单轮位移预算，钳位在 <code>5.0–40.0 m</code>（默认 <code>15m</code>）</td><td>送入 <code>balance_movement_plan()</code> 按比例缩放各机航程</td></tr><tr><td><code>metrics[]</code> &amp; <code>termination_conditions[]</code></td><td>2–5 项可量化指标（如 <code>coverage_pct</code>/<code>minimum_separation_m</code>）+ <code>max_world_steps</code></td><td>送入 <code>MissionProgressTracker</code> 实时计分与共识判定</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>🌰 收到「3 架机覆盖 3 处地标」后，<code>COMMANDER</code> 把 <code>UAV_1~UAV_3</code> 设为 <code>searcher</code>，分别指派扇区子目标、互设 <code>coordination_peers</code>，并设 <code>movement_budget_m=15m</code>、<code>max_world_steps=48</code>，但绝不写 <code>fly_to(...)</code>。</div></div>
@@ -3057,7 +3057,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每轮喂给单架 UAV 大脑的隔离输入（server.py + uav_agent_context.py）</span></div>
             <div class="mft-title">📥 独锁私聊史 + 本机位姿/电量 + 可达同伴 + 技能目录 + 可选视觉摘要</div>
             <div class="mft-brief">每次唤醒某架 UAV 决策前，<code>server.py:L4144</code> 先拿到该机专属线程锁，只拼它自己的世界切片、历史记忆与可用技能表，彻底隔离队友的私有思考链。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">每机独立 threading.Lock</span><span class="mft-mini-chip">仅注 own_state + peers</span><span class="mft-mini-chip">可选 VLM 相机描述</span><span class="mft-mini-chip">角色经验记忆</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">每机独立 threading.Lock</span><span class="mft-mini-chip">仅注 own_state + peers</span><span class="mft-mini-chip">可选 VLM（视觉语言模型） 相机描述</span><span class="mft-mini-chip">角色经验记忆</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="input" style="--mc:#0284c7;" onclick="mftToggle('input')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
         </div>
@@ -3331,7 +3331,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>351 文件 / 20.48 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.04 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · AirSim / PX4+Gazebo 权限硬隔离分层无人机群</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · AirSim（微软无人机/车辆物理仿真器） / PX4+Gazebo 权限硬隔离分层无人机群</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-cond">✅ 条件通过 · 真分层多脑(追捕须关fast_tactical+切真3D)</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -5382,7 +5382,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <img src="assets/fig_2_airsim.png" alt="AeroWeaver 3D AirSim 多无人机集群仿真视角（点击放大查验）" loading="lazy">
             <div>
               <strong>🖼️ 配套本地离线实景/架构图（点击放大查验）</strong>
-              <div style="font-size:12.5px;color:#475569;margin-top:3px;">AeroWeaver 3D AirSim 多无人机集群仿真视角（点击放大查验）</div>
+              <div style="font-size:12.5px;color:#475569;margin-top:3px;">AeroWeaver 3D AirSim（微软无人机/车辆物理仿真器） 多无人机集群仿真视角（点击放大查验）</div>
             </div>
           </div>
         </div>

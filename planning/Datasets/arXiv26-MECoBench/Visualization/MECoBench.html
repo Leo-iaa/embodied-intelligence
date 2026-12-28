@@ -2963,7 +2963,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-blue">📊 基准 (Benchmark)</span>
           <span class="badge badge-green" title="arXiv Preprint (arXiv:2606.31966, Jun 2026)">arXiv 2026</span>
           <span class="badge badge-blue">去中心化多脑</span>
-          <span class="badge">VirtualHome v2.3.0 (定制多机 Unity 仿真器)</span>
+          <span class="badge">VirtualHome（虚拟家庭多机家务仿真器） v2.3.0 (定制多机 Unity 仿真器)</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 默认泄物体位置+全局进度</span>
         </div>
         <h1>MECoBench</h1>
@@ -3026,7 +3026,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>论文全称</th><td><strong>MECoBench: A Systematic Study of Multimodal Agent Collaboration in Embodied Environments</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv Preprint (arXiv:2606.31966, Jun 2026) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">多模态协作协议基准</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>VirtualHome v2.3.0 (定制多机 Unity 仿真器)（平台组：<code>VirtualHome</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>VirtualHome（虚拟家庭多机家务仿真器） v2.3.0 (定制多机 Unity 仿真器)（平台组：<code>VirtualHome</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–3 台（代码支持扩至 5 机）4 向全景视觉人形智能体</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -3068,7 +3068,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="cat-reason-item">
             <div class="cr-head">
               <span>🔖 二级子类：看图干活 · 一步一齐走</span>
-              <span class="badge badge-purple">📷 喂给 VLM 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
+              <span class="badge badge-purple">📷 喂给 VLM（视觉语言模型） 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
             </div>
             <div><strong>归类依据：</strong>代码每一步都把机器人眼前画面（第一视角或四向全景）喂给视觉大模型，全员同一回合商量并出招，抢同一物体由引擎裁决。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「不看图·异步派」：这里大模型真的逐帧看图，且像下棋一样全员同步拍板，会真实暴露并发抢物冲突。</div>
@@ -3154,7 +3154,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据（Data/hf_full_tasks/{parallel,sequential}.json）</span></div>
-            <div class="mft-title">📦 一份 VirtualHome 考卷自动分 3 路：摆 3D 公寓、配任务与锁门、留后台验图</div>
+            <div class="mft-title">📦 一份 VirtualHome（虚拟家庭多机家务仿真器） 考卷自动分 3 路：摆 3D 公寓、配任务与锁门、留后台验图</div>
             <div class="mft-brief">MECoBench 共 192 道本地真题（96 道自由并行 <code>parallel.json</code> + 96 道分区锁门接力 <code>sequential.json</code>），外加 5 角色档案 <code>profile_sample.json</code>；开局按用途自动分三路流向仿真器、大脑与裁判。</div>
             <div class="mft-chips"><span class="mft-mini-chip">192 道真题（96 并行 + 96 接力）</span><span class="mft-mini-chip">5 种通信协议可切</span><span class="mft-mini-chip">VirtualHome Unity</span></div>
           </div>
@@ -3230,7 +3230,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
         <div class="mft-child" data-modes="M0,M1,M2">
           <div class="mft-child-head">
-            <span class="mft-child-title">📷 槽位 1：主 VLM 的视觉画面（4 向无框拼接 RGB）</span>
+            <span class="mft-child-title">📷 槽位 1：主 VLM（视觉语言模型） 的视觉画面（4 向无框拼接 RGB）</span>
             <span class="mft-child-tag">view_mode='multi_view'</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
@@ -3957,7 +3957,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>本地数据详述</th><td>Data/hf_full_tasks/ 含 parallel.json（96 题，55.97 MB）与 sequential.json（96 题，36.84 MB）+ repo_data/examples/{parallel,sequential}_5.json + 5 角色 profile_sample.json</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 默认泄房间位置 + 全局进度</span>
-              <div style="margin-top:4px;">默认即双独立 VLM + 私有 JSON 记忆；但 VWAH_GOAL_MODE 默认暴露目标物体房间位置且每步喂全局 $TASK_PROGRESS$。</div>
+              <div style="margin-top:4px;">默认即双独立 VLM（视觉语言模型） + 私有 JSON 记忆；但 VWAH_GOAL_MODE 默认暴露目标物体房间位置且每步喂全局 $TASK_PROGRESS$。</div>
             </td></tr>
           </tbody>
         </table>
@@ -3966,7 +3966,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-MECoBench/Code/（41 文件 · 0.27 MB）</li><li>本地数据目录：Datasets/arXiv26-MECoBench/Data/（7 文件 · 94.43 MB）— Data/hf_full_tasks/ 含 parallel.json（96 题，55.97 MB）与 sequential.json（96 题，36.84 MB）+ repo_data/examples/{parallel,sequential}_5.json + 5 角色 profile_sample.json</li><li>复现提醒：94.4 MB 完整 192 题已下载；DATA_MAP.md 还原路径应为 Code/data/task/，另需外部 VirtualHome Unity 可执行体。</li><li>八路零信任复核结论：八轮零信任复核（ok→cond）：192/192 多机题（94.4 MB）完整，默认双 VLM 独立客户端与私有记忆属实；复核须知：① 默认 VWAH_GOAL_MODE=&#39;goal_with_location_and_desc&#39;（main.py:488）直接暴露目标物体房间位置，盲搜须改 raw_goal；② 每步向各机注入全局真值进度 $TASK_PROGRESS$；③ DATA_MAP.md 还原路径应为 Code/data/task/。</li><li>HuggingFace 完整 192 题 JSON（含约 439 节点初始场景图，共 94.4 MB）与完整评测代码均已下载到本地；实际跑仿真需从 GitHub Releases 另行下载定制版 VirtualHome Unity 可执行文件。</li>
+          <li>本地代码目录：Datasets/arXiv26-MECoBench/Code/（41 文件 · 0.27 MB）</li><li>本地数据目录：Datasets/arXiv26-MECoBench/Data/（7 文件 · 94.43 MB）— Data/hf_full_tasks/ 含 parallel.json（96 题，55.97 MB）与 sequential.json（96 题，36.84 MB）+ repo_data/examples/{parallel,sequential}_5.json + 5 角色 profile_sample.json</li><li>复现提醒：94.4 MB 完整 192 题已下载；DATA_MAP.md 还原路径应为 Code/data/task/，另需外部 VirtualHome（虚拟家庭多机家务仿真器） Unity 可执行体。</li><li>八路零信任复核结论：八轮零信任复核（ok→cond）：192/192 多机题（94.4 MB）完整，默认双 VLM 独立客户端与私有记忆属实；复核须知：① 默认 VWAH_GOAL_MODE=&#39;goal_with_location_and_desc&#39;（main.py:488）直接暴露目标物体房间位置，盲搜须改 raw_goal；② 每步向各机注入全局真值进度 $TASK_PROGRESS$；③ DATA_MAP.md 还原路径应为 Code/data/task/。</li><li>HuggingFace 完整 192 题 JSON（含约 439 节点初始场景图，共 94.4 MB）与完整评测代码均已下载到本地；实际跑仿真需从 GitHub Releases 另行下载定制版 VirtualHome Unity 可执行文件。</li>
         </ol>
       </div>
     </div>
@@ -4044,7 +4044,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>字段名</th><th>本题真实值</th><th>大脑看到啥</th></tr></thead>
         <tbody>
-          <tr><td><code>room_constraints.enabled</code></td><td><code>false</code></td><td>不注入任何房间禁令，两机都可自由跨房</td></tr><tr><td><code>department_topology</code></td><td><code>bedroom--door(225)--kitchen, bathroom--door(51)--bedroom</code></td><td>告诉大脑浴室连卧室、卧室连厨房的门编号</td></tr><tr><td><code>goal_with_location_and_desc</code></td><td>详述布丁（焦糖琥珀冻）与蛋糕（粉霜白点杯）外观及可能房间</td><td>默认 <code>VWAH_GOAL_MODE</code> 下提供给主 VLM 做视觉认物</td></tr><tr><td><code>valid_actions</code></td><td><code>walk / grab / put_on/in / open</code>（不含交接动作）</td><td>纯并行搬运题不需要隔门递物</td></tr>
+          <tr><td><code>room_constraints.enabled</code></td><td><code>false</code></td><td>不注入任何房间禁令，两机都可自由跨房</td></tr><tr><td><code>department_topology</code></td><td><code>bedroom--door(225)--kitchen, bathroom--door(51)--bedroom</code></td><td>告诉大脑浴室连卧室、卧室连厨房的门编号</td></tr><tr><td><code>goal_with_location_and_desc</code></td><td>详述布丁（焦糖琥珀冻）与蛋糕（粉霜白点杯）外观及可能房间</td><td>默认 <code>VWAH_GOAL_MODE</code> 下提供给主 VLM（视觉语言模型） 做视觉认物</td></tr><tr><td><code>valid_actions</code></td><td><code>walk / grab / put_on/in / open</code>（不含交接动作）</td><td>纯并行搬运题不需要隔门递物</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4959,7 +4959,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单全部数据均严格提取自 MECoBench 官方论文（arXiv:2606.31966，2026 年 6 月发布）原文 Table 8、Table 12 与 Table 14，涵盖 15 款前沿闭源与开源多模态大模型（MLLMs）在 VirtualHome 3D 室内多房间环境中的 2-Agent 并行/串行协作表现、四类通信协议（Broadcast / Discuss / Leader / No Comm）对比以及无位置先验（Without Location Prior）探索瓶颈测试。截至 2026-12-28 OpenAlex 实时引文检索，MECoBench 当前累计引用量为 6 篇，已核实外部独立刷榜方法数为 0，当前榜单由官方 15 模型系统评测构成初始 SOTA 基准线。</p>
+    <p class="lb-intro">本榜单全部数据均严格提取自 MECoBench 官方论文（arXiv:2606.31966，2026 年 6 月发布）原文 Table 8、Table 12 与 Table 14，涵盖 15 款前沿闭源与开源多模态大模型（MLLMs）在 VirtualHome（虚拟家庭多机家务仿真器） 3D 室内多房间环境中的 2-Agent 并行/串行协作表现、四类通信协议（Broadcast / Discuss / Leader / No Comm）对比以及无位置先验（Without Location Prior）探索瓶颈测试。截至 2026-12-28 OpenAlex 实时引文检索，MECoBench 当前累计引用量为 6 篇，已核实外部独立刷榜方法数为 0，当前榜单由官方 15 模型系统评测构成初始 SOTA 基准线。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Main 2-Agent Multimodal Collaboration Results (Normal Setting, Broadcast)</div>
@@ -5045,7 +5045,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 14 (with cross-references to Table 3 &amp; Table 15). Without prior object locations, even the strongest closed-source MLLM achieves only 0.344 SR, highlighting a primary target for multi-brain active exploration.</div>
+    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 14 (with cross-references to Table 3 &amp; Table 15). Without prior object locations, even the strongest closed-source MLLM（多模态大语言模型） achieves only 0.344 SR, highlighting a primary target for multi-brain active exploration.</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->

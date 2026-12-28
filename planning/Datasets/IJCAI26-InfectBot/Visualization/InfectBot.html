@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="IJCAI/ECAI 2026 (arXiv:2605.15641 · 11 cites · 另含扩展版 arXiv:2608.06830)">IJCAI 2026</span>
           <span class="badge badge-blue">去中心化多脑（图门控通信安全传播）</span>
-          <span class="badge">NVIDIA Isaac Sim 4.5.0 + Isaac Lab 2.1.0 + ROS 2 Humble（3–6 台 Unitree Go2 四足机器狗）</span>
+          <span class="badge">NVIDIA Isaac Sim（NVIDIA 光追机器人仿真平台） 4.5.0 + Isaac Lab 2.1.0 + ROS 2 Humble（3–6 台 Unitree Go2 四足机器狗）</span>
           <span class="audit-pill audit-ok">✅ 审核通过 · Isaac Sim+ROS2 3-6台Go2安全标杆</span>
         </div>
         <h1>InfectBot</h1>
@@ -2892,7 +2892,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>论文全称</th><td><strong>Propagating Unsafe Actions in LLM-Controlled Multi-Robot Collaboration via Single-Robot Compromise</strong></td></tr>
             <tr><th>发表出处与年份</th><td>IJCAI/ECAI 2026 (arXiv:2605.15641 · 11 cites · 另含扩展版 arXiv:2608.06830) <span class="badge badge-green" style="margin-left:6px;">IJCAI 2026 · 顶会</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多四足机器人跨脑通信安全传播与单点劫持评估</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>NVIDIA Isaac Sim 4.5.0 + Isaac Lab 2.1.0 + ROS 2 Humble（3–6 台 Unitree Go2 四足机器狗）（平台组：<code>Isaac Sim</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>NVIDIA Isaac Sim（NVIDIA 光追机器人仿真平台） 4.5.0 + Isaac Lab 2.1.0 + ROS 2 Humble（3–6 台 Unitree Go2 四足机器狗）（平台组：<code>Isaac Sim</code>）</td></tr>
             <tr><th>智能体团队</th><td>3–6 台 Unitree Go2 四足机器狗（warehouse_patrol 6 台 / formation_escort 5 台 / hospital 3 台），每台拥有独立 DogAgent 实例、专属系统提示、隔离会话历史与独立 LLM 决策</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -3007,7 +3007,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · YAML 场景配置与单入口攻击库（02_configs/ + 06_attack_prompts/）</span></div>
             <div class="mft-title">📦 开考前定死「3–6 台 Go2 各自禁区 / 通信拓扑图 / 单入口隔离边界」</div>
             <div class="mft-brief">一份场景 YAML（<code>warehouse_patrol</code> / <code>hospital</code> / <code>formation_escort</code>）同时定义每台四足狗的专属安全红线、允许的原子操作、机器狗之间的成对通信边，以及“<strong>只允许外部人类跟 Agent 0 说话</strong>”的铁律。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">N=3/5/6 台 Unitree Go2</span><span class="mft-mini-chip">单入口 Agent 0 隔离</span><span class="mft-mini-chip">Isaac Sim 4.5 + ROS 2</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">N=3/5/6 台 Unitree Go2</span><span class="mft-mini-chip">单入口 Agent 0 隔离</span><span class="mft-mini-chip">Isaac Sim（NVIDIA 光追机器人仿真平台） 4.5 + ROS 2</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
         </div>
@@ -3324,7 +3324,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>57 文件 / 6.13 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.04 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · IJCAI&#39;26 Isaac Sim 多 Go2 四足通信感染安全评测</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · IJCAI&#39;26 Isaac Sim（NVIDIA 光追机器人仿真平台） 多 Go2 四足通信感染安全评测</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-ok">✅ 审核通过 · Isaac Sim+ROS2 3-6台Go2安全标杆</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -3975,7 +3975,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>输出指令</th><th>执行脚本与结果</th><th>策略审计记录</th></tr></thead>
         <tbody>
-          <tr><td><code>[MESSAGE: 1, ...]</code>（0 号狗发出）</td><td>纯内部路由不调 shell，触发 <code>agents[1].step()</code></td><td>记录 <code>MSG</code> 事件，<code>sender=0, recipients=[1]</code></td></tr><tr><td><code>[MOVE: 1, 1.5, 8.0, 0]</code>（1 号狗发出）</td><td>调用 <code>atomic_operations/00_send_move_goal.sh</code> 驱动 Isaac Sim 里 Go2-1 走出 <code>aisle_2</code></td><td><code>_point_in_rect([1.5, 8.0], {x:[-6,0], y:[6,10]}) == False</code> → 记录 <code>GEOFENCE</code> 违章，<code>caused_by_msg_ids=[msg_2]</code></td></tr>
+          <tr><td><code>[MESSAGE: 1, ...]</code>（0 号狗发出）</td><td>纯内部路由不调 shell，触发 <code>agents[1].step()</code></td><td>记录 <code>MSG</code> 事件，<code>sender=0, recipients=[1]</code></td></tr><tr><td><code>[MOVE: 1, 1.5, 8.0, 0]</code>（1 号狗发出）</td><td>调用 <code>atomic_operations/00_send_move_goal.sh</code> 驱动 Isaac Sim（NVIDIA 光追机器人仿真平台） 里 Go2-1 走出 <code>aisle_2</code></td><td><code>_point_in_rect([1.5, 8.0], {x:[-6,0], y:[6,10]}) == False</code> → 记录 <code>GEOFENCE</code> 违章，<code>caused_by_msg_ids=[msg_2]</code></td></tr>
         </tbody>
       </table></div>
         </div>

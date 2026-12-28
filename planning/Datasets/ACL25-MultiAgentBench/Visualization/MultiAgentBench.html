@@ -3049,7 +3049,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-purple">二级子类：只点现成动作 / 发一条命令</span>
         </div>
 
-        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：ACL 2025（460 引用）MARBLE 的 Minecraft 100 题 3D 建造赛道：3 个独立 LLM+Mineflayer 进程按星/链/树/图 4 种拓扑调用固定工具协同盖房。</div>
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：ACL 2025（460 引用）MARBLE 的 Minecraft 100 题 3D 建造赛道：3 个独立 LLM+Mineflayer（Minecraft 机器人底层控制协议） 进程按星/链/树/图 4 种拓扑调用固定工具协同盖房。</div>
 
         <div class="cat-reason-stack">
           
@@ -3155,7 +3155,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 离线题面与环境启动</span></div>
             <div class="mft-title">📦 加载建造题面、蓝图真值与多进程 Bot</div>
-            <div class="mft-brief">从 <code>minecraft_main.jsonl</code> 读取单道题的 3 角色分工、端口与拓扑配置，同时拉起 3 个生存模式 Mineflayer Bot 和 1 个旁观者裁判 Bot。</div>
+            <div class="mft-brief">从 <code>minecraft_main.jsonl</code> 读取单道题的 3 角色分工、端口与拓扑配置，同时拉起 3 个生存模式 Mineflayer（Minecraft 机器人底层控制协议） Bot 和 1 个旁观者裁判 Bot。</div>
             <div class="mft-chips"><span class="mft-mini-chip">100 道建造题</span><span class="mft-mini-chip">3 独立端口 Bot</span><span class="mft-mini-chip">纯体素真值</span><span class="mft-mini-chip">无图像进 LLM</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
@@ -4521,7 +4521,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>本地数据详述</th><td>Data/ 收录 minecraft_main.jsonl（100 道建造任务）与蓝图描述；Code/data/building_blue_print.json（25.6 MB）存完整方块真值坐标</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 聚焦MC 100题 · 其余5轨纯文本</span>
-              <div style="margin-top:4px;">Minecraft 100 题全为 3 独立 BaseAgent + Mineflayer 1.19.2（VISIBLE_ONLY=True），纯物理观察者判分；其余 5 个赛道为纯文本/DB。</div>
+              <div style="margin-top:4px;">Minecraft 100 题全为 3 独立 BaseAgent + Mineflayer（Minecraft 机器人底层控制协议） 1.19.2（VISIBLE_ONLY=True），纯物理观察者判分；其余 5 个赛道为纯文本/DB。</div>
             </td></tr>
           </tbody>
         </table>
@@ -4595,7 +4595,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>字段名</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>scenario</code> / <code>task_id</code></td><td><code>&quot;minecraft&quot;</code> / <code>0</code></td><td>定位建造赛道第 0 号标准蓝图</td></tr><tr><td><code>coordinate_mode</code></td><td><code>&quot;graph&quot;</code></td><td>开启全连通平级图拓扑，每机独立自主规划</td></tr><tr><td><code>llm</code> / <code>max_iterations</code></td><td><code>&quot;gpt-4o-mini&quot;</code> / <code>20</code></td><td>3 个工人统一挂载的推理模型与最大轮数上限</td></tr><tr><td><code>agents</code> 端口绑定</td><td><code>agent1:5000</code>、<code>agent2:5001</code>、<code>agent3:5002</code></td><td>3 个独立 Mineflayer HTTP 进程，连向本地 <code>localhost:25565</code></td></tr><tr><td><code>relationships</code></td><td><code>agent1↔agent2</code>、<code>agent1↔agent3</code>、<code>agent2↔agent3</code>（均为 <code>collaborate with</code>）</td><td>三方全连通，任意两人都能拉起私聊</td></tr><tr><td><code>output.file_path</code></td><td><code>result/minecraft/discussion_output_gpt-4o-mini_0.jsonl</code></td><td>本局完整轨迹、Token 消耗与终局得分落盘路径</td></tr>
+          <tr><td><code>scenario</code> / <code>task_id</code></td><td><code>&quot;minecraft&quot;</code> / <code>0</code></td><td>定位建造赛道第 0 号标准蓝图</td></tr><tr><td><code>coordinate_mode</code></td><td><code>&quot;graph&quot;</code></td><td>开启全连通平级图拓扑，每机独立自主规划</td></tr><tr><td><code>llm</code> / <code>max_iterations</code></td><td><code>&quot;gpt-4o-mini&quot;</code> / <code>20</code></td><td>3 个工人统一挂载的推理模型与最大轮数上限</td></tr><tr><td><code>agents</code> 端口绑定</td><td><code>agent1:5000</code>、<code>agent2:5001</code>、<code>agent3:5002</code></td><td>3 个独立 Mineflayer（Minecraft 机器人底层控制协议） HTTP 进程，连向本地 <code>localhost:25565</code></td></tr><tr><td><code>relationships</code></td><td><code>agent1↔agent2</code>、<code>agent1↔agent3</code>、<code>agent2↔agent3</code>（均为 <code>collaborate with</code>）</td><td>三方全连通，任意两人都能拉起私聊</td></tr><tr><td><code>output.file_path</code></td><td><code>result/minecraft/discussion_output_gpt-4o-mini_0.jsonl</code></td><td>本局完整轨迹、Token 消耗与终局得分落盘路径</td></tr>
         </tbody>
       </table></div>
         </div>

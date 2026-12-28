@@ -3310,7 +3310,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-blue">📊 基准 (Benchmark)</span>
           <span class="badge badge-green" title="arXiv Preprint (arXiv:2608.28266, Aug 2026)">arXiv 2026</span>
           <span class="badge badge-blue">去中心化多脑</span>
-          <span class="badge">AI2-THOR 5.0 (iTHOR 3D)</span>
+          <span class="badge">AI2-THOR（交互式室内具身仿真器） 5.0 (iTHOR 3D)</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 需开 distributed(含全局进度泄漏)</span>
         </div>
         <h1>CoCoBench</h1>
@@ -3321,7 +3321,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="CoCoBench_overview.png" download="CoCoBench_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">把多机协作拆解为负载均衡、时序依赖、资源互斥、接力传递 4 个独立维度，在 3D 家庭里精准诊断多脑 VLM 到底卡在哪种协作上。</p>
+    <p class="one-liner">把多机协作拆解为负载均衡、时序依赖、资源互斥、接力传递 4 个独立维度，在 3D 家庭里精准诊断多脑 VLM（视觉语言模型） 到底卡在哪种协作上。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -3373,7 +3373,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>论文全称</th><td><strong>CoCoBench: A Cooperative Coordination Benchmark for Embodied Multi-Agent Task Planning</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv Preprint (arXiv:2608.28266, Aug 2026) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-blue">基准 (Benchmark)</span> <span class="badge">多维协作诊断基准</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>AI2-THOR 5.0 (iTHOR 3D)（平台组：<code>AI2-THOR</code>）</td></tr>
+            <tr><th>仿真 / 物理平台</th><td>AI2-THOR（交互式室内具身仿真器） 5.0 (iTHOR 3D)（平台组：<code>AI2-THOR</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–4 台同构移动家务机器人</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -3415,7 +3415,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="cat-reason-item">
             <div class="cr-head">
               <span>🔖 二级子类：看图干活 · 一步一齐走</span>
-              <span class="badge badge-purple">📷 喂给 VLM 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
+              <span class="badge badge-purple">📷 喂给 VLM（视觉语言模型） 真实 RGB 图</span><span class="badge badge-purple">⏱️ 同回合同步出招</span>
             </div>
             <div><strong>归类依据：</strong>代码每一步都把机器人眼前画面（第一视角或四向全景）喂给视觉大模型，全员同一回合商量并出招，抢同一物体由引擎裁决。</div>
             <div class="cr-sub"><strong>🆚 与兄弟子类区别：</strong>对比「不看图·异步派」：这里大模型真的逐帧看图，且像下棋一样全员同步拍板，会真实暴露并发抢物冲突。</div>
@@ -3483,7 +3483,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>📢 当前模式：D1 广播多脑（--policy distributed --comm broadcast）</strong> — 2–4 台机器人各自独立调 VLM 并发决策，靠共享留言板异步沟通、靠引擎串行落盘暴露抢物冲突。</span>
+        <span id="mftModeBannerTxt"><strong>📢 当前模式：D1 广播多脑（--policy distributed --comm broadcast）</strong> — 2–4 台机器人各自独立调 VLM（视觉语言模型） 并发决策，靠共享留言板异步沟通、靠引擎串行落盘暴露抢物冲突。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 2 台机器人共用 1 把刀切苹果放盘里（D3 互斥题）</span>
       </div>
 
@@ -3527,7 +3527,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
                         <span class="mft-fpill">init_state.init_actions</span>
                         <span class="mft-fpill">seed</span>
                       </div>
-                      AI2-THOR 读这些字段把房间加载好、放进 2–4 台机器人，再按 <code>init_actions</code> 把物体摆到开局状态（比如把灯先打开、把刀放在料理台上）。大模型看不到这些原始坐标。
+                      AI2-THOR（交互式室内具身仿真器） 读这些字段把房间加载好、放进 2–4 台机器人，再按 <code>init_actions</code> 把物体摆到开局状态（比如把灯先打开、把刀放在料理台上）。大模型看不到这些原始坐标。
                       <div class="mft-eg"><strong>🌰 例子跟进：</strong>加载厨房 <code>FloorPlan1</code>，放 2 台机器人，料理台上只摆 <strong>1 把刀</strong>、2 个苹果和 2 个盘子。</div>
                     </div>
                   </div>
@@ -4408,7 +4408,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>本地数据详述</th><td>Data/task_config/ 共 901 份 JSON（4.1 MB）：index.json 索引 897 任务（A/C/G/H/J/K 六族 × D1–D4 维度）+ subsets/rep240.json 精选子集</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 需开 distributed + 泄全局进度</span>
-              <div style="margin-top:4px;">默认集中单脑；加 --policy distributed 为 2–4 机并行独立 VLM，但仍向每机喂全局真值进度 obs.eval[&#39;checks&#39;] 与全场景物体菜单。</div>
+              <div style="margin-top:4px;">默认集中单脑；加 --policy distributed 为 2–4 机并行独立 VLM（视觉语言模型），但仍向每机喂全局真值进度 obs.eval[&#39;checks&#39;] 与全场景物体菜单。</div>
             </td></tr>
           </tbody>
         </table>
@@ -4417,7 +4417,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-CoCoBench/Code/（36 文件 · 4.9 MB）</li><li>本地数据目录：Datasets/arXiv26-CoCoBench/Data/（902 文件 · 4.1 MB）— Data/task_config/ 共 901 份 JSON（4.1 MB）：index.json 索引 897 任务（A/C/G/H/J/K 六族 × D1–D4 维度）+ subsets/rep240.json 精选子集</li><li>复现提醒：897/897 多机 JSON 完好；运行前须将 Data/task_config 还原至 Code/benchmark/task_config 且显式传 --policy distributed。</li><li>八路零信任复核结论：八轮零信任复核：897/897 多机题完整，--policy distributed 确为 2–4 机并发独立 VLM；复核须知：① 默认为集中单脑；② 分布式模式仍向每机注入全局真值进度 obs.eval[&#39;checks&#39;] 与全局动作菜单；③ evaluate_vlm.py:352 须先将 Data/task_config 还原/软链回 Code/benchmark/task_config。</li><li>全部 897 份任务 JSON 与完整评测代码已完整下载到本地；如需实际运行仿真，首次启动 AI2-THOR 5.0 时会自动缓存约 1–2 GB Unity 场景构建包。</li>
+          <li>本地代码目录：Datasets/arXiv26-CoCoBench/Code/（36 文件 · 4.9 MB）</li><li>本地数据目录：Datasets/arXiv26-CoCoBench/Data/（902 文件 · 4.1 MB）— Data/task_config/ 共 901 份 JSON（4.1 MB）：index.json 索引 897 任务（A/C/G/H/J/K 六族 × D1–D4 维度）+ subsets/rep240.json 精选子集</li><li>复现提醒：897/897 多机 JSON 完好；运行前须将 Data/task_config 还原至 Code/benchmark/task_config 且显式传 --policy distributed。</li><li>八路零信任复核结论：八轮零信任复核：897/897 多机题完整，--policy distributed 确为 2–4 机并发独立 VLM；复核须知：① 默认为集中单脑；② 分布式模式仍向每机注入全局真值进度 obs.eval[&#39;checks&#39;] 与全局动作菜单；③ evaluate_vlm.py:352 须先将 Data/task_config 还原/软链回 Code/benchmark/task_config。</li><li>全部 897 份任务 JSON 与完整评测代码已完整下载到本地；如需实际运行仿真，首次启动 AI2-THOR（交互式室内具身仿真器） 5.0 时会自动缓存约 1–2 GB Unity 场景构建包。</li>
         </ol>
       </div>
     </div>
@@ -4476,7 +4476,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           
       <div class="mft-child">
         <div class="mft-child-head">
-          <span class="mft-child-title">🏠 去向 A：摆进 AI2-THOR 考场的真实字段（不喂模型）</span>
+          <span class="mft-child-title">🏠 去向 A：摆进 AI2-THOR（交互式室内具身仿真器） 考场的真实字段（不喂模型）</span>
           <span class="mft-child-tag">scene_id &amp; init_state</span>
         </div>
         <div class="mft-child-body">
@@ -4597,7 +4597,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
               <table class="mft-kv-table">
                 <thead><tr><th>发生顺序</th><th>谁干了啥</th><th>引擎结果与代价</th></tr></thead>
                 <tbody>
-                  <tr><td>① 同帧并发</td><td><code>agent_1</code> 与 <code>agent_2</code> 互不知情，同时选关灯线</td><td>各自独立调 VLM 提出 <code>ToggleOff(LightSwitch)</code></td></tr>
+                  <tr><td>① 同帧并发</td><td><code>agent_1</code> 与 <code>agent_2</code> 互不知情，同时选关灯线</td><td>各自独立调 VLM（视觉语言模型） 提出 <code>ToggleOff(LightSwitch)</code></td></tr>
                   <tr><td>② 先落盘</td><td><code>agent_1</code> 先执行 <code>ToggleOff</code></td><td>✅ 成功关灯</td></tr>
                   <tr><td>③ 后落盘</td><td><code>agent_2</code> 紧接着执行 <code>ToggleOff</code></td><td>⚠️ 报 <code>"already off"</code>（记 <code>redundant_noop</code> 白废步数）</td></tr>
                 </tbody>
@@ -5708,7 +5708,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">CoCoBench（arXiv:2608.28266）是 2026 年下半年最新发布的 AI2-THOR 室内多智能体协作基准，围绕四大协作原语构建 897 道标准评测实例：D1 任务分配（Task Allocation）、D2 顺序依赖（Sequential Ordering）、D3 共享工具互斥（Mutual Exclusion）与 D4 跨区交接协调（Handoff Coordination）。截至 2026-12-28 实时引文追踪（0 引 / 0 篇外部刷榜方法），当前榜单完全由官方论文在 6 款闭源 API 模型与 5 款开源权重 VLM/LLM 上的全量评测构成（Table 1、Table 5 与 Table 6），是抢占首篇外部去中心化 SOTA 的理想靶标基准。</p>
+    <p class="lb-intro">CoCoBench（arXiv:2608.28266）是 2026 年下半年最新发布的 AI2-THOR（交互式室内具身仿真器） 室内多智能体协作基准，围绕四大协作原语构建 897 道标准评测实例：D1 任务分配（Task Allocation）、D2 顺序依赖（Sequential Ordering）、D3 共享工具互斥（Mutual Exclusion）与 D4 跨区交接协调（Handoff Coordination）。截至 2026-12-28 实时引文追踪（0 引 / 0 篇外部刷榜方法），当前榜单完全由官方论文在 6 款闭源 API 模型与 5 款开源权重 VLM/LLM 上的全量评测构成（Table 1、Table 5 与 Table 6），是抢占首篇外部去中心化 SOTA 的理想靶标基准。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · CoCoBench 主排行榜：总分与 D1–D4 协作维度成功率（Full 897 题 · Table 1）</div>

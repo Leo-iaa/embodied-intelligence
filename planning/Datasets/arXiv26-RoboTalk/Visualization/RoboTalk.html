@@ -3175,8 +3175,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="arXiv:2609.23997 (2026 · UMass Amherst · 含 7,950 条双移动机多模态轨迹与 Qwen3-VL-8B SFT 权重)">arXiv 2026</span>
           <span class="badge badge-blue">去中心化多脑（多模态示范 SFT 小 VLM）</span>
-          <span class="badge">RoboCasa365 / MuJoCo 3D（双台轮式移动操作机器人 PandaOmron · 53 厨房任务）</span>
-          <span class="audit-pill audit-ok">✅ 审核通过 · 本轮最洁净双移动机并发VLM标杆</span>
+          <span class="badge">RoboCasa365 / MuJoCo（高精度刚体物理引擎） 3D（双台轮式移动操作机器人 PandaOmron · 53 厨房任务）</span>
+          <span class="audit-pill audit-ok">✅ 审核通过 · 本轮最洁净双移动机并发VLM（视觉语言模型）标杆</span>
         </div>
         <h1>RoboTalk</h1>
         <p class="hero-title">RoboTalk: Learning Multi-Robot Communication and Coordination from Multimodal Demonstrations · arXiv:2609.23997 (2026 · UMass Amherst · 含 7,950 条双移动机多模态轨迹与 Qwen3-VL-8B SFT 权重)</p>
@@ -3242,8 +3242,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>RoboTalk: Learning Multi-Robot Communication and Coordination from Multimodal Demonstrations</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv:2609.23997 (2026 · UMass Amherst · 含 7,950 条双移动机多模态轨迹与 Qwen3-VL-8B SFT 权重) <span class="badge badge-green" style="margin-left:6px;">arXiv 2026 · 预印本</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多模态示范微调去中心化双 VLM 移动操作协作</span></td></tr>
-            <tr><th>仿真 / 物理平台</th><td>RoboCasa365 / MuJoCo 3D（双台轮式移动操作机器人 PandaOmron · 53 厨房任务）（平台组：<code>MuJoCo / RoboCasa365</code>）</td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">多模态示范微调去中心化双 VLM（视觉语言模型） 移动操作协作</span></td></tr>
+            <tr><th>仿真 / 物理平台</th><td>RoboCasa365 / MuJoCo（高精度刚体物理引擎） 3D（双台轮式移动操作机器人 PandaOmron · 53 厨房任务）（平台组：<code>MuJoCo / RoboCasa365</code>）</td></tr>
             <tr><th>智能体团队</th><td>2 台轮式移动操作机器人 PandaOmron（非固定桌面臂），在严格私有历史与并发调度下各自独立调用 VLM（Qwen3-VL-8B SFT / Gemini 3 Flash）</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
@@ -3339,7 +3339,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：Full 全协议通信（<code>communication_mode=&quot;full&quot;</code>）</strong> — 开局强制 2 拍「提案/等待计划 → 确认」握手分工，任务途中严守互斥工位（冰箱/灶台/微波炉）的 <code>give_space</code> + <code>wait_for_signal(about=X)</code> + <code>communicate(releases=X)</code> 接力规程，并用 7,950 条多模态轨迹微调出 8B 小 VLM。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：Full 全协议通信（<code>communication_mode=&quot;full&quot;</code>）</strong> — 开局强制 2 拍「提案/等待计划 → 确认」握手分工，任务途中严守互斥工位（冰箱/灶台/微波炉）的 <code>give_space</code> + <code>wait_for_signal(about=X)</code> + <code>communicate(releases=X)</code> 接力规程，并用 7,950 条多模态轨迹微调出 8B 小 VLM（视觉语言模型）。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 3D 厨房里两台轮式移动操作机 PandaOmron（`agent_0` 与 `agent_1`）协作做 `AddLemonToFish`：先 2 轮握手分工，再靠 `give_space(fridge)` + `wait_for_signal` 安全接力共用互斥冰箱</span>
       </div>
 
@@ -3349,7 +3349,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">动作落地更新 MuJoCo 物理与 FSM 状态 → 消息仅投递收件人并唤醒匹配的 `wait_for_signal` → 进入下一并发时钟 Tick</span>
+              <span id="mftLoopTxt">动作落地更新 MuJoCo（高精度刚体物理引擎） 物理与 FSM 状态 → 消息仅投递收件人并唤醒匹配的 `wait_for_signal` → 进入下一并发时钟 Tick</span>
             </div>
             <div class="mft-spine">
               
@@ -3629,7 +3629,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </summary>
       <div class="mft-logic-body">
         <ol class="mft-logic-steps">
-          <li><strong>1. 抹除全局步号防泄漏</strong>：<code>strip_history_step_indices()</code> 将每个智能体私有历史中的 <code>step</code> 字段全置为 <code>None</code>，确保在线评估上下文与离线 SFT 训练数据逐字节一致，且杜绝靠步号差推算队友私下动作数。</li>
+          <li><strong>1. 抹除全局步号防泄漏</strong>：<code>strip_history_step_indices()</code> 将每个智能体私有历史中的 <code>step</code> 字段全置为 <code>None</code>，确保在线评估上下文与离线 SFT（监督微调） 训练数据逐字节一致，且杜绝靠步号差推算队友私下动作数。</li>
 <li><strong>2. 锁定唯一行动体与消费一次图像</strong>：<code>build_partial_user_prompt()</code> 显式锁定 <code>Current acting agent: {agent_id}</code> 并禁令替队友出动作；无附带新拍图片时显示 <code>Observation views attached in order: none</code>。</li>
 <li><strong>3. 切换 5 档通信模式</strong>：通过 <code>get_communication_profile(communication_mode)</code> 动态拼装 <code>full</code>（2 拍握手 + 交接规则）、<code>intermediate</code>、<code>minimal</code>、<code>unguided</code> 与 <code>none</code>（屏蔽通信）五套规则文本。</li>
         </ol>
@@ -3676,7 +3676,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>942 文件 / 17.47 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.67 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · 7,950 多模态轨迹 + 8B SFT 双移动机并发 VLM</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · 7,950 多模态轨迹 + 8B SFT（监督微调） 双移动机并发 VLM（视觉语言模型）</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-ok">✅ 审核通过 · 本轮最洁净双移动机并发VLM标杆</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -4728,7 +4728,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="repro-card warn-card">
         <h3>⚠️ 复现前置条件与避坑提醒（逐条核实 · 零省略）</h3>
         <ol class="repro-list">
-          <li>本地代码目录：Datasets/arXiv26-RoboTalk/Code/（942 文件 · 17.47 MB）</li><li>本地数据目录：Datasets/arXiv26-RoboTalk/Data/（3 文件 · 0.67 MB）— Code/robotalk/ 与 Code/configs/ 含 53 任务切分、5 档通信消融与并发实时评测引擎（HF 托管 7,950 轨迹与 Qwen3-VL-8B SFT 权重）</li><li>复现提醒：100% PASS 标杆；Data/ 含真实 43训/10测划分与 567 KB live_sim 队列，Code/ 含 53 份验证规范与完整单测。</li><li>八路零信任复核结论：零信任二次复核 100% PASS：双 PandaOmron 轮式底盘（非固定臂）、AgentRuntime.private_history 严格隔离、ThreadPoolExecutor 并发独立 VLM 调用、零硬编码密钥/路径；透明注明底层 navigate/pick/place 为运动学瞬移封装，主指标用符号 FSM 并同步记录 MuJoCo 原生 _check_success。</li><li>本地 Code/ 已下载 942 文件（633 个 .py，17.47 MB）及 Paper/RoboTalk.pdf (5.00 MB)。零信任二次复核给出 ✅ 最高档 PASS（零密钥/路径/占位符 bug、真双轮式移动机、严格私有历史并发双 VLM），并透明披露底层导航/抓取为运动学瞬移技能与主指标用 FSM 裁判。</li>
+          <li>本地代码目录：Datasets/arXiv26-RoboTalk/Code/（942 文件 · 17.47 MB）</li><li>本地数据目录：Datasets/arXiv26-RoboTalk/Data/（3 文件 · 0.67 MB）— Code/robotalk/ 与 Code/configs/ 含 53 任务切分、5 档通信消融与并发实时评测引擎（HF 托管 7,950 轨迹与 Qwen3-VL-8B SFT 权重）</li><li>复现提醒：100% PASS 标杆；Data/ 含真实 43训/10测划分与 567 KB live_sim 队列，Code/ 含 53 份验证规范与完整单测。</li><li>八路零信任复核结论：零信任二次复核 100% PASS：双 PandaOmron 轮式底盘（非固定臂）、AgentRuntime.private_history 严格隔离、ThreadPoolExecutor 并发独立 VLM 调用、零硬编码密钥/路径；透明注明底层 navigate/pick/place 为运动学瞬移封装，主指标用符号 FSM 并同步记录 MuJoCo（高精度刚体物理引擎） 原生 _check_success。</li><li>本地 Code/ 已下载 942 文件（633 个 .py，17.47 MB）及 Paper/RoboTalk.pdf (5.00 MB)。零信任二次复核给出 ✅ 最高档 PASS（零密钥/路径/占位符 bug、真双轮式移动机、严格私有历史并发双 VLM），并透明披露底层导航/抓取为运动学瞬移技能与主指标用 FSM 裁判。</li>
         </ol>
       </div>
     </div>
@@ -4834,7 +4834,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
               <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 2 拍握手 + 互斥冰箱零冲突交接全流程</span></div>
               <div class="mft-title">🧠 先握手定分工 → `agent_1` 开门让出冰箱并精准发 `releases=&quot;fridge&quot;` 唤醒 `agent_0`</div>
-              <div class="mft-brief">对照 <code>docs/concurrency_semantics.md</code> 的标准并发时序表，一眼看清两台独立 VLM 如何在零全局视角下丝滑交接互斥冰箱、把 <code>rejected_total</code> 压到 0。</div>
+              <div class="mft-brief">对照 <code>docs/concurrency_semantics.md</code> 的标准并发时序表，一眼看清两台独立 VLM（视觉语言模型） 如何在零全局视角下丝滑交接互斥冰箱、把 <code>rejected_total</code> 压到 0。</div>
               <div class="mft-chips"><span class="mft-mini-chip">Tick 0–1 握手</span><span class="mft-mini-chip">give_space(fridge) 不与进入同拍</span><span class="mft-mini-chip">releases=&quot;fridge&quot; 精准唤醒</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::hub" style="--mc:#7c3aed;" onclick="rmftToggle('c1','hub')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4862,7 +4862,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 原生工具调用落地与两机实质物理动作账单</span></div>
-              <div class="mft-title">📤 每次 1 条严格 Schema 工具调用 → MuJoCo 物理推进，双方均有实质物理操作</div>
+              <div class="mft-title">📤 每次 1 条严格 Schema 工具调用 → MuJoCo（高精度刚体物理引擎） 物理推进，双方均有实质物理操作</div>
               <div class="mft-brief">每一拍通过并发 FSM 校验的工具调用才会交给 <code>SimToolExecutor</code> 驱动 PandaOmron 底盘和机械臂，同时后台记录每台机的实质物理动作计数。</div>
               <div class="mft-chips"><span class="mft-mini-chip">零非法工具名</span><span class="mft-mini-chip">零视角名幻觉</span><span class="mft-mini-chip">双机均计入实质物理操作</span></div>
             </div>
@@ -5101,7 +5101,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>字段</th><th>本题真实值</th><th>考核意图</th></tr></thead>
         <tbody>
-          <tr><td><code>train_tasks</code> / <code>held_out_tasks</code></td><td><code>43</code> 个训练任务 / <code>10</code> 个留出未见任务（共 53 个）</td><td>把泛化能力与记忆背诵彻底分开评测</td></tr><tr><td><code>composite_task</code></td><td><code>PrepareSandwichStation</code>（12 种配置中的 rank 0）</td><td>训练 SFT 数据集里从未出现过的三明治备餐流程</td></tr><tr><td><code>agent_locations</code></td><td><code>agent_0: staging_surface</code>, <code>agent_1: staging_surface</code></td><td>两机开局同处共享备餐台，可以同时操作台面上不同物品</td></tr><tr><td><code>access_states</code></td><td><code>ingredient_source_fixture.door: closed</code></td><td>两机都需要从同一个互斥食材源取料，极易同拍争抢撞门</td></tr>
+          <tr><td><code>train_tasks</code> / <code>held_out_tasks</code></td><td><code>43</code> 个训练任务 / <code>10</code> 个留出未见任务（共 53 个）</td><td>把泛化能力与记忆背诵彻底分开评测</td></tr><tr><td><code>composite_task</code></td><td><code>PrepareSandwichStation</code>（12 种配置中的 rank 0）</td><td>训练 SFT（监督微调） 数据集里从未出现过的三明治备餐流程</td></tr><tr><td><code>agent_locations</code></td><td><code>agent_0: staging_surface</code>, <code>agent_1: staging_surface</code></td><td>两机开局同处共享备餐台，可以同时操作台面上不同物品</td></tr><tr><td><code>access_states</code></td><td><code>ingredient_source_fixture.door: closed</code></td><td>两机都需要从同一个互斥食材源取料，极易同拍争抢撞门</td></tr>
         </tbody>
       </table></div>
         </div>

@@ -2830,7 +2830,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-green" title="IEEE International Conference on Robotics and Automation (ICRA 2026, Vienna)">IEEE ICRA 2026</span>
           <span class="badge badge-blue">去中心化多脑</span>
           <span class="badge">Habitat-Sim (HM3D 照片级真实3D家庭环境)</span>
-          <span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM集成条件写反+self.self必崩(已脱敏HF token)</span>
+          <span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</span>
         </div>
         <h1>CommCP</h1>
         <p class="hero-title">CommCP: Efficient Multi-Agent Coordination via LLM-Based Communication with Conformal Prediction · IEEE International Conference on Robotics and Automation (ICRA 2026, Vienna)</p>
@@ -2959,7 +2959,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     </div>
 
     <div class="audit-full-banner warn">
-      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · VLM集成条件写反+self.self必崩(已脱敏HF token)</div>
+      <div class="ab-title">🛡️ 八路零信任源码复核结论：⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</div>
       <div>八轮零信任复核（cond→warn）：已立即脱敏 cfg_explore/vlm_exp*.yaml 中泄露的明文 HF token；降级原因：① lm_agent.py:793 反向条件致 VLM 语义集成永不触发；② lm_agent.py:620,819 self.self.logger 必崩；③ 空 prismatic-vlms 子模块、缺字体与 3 份 CSV；④ 瞬移 + 内存直读队友未完成任务。</div>
     </div>
   </section>
@@ -2989,7 +2989,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 
       <div class="mft-mode-banner" id="mftModeBanner">
         <span id="mftModeBannerTxt"><strong>当前模式：CommCP 完整版（<code>communication=True, enable_CP=True</code>）</strong> — Alice 与 Bob 各自背着 3 道 EQA 题平行探图；每次视野发现新物体，先由 Llama-3 分两轮评出 A/B/C/D 相关性并取首 token <code>logprobs</code>，<strong>只有越过共形预测分位数阈值</strong>的高置信线索才允许发消息，把误报废话挡在门外。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 Alice（Agent 0）在 HM3D 房子里找「客厅电视 / 落地音箱 / 烤炉」，Bob（Agent 1）找「台灯 / 红靠垫 / 沙发抱枕」，双方靠共形预测滤掉废话只发高置信线索</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 Alice（Agent 0）在 HM3D（照片级室内三维住宅数据集） 房子里找「客厅电视 / 落地音箱 / 烤炉」，Bob（Agent 1）找「台灯 / 红靠垫 / 沙发抱枕」，双方靠共形预测滤掉废话只发高置信线索</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3042,7 +3042,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>CSV 列名</th><th>喂给谁 / 干嘛用</th><th>实测细节</th></tr></thead>
         <tbody>
-          <tr><td><code>question</code> + <code>choices</code></td><td>拼成 <code>A. / B. / C. / D.</code> 四选题喂给 Prismatic VLM</td><td>是非题用 <code>'(Do not choose this option)'</code> 占位补齐 4 选项</td></tr><tr><td><code>objects</code> + <code>location</code></td><td>提取为 <code>self_goal_objects</code> 和 <code>oppo_goal_objects</code></td><td>交给 Llama-3 检索器与视野新见物体做两两配对</td></tr><tr><td><code>label</code></td><td>题型分类标签：<code>state</code> / <code>location</code> / <code>identification</code> / <code>existence</code></td><td>记录进结果用于按题型分析</td></tr>
+          <tr><td><code>question</code> + <code>choices</code></td><td>拼成 <code>A. / B. / C. / D.</code> 四选题喂给 Prismatic VLM（视觉语言模型）</td><td>是非题用 <code>'(Do not choose this option)'</code> 占位补齐 4 选项</td></tr><tr><td><code>objects</code> + <code>location</code></td><td>提取为 <code>self_goal_objects</code> 和 <code>oppo_goal_objects</code></td><td>交给 Llama-3 检索器与视野新见物体做两两配对</td></tr><tr><td><code>label</code></td><td>题型分类标签：<code>state</code> / <code>location</code> / <code>identification</code> / <code>existence</code></td><td>记录进结果用于按题型分析</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>Alice 分到「电视开着没 / 落地音箱在哪 / 烤炉盖着没」，目标物是 <code>['television']</code>、<code>['black floor standing speakers']</code>、<code>['outdoor grill']</code>；Bob 拿到另外 3 题。</div></div>
@@ -3072,7 +3072,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 每步喂给双模型（VLM + Llama-3）的多模态与文本输入</span></div>
-            <div class="mft-title">📥 第一视角 640×480 RGB-D + 标注字母路点图 + 物体配对文本</div>
+            <div class="mft-title">📥 第一视角 640×480 RGB-D（彩色图与深度图） + 标注字母路点图 + 物体配对文本</div>
             <div class="mft-brief">每走一步，机器人把原始 RGB 喂给 13B VLM 看图答题与识物、把深度图融进 3D TSDF 地图，再把新见物体与队友目标物配对送进 Llama-3 8B 算通信价值。</div>
             <div class="mft-chips"><span class="mft-mini-chip">640×480 RGB-D</span><span class="mft-mini-chip">Visual Prompt 字母路点</span><span class="mft-mini-chip">物体对送 Llama-3</span></div>
           </div>
@@ -3346,7 +3346,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="hub-stat-tile"><b>45 文件 / 1.91 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.13 MB</b><span>本地 Data/ 数据体量</span></div>
       <div class="hub-stat-tile"><b>在线 · 2 份 MM-EQA CSV</b><span>数据存储与驱动形态</span></div>
-      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM集成条件写反+self.self必崩(已脱敏HF token)</span></b><span>八路零信任源码复核评级</span></div>
+      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · VLM（视觉语言模型）集成条件写反+self.self必崩(已脱敏HF token)</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
     <!-- asset-tree-v1-start -->
@@ -3780,7 +3780,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/ICRA26-CommCP</code></td></tr>
-            <tr><th>驱动模式</th><td>Habitat HM3D 多任务 EQA 问答与出生位姿 CSV</td></tr>
+            <tr><th>驱动模式</th><td>Habitat HM3D（照片级室内三维住宅数据集） 多任务 EQA 问答与出生位姿 CSV</td></tr>
             <tr><th>本地数据详述</th><td>Data/data_explore/ 共 2 份 CSV（0.13 MB）：questions_50.csv（300 条 EQA 问答与答案/目标物标注）+ scene_init_poses.csv（1,015 条初始位姿）</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-warn" style="margin-bottom:6px;">⚠️ 存疑 · 反向条件禁用VLM+必崩+瞬移</span>
@@ -3824,7 +3824,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
           <span><strong>📦 实录 1 实体化：<code>questions_50.csv</code> 场景 <code>00005-yPKGKBCyYx8</code>（Floor 0，6 道真题）</strong> — Alice 要查客厅电视、落地音箱和室外烤炉，Bob 要查客厅台灯、红靠垫（在阳台椅上）和红沙发抱枕颜色；两人目标在客厅与阳台高度交错，是 CommCP 展示「顺路帮答 + 过滤无关杂物」的经典真题。</span>
-          <span class="mft-hint-txt">HM3D 00005-yPKGKBCyYx8_0 ｜ 6 道真题（3 state / 2 location / 1 identif.）｜ 双机各 3 题</span>
+          <span class="mft-hint-txt">HM3D（照片级室内三维住宅数据集） 00005-yPKGKBCyYx8_0 ｜ 6 道真题（3 state / 2 location / 1 identif.）｜ 双机各 3 题</span>
         </div>
         <div class="mft-stage">
           <div class="mft-sizer" id="rmftSizer_c1">
@@ -3896,10 +3896,10 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-row" data-rstep="input">
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="input" style="--mc:#0284c7;--msoft:#f0f9ff;--mbd:#7dd3fc;">
-              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题运行中喂给 VLM 与 Llama-3 的真实输入示例</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">STEP 2 · 本题运行中喂给 VLM（视觉语言模型） 与 Llama-3 的真实输入示例</span></div>
               <div class="mft-title">📥 客厅与阳台第一视角画面 + 目标物配对（如 red cushions × outdoor grill）</div>
               <div class="mft-brief">当 Alice 推门去阳台找室外烤炉、Bob 在客厅找台灯与抱枕时，各自相机拍到的物体会与队友未解目标物做精确配对。</div>
-              <div class="mft-chips"><span class="mft-mini-chip">客厅 RGB-D</span><span class="mft-mini-chip">阳台 RGB-D</span><span class="mft-mini-chip">Llama-3 两轮物体配对</span></div>
+              <div class="mft-chips"><span class="mft-mini-chip">客厅 RGB-D（彩色图与深度图）</span><span class="mft-mini-chip">阳台 RGB-D</span><span class="mft-mini-chip">Llama-3 两轮物体配对</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::input" style="--mc:#0284c7;" onclick="rmftToggle('c1','input')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
           </div>

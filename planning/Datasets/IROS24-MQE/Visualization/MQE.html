@@ -3314,7 +3314,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <span class="badge">NVIDIA Isaac Gym (Unitree Go1)</span>
     </div>
     <h1 style="margin:6px 0 10px;font-size:21px;line-height:1.35;">MQE: Multi-agent Quadruped Environment for Cooperative and Competitive Locomotion-Manipulation</h1>
-    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 NVIDIA Isaac Gym GPU 并行物理仿真中，提供 11 类 Unitree Go1 多四足协同与对抗任务（赶羊/推箱/跷跷板/开门/足球/拔河）及 OpenRL 去中心化 MARL 基线。</p>
+    <p style="margin:0 0 14px;color:var(--text-sec);font-size:14.5px;">在 NVIDIA Isaac Gym GPU 并行物理仿真中，提供 11 类 Unitree Go1 多四足协同与对抗任务（赶羊/推箱/跷跷板/开门/足球/拔河）及 OpenRL 去中心化 MARL（多智能体强化学习） 基线。</p>
     <div class="grid-4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
       <div class="card" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff;">
         <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">🤖 具身智能体与考场</div>
@@ -3339,7 +3339,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   <section class="section" id="io-arch">
     <div class="sec-head">
       <h2><span class="sec-num">2</span>核心多脑协作架构与源码审核结论</h2>
-      <span class="sec-sub">✅ 审核通过 · IROS 24 多四足物理 MARL 基准</span>
+      <span class="sec-sub">✅ 审核通过 · IROS 24 多四足物理 MARL（多智能体强化学习） 基准</span>
     </div>
     <div style="padding:14px 16px;border-radius:12px;border:1px solid var(--green-border);background:var(--green-soft);margin-bottom:14px;font-size:13.5px;color:#065f46;">
       <strong>🔍 源码实证结论：</strong>源码实证：mqe/envs/configs/ 完整包含 11 类多 Go1 任务，base_task.py:L62-76 按 num_agents 切分动作与奖励并由 openrl_ws/train.py 跑分布式 MARL（透明注明：原生策略为 RL/MARL 非 LLM）。
@@ -3380,8 +3380,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：去中心化共享循环策略（<code>dppo</code> / <code>sppo</code> / <code>ppo</code> · 非 LLM）</strong> — 原生采用 GPU 并行 MARL 神经网络而非大模型；<code>dppo</code> 通过 <code>SingleAgentWrapper</code> 把 <code>(num_envs, num_agents)</code> 摊平为独立单机槽位，共用带 GRU 记忆的 <code>PPONet</code> 与双裁剪（<code>dual_clip_coeff=3.0</code>），每只机器狗仅凭自身与队友状态张量独立出速度指令。</span>
-        <span class="mft-hint-txt">💡 贯穿样例：🌰 两台 Unitree Go1 四足机器狗在 Isaac Gym 里分工左右包抄，把羊群赶过窄门（高层 MARL 输出速度指令 + 底层冻结步态控制器跑 12 关节力矩）</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：去中心化共享循环策略（<code>dppo</code> / <code>sppo</code> / <code>ppo</code> · 非 LLM）</strong> — 原生采用 GPU 并行 MARL（多智能体强化学习） 神经网络而非大模型；<code>dppo</code> 通过 <code>SingleAgentWrapper</code> 把 <code>(num_envs, num_agents)</code> 摊平为独立单机槽位，共用带 GRU 记忆的 <code>PPONet</code> 与双裁剪（<code>dual_clip_coeff=3.0</code>），每只机器狗仅凭自身与队友状态张量独立出速度指令。</span>
+        <span class="mft-hint-txt">💡 贯穿样例：🌰 两台 Unitree Go1 四足机器狗在 Isaac Gym（NVIDIA GPU 并行物理仿真器） 里分工左右包抄，把羊群赶过窄门（高层 MARL 输出速度指令 + 底层冻结步态控制器跑 12 关节力矩）</span>
       </div>
 
       <div class="mft-stage" id="mftStage">
@@ -3514,7 +3514,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card is-hub" data-main-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
             <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 多狗 MARL 协同决策与分层力矩落地中心（openrl_ws + go1.py）</span></div>
             <div class="mft-title" id="mftHubTitle">🧠 非 LLM 分层多脑中心：OpenRL 策略产出 3D 速度指令 → 冻结步态网转 12 关节力矩</div>
-            <div class="mft-brief" id="mftHubBrief">MQE 的多机协作全部在连续控制空间完成：高层由 OpenRL 提供的 DPPO / PPO / JRPO / MAT 策略网络协调多只机器狗站位与包抄，底层每拍无缝翻译成 12 个电机力矩并由 PhysX 推进 4 个物理子步。</div>
+            <div class="mft-brief" id="mftHubBrief">MQE 的多机协作全部在连续控制空间完成：高层由 OpenRL 提供的 DPPO（分布式近端策略优化） / PPO / JRPO（联合区域策略优化） / MAT 策略网络协调多只机器狗站位与包抄，底层每拍无缝翻译成 12 个电机力矩并由 PhysX 推进 4 个物理子步。</div>
             <div class="mft-chips"><span class="mft-mini-chip">DPPO / JRPO / MAT 可切</span><span class="mft-mini-chip">无显式语言通信</span><span class="mft-mini-chip">4 子步 PhysX 刚体碰撞</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="hub" style="--mc:#7c3aed;" onclick="mftToggle('hub')" title="展开/收起详解">＋<span class="mft-plus-cnt">+4</span></button>
@@ -4464,7 +4464,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">Go1SheepWrapper 拼接 34 维对称观测向量送入高层 MARL 策略网络</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">Go1SheepWrapper 拼接 34 维对称观测向量送入高层 MARL（多智能体强化学习） 策略网络</span></div>
                 
         <div class="mft-row" data-rstep="hub">
           <div class="mft-main-slot">
@@ -5390,10 +5390,10 @@ class Go1SeesawCfg(Go1Cfg):
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">MQE（清华大学 &amp; 第四范式 &amp; 智谱 AI, IROS 2024, arXiv:2403.16015）是基于 Isaac Gym 与 Unitree Go1 预训练冻结步态底盘（Walk-These-Ways）的多四足机器人分层协作/对抗基准（累计 21 引；外部引用多以相关工作提及或衍生四足搬运任务为主，标准 6 项协作任务的外部数值刷榜仍处于早期空缺状态）。<strong>重要出处说明</strong>：官方原论文在 6 项协作任务（<code>Narrow Gate</code> / <code>Climb on Seesaw</code> / <code>Sheep Dog Easy</code> / <code>Sheep Dog Hard</code> / <code>Push Box</code> / <code>Football 2 vs 1</code>）上评测了 OpenRL 实现的 <code>MAT</code>、<code>JRPO</code> 与 <code>MAPPO</code>（对比分层控制 vs 从零端到端关节控制），结果以学习曲线形式展示在 <strong>Fig. 3</strong>（未附数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. V-C 与 Fig. 3 忠实记录各算法的定性收敛态与层级难度诊断（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 在 RTX 3090 上开启预训练步态网络后的并行仿真吞吐量（FPS ↑）。</p>
+    <p class="lb-intro">MQE（清华大学 &amp; 第四范式 &amp; 智谱 AI, IROS 2024, arXiv:2403.16015）是基于 Isaac Gym（NVIDIA GPU 并行物理仿真器） 与 Unitree Go1 预训练冻结步态底盘（Walk-These-Ways）的多四足机器人分层协作/对抗基准（累计 21 引；外部引用多以相关工作提及或衍生四足搬运任务为主，标准 6 项协作任务的外部数值刷榜仍处于早期空缺状态）。<strong>重要出处说明</strong>：官方原论文在 6 项协作任务（<code>Narrow Gate</code> / <code>Climb on Seesaw</code> / <code>Sheep Dog Easy</code> / <code>Sheep Dog Hard</code> / <code>Push Box</code> / <code>Football 2 vs 1</code>）上评测了 OpenRL 实现的 <code>MAT</code>、<code>JRPO</code>（联合区域策略优化） 与 <code>MAPPO</code>（对比分层控制 vs 从零端到端关节控制），结果以学习曲线形式展示在 <strong>Fig. 3</strong>（未附数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. V-C 与 Fig. 3 忠实记录各算法的定性收敛态与层级难度诊断（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 在 RTX 3090 上开启预训练步态网络后的并行仿真吞吐量（FPS ↑）。</p>
     
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6A · Official MQE Collaborative Multi-Quadruped MARL Suite (arXiv:2403.16015, Fig. 3 &amp; Sec. V-C)</div>
+    <div class="lb-subtable-title">Table 6A · Official MQE Collaborative Multi-Quadruped MARL（多智能体强化学习） Suite (arXiv:2403.16015, Fig. 3 &amp; Sec. V-C)</div>
     <p class="lb-subtable-desc">Evaluated in OpenRL on 2 Unitree Go1 quadrupeds across 6 collaborative tasks (500 parallel envs, 40M env steps, 5 random seeds). Original paper presents learning curves only (Fig. 3) without a numerical score table; cells strictly reflect verbatim qualitative verdicts from Sec. V-C &amp; Fig. 3.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">

@@ -2829,7 +2829,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-purple">🧠 方法 (Method)</span>
           <span class="badge badge-green" title="arXiv Preprint (arXiv:2504.13406, Apr 2025 · Texas A&amp;M / KAIST / Utah · TACO-Group)">arXiv 2025</span>
           <span class="badge badge-blue">去中心化多脑（逐车异构 VLM + 跨车意图与前视图共享）</span>
-          <span class="badge">CARLA 闭环多车协同驾驶（基于 V2Xverse / InterFuser 路网，支持 2–N 辆网联车 + RSU）</span>
+          <span class="badge">CARLA（开源自动驾驶闭环仿真器） 闭环多车协同驾驶（基于 V2Xverse / InterFuser 路网，支持 2–N 辆网联车 + RSU）</span>
           <span class="audit-pill audit-cond">✅ 条件通过 · 异构双VLM(单模态失效+日志打key)</span>
         </div>
         <h1>LangCoop</h1>
@@ -2882,7 +2882,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <tbody>
             <tr><th>论文全称</th><td><strong>LangCoop: Collaborative Driving with Natural Language</strong></td></tr>
             <tr><th>发表出处与年份</th><td>arXiv Preprint (arXiv:2504.13406, Apr 2025 · Texas A&amp;M / KAIST / Utah · 16 引用) <span class="badge badge-green" style="margin-left:6px;">arXiv 2025 · 预印本</span></td></tr>
-            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">CARLA 异构多 VLM 自然语言协作驾驶</span></td></tr>
+            <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">CARLA（开源自动驾驶闭环仿真器） 异构多 VLM（视觉语言模型） 自然语言协作驾驶</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>CARLA 闭环多车协同驾驶（V2Xverse 路网 + RSU，2–N 辆网联车）（平台组：<code>CARLA</code>）</td></tr>
             <tr><th>智能体团队</th><td>2–N 辆独立 VLM 网联车（支持跨模型异构混跑：GPT-4o-mini + Gemini / Claude / Llama / Qwen / DeepSeek）</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
@@ -2997,8 +2997,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-main-slot">
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 仿真配置与异构模型清单（Data/*.yaml &amp; vlmdrive/agent/hypes_yaml/*.yaml）</span></div>
-            <div class="mft-title">📦 读一份 YAML 配齐「双车不同 VLM 引擎 + 共享模态 + M³CoT 提示词 + PID 参数」</div>
-            <div class="mft-brief">LangCoop 把整套闭环多车实验打包在 Hydra/YAML 配置文件中：开考前自动分流为「CARLA 仿真与 RSU 参数」「每车绑定的异构 VLM 与提示词模板」「底层 PID 安全控制器」三块。</div>
+            <div class="mft-title">📦 读一份 YAML 配齐「双车不同 VLM（视觉语言模型） 引擎 + 共享模态 + M³CoT（思维链逐步推理） 提示词 + PID 参数」</div>
+            <div class="mft-brief">LangCoop 把整套闭环多车实验打包在 Hydra/YAML 配置文件中：开考前自动分流为「CARLA（开源自动驾驶闭环仿真器） 仿真与 RSU 参数」「每车绑定的异构 VLM 与提示词模板」「底层 PID 安全控制器」三块。</div>
             <div class="mft-chips"><span class="mft-mini-chip">15 份异构/同构 YAML</span><span class="mft-mini-chip">支持 GPT/Gemini/Claude/Llama/Qwen</span><span class="mft-mini-chip">CARLA 20Hz 闭环</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
@@ -3231,7 +3231,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <table class="mft-kv-table">
         <thead><tr><th>核心指标</th><th>计算公式 / 规则</th><th>大白话含义</th></tr></thead>
         <tbody>
-          <tr><td>路线完成率 <code>RC</code></td><td>实际沿路线前进的有效里程 ÷ 路线总长度 × 100%</td><td>跑得越远越高，但如果撞车卡死就停在半路</td></tr><tr><td>违规惩罚系数 <code>IP</code></td><td><code>∏ (penalty_k ^ count_k)</code>（初值 1.0，每撞行人/撞车/撞物/闯红灯/逆行按次连乘小于 1 的折扣）</td><td>零违规保持 1.0；只要撞一次车直接大打折扣（通常 ×0.6）</td></tr><tr><td>驾驶总分 <code>DS</code></td><td><code>DS = RC × IP</code>（全队多车取均值）</td><td>既要开到终点又要守规矩零碰撞的唯一综合大指标</td></tr><tr><td>通信带宽（论文对比）</td><td>自然语言意图文本 <code>&lt; 2 KB/帧</code>（注：源码默认同时传了前视 RGB）</td><td>对比传统 BEV 特征共享（数百 KB–数 MB）展示语言通信压缩潜力</td></tr>
+          <tr><td>路线完成率 <code>RC</code></td><td>实际沿路线前进的有效里程 ÷ 路线总长度 × 100%</td><td>跑得越远越高，但如果撞车卡死就停在半路</td></tr><tr><td>违规惩罚系数 <code>IP</code></td><td><code>∏ (penalty_k ^ count_k)</code>（初值 1.0，每撞行人/撞车/撞物/闯红灯/逆行按次连乘小于 1 的折扣）</td><td>零违规保持 1.0；只要撞一次车直接大打折扣（通常 ×0.6）</td></tr><tr><td>驾驶总分 <code>DS</code></td><td><code>DS = RC × IP</code>（全队多车取均值）</td><td>既要开到终点又要守规矩零碰撞的唯一综合大指标</td></tr><tr><td>通信带宽（论文对比）</td><td>自然语言意图文本 <code>&lt; 2 KB/帧</code>（注：源码默认同时传了前视 RGB）</td><td>对比传统 BEV（鸟瞰俯视图） 特征共享（数百 KB–数 MB）展示语言通信压缩潜力</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>盲区会车场景下，M2 非协作常因突发碰撞导致 <code>IP=0.6</code>、卡死后 <code>RC=55%</code>（<code>DS=33</code>）；开启 M0 异构协作提前减速礼让后零碰撞跑完全程，<code>RC=100%, IP=1.0 -&gt; DS=100</code>。</div></div>
@@ -3300,7 +3300,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <div class="hub-stats-row">
       <div class="hub-stat-tile"><b>3053 文件 / 322.83 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>3 文件 / 0.01 MB</b><span>本地 Data/ 数据体量</span></div>
-      <div class="hub-stat-tile"><b>方法 · 15 份异构/同构 VLM 配置 YAML</b><span>数据存储与驱动形态</span></div>
+      <div class="hub-stat-tile"><b>方法 · 15 份异构/同构 VLM（视觉语言模型） 配置 YAML</b><span>数据存储与驱动形态</span></div>
       <div class="hub-stat-tile"><b><span class="audit-pill audit-cond">✅ 条件通过 · 异构双VLM(单模态失效+日志打key)</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
@@ -4702,7 +4702,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <table class="kv-table">
           <tbody>
             <tr><th>本地目录</th><td><code>Datasets/arXiv25-LangCoop</code></td></tr>
-            <tr><th>驱动模式</th><td>CARLA 多车闭环 V2Xverse 仿真 + 异构 VLM 自然语言通信</td></tr>
+            <tr><th>驱动模式</th><td>CARLA（开源自动驾驶闭环仿真器） 多车闭环 V2Xverse 仿真 + 异构 VLM 自然语言通信</td></tr>
             <tr><th>本地数据详述</th><td>Code/vlmdrive/agent/hypes_yaml/ 含 hetero_GPT4omini_{gemini,llama}.yaml 等 15 份配置；Data/ 收录核心异构/速度曲率配置模板</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-cond" style="margin-bottom:6px;">⚠️ 异构双VLM(单模态失效+日志打key)</span>
@@ -4762,8 +4762,8 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 本实录真实异构 YAML 配置拆解（Data/hetero_GPT4omini_gemini.yaml）</span></div>
-              <div class="mft-title">📦 一份 YAML 同时挂载 OpenAI + Google 两套异构 VLM 引擎</div>
-              <div class="mft-brief">这份本地实录配置展示了 LangCoop 最具代表性的卖点——不同网联车使用完全不同厂商的云端 VLM，共享统一的 <code>concise</code> M³CoT 提示词和 PID 底层控制器。</div>
+              <div class="mft-title">📦 一份 YAML 同时挂载 OpenAI + Google 两套异构 VLM（视觉语言模型） 引擎</div>
+              <div class="mft-brief">这份本地实录配置展示了 LangCoop 最具代表性的卖点——不同网联车使用完全不同厂商的云端 VLM，共享统一的 <code>concise</code> M³CoT（思维链逐步推理） 提示词和 PID 底层控制器。</div>
               <div class="mft-chips"><span class="mft-mini-chip">车 0: GPT-4o-mini</span><span class="mft-mini-chip">车 1: Gemini 2.0 Flash-Lite</span><span class="mft-mini-chip">RSU 高 7.5m / 前 12m</span></div>
             </div>
             <button type="button" class="mft-plus" data-rtoggle="c1::static" style="--mc:#2563eb;" onclick="rmftToggle('c1','static')" title="展开/收起本题真实细节">＋<span class="mft-plus-cnt">+1</span></button>
@@ -4872,7 +4872,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         </div>
           </div>
         </div>
-                <div class="mft-spine-gap"><span class="mft-gap-pill">输出 5 步整数 [speed, curvature] → PID 落地并结算 CARLA DS/RC</span></div>
+                <div class="mft-spine-gap"><span class="mft-gap-pill">输出 5 步整数 [speed, curvature] → PID 落地并结算 CARLA（开源自动驾驶闭环仿真器） DS/RC</span></div>
                 
         <div class="mft-row" data-rstep="eval">
           <div class="mft-main-slot">

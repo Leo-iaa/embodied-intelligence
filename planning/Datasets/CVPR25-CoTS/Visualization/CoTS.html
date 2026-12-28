@@ -2830,7 +2830,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
           <span class="badge badge-green" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025, SMU)">CVPR 2025</span>
           <span class="badge badge-blue">去中心化多脑（树搜索前瞻协商）</span>
           <span class="badge">ThreeDWorld (TDW-MAT 双移动人形搬运) &amp; VirtualHome (C-WAH 家务沟通协作)</span>
-          <span class="audit-pill audit-warn">⚠️ 存疑保留 · 高层MCTS仅Alice全局运行</span>
+          <span class="audit-pill audit-warn">⚠️ 存疑保留 · 高层MCTS（蒙特卡洛树搜索）仅Alice全局运行</span>
         </div>
         <h1>CoTS</h1>
         <p class="hero-title">Collaborative Tree Search for Enhancing Embodied Multi-Agent Collaboration · IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025, SMU)</p>
@@ -2902,7 +2902,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <tr><th>发表出处与年份</th><td>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2025 · SMU · 15+ 引用) <span class="badge badge-green" style="margin-left:6px;">CVPR 2025 · 顶会</span></td></tr>
             <tr><th>论文定位</th><td><span class="badge badge-purple">方法 (Method)</span> <span class="badge">协同蒙特卡洛树搜索多脑规划</span></td></tr>
             <tr><th>仿真 / 物理平台</th><td>ThreeDWorld (TDW-MAT) &amp; VirtualHome (C-WAH)（平台组：<code>ThreeDWorld / VirtualHome</code>）</td></tr>
-            <tr><th>智能体团队</th><td>2 台去中心化移动人形智能体（Alice &amp; Bob），各自基于 CoELA 底座嵌入 LangGraph + MCTS 树搜索大脑</td></tr>
+            <tr><th>智能体团队</th><td>2 台去中心化移动人形智能体（Alice &amp; Bob），各自基于 CoELA 底座嵌入 LangGraph + MCTS（蒙特卡洛树搜索） 树搜索大脑</td></tr>
             <tr><th>多脑架构拓扑</th><td>去中心化多脑</td></tr>
             <tr><th>本地目录与导航</th><td>
               <code>Datasets/CVPR25-CoTS</code>
@@ -3016,7 +3016,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 静态场景、题单与 4 角色提示模板（prompt_plan.csv）</span></div>
             <div class="mft-title">📦 横跨 TDW-MAT 与 C-WAH 双平台，4 套 Prompt 角色驱动「检-搜-评-执」</div>
             <div class="mft-brief">开局加载 3D 公寓场景与 <code>prompt_plan.csv</code> 里的 4 个角色模板：Planner（Alice 出大纲）、Check Message（判要不要重搜）、Bob Message（打距离/分工分反思）和 Reasoner（双机下游选具体动作）。</div>
-            <div class="mft-chips"><span class="mft-mini-chip">TDW-MAT 24 测试题</span><span class="mft-mini-chip">C-WAH VirtualHome</span><span class="mft-mini-chip">4 角色 prompt_plan.csv</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">TDW-MAT 24 测试题</span><span class="mft-mini-chip">C-WAH VirtualHome（虚拟家庭多机家务仿真器）</span><span class="mft-mini-chip">4 角色 prompt_plan.csv</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
         </div>
@@ -3285,7 +3285,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       <div class="hub-stat-tile"><b>226 文件 / 23.51 MB</b><span>本地 Code/ 源码体量</span></div>
       <div class="hub-stat-tile"><b>1 文件 / 0.01 MB</b><span>本地 Data/ 数据体量</span></div>
       <div class="hub-stat-tile"><b>方法 · LangGraph + UCT 协同树搜模块</b><span>数据存储与驱动形态</span></div>
-      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 高层MCTS仅Alice全局运行</span></b><span>八路零信任源码复核评级</span></div>
+      <div class="hub-stat-tile"><b><span class="audit-pill audit-warn">⚠️ 存疑保留 · 高层MCTS（蒙特卡洛树搜索）仅Alice全局运行</span></b><span>八路零信任源码复核评级</span></div>
     </div>
 
     <!-- asset-tree-v1-start -->
@@ -4345,7 +4345,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
-          <span><strong>📦 实录 1 实体化：<code>Code/cwah/LLM/chat_raw.json</code>（318,480 行真实 GPT-4 运行原录节选）</strong> — 直接取自仓库真实保存的 GPT-4 聊天补全日志：展示 Alice 与 Bob 在 VirtualHome 寻找 1 布丁、1 果汁、1 苹果、2 纸杯蛋糕放上 <code>&lt;coffeetable&gt; (268)</code> 时的真实发话与动作选择。</span>
+          <span><strong>📦 实录 1 实体化：<code>Code/cwah/LLM/chat_raw.json</code>（318,480 行真实 GPT-4 运行原录节选）</strong> — 直接取自仓库真实保存的 GPT-4 聊天补全日志：展示 Alice 与 Bob 在 VirtualHome（虚拟家庭多机家务仿真器） 寻找 1 布丁、1 果汁、1 苹果、2 纸杯蛋糕放上 <code>&lt;coffeetable&gt; (268)</code> 时的真实发话与动作选择。</span>
           <span class="mft-hint-txt">真实 GPT-4 实录 ｜ model = gpt-4 ｜ 目标 = 5 件物品上 coffeetable (268)</span>
         </div>
         <div class="mft-stage">
@@ -4419,7 +4419,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
         <div class="mft-row" data-rstep="hub">
           <div class="mft-main-slot">
             <div class="mft-main-card is-hub" data-rmain-id="hub" style="--mc:#7c3aed;--msoft:#f5f3ff;--mbd:#c4b5fd;">
-              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 高层 MCTS 协同分工与真实 GPT-4 交流记录</span></div>
+              <div class="mft-card-top"><span class="mft-kicker">★ CORE HUB · 高层 MCTS（蒙特卡洛树搜索） 协同分工与真实 GPT-4 交流记录</span></div>
               <div class="mft-title">🧠 Alice 提议「我查卧室柜 216，你探客厅和厨房」，获高分工分锁定大纲</div>
               <div class="mft-brief">通过高层树搜索评判距离合理性与分工不重叠，系统快速淘汰「两人扎堆查卧室」的候选分支，锁定空间错开的分工大纲。</div>
               <div class="mft-chips"><span class="mft-mini-chip">避免同房撞活</span><span class="mft-mini-chip">真实 GPT-4 消息原文</span><span class="mft-mini-chip">361 tokens 生成分工</span></div>

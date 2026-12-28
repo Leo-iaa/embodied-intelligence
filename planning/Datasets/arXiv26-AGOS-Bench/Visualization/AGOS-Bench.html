@@ -3083,7 +3083,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         <a class="nav-btn" style="padding:8px 13px;font-size:13px;" href="AGOS-Bench_overview.png" download="AGOS-Bench_overview.png">⬇ 下载 PNG</a>
       </div>
     </div>
-    <p class="one-liner">在 UE4 CARLA-Air 3D 城市中评测高空 UAV 搜寻线索与地面 UGV 近距 30 米视距核验目标车辆的端到端空地双脑协作基准。</p>
+    <p class="one-liner">在 UE4 CARLA-Air 3D 城市中评测高空 UAV（无人机） 搜寻线索与地面 UGV（无人地面车） 近距 30 米视距核验目标车辆的端到端空地双脑协作基准。</p>
   </section>
 
   <section class="section" id="gallery">
@@ -3149,7 +3149,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <span class="badge badge-purple">二级子类：向外撒开 · 多机协同搜寻目标</span>
         </div>
 
-        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：UE4 CARLA-Air 3D 城市空地协同基准，UAV 独看 80m 俯拍图、UGV 独看 6 路地面环视图，双脑严格隔离相机帧接力搜索并在 30m 视距内确认。</div>
+        <div class="why-callout"><strong>🎯 本篇专属归类依据：</strong>为啥归这里：UE4 CARLA-Air 3D 城市空地协同基准，UAV（无人机） 独看 80m 俯拍图、UGV（无人地面车） 独看 6 路地面环视图，双脑严格隔离相机帧接力搜索并在 30m 视距内确认。</div>
 
         <div class="cat-reason-stack">
           
@@ -3160,7 +3160,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             </div>
             <div>不操作物体，专考多机在大尺度未知空间（36 套大宅、6 城空地路网或 AirSim/Isaac 广域街区）向外分工覆盖、接力定位并确认目标物。</div>
             <div class="cr-sub"><strong>📦 数据维度依据：</strong>存分散出生坐标与三模态目标（HM3D-M3）、6 城 2,125 题空地索引（AGOS-Bench），或 30 题 4 机广域航拍搜索/求和回合与 11 套多脑 YAML（DroneCATS）</div>
-            <div class="cr-sub"><strong>💻 代码维度依据：</strong>HM3D-M3 为 2–4 机异步全景寻标；AGOS-Bench 为 UAV/UGV 严格相机隔离接力确认；DroneCATS 为 1 Commander VLM + 4 独立线程子机 VLM 分层/无队长双模式搜寻</div>
+            <div class="cr-sub"><strong>💻 代码维度依据：</strong>HM3D-M3 为 2–4 机异步全景寻标；AGOS-Bench 为 UAV/UGV 严格相机隔离接力确认；DroneCATS 为 1 Commander VLM（视觉语言模型） + 4 独立线程子机 VLM 分层/无队长双模式搜寻</div>
             <div class="cr-sub"><strong>🆚 与兄弟大类区别：</strong>对比开放城市汇合碰头类（向内聚拢找队友，无外部目标物），本类协同方向正好相反——考「向外撒开、不重复扫图、异构互补找目标」</div>
           </div>
 
@@ -3235,7 +3235,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
 
       <div class="mft-mode-banner" id="mftModeBanner">
-        <span id="mftModeBannerTxt"><strong>当前模式：CooperativeSearch 事件协同双脑（<code>agos/methods/cooperative_search/policy.py</code>）</strong> — 按 <code>obs.role</code> 路由至独立 <code>_vlm_uav</code> / <code>_vlm_ugv</code>（支持空地独立模型/适配器），平时靠算法巡航节流，仅在发现候选、收到请求或抵达 30m 圈时事件唤醒 VLM，严禁散文 CoT。</span>
+        <span id="mftModeBannerTxt"><strong>当前模式：CooperativeSearch 事件协同双脑（<code>agos/methods/cooperative_search/policy.py</code>）</strong> — 按 <code>obs.role</code> 路由至独立 <code>_vlm_uav</code> / <code>_vlm_ugv</code>（支持空地独立模型/适配器），平时靠算法巡航节流，仅在发现候选、收到请求或抵达 30m 圈时事件唤醒 VLM（视觉语言模型），严禁散文 CoT（思维链逐步推理）。</span>
         <span class="mft-hint-txt">💡 贯穿样例：🌰 城市 3D 街区里找一辆特定参考图里的车：无人机 80m 高空俯拍圈出可疑车辆并喊话，地面车沿路网抵近 30 米内用六路环视验明正身再拍板 CONFIRM</span>
       </div>
 
@@ -3254,7 +3254,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-card" data-main-id="static" style="--mc:#2563eb;--msoft:#eff6ff;--mbd:#bfdbfe;">
             <div class="mft-card-top"><span class="mft-kicker">STEP 1 · 考卷静态数据与防篡改清单（Data/tasks.csv &amp; agos-tasksets-splits-v1.json）</span></div>
             <div class="mft-title">📦 2,125 道 UE4 城市空地考卷分 3 路：6 重 SHA-256 封印防作弊，留出未见城 `Town03` 专考泛化</div>
-            <div class="mft-brief">横跨 6 张 CARLA 3D 城市地图与 4 套标准划分（<code>train1100 / validation275 / seentest450 / test300</code>），其中 <code>test300</code> 全部落在训练从未见过的 <strong><code>Town03</code></strong> 城市，每题都带 6 条 SHA-256 指纹锁定场景与导航证书。</div>
+            <div class="mft-brief">横跨 6 张 CARLA（开源自动驾驶闭环仿真器） 3D 城市地图与 4 套标准划分（<code>train1100 / validation275 / seentest450 / test300</code>），其中 <code>test300</code> 全部落在训练从未见过的 <strong><code>Town03</code></strong> 城市，每题都带 6 条 SHA-256 指纹锁定场景与导航证书。</div>
             <div class="mft-chips"><span class="mft-mini-chip">2,125 题 × 6 张城市地图</span><span class="mft-mini-chip">test300 全为未见城 Town03</span><span class="mft-mini-chip">6 重 SHA-256 防作弊</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="static" style="--mc:#2563eb;" onclick="mftToggle('static')" title="展开/收起详解">＋<span class="mft-plus-cnt">+3</span></button>
@@ -3292,7 +3292,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <tr><td><code>target_reference_image</code></td><td>✅ 目标车辆外观参考图</td><td>✅ 同左（用于 30m 内地面精确认证）</td></tr><tr><td><code>teammate_reference_image</code></td><td>✅（MinimalAgent 用于识别地面队友）</td><td>❌ 不需要</td></tr><tr><td><code>legal_menu</code>（<code>actions + waypoints</code>）</td><td>高空巡检航点与 <code>SUSPECT_CANDIDATE</code> 等动作</td><td>稀疏道路控制图 <code>ugv_control_graph</code> 合法路点与 <code>CONFIRM / REJECT</code></td></tr>
         </tbody>
       </table>
-<div class="mft-eg"><strong>🌰 例子跟进：</strong>给定一张红色掀背车参考图，UAV 在 80m 高空航点网格里巡查，UGV 只能沿着城市道路图合法节点行驶，绝不允许穿墙瞬移。</div></div>
+<div class="mft-eg"><strong>🌰 例子跟进：</strong>给定一张红色掀背车参考图，UAV（无人机） 在 80m 高空航点网格里巡查，UGV（无人地面车） 只能沿着城市道路图合法节点行驶，绝不允许穿墙瞬移。</div></div>
         </div>
 
         <div class="mft-child" data-modes="M0,M1">
@@ -3301,7 +3301,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <span class="mft-child-tag">AGOS_CONFIRM30_V1 &amp; paper_metrics.py</span>
             <span class="mft-off-badge">当前模式关闭</span>
           </div>
-          <div class="mft-child-body"><div style="margin-bottom:6px;">后台锁死了不可更改的 <code>AGOS_CONFIRM30_V1</code> 协议与 <code>semantic_meters_confirm_layered_v3</code> SPL 基准，确保跨论文评测零口径漂移。</div>
+          <div class="mft-child-body"><div style="margin-bottom:6px;">后台锁死了不可更改的 <code>AGOS_CONFIRM30_V1</code> 协议与 <code>semantic_meters_confirm_layered_v3</code> SPL（路径长度加权成功率） 基准，确保跨论文评测零口径漂移。</div>
 
       <table class="mft-kv-table">
         <thead><tr><th>协议红线字段</th><th>锁定值</th><th>防止什么水分</th></tr></thead>
@@ -3337,7 +3337,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>角色与调用位点</th><th>视觉画面序列（严格按顺序）</th><th>分辨率策略</th></tr></thead>
         <tbody>
-          <tr><td>UAV · 常规巡检 / 提议核验（<code>gsam_crop</code>）</td><td>① 目标参考图 → ② 80m 高空俯拍帧 → ③ <strong>3 格 256×256 编号裁剪放大板</strong> <code>proposal_board</code></td><td>把 768×432 帧里仅 ~37×10 px 的远距小车最高放大 12 倍再拼板，防糊成噪点</td></tr><tr><td>UGV · 常规道路行驶（<code>primary_decision</code>）</td><td>① 目标参考图 → ② 2×3 六路环视拼图（前左/前/前右/后左/后/后右）</td><td>常规决策按冻结的 <code>768×480</code> 缩略边界对齐 SFT 训练分布</td></tr><tr><td>UGV · 30m 圈内终局核验（<code>verify_confirm</code>）</td><td>① 目标参考图 → ② <strong>原生 <code>1440×540</code> 高清六路环视全景</strong></td><td>仅在最终确认点解锁无损原生高清图，把视觉误判降到最低</td></tr>
+          <tr><td>UAV · 常规巡检 / 提议核验（<code>gsam_crop</code>）</td><td>① 目标参考图 → ② 80m 高空俯拍帧 → ③ <strong>3 格 256×256 编号裁剪放大板</strong> <code>proposal_board</code></td><td>把 768×432 帧里仅 ~37×10 px 的远距小车最高放大 12 倍再拼板，防糊成噪点</td></tr><tr><td>UGV · 常规道路行驶（<code>primary_decision</code>）</td><td>① 目标参考图 → ② 2×3 六路环视拼图（前左/前/前右/后左/后/后右）</td><td>常规决策按冻结的 <code>768×480</code> 缩略边界对齐 SFT（监督微调） 训练分布</td></tr><tr><td>UGV · 30m 圈内终局核验（<code>verify_confirm</code>）</td><td>① 目标参考图 → ② <strong>原生 <code>1440×540</code> 高清六路环视全景</strong></td><td>仅在最终确认点解锁无损原生高清图，把视觉误判降到最低</td></tr>
         </tbody>
       </table>
 <div class="mft-eg"><strong>🌰 例子跟进：</strong>UAV 在 80m 高空看到十字路口有 3 辆车，检测器切出 <code>p1 / p2 / p3</code> 三张放大 256px 卡片拼成一排喂给 <code>_vlm_uav</code> 逐个比对颜色和车型。</div></div>
@@ -3479,7 +3479,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 9 项解耦核心指标体系（benchmark/paper_metrics.py + agos/eval/metric_primitives.py）</span></div>
             <div class="mft-title">🏆 告别单一 SR 黑箱：9 项解耦指标精准拆解“天上搜、空中圈、地上开、近处验、调几回”</div>
             <div class="mft-brief">AGOS-Bench 最受赞誉的贡献之一，是把空地协同的整条链路拆成了 9 项数学定义严谨的解耦指标——一眼就能看出失败到底怪无人机没看到、框偏了、地面车开迷路了，还是到了眼前看走眼！</div>
-            <div class="mft-chips"><span class="mft-mini-chip">SR / OSR / SPL / NE</span><span class="mft-mini-chip">空中 ASE &amp; ACG</span><span class="mft-mini-chip">地面 GVA &amp; 效率 DS / DSR</span></div>
+            <div class="mft-chips"><span class="mft-mini-chip">SR / OSR（到达目标附近的宽容成功率） / SPL / NE</span><span class="mft-mini-chip">空中 ASE &amp; ACG</span><span class="mft-mini-chip">地面 GVA &amp; 效率 DS / DSR</span></div>
           </div>
           <button type="button" class="mft-plus" data-toggle="eval" style="--mc:#059669;" onclick="mftToggle('eval')" title="展开/收起详解">＋<span class="mft-plus-cnt">+2</span></button>
         </div>
@@ -4582,7 +4582,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <tr><th>本地数据详述</th><td>Data/ 收录全量 2,125 题 tasks.csv、splits-v1.json 与 HF_Dataset_README.md（HF 14.16 GB 含 4 任务卷 + 27,720 专家轨迹 + 认证包，支持按卷下 test300，仅归档 README 未下大包）</td></tr>
             <tr><th>多脑隔离边界</th><td>
               <span class="audit-pill audit-ok" style="margin-bottom:6px;">✅ 严格相机隔离空地双脑</span>
-              <div style="margin-top:4px;">UAV 独看 80m 高空俯拍、UGV 独看 6 路地面环视，各自独立 VLM 客户端/记忆/动作菜单（agos_a/b 含算法级覆盖状态共享）。</div>
+              <div style="margin-top:4px;">UAV（无人机） 独看 80m 高空俯拍、UGV（无人地面车） 独看 6 路地面环视，各自独立 VLM（视觉语言模型） 客户端/记忆/动作菜单（agos_a/b 含算法级覆盖状态共享）。</div>
             </td></tr>
           </tbody>
         </table>
@@ -4622,7 +4622,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="rmft-case" id="rmftCase_c1" data-case-id="c1">
         <div class="mft-mode-banner is-real">
           <span><strong>📦 实录 1 实体化：<code>Data/tasks.csv</code> · <code>test300</code> / <code>Town03/lite_hard_00001</code>（未见城市 <code>Town03</code> · <code>hard</code> 难度）</strong> — 训练与验证集完全未出现过的复杂城市 <code>Town03</code>（含大环岛、立体高架与多层街区遮挡），由 6 重 SHA-256 封印，专考空地双脑跨城泛化与 30m 视距确认。</span>
-          <span class="mft-hint-txt">UAV + UGV ｜ 未见城 Town03 ｜ hard 难度 ｜ Confirm30 + 9 项指标</span>
+          <span class="mft-hint-txt">UAV（无人机） + UGV（无人地面车） ｜ 未见城 Town03 ｜ hard 难度 ｜ Confirm30 + 9 项指标</span>
         </div>
         <div class="mft-stage">
           <div class="mft-sizer" id="rmftSizer_c1">
@@ -4655,7 +4655,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>字段名</th><th>本题真实值</th><th>干嘛用的</th></tr></thead>
         <tbody>
-          <tr><td><code>split / episode_key</code></td><td><code>test300</code> / <code>Town03/lite_hard_00001</code></td><td>官方未见城零样本测试划分的首道 <code>hard</code> 难题</td></tr><tr><td><code>plan_path</code> &amp; <code>plan_sha256</code></td><td><code>test300/dataset/Town03/lite_hard_00001_plan.json</code>（<code>560dec28...e48</code>）</td><td>锁定城市天气、车流布局、目标车真值位姿与双机出生点</td></tr><tr><td><code>target_reference_sha256</code></td><td><code>8c96f661...04cf</code>（<code>lite_hard_00001_target_reference.png</code>）</td><td>校验喂给双脑的目标车参考图字节未被篡改</td></tr><tr><td><code>navigation_certificate_sha256</code></td><td><code>e78005a1...2eec</code></td><td>锁死 UGV 稀疏路网与 <code>semantic_meters_confirm_layered_v3</code> SPL 基准</td></tr>
+          <tr><td><code>split / episode_key</code></td><td><code>test300</code> / <code>Town03/lite_hard_00001</code></td><td>官方未见城零样本测试划分的首道 <code>hard</code> 难题</td></tr><tr><td><code>plan_path</code> &amp; <code>plan_sha256</code></td><td><code>test300/dataset/Town03/lite_hard_00001_plan.json</code>（<code>560dec28...e48</code>）</td><td>锁定城市天气、车流布局、目标车真值位姿与双机出生点</td></tr><tr><td><code>target_reference_sha256</code></td><td><code>8c96f661...04cf</code>（<code>lite_hard_00001_target_reference.png</code>）</td><td>校验喂给双脑的目标车参考图字节未被篡改</td></tr><tr><td><code>navigation_certificate_sha256</code></td><td><code>e78005a1...2eec</code></td><td>锁死 UGV 稀疏路网与 <code>semantic_meters_confirm_layered_v3</code> SPL（路径长度加权成功率） 基准</td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4713,7 +4713,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <table class="mft-kv-table">
         <thead><tr><th>阶段</th><th>角色与大脑</th><th>动作与引擎交互</th></tr></thead>
         <tbody>
-          <tr><td>① 算法巡航省调用</td><td>UAV（覆盖算法托管）</td><td>前 14 步零新线索不调 VLM，第 15 步（<code>τ=15</code>）高空拍到目标街区唤醒 <code>_vlm_uav</code></td></tr><tr><td>② 裁剪板精验派单</td><td><code>_vlm_uav</code>（<code>gsam_crop</code> → <code>primary_decision</code>）</td><td>在 3 格裁剪板里选中颜色与车型双吻合的 <code>p1</code>，输出 <code>SUSPECT_CANDIDATE</code> + <code>request_assistance=true</code> + <code>sender_policy=resume</code></td></tr><tr><td>③ 地面接单抵近</td><td><code>_vlm_ugv</code>（<code>request_receipt</code> → 自动驾驶）</td><td>回传精确 <code>pending_request_id</code> 与 <code>request_reply=accept</code>，底层控制器沿路网避开环岛建筑开至距目标 <code>18.4m</code>（无 LOS 遮挡）</td></tr><tr><td>④ 原生高清一锤定音</td><td><code>_vlm_ugv</code>（<code>confirm_verify</code>）</td><td>收到 <code>in_confirm_range=true</code>，切原生 <code>1440×540</code> 六路环视图判 <code>target_verdict=MATCH</code>，派发 <code>CONFIRM</code></td></tr>
+          <tr><td>① 算法巡航省调用</td><td>UAV（覆盖算法托管）</td><td>前 14 步零新线索不调 VLM（视觉语言模型），第 15 步（<code>τ=15</code>）高空拍到目标街区唤醒 <code>_vlm_uav</code></td></tr><tr><td>② 裁剪板精验派单</td><td><code>_vlm_uav</code>（<code>gsam_crop</code> → <code>primary_decision</code>）</td><td>在 3 格裁剪板里选中颜色与车型双吻合的 <code>p1</code>，输出 <code>SUSPECT_CANDIDATE</code> + <code>request_assistance=true</code> + <code>sender_policy=resume</code></td></tr><tr><td>③ 地面接单抵近</td><td><code>_vlm_ugv</code>（<code>request_receipt</code> → 自动驾驶）</td><td>回传精确 <code>pending_request_id</code> 与 <code>request_reply=accept</code>，底层控制器沿路网避开环岛建筑开至距目标 <code>18.4m</code>（无 LOS 遮挡）</td></tr><tr><td>④ 原生高清一锤定音</td><td><code>_vlm_ugv</code>（<code>confirm_verify</code>）</td><td>收到 <code>in_confirm_range=true</code>，切原生 <code>1440×540</code> 六路环视图判 <code>target_verdict=MATCH</code>，派发 <code>CONFIRM</code></td></tr>
         </tbody>
       </table></div>
         </div>
@@ -4725,7 +4725,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="output" style="--mc:#9333ea;--msoft:#faf5ff;--mbd:#d8b4fe;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 3 · 本题单 JSON 输出与全链路哈希存证</span></div>
-              <div class="mft-title">📤 零散文 CoT，三步极简 JSON 完成协同派单与终端确认</div>
+              <div class="mft-title">📤 零散文 CoT（思维链逐步推理），三步极简 JSON 完成协同派单与终端确认</div>
               <div class="mft-brief">每次调用的原始 JSON、提示词 SHA-256 与图像 SHA-256 全部写入 <code>ag_os_trace.jsonl</code>，评分脚本事后逐条验真。</div>
               <div class="mft-chips"><span class="mft-mini-chip">零 CoT 单 JSON</span><span class="mft-mini-chip">verify_calls() 验真</span><span class="mft-mini-chip">CONFIRM 终局落锤</span></div>
             </div>
@@ -4754,7 +4754,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
           <div class="mft-main-slot">
             <div class="mft-main-card" data-rmain-id="eval" style="--mc:#059669;--msoft:#ecfdf5;--mbd:#6ee7b7;">
               <div class="mft-card-top"><span class="mft-kicker">STEP 4 · 本题 9 项解耦指标具体数值代入</span></div>
-              <div class="mft-title">🏆 一次跑完同时算出 SR / OSR / SPL / NE / ASE / ACG / GVA / DS / DSR！</div>
+              <div class="mft-title">🏆 一次跑完同时算出 SR / OSR（到达目标附近的宽容成功率） / SPL / NE / ASE / ACG / GVA / DS / DSR！</div>
               <div class="mft-brief">以本题实演数据（UAV 第 <code>τ=15</code> 步首见目标、第 1 个候选残差 <code>d_1=4.0m</code>、UGV 抵近 <code>18.4m</code> 无遮挡一次确认、全剧共调 <code>6</code> 次 VLM）完整代入 9 项公式。</div>
               <div class="mft-chips"><span class="mft-mini-chip">Confirm30 全通过</span><span class="mft-mini-chip">9 项指标逐一代入</span><span class="mft-mini-chip">SHA-256 审计通过</span></div>
             </div>
@@ -5041,7 +5041,7 @@ seentest450,Town05/lite_hard_00101,Town05,hard,seentest450/dataset/Town05/lite_h
 
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6B · Hybrid UAV/UGV Control &amp; Post-Training Ablations on Unseen-Test300 (Tables 3 &amp; 4)</div>
-    <p class="lb-subtable-desc">All configurations evaluated on Unseen-Test300 (n=300) using Qwen3.5-4B. H = MLLM + AGOS framework; R = similarity-threshold rule policy; — = UAV absent.</p>
+    <p class="lb-subtable-desc">All configurations evaluated on Unseen-Test300 (n=300) using Qwen3.5-4B. H = MLLM（多模态大语言模型） + AGOS framework; R = similarity-threshold rule policy; — = UAV（无人机） absent.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>SR (%)↑</th><th>OSR (%)↑</th><th>SPL (%)↑</th><th>NE (m)↓</th><th>DS↓</th><th>DSR↑</th><th class="lb-col-eff">UAV / UGV Role Config</th></tr></thead>
