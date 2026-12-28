@@ -1,38 +1,43 @@
-# 多智能体具身智能研究
+# 多智能体具身问答研究（`main` 分支 · QA 专用）
 
-我们从问答和规划两个方向研究多智能体如何利用各自的观测、交换信息并协作完成任务。
+本仓库 `main` 分支专门维护 **「多智能体协作 × 具身问答（EQA / VQA / ToM-QA）」** 方向的研究资料、基准筛选、SOTA 追踪、数据集交互可视化与深度精读笔记。
 
-| 方向 | 核心问题 | 研究记录 |
+> **分支分工说明**：
+> - **`main` 分支（当前分支）**：专门负责 **多智能体具身问答（QA）** 全部资料（见 [`qa/`](qa/README.md)）。
+> - **[`wzr` 分支](https://github.com/Leo-iaa/embodied-intelligence/tree/wzr)**：由同学独立维护 **多智能体具身规划（Planning）** 方向资料。
+
+---
+
+## 核心研究内容与资料导航（`qa/`）
+
+研究聚焦于多智能体在各自受限视角或通信约束下，如何通过主动探索、语言/记忆通信、跨视角几何对齐与心智推理给出准确答案。
+
+| 模块 | 说明 | 入口 |
 | --- | --- | --- |
-| 多智能体问答 | 各主体看到了什么？如何共享证据并给出正确答案？ | [qa](qa/README.md) |
-| 多智能体规划 | 各主体如何分工、协调行动并共同达成目标？ | [planning](planning/README.md) |
+| **方向摘要与核心基准表** | 7 大重点基准的观测边界、测试划分与原表核心成绩速览 | [qa/README.md](qa/README.md) |
+| **SOTA 调研汇总（精简版 HTML）** | 单页离线报告：任务分类、方法路线、18 基准总表、18 张三线表与 26 份外部工作时间线 | `qa/EQA_VQA_Benchmark_SOTA_Report.html` |
+| **SOTA 完整底档版（84 表 HTML）** | 保留全量 18 基准 × 84 张原始子表、样例图解与源码核查档案 | `qa/EQA_VQA_Benchmark_SOTA_Report_Full.html` |
+| **基准与刷榜原始文字记录** | 18 基准筛选口径、原文表号与 26 份外部后续论文文字档案 | [qa/EQA_VQA_基准与刷榜论文记录.md](qa/EQA_VQA_基准与刷榜论文记录.md) |
+| **22 篇数据集交互可视化（HTML）** | 覆盖 EQA（4）/ VQA（12）/ ToM-QA（6）的离线全景页与 22 个单篇样本交互页 | `qa/数据集可视化/index.html` |
+| **核心 22 篇研究全景总览** | 三大范式分类定义、思维导图与 22 篇论文总览表 | [qa/多主体具身问答_核心22篇Overview.md](qa/多主体具身问答_核心22篇Overview.md) |
+| **三篇代表作组会汇报讲稿** | CommCP（EQA）/ MaRiO（VQA）/ MuMA-ToM（ToM-QA）深度汇报逐字稿 | [qa/三篇代表论文组会深度汇报讲稿_CommCP_MaRiO_MuMA-ToM.md](qa/三篇代表论文组会深度汇报讲稿_CommCP_MaRiO_MuMA-ToM.md) |
+| **核心论文深度精读笔记（8 篇）** | AirCopBench、Seeing Together、AirGroundBench、MA-EgoQA 及 4 篇 ToM-QA 精读与配图 | [qa/深度精读笔记/README.md](qa/深度精读笔记/README.md) |
 
-## 本周任务
+---
 
-两个方向分别筛选可复现的基准，追踪实际报告成绩的后续论文，整理带出处的三线表和离线 HTML 报告。
+## 离线 HTML 报告与在线浏览方式
 
-- 先检查数据、评测代码和训练集的可用性，再核对录用信息。
-- 区分多主体采集、单模型集中推理与多个智能体独立决策。
-- 记录原文表号、测试划分、输入条件和指标。协议发生变化时单独列结果。
+所有 HTML 页面均**零外部 CDN 依赖**、全部配图本地化，支持直接离线打开或部署至 GitHub Pages：
 
-## 协作方式
-
-各自在对应目录维护材料，可用 `qa/主题` 和 `planning/主题` 命名分支。跨方向的讨论放在 Issues，合并前在 Pull Request 中附上证据链接和待确认的问题。
-
-数据集、模型权重和论文原文保留在各自本地，仓库记录来源与复现步骤。
-
-## 离线 HTML 报告与可视化浏览
-
-### 多智能体具身问答（`qa/`）
-- **22 篇 EQA / VQA / ToM-QA 数据集交互可视化**：`qa/数据集可视化/index.html`（含 22 个独立交互页与离线抽样图，零外部 CDN 依赖）
-- **基准筛选与 SOTA 追踪报告**：`qa/EQA_VQA_Benchmark_SOTA_Report.html`（配套记录见 [EQA_VQA_基准与刷榜论文记录.md](qa/EQA_VQA_基准与刷榜论文记录.md)）
-- **核心 22 篇总览**：[多主体具身问答_核心22篇Overview.md](qa/多主体具身问答_核心22篇Overview.md)
-
-**本地打开方式**：
-1. 直接双击 `qa/数据集可视化/index.html` 或 `qa/EQA_VQA_Benchmark_SOTA_Report.html` 即可离线浏览；
-2. 或在仓库根目录启动本地静态服务后浏览器访问 `http://127.0.0.1:8000/qa/`：
+1. **本地直接双击打开**：打开 `qa/EQA_VQA_Benchmark_SOTA_Report.html` 或 `qa/数据集可视化/index.html` 即可浏览。
+2. **本地静态服务打开**（推荐，跨页跳转最顺畅）：
    ```bash
    python3 -m http.server 8000
    ```
+   浏览器访问 `http://127.0.0.1:8000/qa/EQA_VQA_Benchmark_SOTA_Report.html` 或 `http://127.0.0.1:8000/qa/数据集可视化/index.html`。
+3. **GitHub Pages 在线浏览**（仓库 `Settings → Pages` 设为 `main` / `/(root)`）：
+   - SOTA 调研汇总（精简版）：`https://leo-iaa.github.io/embodied-intelligence/qa/EQA_VQA_Benchmark_SOTA_Report.html`
+   - SOTA 完整底档版（84 表）：`https://leo-iaa.github.io/embodied-intelligence/qa/EQA_VQA_Benchmark_SOTA_Report_Full.html`
+   - 22 篇数据集可视化总览：`https://leo-iaa.github.io/embodied-intelligence/qa/数据集可视化/index.html`
 
-**GitHub Pages 浏览方式**：在仓库 `Settings → Pages` 将 Source 设为 `Deploy from a branch`（`main` / `/(root)`），部署完成后访问 `https://<owner>.github.io/<repo>/qa/数据集可视化/index.html` 即可在线浏览。
+> 原始论文 PDF、大规模数据集与模型权重均保留在本地，不纳入 Git 追踪。

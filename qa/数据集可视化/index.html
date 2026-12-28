@@ -580,7 +580,7 @@ svg.mm-lines circle { transition: opacity .15s; }
     <div class="top-links">
       <a class="top-link" href="#sec-overview">① 三大类 Overview</a>
       <a class="top-link" href="#sec-mindmap">② 22 篇分类思维导图</a>
-      <a class="top-link green" href="../Datasets/index.html">切换到：三段式工程目录版 (Datasets/)</a>
+      <a class="top-link green" href="../EQA_VQA_Benchmark_SOTA_Report.html">📊 切换到：基准筛选与 SOTA 追踪报告</a>
     </div>
   </div>
 </header>
@@ -635,7 +635,7 @@ svg.mm-lines circle { transition: opacity .15s; }
             <strong>12 篇论文按解决的问题自然形成三条脉络：</strong>
             <ul>
               <li><strong>视野隔离、严禁传图的隔空对话（2 篇）：</strong><a class="inline-paper" href="CoSMIC.html">CoSMIC</a> 让两个独立 MLLM 各自只看一张图，最多 10 轮纯文字对话对齐空间与拓扑地图；<a class="inline-paper" href="BridgingBlindSpots.html">Bridging Blind Spots</a> 限制每个 Speaker 最多说 60 词，由零视觉 Listener 纯靠文字答题。</li>
-              <li><strong>多机与空地协同推理（7 篇）：</strong>无人机/空地侧重 <a class="inline-paper" href="AirCopBench.html">AirCopBench</a>（AAAI 2026，退化感知 4W）、<a class="inline-paper" href="AeroGround.html">AeroGround</a> 与 <a class="inline-paper" href="AirGroundBench.html">AirGroundBench</a>（高空俯视↔地面平视大视差，后者含闭环 VLN）、<a class="inline-paper" href="SpatialUAV.html">SpatialUAV</a>（真实低空要求输出 2D 框/角度距离等 9 种格式）、<a class="inline-paper" href="MaRiO.html">MaRiO</a>（NeurIPS 2026 E&D，无外参多机共享观测）；多机器人/多人长视频侧重 <a class="inline-paper" href="SeeingTogether.html">Seeing Together</a>（同步多机视频 + SP-CoR 物理蒸馏）与 <a class="inline-paper" href="MA-EgoQA.html">MA-EgoQA</a>（6 人 7 天 266h + EgoMAS 共享记忆检索）。</li>
+              <li><strong>多机与空地协同推理（7 篇）：</strong>无人机/空地侧重 <a class="inline-paper" href="AirCopBench.html">AirCopBench</a>（AAAI 2026，退化感知 4W）、<a class="inline-paper" href="AeroGround.html">AeroGround</a> 与 <a class="inline-paper" href="AirGroundBench.html">AirGroundBench</a>（高空俯视↔地面平视大视差，v2 已开源 46.1k VQA）、<a class="inline-paper" href="SpatialUAV.html">SpatialUAV</a>（真实低空要求输出 2D 框/角度距离等 9 种格式）、<a class="inline-paper" href="MaRiO.html">MaRiO</a>（NeurIPS 2026 E&D，无外参多机共享观测）；多机器人/多人长视频侧重 <a class="inline-paper" href="SeeingTogether.html">Seeing Together</a>（NeurIPS 2026 主会，同步多机视频 + SG-CoR/SP-CoR 物理蒸馏）与 <a class="inline-paper" href="MA-EgoQA.html">MA-EgoQA</a>（6 人 7 天 266h + EgoMAS 共享记忆检索）。</li>
               <li><strong>纯多视角几何标尺（3 篇顶会）：</strong><a class="inline-paper" href="AllAnglesBench.html">All-Angles Bench</a>（AAAI 2026，无外参反推相机位姿排序）、<a class="inline-paper" href="CrossView.html">CrossView</a>（ECCV 2026，跨 4 域 1–16 路并发长视频）、<a class="inline-paper" href="SSMNBench.html">SSMNBench</a>（ECCV 2026，5 档增删视角测出“加视角反退化”悖论）。</li>
             </ul>
           </div>
@@ -672,7 +672,7 @@ svg.mm-lines circle { transition: opacity .15s; }
         </thead>
         <tbody>
           <tr><td><strong>IQA（交互式问答）</strong></td><td>Interactive QA 等单机开柜查物</td><td>单主体靠物理开关门找答案，不涉及多主体协同或跨主体视角/信念对齐。</td></tr>
-          <tr><td><strong>单机 3D-QA / 单机 EQA</strong></td><td>OpenEQA、ScanQA、SQA3D、VSI-Bench、Ego3D-Bench</td><td>仅单个机器人或单条轨迹在 3D 场景答题，归入 <code>问答/低相关/</code> 作为单机基线。</td></tr>
+          <tr><td><strong>单机 3D-QA / 单机 EQA</strong></td><td>OpenEQA、ScanQA、SQA3D、VSI-Bench、Ego3D-Bench</td><td>仅单个机器人或单条轨迹在 3D 场景答题，留作本地单机背景基线，未纳入核心 22 篇。</td></tr>
           <tr><td><strong>单机反问澄清 / 导航求助</strong></td><td>CoIN、KnowNo、DialNav</td><td>主任务是单机导航或抓取消歧（多机闭环 EQA 的 CommCP 已纳入核心库）。</td></tr>
           <tr><td><strong>机械臂 Action QA / 纯操作</strong></td><td>Ego to World、RoCo</td><td>核心输出为底层抓取位姿、机械臂轨迹或搬运规划，非问答与信息推理。</td></tr>
         </tbody>
@@ -811,15 +811,15 @@ svg.mm-lines circle { transition: opacity .15s; }
               <span class="mm-l2-chev" id="chev-g-vqa-m">−</span>
             </button>
             <div class="mm-leaves" id="leaves-g-vqa-m" data-parent="g-vqa-m" data-cat="cat-vqa" data-stroke="#0284c7">
-              <a class="mm-leaf vqa" id="leaf-SeeingTogether" data-cat="cat-vqa" data-group="g-vqa-m" href="SeeingTogether.html" title="2–4 台移动机器人同步第一视角视频推理基准（114k 仿真 + 2,326 真机四足 Go2）与 SP-CoR 物理蒸馏方法。">
+              <a class="mm-leaf vqa" id="leaf-SeeingTogether" data-cat="cat-vqa" data-group="g-vqa-m" href="SeeingTogether.html" title="NeurIPS 2026 主会 · 2–4 台移动机器人同步第一视角视频推理基准（114k 仿真 + 2,326 真机四足 Go2）与 SG-CoR/SP-CoR 物理蒸馏方法。">
                   <span class="mm-dot open"></span>
                   <span class="leaf-main">
                     <span class="leaf-name">Seeing Together (EgoTeam)</span>
                     <span class="leaf-sep">·</span>
-                    <span class="leaf-gist">2–4 机器人同步视频 · SP-CoR 物理蒸馏</span>
+                    <span class="leaf-gist">2–4 机器人同步视频 · SG-CoR/SP-CoR 物理蒸馏</span>
                   </span>
                   <span class="leaf-right">
-                    <span class="leaf-venue ">arXiv:2605</span>
+                    <span class="leaf-venue top">NeurIPS 2026</span>
                     <span class="leaf-go">→</span>
                   </span>
                 </a><a class="mm-leaf vqa" id="leaf-MA-EgoQA" data-cat="cat-vqa" data-group="g-vqa-m" href="MA-EgoQA.html" title="6 人 × 7 天 266 小时超长第一视角视频问答基准（1,741 题 5 选 1）与 EgoMAS 跨代理共享记忆检索框架。">
@@ -877,15 +877,15 @@ svg.mm-lines circle { transition: opacity .15s; }
                     <span class="leaf-venue top">AAAI 2026</span>
                     <span class="leaf-go">→</span>
                   </span>
-                </a><a class="mm-leaf vqa" id="leaf-AirGroundBench" data-cat="cat-vqa" data-group="g-vqa-b" href="AirGroundBench.html" title="11 场景 62k 空地异构 UAV-UGV 离线 VQA 叠加 115 回合在线双视角闭环 VLN 的跨形态基准。">
-                  <span class="mm-dot closed"></span>
+                </a><a class="mm-leaf vqa" id="leaf-AirGroundBench" data-cat="cat-vqa" data-group="g-vqa-b" href="AirGroundBench.html" title="空地异构 UAV-UGV 离线 VQA（v2 已开源 46,100 题；v1 原文报道 62k + 115 闭环 VLN）跨形态基准。">
+                  <span class="mm-dot open"></span>
                   <span class="leaf-main">
                     <span class="leaf-name">AirGroundBench</span>
                     <span class="leaf-sep">·</span>
-                    <span class="leaf-gist">空地 62k 离线 VQA + 115 回合闭环 VLN</span>
+                    <span class="leaf-gist">空地异构 VQA (v2 开源 46.1k) + 闭环 VLN</span>
                   </span>
                   <span class="leaf-right">
-                    <span class="leaf-venue ">arXiv:2606</span>
+                    <span class="leaf-venue ">arXiv:2606 v2</span>
                     <span class="leaf-go">→</span>
                   </span>
                 </a><a class="mm-leaf vqa" id="leaf-AeroGround" data-cat="cat-vqa" data-group="g-vqa-b" href="AeroGround.html" title="面向无人机高空俯视与地面第一视角巨大视差鸿沟的 3 层级 11 类空地协同推理基准（2,250 QA）。">
@@ -1069,9 +1069,9 @@ svg.mm-lines circle { transition: opacity .15s; }
     </div>
 
     <div class="mm-legend">
-      <span><span class="mm-dot open" style="display:inline-block;margin-right:5px;"></span>绿点 = 已开源实测抽样（14 篇）</span>
-      <span><span class="mm-dot closed" style="display:inline-block;margin-right:5px;"></span>橙点 = 暂未开源 / 链接不可达（8 篇，基于论文原图与协议）</span>
-      <span><span class="leaf-venue top" style="padding:1px 6px;">蓝标</span> = 正式录用顶会/顶刊（10 篇）</span>
+      <span><span class="mm-dot open" style="display:inline-block;margin-right:5px;"></span>绿点 = 已开源 / 部分开源（15 篇）</span>
+      <span><span class="mm-dot closed" style="display:inline-block;margin-right:5px;"></span>橙点 = 暂未开源 / 链接不可达（7 篇，基于论文原图与协议）</span>
+      <span><span class="leaf-venue top" style="padding:1px 6px;">蓝标</span> = 正式录用顶会/顶刊（11 篇）</span>
     </div>
 
     <details class="clean-details">
@@ -1116,7 +1116,7 @@ svg.mm-lines circle { transition: opacity .15s; }
       <td>无人机 GPS / 3D 位置与 360° 全景/RGB 帧</td>
       <td>带宽/功率受限无线链路（GAE 记忆价值 + MemCen 分配）</td>
       <td>MemCen QoM 资源优化显著优于吞吐优先与均匀分配基线</td>
-      <td><span class="tpill t-open">完全开源 (86.8 MB)</span></td>
+      <td><span class="tpill t-open">部分开源 (PMAS)</span></td>
     </tr><tr>
       <td><a class="tbl-link" href="MultiLLMQA.html">4. Multi-LLM QA (MELE)</a></td>
       <td><span class="tpill t-eqa">EQA</span> <span class="tpill t-method">方法</span></td>
@@ -1156,12 +1156,12 @@ svg.mm-lines circle { transition: opacity .15s; }
     </tr><tr>
       <td><a class="tbl-link" href="AirGroundBench.html">8. AirGroundBench</a></td>
       <td><span class="tpill t-vqa">VQA</span> <span class="tpill t-bench">基准</span></td>
-      <td><span class="tpill t-plain">arXiv:2606</span></td>
+      <td><span class="tpill t-plain">arXiv:2606 v2</span></td>
       <td>1 大脑 VQA / 双视角 VLN</td>
       <td>离线 VQA 仅空地双图；VLN 闭环含离散步态轨迹</td>
       <td>无显式语言通信（空地视角联合推理）</td>
-      <td>Human VLN 83.9% / VQA 80.9% vs VQA 55.4%</td>
-      <td><span class="tpill t-closed">暂未开源（原文样例）</span></td>
+      <td>v2 Qwen3.5-Plus 58.4%（适配 4B 61.5%）；v1 Human 80.9%</td>
+      <td><span class="tpill t-open">VQA 题库开源 (v2: 46.1k)</span></td>
     </tr><tr>
       <td><a class="tbl-link" href="AeroGround.html">9. AeroGround</a></td>
       <td><span class="tpill t-vqa">VQA</span> <span class="tpill t-bench">基准</span></td>
@@ -1192,12 +1192,12 @@ svg.mm-lines circle { transition: opacity .15s; }
     </tr><tr>
       <td><a class="tbl-link" href="SeeingTogether.html">12. Seeing Together (EgoTeam)</a></td>
       <td><span class="tpill t-vqa">VQA</span> <span class="tpill t-method">方法</span></td>
-      <td><span class="tpill t-plain">arXiv:2605</span></td>
-      <td>1 大脑 (SP-CoR 物理蒸馏)</td>
+      <td><span class="tpill t-venue">NeurIPS 2026</span></td>
+      <td>1 大脑 (SG-CoR / SP-CoR 蒸馏)</td>
       <td>训练期蒸馏物理/深度先验，推理期仅多路 RGB 视频</td>
-      <td>无（2–4 台机器人同步视频集中融合）</td>
-      <td>SP-CoR 显著领先，22 个零样本视频 MLLM 明显滞后</td>
-      <td><span class="tpill t-open">完全开源 (142.8 GB)</span></td>
+      <td>无（2–4 台机器人同步视频集中融合；附录含去中心化对照）</td>
+      <td>SG-CoR 70.55% / 70.82%（去中心化 N=4 结构化报告 42.67%）</td>
+      <td><span class="tpill t-open">仿真完全开源 (142.8 GB)</span></td>
     </tr><tr>
       <td><a class="tbl-link" href="MA-EgoQA.html">13. MA-EgoQA</a></td>
       <td><span class="tpill t-vqa">VQA</span> <span class="tpill t-method">方法</span></td>

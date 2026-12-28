@@ -576,7 +576,7 @@ details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: v
       <a class="back-btn" href="index.html">← 返回 22 篇总览</a>
       <strong style="font-size:15px;">AirGroundBench</strong>
       <span class="badge b-accent">VQA · 多机/空地协同</span>
-      <span class="badge b-amber">arXiv:2606 · 暂未开源（原文样例）</span>
+      <span class="badge b-emerald">arXiv:2606 v2 · VQA 题库与评测已开源 (46.1k)</span>
     </div>
     <nav class="nav-links">
       <a href="#sec0">0 架构总图</a>
@@ -590,19 +590,21 @@ details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: v
 </header>
 
 <main class="container">
-  <div class="unreleased-banner">⚠️ <span><strong>暂未开源：基于原文样例整理</strong> — arXiv:2606.28049v1 声明将公开全部 11 场景、1,021 空地对、62k VQA 与 115 VLN 回合，但截至本次核查正文与网络均未发布 GitHub/HF 链接。本页完整复现论文官方原图与核心样例。</span></div>
+  <div class="unreleased-banner">ℹ️ <span><strong>状态更新（2026-12-25 核实）</strong> — 论文已于 2026-12-23 更新至 <strong>v2</strong> 并公开了 VQA 题库与评测仓库（实读 manual/llm/rule_based 共 <strong>46,100 题</strong>，图像托管于 HF；旧版 v1 约 62k 题数已停用）。本页下方交互样例仍基于 v1 原文 Fig.1 / Fig.2 整理，最新协议与成绩见 <a href="../EQA_VQA_Benchmark_SOTA_Report.html">SOTA 追踪报告</a>。</span></div>
 
   <div class="hero">
     <div class="badges">
-      <span class="badge b-amber">暂未开源 · 基于论文 Fig.1 / Fig.2 官方样例与数据整理</span><span class="badge b-accent">离线集中式 VQA (62k) + 在线闭环双视角 VLN (115 回合)</span><span class="badge b-slate">北京邮电大学 / 启元实验室 / 清华 / 电子科大</span>
+      <span class="badge b-emerald">v2 已开源 VQA 题库与评测（46,100 题）· 本页样例基于 v1 原文整理</span><span class="badge b-accent">离线集中式 VQA + 在线闭环双视角 VLN</span><span class="badge b-slate">北京邮电大学 / 启元实验室 / 清华 / 电子科大</span>
     </div>
     <h1>AirGroundBench：异构空地多视角具身协作空间智能基准</h1>
     <p class="subtitle">以<strong>“跨视角几何一致性”</strong>为核心主线，构建覆盖 4 大能力阶梯、10 类任务的 UAV-UGV 异构空地协作基准，并罕见地在同一套 3D 仿真环境里串联了静态 VQA 与闭环双视角 VLN。</p>
     <div class="meta-line">
-      <span>论文：<em>AirGroundBench: Probing Spatial Intelligence in Multimodal Large Models under Heterogeneous Multi-View Embodied Collaboration</em></span><span>arXiv:2606.28049v1 (2026-06-26)</span><span>仿真平台：Unreal Engine + AirSim（11 个城市场景/野外/海岸线环境）</span>
+      <span>论文：<em>AirGroundBench: Probing Spatial Intelligence in Multimodal Large Models under Heterogeneous Multi-View Embodied Collaboration</em></span><span>arXiv:2606.28049（v2 更新于 2026-12-23）</span><span>仿真平台：Unreal Engine + AirSim（11 个城市场景/野外/海岸线环境）</span>
     </div>
     <div class="link-bar">
-      <a class="link-pill" href="https://arxiv.org/abs/2606.28049" target="_blank">📄 arXiv 预印本 (2606.28049)</a>
+      <a class="link-pill" href="https://arxiv.org/abs/2606.28049" target="_blank">📄 arXiv 论文 (2606.28049)</a>
+      <a class="link-pill" href="https://github.com/Eighteen-S/AirGroundBench" target="_blank">💻 GitHub 官方仓库 (v2)</a>
+      <a class="link-pill" href="https://huggingface.co/datasets/AirGroundBench/AirGroundBench" target="_blank">🤗 HuggingFace 数据集</a>
     </div>
   </div>
 
@@ -670,7 +672,7 @@ details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: v
   <section class="card" id="sec1">
     <div class="sec-head">
       <h2><span class="sec-num">1</span>数据集速览、任务划分与真实标注 Schema</h2>
-      <span class="sec-tag">形态：离线集中式单大脑 VQA + 在线闭环双视角 VLN（暂未开源）</span>
+      <span class="sec-tag">形态：离线集中式单大脑 VQA + 在线闭环双视角 VLN（v2 已开源 46.1k VQA 题库与评测）</span>
     </div>
     <div class="grid-2">
       <div class="subpanel"><h3>四维十类能力阶梯（见论文 Fig. 2）</h3>
