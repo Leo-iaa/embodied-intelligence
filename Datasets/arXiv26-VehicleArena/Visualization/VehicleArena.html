@@ -3060,18 +3060,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3286,7 +3305,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">VehicleArena 在 89 城真实 OSM 路网上跑 SUMO+Web3D 综合智能车考场（40 道 4 车 12 脑 <code>MultiLLM</code> + 180 道单车 3 脑 <code>Basic</code>）：<strong>先看每个智能体拿啥信息：</strong>每次事件唤醒先<strong>冻结物理时钟</strong>，驾驶 VLM 独看现拍 <code>1024×960</code> 前+侧视 RGB 与 <code>1024×1024</code> 35° 雷达俯视图（严禁文本查车距防透视作弊），外加唤醒事件、近 1 轮无图历史和乘客诉求；同车乘客脑 PA 只看座舱近 10s 体感，裁判脑 Judge 只看事后快照，三脑彻底隔离。<strong>再看大脑输出啥：</strong>驾驶脑每次唤醒跑最多 16 轮强校验 OpenAI Tool Calls——既控车速/变道/打灯，又懒加载调 30+ 座舱设备（雨刮/空调/灯光），还能调 <code>schedule_next_wake</code> 自定几秒后再醒；源码铁律“口头承诺绝不计分”，嘴上说开雨刮没调工具不算数。<strong>队友之间怎么通信配合：</strong>车外 4 辆 LLM 车各有终点和乘客，<strong>零车际 V2V 聊天</strong>，全靠转向灯、车速和 0.1s 共享路权硬博弈（网络 I/O 绿线程并发，命令经隔离屏障按车序落盘防竞态）；车内是 PA 提需求 → 合并唤醒 Driver → Judge 在 <code>+0.1/+1/+3s</code> 三窗口静默验收。<strong>最后怎么算分：</strong>反对单一加权总分掩盖安全致命伤，输出 <strong>5 条解耦轴</strong>——到达率 Arrival、100 分起扣驾控分（主责碰撞或闯红灯直接 <code>-100</code> 归零）、Judge 评乘客满意度 A–F、27 条座舱规则合规分，以及把主车换 SUMO 重跑作差算出的反事实交通外溢 <code>LTER</code>（害整条街多堵多少车·秒）。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">VehicleArena 在 89 城真实 OSM 路网上跑 SUMO+Web3D 综合智能车考场（40 道 4 车 12 脑 <code>MultiLLM</code> + 180 道单车 3 脑 <code>Basic</code>）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每次事件唤醒先<strong>冻结物理时钟</strong>，驾驶 VLM 独看现拍 <code>1024×960</code> 前+侧视 RGB 与 <code>1024×1024</code> 35° 雷达俯视图（严禁文本查车距防透视作弊），外加唤醒事件、近 1 轮无图历史和乘客诉求；同车乘客脑 PA 只看座舱近 10s 体感，裁判脑 Judge 只看事后快照，三脑彻底隔离。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>驾驶脑每次唤醒跑最多 16 轮强校验 OpenAI Tool Calls——既控车速/变道/打灯，又懒加载调 30+ 座舱设备（雨刮/空调/灯光），还能调 <code>schedule_next_wake</code> 自定几秒后再醒；源码铁律“口头承诺绝不计分”，嘴上说开雨刮没调工具不算数。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>车外 4 辆 LLM 车各有终点和乘客，<strong>零车际 V2V 聊天</strong>，全靠转向灯、车速和 0.1s 共享路权硬博弈（网络 I/O 绿线程并发，命令经隔离屏障按车序落盘防竞态）；车内是 PA 提需求 → 合并唤醒 Driver → Judge 在 <code>+0.1/+1/+3s</code> 三窗口静默验收。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>反对单一加权总分掩盖安全致命伤，输出 <strong>5 条解耦轴</strong>——到达率 Arrival、100 分起扣驾控分（主责碰撞或闯红灯直接 <code>-100</code> 归零）、Judge 评乘客满意度 A–F、27 条座舱规则合规分，以及把主车换 SUMO 重跑作差算出的反事实交通外溢 <code>LTER</code>（害整条街多堵多少车·秒）。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

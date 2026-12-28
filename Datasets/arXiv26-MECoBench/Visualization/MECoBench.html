@@ -2950,18 +2950,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3159,7 +3178,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">MECoBench 在 VirtualHome 3D 公寓里把“想干嘛”和“认编号”故意拆开：<strong>先看每个智能体拿啥信息：</strong>每台机的主 VLM 只看自己前后左右 4 向无框全景图（绝不画红框或编号），配上去 ID 脱敏的私有房间 JSON 记忆、近 8 轮对话和报错回执（全局已完成进度会刷给全员）；第二阶段负责落地的 <code>Resolver VLM</code>（视觉定位副脑）才看带红框图和嵌入筛出的候选清单。<strong>再看大脑输出啥：</strong>主 VLM 吐语义动作 JSON（描述要抓啥）并更新记忆，再交 <code>Resolver VLM</code> 接地成精确 <code>object_id</code> 转 Unity 脚本，思考、聊天和记忆全不计分。<strong>队友之间怎么通信配合：</strong>支持 5 种协议一键切——单轮广播 <code>base</code>、聊到全员亮 <code>&lt;READY&gt;</code> 的 <code>discuss_then_act</code>、Agent 0 统筹派活的 <code>leader_worker</code>、按序读写同一块黑板的 <code>shared_memory</code>，以及闭嘴的 <code>no_comm</code>；抢同一物体随机掷骰子判胜负，锁门题还得隔门 <code>handover</code> 递物。<strong>最后怎么算分：</strong>零主观裁判，每步直接查场景图 <code>ON / INSIDE</code> 边关系算完成率 CR、成功率 SR 和步数，并把主脑、接地和嵌入三块 Token 分开记账。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">MECoBench 在 VirtualHome 3D 公寓里把“想干嘛”和“认编号”故意拆开。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每台机的主 VLM 只看自己前后左右 4 向无框全景图（绝不画红框或编号），配上去 ID 脱敏的私有房间 JSON 记忆、近 8 轮对话和报错回执（全局已完成进度会刷给全员）；第二阶段负责落地的 <code>Resolver VLM</code>（视觉定位副脑）才看带红框图和嵌入筛出的候选清单。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>主 VLM 吐语义动作 JSON（描述要抓啥）并更新记忆，再交 <code>Resolver VLM</code> 接地成精确 <code>object_id</code> 转 Unity 脚本，思考、聊天和记忆全不计分。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>支持 5 种协议一键切——单轮广播 <code>base</code>、聊到全员亮 <code>&lt;READY&gt;</code> 的 <code>discuss_then_act</code>、Agent 0 统筹派活的 <code>leader_worker</code>、按序读写同一块黑板的 <code>shared_memory</code>，以及闭嘴的 <code>no_comm</code>；抢同一物体随机掷骰子判胜负，锁门题还得隔门 <code>handover</code> 递物。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>零主观裁判，每步直接查场景图 <code>ON / INSIDE</code> 边关系算完成率 CR、成功率 SR 和步数，并把主脑、接地和嵌入三块 Token 分开记账。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

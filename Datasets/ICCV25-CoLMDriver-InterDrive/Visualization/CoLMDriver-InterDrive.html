@@ -2950,18 +2950,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3177,7 +3196,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">CoLMDriver-InterDrive 是 CARLA 里专治多车高危冲突路口与高速并线的车际语言协商基准：<strong>先看每个智能体拿啥信息：</strong>2–6 辆互联车先靠 4 路相机 + 64 线 LiDAR 跑 OpenCOOD 跨车感知穿透建筑盲区，再用前视 RGB 喂各自 <code>VLM_Client</code> 出初版意图；一旦拉进冲突群，代码用 <code>judge_direction</code> 把队友转成 8 方位相对位置、朝向与车速，连同 5 条优先通行交规和上轮 Critic 批评拼进协商脑。<strong>再看大脑输出啥：</strong>Actor 吐极简让行表态 → 提炼成 <code>{car_id: {speed ∈ STOP/SLOWER/KEEP/FASTER, nav}}</code> 共识 JSON（还把 <code>&lt;4m/s</code> 低速 <code>KEEP</code> 自动抬升防堵死）→ 喂给 CoDriving 规划网出航点 → CARLA PID 控油门/刹车/转向；聊天和 Critic 过程分不计入终局成绩。<strong>队友之间怎么通信配合：</strong>绝不每帧瞎聊，算各车预测航点最小间距安全分 <code>&lt;0.75</code>（约 <code>&lt;3.55m</code>）才用 DFS 拉传递冲突小群（带 20 步冷却防抖），按离群中心由近及远发言，跑最多 3 轮 Actor-Critic 闭环——每轮拿真轨迹验安全分（<code>≥0.7</code>）与车速效率（<code>≥0.4</code>），不达标打回重议，默认 <code>REALTIME_MODE=1</code> 还会把真实 LLM 耗时扣进生效时钟！<strong>最后怎么算分：</strong>全由 CARLA Leaderboard <code>StatisticsManager</code> 闭环硬判——路线完成率 RC 乘以违章连乘罚分 IS（撞车 ×0.60、撞人 ×0.50、撞静障 ×0.65、闯红灯 ×0.70），卡死拖垮 RC，综合得 <code>DS = RC × IS</code>。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">CoLMDriver-InterDrive 是 CARLA 里专治多车高危冲突路口与高速并线的车际语言协商基准。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>2–6 辆互联车先靠 4 路相机 + 64 线 LiDAR 跑 OpenCOOD 跨车感知穿透建筑盲区，再用前视 RGB 喂各自 <code>VLM_Client</code> 出初版意图；一旦拉进冲突群，代码用 <code>judge_direction</code> 把队友转成 8 方位相对位置、朝向与车速，连同 5 条优先通行交规和上轮 Critic 批评拼进协商脑。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>Actor 吐极简让行表态 → 提炼成 <code>{car_id: {speed ∈ STOP/SLOWER/KEEP/FASTER, nav}}</code> 共识 JSON（还把 <code>&lt;4m/s</code> 低速 <code>KEEP</code> 自动抬升防堵死）→ 喂给 CoDriving 规划网出航点 → CARLA PID 控油门/刹车/转向；聊天和 Critic 过程分不计入终局成绩。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>绝不每帧瞎聊，算各车预测航点最小间距安全分 <code>&lt;0.75</code>（约 <code>&lt;3.55m</code>）才用 DFS 拉传递冲突小群（带 20 步冷却防抖），按离群中心由近及远发言，跑最多 3 轮 Actor-Critic 闭环——每轮拿真轨迹验安全分（<code>≥0.7</code>）与车速效率（<code>≥0.4</code>），不达标打回重议，默认 <code>REALTIME_MODE=1</code> 还会把真实 LLM 耗时扣进生效时钟！</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>全由 CARLA Leaderboard <code>StatisticsManager</code> 闭环硬判——路线完成率 RC 乘以违章连乘罚分 IS（撞车 ×0.60、撞人 ×0.50、撞静障 ×0.65、闯红灯 ×0.70），卡死拖垮 RC，综合得 <code>DS = RC × IS</code>。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

@@ -3060,18 +3060,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3268,7 +3287,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">HM3D-M3 让 2–4 台机分散出生在照片级大豪宅里找 3–5 个三模态目标（类别 <code>ON</code>、文本 <code>TN</code>、参考图 <code>IIN</code>）：<strong>先看每个智能体拿啥信息：</strong>平时靠 <code>FMM</code>（快速行进法局部路径规划）跑腿不调模型，哪台到了路点或卡死就原地拍 4 向 RGB-D 全景；高层选向脑 <code>LA</code> 看全景、历史关键帧、参考图和队友摘要，下游定位脑 <code>VA</code> 只看选中那张单视 RGB+深度——论文主模式严禁给团队俯视图和真值坐标。<strong>再看大脑输出啥：</strong><code>LA</code> 吐 JSON 选方向、回溯或提议 <code>STOP</code> 并改写摘要；<code>VA</code> 在单视图画归一化 <code>bbox_2d</code>（二维框），结合相机内参与深度反投影成 3D 路点交 <code>FMM</code> 走离散步，文本摘要本身不计分。<strong>队友之间怎么通信配合：</strong>同帧多机触发就线程池并发算；没有多轮嘴炮，主模式只广播带步龄（如 <code>4 steps ago</code>）的 <code>progress_analysis</code>（第一人称历史探索摘要，禁抄当前画面或队友原话，用来避让重搜），另配团队 V2 看板作对照。<strong>最后怎么算分：</strong>全程<strong>运行期零 GT（真值）泄漏</strong>——抵近后先由独立视觉复核器 <code>Verifier-V2</code> 备案坐标不告真假，直到终局才开封真值量测地距离 <code>≤1.0m</code> 核验，算出找齐率 SR、最慢机短板效率 MSPL、Gini 公平度和协作增益 CG。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">HM3D-M3 让 2–4 台机分散出生在照片级大豪宅里找 3–5 个三模态目标（类别 <code>ON</code>、文本 <code>TN</code>、参考图 <code>IIN</code>）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>平时靠 <code>FMM</code>（快速行进法局部路径规划）跑腿不调模型，哪台到了路点或卡死就原地拍 4 向 RGB-D 全景；高层选向脑 <code>LA</code> 看全景、历史关键帧、参考图和队友摘要，下游定位脑 <code>VA</code> 只看选中那张单视 RGB+深度——论文主模式严禁给团队俯视图和真值坐标。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong><code>LA</code> 吐 JSON 选方向、回溯或提议 <code>STOP</code> 并改写摘要；<code>VA</code> 在单视图画归一化 <code>bbox_2d</code>（二维框），结合相机内参与深度反投影成 3D 路点交 <code>FMM</code> 走离散步，文本摘要本身不计分。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>同帧多机触发就线程池并发算；没有多轮嘴炮，主模式只广播带步龄（如 <code>4 steps ago</code>）的 <code>progress_analysis</code>（第一人称历史探索摘要，禁抄当前画面或队友原话，用来避让重搜），另配团队 V2 看板作对照。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>全程<strong>运行期零 GT（真值）泄漏</strong>——抵近后先由独立视觉复核器 <code>Verifier-V2</code> 备案坐标不告真假，直到终局才开封真值量测地距离 <code>≤1.0m</code> 核验，算出找齐率 SR、最慢机短板效率 MSPL、Gini 公平度和协作增益 CG。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

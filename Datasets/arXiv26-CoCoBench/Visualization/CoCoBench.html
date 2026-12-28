@@ -3297,18 +3297,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3506,7 +3525,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">这套 AI2-THOR 室内多机考场跑起来特别直白：<strong>先看每个智能体拿啥信息：</strong>2–4 台机只看自己 400×400 第一视角图（看不见队友画面），配上本机编号动作菜单、自己近 6 步私有历史和手持物——注意源码有个小“捷径”，每轮会把全局 <code>[✓/✗]</code> 任务进度条发给全员。<strong>再看大脑输出啥：</strong>每台机只吐 <code>REASON / ACTION / MSG</code> 三行短文本，代码抽 <code>ACTION</code> 编号查表落地，理由和聊天文案一分不给。<strong>队友之间怎么通信配合：</strong>默认 D1 模式下几台独立 VLM（视觉语言模型）同帧并发盲想、动作按顺序串行落盘抢物暴露撞车，全员落地后才把 <code>MSG</code> 贴共享留言板，队友下轮才看得到（也可切 D0 闭嘴或 C0 集中单脑）。<strong>最后怎么算分：</strong>全员喊 <code>DONE</code> 或超步数后，直接查仿真器 3D 物体真值核对 11 类物理谓词算成功率 SR，再按 D1–D4 专属公式（分工均衡、时序依赖、互斥抢物、接力传递，触发至少 2 次防混分）打协作机制分。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">这套 AI2-THOR 室内多机考场跑起来特别直白。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>2–4 台机只看自己 400×400 第一视角图（看不见队友画面），配上本机编号动作菜单、自己近 6 步私有历史和手持物——注意源码有个小“捷径”，每轮会把全局 <code>[✓/✗]</code> 任务进度条发给全员。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>每台机只吐 <code>REASON / ACTION / MSG</code> 三行短文本，代码抽 <code>ACTION</code> 编号查表落地，理由和聊天文案一分不给。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>默认 D1 模式下几台独立 VLM（视觉语言模型）同帧并发盲想、动作按顺序串行落盘抢物暴露撞车，全员落地后才把 <code>MSG</code> 贴共享留言板，队友下轮才看得到（也可切 D0 闭嘴或 C0 集中单脑）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>全员喊 <code>DONE</code> 或超步数后，直接查仿真器 3D 物体真值核对 11 类物理谓词算成功率 SR，再按 D1–D4 专属公式（分工均衡、时序依赖、互斥抢物、接力传递，触发至少 2 次防混分）打协作机制分。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

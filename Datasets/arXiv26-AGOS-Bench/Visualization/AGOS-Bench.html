@@ -3060,18 +3060,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3259,7 +3278,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">AGOS-Bench 是 UE4 城市里的空地异构双脑找车大考（2,125 题，含训练从未见过的零样本城 <code>Town03</code>）：<strong>先看每个智能体拿啥信息：</strong>相机画面严格按角色隔离、零全局俯视地图——天上 UAV（无人机）只看目标参考图 + 80m 高空俯拍 + 把远距小车放大最多 12 倍的 3 格编号裁剪板；地上 UGV（无人车）只看参考图 + 2×3 六路环视拼图（进 30m 确认圈才解锁 <code>1440×540</code> 原生高清图），外加紧凑 JSON 合法路点菜单与收件箱。<strong>再看大脑输出啥：</strong>严禁散文 CoT，只吐极简单 JSON 对象（地面终审甚至只吐 1 个 <code>target_verdict</code> 键），每次请求的提示词与图像都算 SHA-256 存证；理由、置信度和聊天全不计分。<strong>队友之间怎么通信配合：</strong>独立 <code>_vlm_uav</code> 和 <code>_vlm_ugv</code> 按事件唤醒走非阻塞接力——平时 UAV 靠覆盖算法巡航省调用，筛出颜色+车型双吻合候选就派单后继续飞，UGV 接单沿稀疏路网抵近 30m 验真身；假车可 <code>REJECT</code> 注销重搜不终结回合，但喊 <code>CONFIRM</code> 就一锤定生死（UGV 路上撞见真车也能直接确认）。<strong>最后怎么算分：</strong>终局由 <code>SuccessChecker</code> 验 <code>Confirm30</code> 三硬条件（距真车 <code>≤30m</code> + 无建筑遮挡视距 LOS + 六视图真实可见），再算 9 项解耦指标（SR/OSR/SPL/NE + 空中效率 ASE / 圈框精度 ACG / 地面验准 GVA / 调用步数 DS / 性价比 DSR）并过防篡改哈希门禁。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">AGOS-Bench 是 UE4 城市里的空地异构双脑找车大考（2,125 题，含训练从未见过的零样本城 <code>Town03</code>）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>相机画面严格按角色隔离、零全局俯视地图——天上 UAV（无人机）只看目标参考图 + 80m 高空俯拍 + 把远距小车放大最多 12 倍的 3 格编号裁剪板；地上 UGV（无人车）只看参考图 + 2×3 六路环视拼图（进 30m 确认圈才解锁 <code>1440×540</code> 原生高清图），外加紧凑 JSON 合法路点菜单与收件箱。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>严禁散文 CoT，只吐极简单 JSON 对象（地面终审甚至只吐 1 个 <code>target_verdict</code> 键），每次请求的提示词与图像都算 SHA-256 存证；理由、置信度和聊天全不计分。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>独立 <code>_vlm_uav</code> 和 <code>_vlm_ugv</code> 按事件唤醒走非阻塞接力——平时 UAV 靠覆盖算法巡航省调用，筛出颜色+车型双吻合候选就派单后继续飞，UGV 接单沿稀疏路网抵近 30m 验真身；假车可 <code>REJECT</code> 注销重搜不终结回合，但喊 <code>CONFIRM</code> 就一锤定生死（UGV 路上撞见真车也能直接确认）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>终局由 <code>SuccessChecker</code> 验 <code>Confirm30</code> 三硬条件（距真车 <code>≤30m</code> + 无建筑遮挡视距 LOS + 六视图真实可见），再算 9 项解耦指标（SR/OSR/SPL/NE + 空中效率 ASE / 圈框精度 ACG / 地面验准 GVA / 调用步数 DS / 性价比 DSR）并过防篡改哈希门禁。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

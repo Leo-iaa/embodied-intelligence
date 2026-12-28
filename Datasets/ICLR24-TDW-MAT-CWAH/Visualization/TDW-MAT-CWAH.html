@@ -2950,18 +2950,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3164,7 +3183,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">TDW-MAT 与 C-WAH 是刷榜最多的去中心化双脑（Alice &amp; Bob）物理搬运与家务鼻祖：<strong>先看每个智能体拿啥信息：</strong>TDW-MAT 里每机靠自己 90° 视角 <code>512×512</code> RGB-D 反投影建私有 <code>240×120</code> 语义图（队友只有走进镜头才看得到对方拿了啥），C-WAH 则读局部场景图；原版 CoELA 里图像用来建图，喂给大模型的是转写后的纯文本进度（剩余帧数、已探房间、近 3 轮对话/10 步动作）和动态生成的合法 A/B/C 选项单。<strong>再看大脑输出啥：</strong>模型单选一个字母（附 4 级容错解析，可选两步 CoT 思考），再由 A* 寻路拆成前进/转向/抓取/装篮/放下/发消息等 7 类底层原语落地；CoT 和聊天文案不直接算分。<strong>队友之间怎么通信配合：</strong>最精妙的是把<strong>“发消息”做成和干活同台竞选的成本选项</strong>——每步先拟一句台词草稿挂成选项 <code>A</code>（禁连发刷屏），再权衡是发消息分战区划算，还是自己抓容器（1 篮装 3 物、单趟搬 4 件）划算；发消息既占一步决策还按字数扣物理帧数，底层异步推进到任意一机干完就回流（另配关闭通信的盲哑对照）。<strong>最后怎么算分：</strong>零主观裁判——TDW-MAT 在 3,000 帧内核验 10 件目标物是否进卧室且距床 <code>&lt;3.0m</code>（达标永久锁存）算搬运率 TR 与加速比 EI；C-WAH 查场景图目标边全满算成功率 SR 与步数 L。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">TDW-MAT 与 C-WAH 是刷榜最多的去中心化双脑（Alice &amp; Bob）物理搬运与家务鼻祖。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>TDW-MAT 里每机靠自己 90° 视角 <code>512×512</code> RGB-D 反投影建私有 <code>240×120</code> 语义图（队友只有走进镜头才看得到对方拿了啥），C-WAH 则读局部场景图；原版 CoELA 里图像用来建图，喂给大模型的是转写后的纯文本进度（剩余帧数、已探房间、近 3 轮对话/10 步动作）和动态生成的合法 A/B/C 选项单。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>模型单选一个字母（附 4 级容错解析，可选两步 CoT 思考），再由 A* 寻路拆成前进/转向/抓取/装篮/放下/发消息等 7 类底层原语落地；CoT 和聊天文案不直接算分。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>最精妙的是把<strong>“发消息”做成和干活同台竞选的成本选项</strong>——每步先拟一句台词草稿挂成选项 <code>A</code>（禁连发刷屏），再权衡是发消息分战区划算，还是自己抓容器（1 篮装 3 物、单趟搬 4 件）划算；发消息既占一步决策还按字数扣物理帧数，底层异步推进到任意一机干完就回流（另配关闭通信的盲哑对照）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>零主观裁判——TDW-MAT 在 3,000 帧内核验 10 件目标物是否进卧室且距床 <code>&lt;3.0m</code>（达标永久锁存）算搬运率 TR 与加速比 EI；C-WAH 查场景图目标边全满算成功率 SR 与步数 L。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

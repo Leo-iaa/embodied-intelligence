@@ -2950,18 +2950,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3159,7 +3178,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">MultiAgentBench（MARBLE）的 Minecraft 赛道在 100 道蓝图建房题里专测多脑协作拓扑：<strong>先看每个智能体拿啥信息：</strong>3 个独立端口的 <code>BaseAgent</code> <strong>全程纯文本/JSON 输入、无 RGB 截图</strong>；每轮灌入角色画像（1 号取材放块、2 号排施工序、3 号搭拆脚手架）、8 条施工常识卡、压缩蓝图坐标、可私聊邻居表，以及各自<strong>实际彼此隔离的私有记忆</strong>（虽挂共享记忆名但源码每机独立建 <code>BaseMemory</code>），查箱子或周边方块必须花一轮主动调感知工具。<strong>再看大脑输出啥：</strong>走 OpenAI Function Calling，每轮只执行吐出的第 1 个工具调用（11 个建造原语如 <code>withdrawItem / placeBlock / erectDirtLadder / handoverBlock</code> 加 1 个私聊工具，遇截断自动 4 倍 token 重试），思考文本与私聊全不计分（该赛道显式关掉 LLM 裁判）。<strong>队友之间怎么通信配合：</strong>一键切换 4 种拓扑——<code>Graph</code> 平级自规划、<code>Star</code> 中央工头派单、<code>Chain</code> 单棒接力、<code>Tree</code> 树状递归分包；任意拓扑都能调 <code>new_communication_session</code> 原地拉起最多 5 轮乒乓私聊，但发私聊会耗掉本轮唯一动作机会。<strong>最后怎么算分：</strong>旁观者裁判 Bot <code>build_judger.py</code> 定时实地逐格查方块，位置、材质、朝向全对才算命中，算 <code>block_hit_rate × 5</code> 总分，外加抓漏拆脚手架的五视图轮廓分、并发效率 <code>efficiency</code> 和负载均衡 <code>BAUS</code>。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">MultiAgentBench（MARBLE）的 Minecraft 赛道在 100 道蓝图建房题里专测多脑协作拓扑。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>3 个独立端口的 <code>BaseAgent</code> <strong>全程纯文本/JSON 输入、无 RGB 截图</strong>；每轮灌入角色画像（1 号取材放块、2 号排施工序、3 号搭拆脚手架）、8 条施工常识卡、压缩蓝图坐标、可私聊邻居表，以及各自<strong>实际彼此隔离的私有记忆</strong>（虽挂共享记忆名但源码每机独立建 <code>BaseMemory</code>），查箱子或周边方块必须花一轮主动调感知工具。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>走 OpenAI Function Calling，每轮只执行吐出的第 1 个工具调用（11 个建造原语如 <code>withdrawItem / placeBlock / erectDirtLadder / handoverBlock</code> 加 1 个私聊工具，遇截断自动 4 倍 token 重试），思考文本与私聊全不计分（该赛道显式关掉 LLM 裁判）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>一键切换 4 种拓扑——<code>Graph</code> 平级自规划、<code>Star</code> 中央工头派单、<code>Chain</code> 单棒接力、<code>Tree</code> 树状递归分包；任意拓扑都能调 <code>new_communication_session</code> 原地拉起最多 5 轮乒乓私聊，但发私聊会耗掉本轮唯一动作机会。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>旁观者裁判 Bot <code>build_judger.py</code> 定时实地逐格查方块，位置、材质、朝向全对才算命中，算 <code>block_hit_rate × 5</code> 总分，外加抓漏拆脚手架的五视图轮廓分、并发效率 <code>efficiency</code> 和负载均衡 <code>BAUS</code>。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

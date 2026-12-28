@@ -3295,18 +3295,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3403,7 +3422,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">OmniDrones 是基于 Isaac Sim + TorchRL 全 GPU 并行（62.5Hz、单卡克隆千余空域）的多无人机飞控基准（六边形编队、4 机刚性连杆吊运、载荷追踪等），属于<strong>原生 MARL 非大模型</strong>：<strong>先看每个智能体拿啥信息：</strong>每架机拿按实体分槽的 <code>TensorDict</code>——本机 23 维动力学状态（加身份/时间编码）、全邻机相对 3D 向量与间距/速度（防撞躲尾流），吊运任务再加 26 维共享载荷姿态速度，默认纯物理状态向量无图像。<strong>再看大脑输出啥：</strong>默认直驱下每架四旋翼直接输出 4 维连续旋翼油门（也可封装成姿态/角速率控制，或离散化对接 QMIX），无任何文本输出；油门经滞后电机模型算推力反扭矩，物理层实时叠加多机下洗气流（downwash）与刚性连杆拉扯力。<strong>队友之间怎么通信配合：</strong>零显式通信，靠 <code>PartialAttentionEncoder</code> 注意力汇聚邻机状态隐式协同，支持三大 MARL 路线——<code>HAPPO</code> 给每架机独立参数切片并按随机轮序传累积重要性因子单调改进、<code>MAPPO</code> 同拍 <code>vmap</code> 并行更新（可选集中 Critic），以及离散值分解 <code>QMIX</code> 用单调超网把局部 GRU-Q 混合成全局总值。<strong>最后怎么算分：</strong>标志性采用<strong>安全间距平方乘性门控</strong>——任意两机逼近安全阈值，整步正向几何奖（去质心 Hausdorff 编队误差、载荷误差、直立度、防摆防旋）立刻按平方腰斩，坠地或 <code>&lt;0.23m</code> 撞机即终止；评测切确定性模式用 <code>take_first_episode()</code> 切出首局真实回报、存活步数与几何精度。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">OmniDrones 是基于 Isaac Sim + TorchRL 全 GPU 并行（62.5Hz、单卡克隆千余空域）的多无人机飞控基准（六边形编队、4 机刚性连杆吊运、载荷追踪等），属于<strong>原生 MARL 非大模型</strong>。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每架机拿按实体分槽的 <code>TensorDict</code>——本机 23 维动力学状态（加身份/时间编码）、全邻机相对 3D 向量与间距/速度（防撞躲尾流），吊运任务再加 26 维共享载荷姿态速度，默认纯物理状态向量无图像。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>默认直驱下每架四旋翼直接输出 4 维连续旋翼油门（也可封装成姿态/角速率控制，或离散化对接 QMIX），无任何文本输出；油门经滞后电机模型算推力反扭矩，物理层实时叠加多机下洗气流（downwash）与刚性连杆拉扯力。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>零显式通信，靠 <code>PartialAttentionEncoder</code> 注意力汇聚邻机状态隐式协同，支持三大 MARL 路线——<code>HAPPO</code> 给每架机独立参数切片并按随机轮序传累积重要性因子单调改进、<code>MAPPO</code> 同拍 <code>vmap</code> 并行更新（可选集中 Critic），以及离散值分解 <code>QMIX</code> 用单调超网把局部 GRU-Q 混合成全局总值。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>标志性采用<strong>安全间距平方乘性门控</strong>——任意两机逼近安全阈值，整步正向几何奖（去质心 Hausdorff 编队误差、载荷误差、直立度、防摆防旋）立刻按平方腰斩，坠地或 <code>&lt;0.23m</code> 撞机即终止；评测切确定性模式用 <code>take_first_episode()</code> 切出首局真实回报、存活步数与几何精度。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

@@ -2950,18 +2950,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3168,7 +3187,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">MDrive 把真实 UCLA 89 参与者大路口录包（V2XPnP 67 题）、NHTSA 事故前高危交互（112 题）与 InterDrive（46 题）共 225 场景和 39 种规划器预设统一到同一 CARLA 0.9.12 考场：<strong>先看每个智能体拿啥信息：</strong>每辆互联车收多目 RGB、车端 LiDAR 点云与导航航点；UCLA 实景里还能加 <code>--infra-collab</code> 接入 2 座实测标定的路口固定路侧 LiDAR 补盲（并支持一键注入定位误差 <code>_poseerr</code>、通信延迟 <code>_latency</code> 和恶劣天气压测）。<strong>再看大脑输出啥：</strong>不管底层换啥规划器，一律输出标准坐标系下的车体局部未来航点与 CARLA 油门/刹车/转向信号；开 <code>--openloop</code> 同步逐帧落盘预测航点 NPZ、BEV 检测框和路侧融合诊断日志，协商对话文本不计分。<strong>队友之间怎么通信配合：</strong>把协同拆成两条正交轴同场横评——底层热插拔 4 种 V2X BEV 特征融合器（<code>F-Cooper / AttFuse / DiscoNet / CoBEVT</code> + 路侧点云），上层叠 <code>CoLMDriver</code> 动态拉群 V2V 语言或规则协商，另设零通信单车端到端（VAD / UniAD / LMDrive / TCP）作下界，一眼分清视野共享与语言协商各自贡献。<strong>最后怎么算分：</strong>主打<strong>闭环看生死 + 开环五维找病根</strong>——闭环算标准 CARLA <code>DS = RC × IS</code>；开环对照真实 <code>REPLAY.xml</code> 算锚点平移 <code>ADE</code>、剥离人类忽快忽慢节奏差的等弧长 <code>ADE_path</code>、终点 <code>FDE</code>、协同检测 <code>AP@0.3/0.5/0.7</code>，以及按精确实体包络矩形算的未来碰撞率 <code>CR</code>。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">MDrive 把真实 UCLA 89 参与者大路口录包（V2XPnP 67 题）、NHTSA 事故前高危交互（112 题）与 InterDrive（46 题）共 225 场景和 39 种规划器预设统一到同一 CARLA 0.9.12 考场。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每辆互联车收多目 RGB、车端 LiDAR 点云与导航航点；UCLA 实景里还能加 <code>--infra-collab</code> 接入 2 座实测标定的路口固定路侧 LiDAR 补盲（并支持一键注入定位误差 <code>_poseerr</code>、通信延迟 <code>_latency</code> 和恶劣天气压测）。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>不管底层换啥规划器，一律输出标准坐标系下的车体局部未来航点与 CARLA 油门/刹车/转向信号；开 <code>--openloop</code> 同步逐帧落盘预测航点 NPZ、BEV 检测框和路侧融合诊断日志，协商对话文本不计分。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>把协同拆成两条正交轴同场横评——底层热插拔 4 种 V2X BEV 特征融合器（<code>F-Cooper / AttFuse / DiscoNet / CoBEVT</code> + 路侧点云），上层叠 <code>CoLMDriver</code> 动态拉群 V2V 语言或规则协商，另设零通信单车端到端（VAD / UniAD / LMDrive / TCP）作下界，一眼分清视野共享与语言协商各自贡献。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>主打<strong>闭环看生死 + 开环五维找病根</strong>——闭环算标准 CARLA <code>DS = RC × IS</code>；开环对照真实 <code>REPLAY.xml</code> 算锚点平移 <code>ADE</code>、剥离人类忽快忽慢节奏差的等弧长 <code>ADE_path</code>、终点 <code>FDE</code>、协同检测 <code>AP@0.3/0.5/0.7</code>，以及按精确实体包络矩形算的未来碰撞率 <code>CR</code>。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 

@@ -3295,18 +3295,37 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 13.8px;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
   letter-spacing: 0.01em;
 }
 .mft-plain-body {
-  font-size: 13.6px;
-  line-height: 1.82;
+  font-size: 13.5px;
+  line-height: 1.78;
   color: #1e293b;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mft-plain-body p {
+  margin: 0;
+}
+.mft-plain-body p.mft-plain-lead {
+  color: #0f172a;
+  font-weight: 600;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #bae6fd;
+}
+.mft-plain-body p.mft-plain-item {
+  padding-left: 2px;
 }
 .mft-plain-body strong {
   color: #0f172a;
   font-weight: 700;
+}
+.mft-plain-body .mft-plain-tag {
+  color: #0369a1;
+  font-weight: 800;
 }
 .mft-plain-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3403,7 +3422,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
       <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
-      <p class="mft-plain-body">DeliveryBench 把真实外卖平台经济搬进了 UE5 SimWorld 3D 开放城市，让 2–8 名不同厂商 VLM 骑手（GPT-5、Claude 3.7、Gemini 2.5、Qwen、Llama 等）同城运营 2 小时：<strong>先看每个智能体拿啥信息：</strong>每名骑手独享 Qt 主线程拍的 3 路视图（第一视角+小地图等）和详尽仪表盘（体力、电车电量与续航、余额、保温箱冷热隔层），同时共享全城公共订单池、悬赏互助板和私聊收件箱——注意 Gym 单机默认会把多机开关置 <code>0</code> 裁掉 8 条多机命令，完整竞合需显式开多机配置。<strong>再看大脑输出啥：</strong>每轮吐带 <code>future_plan</code> 的 JSON 或单行大写命令（30+ 指令含拼单、保温箱分格防串味、加冰/暖包、换步行/电车/租车/公交、发悬赏、TempBox 存取、私聊），自动将米换算为厘米驱动引擎，规划文案和聊天不直接给钱。<strong>队友之间怎么通信配合：</strong>跑出<strong>竞争与付费外包并存</strong>的开放市场——订单与充电桩靠中央 <code>CommsSystem</code> 互斥锁先到先得；忙不过来或快没电时，可花赏金发 4 类悬赏（代送/代取/代买/代充），系统托管赏金与垫付款、经 <code>TempBox</code> 中转箱物理交接，还内置帮手思考暂停计表和 5 分钟半薪宽限期。<strong>最后怎么算分：</strong>纯商业损益表硬结算——每单按耗时（1.5）、食物温/味/损（1.0，浓味如榴莲咖啡同格会污染别菜）、交付备注（0.5）加权算 0–5 星，5★奖 <code>$3</code>、1★倒扣 <code>$2</code>、严重超时砍半底薪；2 小时结束按生命周期小时汇总每小时净盈利、准时率、违规率及抛锚/住院中断率。</p>
+      <div class="mft-plain-body">
+        <p class="mft-plain-lead">DeliveryBench 把真实外卖平台经济搬进了 UE5 SimWorld 3D 开放城市，让 2–8 名不同厂商 VLM 骑手（GPT-5、Claude 3.7、Gemini 2.5、Qwen、Llama 等）同城运营 2 小时。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每名骑手独享 Qt 主线程拍的 3 路视图（第一视角+小地图等）和详尽仪表盘（体力、电车电量与续航、余额、保温箱冷热隔层），同时共享全城公共订单池、悬赏互助板和私聊收件箱——注意 Gym 单机默认会把多机开关置 <code>0</code> 裁掉 8 条多机命令，完整竞合需显式开多机配置。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>每轮吐带 <code>future_plan</code> 的 JSON 或单行大写命令（30+ 指令含拼单、保温箱分格防串味、加冰/暖包、换步行/电车/租车/公交、发悬赏、TempBox 存取、私聊），自动将米换算为厘米驱动引擎，规划文案和聊天不直接给钱。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>跑出<strong>竞争与付费外包并存</strong>的开放市场——订单与充电桩靠中央 <code>CommsSystem</code> 互斥锁先到先得；忙不过来或快没电时，可花赏金发 4 类悬赏（代送/代取/代买/代充），系统托管赏金与垫付款、经 <code>TempBox</code> 中转箱物理交接，还内置帮手思考暂停计表和 5 分钟半薪宽限期。</p>
+        <p class="mft-plain-item"><strong class="mft-plain-tag">🏆 最后怎么算分：</strong>纯商业损益表硬结算——每单按耗时（1.5）、食物温/味/损（1.0，浓味如榴莲咖啡同格会污染别菜）、交付备注（0.5）加权算 0–5 星，5★奖 <code>$3</code>、1★倒扣 <code>$2</code>、严重超时砍半底薪；2 小时结束按生命周期小时汇总每小时净盈利、准时率、违规率及抛锚/住院中断率。</p>
+      </div>
     </div>
     <!-- /mft-plain-story-v1 -->
 
