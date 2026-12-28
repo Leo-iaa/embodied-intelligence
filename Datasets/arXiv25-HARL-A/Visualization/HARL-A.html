@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">HARL-A 是基于 NVIDIA Isaac Lab <code>DirectMARLEnv</code>、可并发 4,096 块场地的跨形态异构多机器人协同与对抗基准，属于<strong>原生异构 MARL 非大模型</strong>。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 NVIDIA Isaac Lab 上把长得完全不一样的机器人塞进同一块物理场地打协作与对抗赛——比如让宇树 H1 人形机器人、ANYmal-C 四足机器狗、轮式小车、炮台和无人机混编组队：一起协同推球控速、打 2v2 跨形态足球赛（四足狗 vs 轮车）、玩相扑推挤，或者来一场 3D 弹幕防空战（地面炮台瞄准拦截突防无人机）。核心难题是各机身躯关节维度截然不同，原生异构 MARL 策略必须打破“共享同一套神经网络”的老套路。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>彻底告别强行补零对齐维度——同一场地里每种形态只拿匹配自身本体的传感器张量字典，比如四足 ANYmal-C 看 48/66 维（含 12 腿关节）、人形 H1 看 72 维（含 19 关节）、轮车 Leatherback 看 24 维、炮台 MiniTank 看 10 维、无人机 Crazyflie 看 12 维，默认纯物理状态无图像（局部预留鱼眼深度相机）。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>策略输出异构连续动作字典 <code>{robot_i: Tensor}</code>，在同一 200Hz 物理步分流给 4 种截然不同的执行器——四足 12 维关节位置伺服、人形 19 维直接关节力矩、轮车 2 维油门转向、炮台 2 维转速或无人机 4 维总推力加三轴力矩，无自然语言输出。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>零显式通信，因不同形态维度不等必须关参数共享（<code>share_param=False</code>）配独立维度 MLP Actor——合作任务用 <code>HAPPO</code> 随机轮序更新配集中 Critic 对齐步频，双队异构对抗（四足狗 vs 轮车踢球、炮台打无人机）用 <code>HAPPO_ADV</code> 支持 <code>parallel</code>、<code>ladder</code> 交替冻结胜方和 <code>leapfrog</code> 蛙跳三种课程防早崩（同构任务另配 <code>MAPPO</code> 共享/去共享对照）。</p>

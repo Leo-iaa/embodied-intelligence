@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">CHAIC 是 ThreeDWorld 里覆盖室内外 8 类身体物理受限（轮椅被堵、高处够不着、低处弯不下、限重 100kg 搬不动家具、户外骑车看娃）的隐式助人考场。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 ThreeDWorld 室内外 3D 场景里考“无声读心、主动帮弱势群体搭把手”——设置了 8 类带着真实身体限制的人类（坐轮椅被路障堵死、个子矮高处够不着、弯不下腰捡低处、力气小搬不动 100kg 重家具、户外骑车采购还要防娃乱跑等），人类闷头干活从不开口求救，助手机器人全靠观察对方哪里卡壳了，默默清障、代取或哄娃帮他完成搬运。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>核心是<strong>故意制造信息不对称</strong>——受限人类（Agent 0）握精确清单但身体受限，助手机器人（Agent 1）只拿宽泛候选大集合，全靠自己 <code>256×256</code> 第一视角 RGB-D 反投影建 2D 占据图、每 15 帧跑一次 <code>MMAction</code> 视频行为识别器看人类抓/放成败（VLM 模式外加近 10 帧图）以及人类历史手持物来“无声读心”。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>助手空闲时从动态合法菜单单选 1 条高层子计划（如 <code>remove obstacle</code> 清障、拿篮子装 3 件、送床或追娃，另支持 <code>SmartHelp</code> 5 帧滑窗对手建模网络），经 A* 拆成几十帧底层离散字典驱动 TDW；思维链和清障本身不直接给完成率加分子。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>全程<strong>零语音、异步空闲触发</strong>——人类绝不开口求助，谁动作结束谁重规划；助手得从视觉和行为识别里读懂人类在哪 <code>pick up, fail</code> 或被路障卡壳并主动补位，3 机户外购物局里儿童还有 20% 概率乱跑，助手得放下搬运贴近 2.5m 内哄回（另配 <code>--oracle</code> 上界对照）。</p>

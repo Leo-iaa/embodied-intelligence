@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">EnactToM 是在 Habitat 3.0 多房住宅里专考 2–6 台去中心化机器人“不仅干完活，还要真懂别人脑子里知道啥”的高阶心智基准（300 题）。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 Habitat 3.0 多房间住宅里给 2–6 台机器狗出 300 道“高阶读心术（功能心智理论 ToM）”协作重排题：每台机各藏着别人不知道的私有秘密（比如哪件东西在哪、哪条隐藏规则、或者房门机关和跨房联动镜像开关），且聊天次数被死卡在 1–3 句甚至只能接力传话。大家不仅要把家里的物品按要求摆好，干完活还得当场做一份“心理笔试”，准确猜出队友脑袋里现在以为世界长啥样。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>标准模式下每台机上下文严格隔离，只拿公共任务、独享的 <code>agent_secrets</code> 私有秘密、本机合法工具、定向收件箱和沿途周边文本摘要（开视觉模式才加 <code>VisualObservationStore</code> 按需挑帧句柄）；考卷还叠房间门禁、动作反转和跨房远程 <code>state_mirroring</code> 镜像机关制造天然盲区。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>分两拍交卷——回合内吐 <code>Thought + Action[args]</code>（Habitat 技能或定向 <code>Communicate</code>），物理回合结束立刻追加“终局心智笔试”，各机带着整局记忆按严格 JSON 签名回答 1–3 阶嵌套知识探针（如“预测队友 1 会怎么回答 38 号柜开没开”）。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>常把通信图切成长链（如 <code>0↔1↔2</code>）且硬卡每人仅 <code>1–3</code> 条消息的极限带宽，逼多脑极限压缩信息、找中间人接力传话，混杂利益题里乱广播还会泄密；同时提供全知 <code>baseline</code>（共享全部秘密并注入 <code>ReadAgentTrajectoryTool</code> 直接偷看队友思考链）作天花板对照。</p>

@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3182,9 +3182,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MineCollab 把 2–5 名 Minecraft 角色拆成独立 OS Node.js 子进程来做合成树、烹饪和 3D 建造。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 Minecraft 里把 2–5 个角色拆成完全独立的玩家进程，一起完成多级物品合成树（比如凑齐木头铁矿造钻石工具）、双人协作做菜，以及照蓝图搭 3D 房子。出题人故意搞“资源与信息拆散”——你包里有我的原料、或者地狱厨房里你手里攥着我的菜谱，逼着大家必须通过自然语言私聊把缺啥问明白，再跑过去当面递物资才能通关。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>标准评测默认关视觉，<strong>100% 纯文本符号输入</strong>！每轮动态把本机目标、实时坐标周边方块、完全私有的 36 格背包、≤500 字滚动记忆和被黑名单裁剪后的合法 <code>!command</code> 手册填进模板——考卷常把材料拆成互补、地狱厨房更是互换对方食谱或封禁查配方命令。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>每轮说一段给队友听的自然语言，顺带敲至多 1 条内联命令（如 <code>!givePlayer</code>、<code>!craftRecipe</code>、<code>!checkBlueprintLevel</code>）；全局黑名单硬封 <code>!newAction</code> 严禁自己写 JS，物品名过 <code>mcdata</code> 强校验，聊天话术不给分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>无中央队长，各进程经 Mindserver Socket.IO 开展行动级 1v1 点对点私聊——带 1v1 占线拒绝锁防群聊串台，收到队友消息立刻暂停自驱响应，等 30 秒没回按 30s→60s→120s 指数催促防死锁，聊完走近 <code>!givePlayer</code> 物理递料。</p>

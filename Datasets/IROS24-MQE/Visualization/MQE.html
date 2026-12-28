@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MQE 是 Isaac Gym GPU 并行仿真里的 13 个多四足机器狗协作基准（牧羊、推箱、跷跷板、足球等），属于<strong>原生 MARL 神经网络而非大模型</strong>。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 NVIDIA Isaac Gym GPU 物理仿真里给多只宇树 Unitree Go1 四足机器狗开了 13 个硬核物理运动协作与对抗项目——包括两三只狗左右包抄赶羊进窄门、合推沉重大箱子、同步踩跷跷板、一只狗顶住弹簧门让队友过，以及多狗踢足球和拔河对抗。它不是靠大模型嘴炮规划，而是测原生多智能体强化学习（MARL）怎么在真实腿足动力学下学出默契的身体配合。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>高低层观测彻底分层——高层策略只吃 14–34 维紧凑连续物理状态向量（<code>one-hot</code> 狗号 + 自身 6D 位姿 + 经 <code>torch.flip</code> 对称翻转拼接的队友 6D 位姿 + 羊/箱/窄门坐标，默认无图像），底层步态网独自消化 30 步×70 维 = 2100 维高频关节历史。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>高层每只 Unitree Go1 机器狗只吐 3 维连续底盘速度指令 <code>[vx, vy, vyaw]</code>（经双重缩放限幅），交由预训练冻结的 <code>Walk-These-Ways</code> 步态网和执行器网实时译成 12 个电机力矩，经 PhysX 推 4 子步，无任何文本输出。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>零显式语言通信，全靠观测张量里的身份位和队友位姿隐式分边包抄，支持三种 OpenRL MARL 算法切换——<code>DPPO/PPO</code> 共享循环 GRU 策略摊平并行、<code>JRPO</code> 训练期联合优化整队动作概率比防震荡，以及 <code>MAT</code> 用 Transformer 把多只狗当序列自回归依次出动作防挤门撞车。</p>

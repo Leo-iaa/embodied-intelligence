@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3422,9 +3422,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">COOK-E 把全身人形 GR-1 自主人类（Qwen3.5-27B）和移动双臂机器人（MLLM 或 VLA）放进 MuJoCo 0.5ms 高精度开放厨房实时合做 5 道长程料理。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 MuJoCo 高精度物理开放厨房里，让一台移动双臂机器人和一位全身人形模拟人类（GR-1，由 Qwen3.5-27B 驱动）在真实流逝的物理时间里并肩合做 5 道长程料理与收尾清理（洗菜切菜、开火烹饪、装盘端菜等）。难点在于“云端想太久就会拖后腿”——机器人思考那几秒，厨房和人类照样在运转，不仅要真帮上忙，还得别挡路、别占着人家的锅碗瓢盆帮倒忙。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>双方共享公开食谱，但观测按具身形态彻底异构——人类看多视角网格图、可启动/被阻塞技能及实测耗时（还能按需调 <code>ObjectMarks</code> 看食材上的占用徽章），机器人由后台 EGL 线程拍头+双腕 <code>640×480</code> 压缩 JPEG 和实测双臂位姿（只留近 2 轮图与 12 轮文省 Token）。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>人类吐 <code>start_task / put_down / wait / inspect</code> 技能指令，MLLM 机器人吐 <code>move_eef</code> 双臂绝对 3D 位姿走 IK 规划（纯 VLA 如 MolmoAct2/pi0.5 高频直吐连续动作块），开通信时附带可空 <code>say</code> 短语音；语音和内部笔记不计分，10Hz 状态与活动区间全量落盘。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>主打<strong>真实连续物理时间下的异步竞跑</strong>——在 <code>charged</code> 实时计费模式下，机器人调云端模型想 8 秒，世界和人类照常推进 8 秒（另配冻结时钟 <code>free</code> 和禁言模式对照）；双方经 <code>TalkChannel</code> 发带时间戳语音商量分工，机器人一开口即唤醒空闲人类，后台还有盘子守卫与死锁监测（只记不帮解锁）。</p>

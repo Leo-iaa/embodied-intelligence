@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">OmniDrones 是基于 Isaac Sim + TorchRL 全 GPU 并行（62.5Hz、单卡克隆千余空域）的多无人机飞控基准（六边形编队、4 机刚性连杆吊运、载荷追踪等），属于<strong>原生 MARL 非大模型</strong>。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 NVIDIA Isaac Sim 上建了一个 GPU 千倍并行加速的多无人机精密飞行控制基准（10+ 项多机任务），专门模拟真实空气动力学里的“下洗气流干扰”（上面的飞机吹翻下面的飞机）和刚性连杆拉扯——考多架四旋翼怎么稳稳保持六边形编队穿过狭缝、4 架机用连杆合力平稳吊运重物并追踪轨迹、或者密集换位不炸机。同样属于原生 MARL 底层飞控赛道，而非语言大模型。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每架机拿按实体分槽的 <code>TensorDict</code>——本机 23 维动力学状态（加身份/时间编码）、全邻机相对 3D 向量与间距/速度（防撞躲尾流），吊运任务再加 26 维共享载荷姿态速度，默认纯物理状态向量无图像。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>默认直驱下每架四旋翼直接输出 4 维连续旋翼油门（也可封装成姿态/角速率控制，或离散化对接 QMIX），无任何文本输出；油门经滞后电机模型算推力反扭矩，物理层实时叠加多机下洗气流（downwash）与刚性连杆拉扯力。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>零显式通信，靠 <code>PartialAttentionEncoder</code> 注意力汇聚邻机状态隐式协同，支持三大 MARL 路线——<code>HAPPO</code> 给每架机独立参数切片并按随机轮序传累积重要性因子单调改进、<code>MAPPO</code> 同拍 <code>vmap</code> 并行更新（可选集中 Critic），以及离散值分解 <code>QMIX</code> 用单调超网把局部 GRU-Q 混合成全局总值。</p>

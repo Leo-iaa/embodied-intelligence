@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3182,9 +3182,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">TDW-MAT 与 C-WAH 是刷榜最多的去中心化双脑（Alice &amp; Bob）物理搬运与家务鼻祖。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>多脑具身领域最经典的“双人搬家与整理家务”双子考场（Alice 和 Bob 搭档）：在 TDW-MAT 里，两台物理机器人要搜遍整套多房间房子，找齐 10 件指定食物/日用品，还得聪明地先拿篮子（1 个篮子能装 3 件，一趟就能搬 4 件！）全部搬回卧室床边；在 C-WAH 里则要在公寓里协同完成摆餐桌、放进洗碗机、做早饭等家务。两套题都逼着双脑权衡“自己埋头跑腿”还是“花时间跟队友沟通分战区”。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>TDW-MAT 里每机靠自己 90° 视角 <code>512×512</code> RGB-D 反投影建私有 <code>240×120</code> 语义图（队友只有走进镜头才看得到对方拿了啥），C-WAH 则读局部场景图；原版 CoELA 里图像用来建图，喂给大模型的是转写后的纯文本进度（剩余帧数、已探房间、近 3 轮对话/10 步动作）和动态生成的合法 A/B/C 选项单。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>模型单选一个字母（附 4 级容错解析，可选两步 CoT 思考），再由 A* 寻路拆成前进/转向/抓取/装篮/放下/发消息等 7 类底层原语落地；CoT 和聊天文案不直接算分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>最精妙的是把<strong>“发消息”做成和干活同台竞选的成本选项</strong>——每步先拟一句台词草稿挂成选项 <code>A</code>（禁连发刷屏），再权衡是发消息分战区划算，还是自己抓容器（1 篮装 3 物、单趟搬 4 件）划算；发消息既占一步决策还按字数扣物理帧数，底层异步推进到任意一机干完就回流（另配关闭通信的盲哑对照）。</p>

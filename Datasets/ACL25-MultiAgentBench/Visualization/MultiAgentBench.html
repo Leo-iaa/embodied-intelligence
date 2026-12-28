@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3177,9 +3177,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MultiAgentBench（MARBLE）的 Minecraft 赛道在 100 道蓝图建房题里专测多脑协作拓扑。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>这是 ACL 2025 大型多智能体协作基准 MARBLE 里的 3D 具身赛道——在 Minecraft 里出 100 道照蓝图盖房题，把 3 个独立 LLM 角色凑成施工队（1 号管拿料砌砖、2 号排先后工序、3 号搭拆脚手架），重点测星型、链型、树型、图型 4 种团队管理结构下，大家能不能把砖块位置、材质和朝向全砌对，完工后还不忘把临时脚手架拆干净。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>3 个独立端口的 <code>BaseAgent</code> <strong>全程纯文本/JSON 输入、无 RGB 截图</strong>；每轮灌入角色画像（1 号取材放块、2 号排施工序、3 号搭拆脚手架）、8 条施工常识卡、压缩蓝图坐标、可私聊邻居表，以及各自<strong>实际彼此隔离的私有记忆</strong>（虽挂共享记忆名但源码每机独立建 <code>BaseMemory</code>），查箱子或周边方块必须花一轮主动调感知工具。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>走 OpenAI Function Calling，每轮只执行吐出的第 1 个工具调用（11 个建造原语如 <code>withdrawItem / placeBlock / erectDirtLadder / handoverBlock</code> 加 1 个私聊工具，遇截断自动 4 倍 token 重试），思考文本与私聊全不计分（该赛道显式关掉 LLM 裁判）。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>一键切换 4 种拓扑——<code>Graph</code> 平级自规划、<code>Star</code> 中央工头派单、<code>Chain</code> 单棒接力、<code>Tree</code> 树状递归分包；任意拓扑都能调 <code>new_communication_session</code> 原地拉起最多 5 轮乒乓私聊，但发私聊会耗掉本轮唯一动作机会。</p>

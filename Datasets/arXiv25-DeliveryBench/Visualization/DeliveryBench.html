@@ -3312,8 +3312,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3421,9 +3421,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">DeliveryBench 把真实外卖平台经济搬进了 UE5 SimWorld 3D 开放城市，让 2–8 名不同厂商 VLM 骑手（GPT-5、Claude 3.7、Gemini 2.5、Qwen、Llama 等）同城运营 2 小时。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>把现实里的美团/UberEats 外卖平台经济原封不动搬进 UE5 3D 开放大城市，让 2–8 名不同大模型驱动的具身骑手（GPT-5、Claude、Gemini、Qwen 等）同城打 2 小时工比谁赚得最多。骑手既要抢单拼单、挑步行/电动车/公交、给冷热菜和榴莲分格放冰袋暖包防串味超时，又要盯紧自己的体力、电量和余额——忙不过来时还能掏钱发悬赏外包给同行代送代充，是一个典型的“边竞争边付费合作”商业沙盒。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每名骑手独享 Qt 主线程拍的 3 路视图（第一视角+小地图等）和详尽仪表盘（体力、电车电量与续航、余额、保温箱冷热隔层），同时共享全城公共订单池、悬赏互助板和私聊收件箱——注意 Gym 单机默认会把多机开关置 <code>0</code> 裁掉 8 条多机命令，完整竞合需显式开多机配置。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>每轮吐带 <code>future_plan</code> 的 JSON 或单行大写命令（30+ 指令含拼单、保温箱分格防串味、加冰/暖包、换步行/电车/租车/公交、发悬赏、TempBox 存取、私聊），自动将米换算为厘米驱动引擎，规划文案和聊天不直接给钱。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>跑出<strong>竞争与付费外包并存</strong>的开放市场——订单与充电桩靠中央 <code>CommsSystem</code> 互斥锁先到先得；忙不过来或快没电时，可花赏金发 4 类悬赏（代送/代取/代买/代充），系统托管赏金与垫付款、经 <code>TempBox</code> 中转箱物理交接，还内置帮手思考暂停计表和 5 分钟半薪宽限期。</p>

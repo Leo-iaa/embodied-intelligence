@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3186,9 +3186,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MDrive 把真实 UCLA 89 参与者大路口录包（V2XPnP 67 题）、NHTSA 事故前高危交互（112 题）与 InterDrive（46 题）共 225 场景和 39 种规划器预设统一到同一 CARLA 0.9.12 考场。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>UCLA 团队把三套最硬核的多车协同驾驶考场统进同一个 CARLA 平台，凑齐 225 个高危场景——包括真实 UCLA 大路口多达 89 个交通参与者的实测录包（V2XPnP 67 题）、美国交通部 NHTSA 事故前高危博弈（112 题）和 InterDrive 冲突场景（46 题），一次性横向对比 39 种车路协同感知与语言协商方案，还要抗住定位漂移、通信延迟和暴雨大雾压测。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每辆互联车收多目 RGB、车端 LiDAR 点云与导航航点；UCLA 实景里还能加 <code>--infra-collab</code> 接入 2 座实测标定的路口固定路侧 LiDAR 补盲（并支持一键注入定位误差 <code>_poseerr</code>、通信延迟 <code>_latency</code> 和恶劣天气压测）。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>不管底层换啥规划器，一律输出标准坐标系下的车体局部未来航点与 CARLA 油门/刹车/转向信号；开 <code>--openloop</code> 同步逐帧落盘预测航点 NPZ、BEV 检测框和路侧融合诊断日志，协商对话文本不计分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>把协同拆成两条正交轴同场横评——底层热插拔 4 种 V2X BEV 特征融合器（<code>F-Cooper / AttFuse / DiscoNet / CoBEVT</code> + 路侧点云），上层叠 <code>CoLMDriver</code> 动态拉群 V2V 语言或规则协商，另设零通信单车端到端（VAD / UniAD / LMDrive / TCP）作下界，一眼分清视野共享与语言协商各自贡献。</p>

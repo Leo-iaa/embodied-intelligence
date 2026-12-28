@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3177,9 +3177,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MECoBench 在 VirtualHome 3D 公寓里把“想干嘛”和“认编号”故意拆开。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 VirtualHome 3D 多房公寓里让多台智能体一起做家务（整理物品、做饭、收纳等），共 192 道题分成两大类——96 道自由并行分工题和 96 道房门上锁、必须隔门接力递物（<code>handover</code>）的分区受限题，核心用来横评 5 种常见多脑通信协议谁最省 Token 又不撞车。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每台机的主 VLM 只看自己前后左右 4 向无框全景图（绝不画红框或编号），配上去 ID 脱敏的私有房间 JSON 记忆、近 8 轮对话和报错回执（全局已完成进度会刷给全员）；第二阶段负责落地的 <code>Resolver VLM</code>（视觉定位副脑）才看带红框图和嵌入筛出的候选清单。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>主 VLM 吐语义动作 JSON（描述要抓啥）并更新记忆，再交 <code>Resolver VLM</code> 接地成精确 <code>object_id</code> 转 Unity 脚本，思考、聊天和记忆全不计分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>支持 5 种协议一键切——单轮广播 <code>base</code>、聊到全员亮 <code>&lt;READY&gt;</code> 的 <code>discuss_then_act</code>、Agent 0 统筹派活的 <code>leader_worker</code>、按序读写同一块黑板的 <code>shared_memory</code>，以及闭嘴的 <code>no_comm</code>；抢同一物体随机掷骰子判胜负，锁门题还得隔门 <code>handover</code> 递物。</p>

@@ -3077,8 +3077,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3304,9 +3304,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">VehicleArena 在 89 城真实 OSM 路网上跑 SUMO+Web3D 综合智能车考场（40 道 4 车 12 脑 <code>MultiLLM</code> + 180 道单车 3 脑 <code>Basic</code>）。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在全球 89 座真实城市的 OSM 路网上搭了一套“全能智能网联车”综合考场（含 40 道 4 辆 LLM 车同路硬博弈的 <code>MultiLLM</code> 多车题和 180 道单车题）：每辆车不只是开车不撞人，车里还坐着爱提要求的乘客（嫌热开空调、下雨开雨刮、晕车要开慢点），4 辆各怀私心的智能车在真实车流里抢道礼让，同时兼顾安全驾驶、座舱伺候和别把整条街搞大堵车。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>每次事件唤醒先<strong>冻结物理时钟</strong>，驾驶 VLM 独看现拍 <code>1024×960</code> 前+侧视 RGB 与 <code>1024×1024</code> 35° 雷达俯视图（严禁文本查车距防透视作弊），外加唤醒事件、近 1 轮无图历史和乘客诉求；同车乘客脑 PA 只看座舱近 10s 体感，裁判脑 Judge 只看事后快照，三脑彻底隔离。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>驾驶脑每次唤醒跑最多 16 轮强校验 OpenAI Tool Calls——既控车速/变道/打灯，又懒加载调 30+ 座舱设备（雨刮/空调/灯光），还能调 <code>schedule_next_wake</code> 自定几秒后再醒；源码铁律“口头承诺绝不计分”，嘴上说开雨刮没调工具不算数。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>车外 4 辆 LLM 车各有终点和乘客，<strong>零车际 V2V 聊天</strong>，全靠转向灯、车速和 0.1s 共享路权硬博弈（网络 I/O 绿线程并发，命令经隔离屏障按车序落盘防竞态）；车内是 PA 提需求 → 合并唤醒 Driver → Judge 在 <code>+0.1/+1/+3s</code> 三窗口静默验收。</p>

@@ -3077,8 +3077,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3277,9 +3277,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">Ella 是在纽约 3D 开放社区里跑 15 个独立操作系统进程的终身社交仿真。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 Genesis 引擎搭建的纽约 3D 开放虚拟社区里，养着 15 个各自有独立大脑、日常作息和长期记忆的具身市民，专门测真实社交场景里的“长期记忆 + 面对面协调”。考场设了两大典型玩法：一是“派对拉票赛（Influence Battle）”，看你能不能靠熟人网络口口相传，把全城人拉到指定派对现场；二是“领袖采购赛（Leadership Quest）”，只有组长知道要买哪 4 类东西，全组人受限于现金和双手容量，得当面开会拆单去不同商店买齐交差。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>彻底去中心化无上帝视角，每位市民只看自己第一视角 <code>512×512</code> RGB-D 和近距语音，把走过的街景沉淀成私有双层记忆——室外 <code>0.1m</code>/室内 <code>0.025m</code> 3D 语义体素图（能 0.5m 反查说话人真名）加 FAISS 时空情景库（无 GT 分割时调 VLM 看图写描述），随身受 <code>$50</code> 现金和双手限拿 2 件约束。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>15 个进程并发吐 <code>converse / navigate / enter / buy / pick / put</code> 高层动作字典交 Genesis <code>VicoEnv</code> 同步步进；嘴上答应得再好听也不直接加分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>没广播也没中央队长，必须真走到对方面前发起限长 15 秒的面对面聊天回调，聊完各自动态改写个人 <code>hourly_schedule</code> 作息表去履约；领袖采购赛还故意只把 4 类采购清单发给组长，逼全组圆桌开会拆单。</p>

@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3181,9 +3181,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">PillagerBench 是 2v2 限时 120 秒的 Minecraft 实时对抗赛（蘑菇争夺战 &amp; 公共农场做菜）。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 Minecraft 里打 2v2、每局死卡 120 秒的实时多人对抗赛，连打多回合看谁越打越精。赛道有两张地图：一是“蘑菇争夺战”，两队一边清史莱姆抢采再生蘑菇、一边故意往对方地盘倒史莱姆使坏；二是“公共农场做菜”，抢有限食材做菜递给服务员冲榜。重点考多脑团队能不能从上一局的血泪教训里总结因果规律、摸清对手套路，做到既分工刷分又精准拆台。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>源码实测 <strong>100% 纯文本零图像</strong>！赛前高层复盘吃规则、13 处 POI 精确坐标/分值表及上局落盘的因果图、敌我聊天与代码；开赛后红队两队员在独立线程各自吃本机分工、局部体素/背包、<code>onError</code> 报错栈和去重压缩后的聊天流。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>赛前高层吐因果三元组 JSON、敌情推断与 <code>[tactics]</code> 分工并预热首段代码；赛中两台独立 Voyager 吐单参 <code>async function(bot)</code> 异步 JS 函数，经 <code>@babel/core</code> AST 语法树硬校验后包进 <code>Promise.race</code> 限时跑，因果图、战术和喊话都不计分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>巧妙拆成<strong>赛前集中演进 + 赛中双线程并行</strong>——不计时赛前由全队共享高层跑 <code>Causal → Opponent → Tactics</code> 定分工（如一人清史莱姆抢菇、一人跨区倒史莱姆破坏）；120 秒开赛后双机独立端口跑 JS 并在线 <code>Critic → Action</code> 改代码（最多 10 次），除对战 5 类脚本对手还支持红蓝 4 线程全 LLM 20 回合自博弈。</p>

@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3177,9 +3177,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">DroneCATS 在 AirSim 3D 里考 4 架无人机并行找车牌、绕高墙找标牌或“三红牌数字求和进对应走廊”。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>在 AirSim（及 Isaac Sim / Tello 真机）3D 广域场景里派 4 架无人机协同执行航拍搜寻与跨机推理任务，最典型的三类关卡分别是：在偌大停车场分头找特定车牌号的车、绕过遮挡高墙定位目标标牌，以及高难度的“跨机拼线索”——3 架机各找 1 块红牌读出上面的数字，汇总求和后再派 4 号机飞进对应编号的走廊。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>主模式 <code>head_body</code> 严格上下分层——1 个总指挥 <code>HeadAgent</code> 静默抄送 4 机前视 RGB（可选加 1 张不印字体的俯视雷达图）、各机简报和近 40 轮私有账本；4 架飞行员 <code>BodyAgent</code> 在各自独立线程只看自己眼前 1 张前视图、最新自然语言 <code>order</code> 和近 5 步动作史，互不偷看队友画面也不看总指挥账本。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>总指挥吐 <code>{Drone_i: {state, order}}</code> JSON（严禁写像素坐标、转角或步长，只发物体关系收敛指令或 <code>HOLD</code>）；飞行员吐 4 选 1 飞控 JSON（<code>go</code> 带 <code>[0..1000]</code> 归一化像素点与估距、<code>rotate</code> 硬截断 <code>±90°</code>、<code>think</code> 二段自检、或 <code>finished</code> 报到达），经针孔反投影和自适应步长转 3D 飞行，账本和思考全不计分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>建 <code>2N+N</code> 条隔离 RPC 跑 <strong>1+4 异步分层指挥</strong>——4 机各飞各的互不拖慢，总指挥维护 <code>UNCHECKED / RULED OUT / CONFIRMED</code> 账本防扎堆、跨机求和再派 4 号机穿走廊；另设 <code>order_ttl</code> 防失联、报 <code>FINISHED</code> 瞬间唤醒总指挥复核（并配无队长盲飞和集中单脑 2×2 锁步对照）。</p>

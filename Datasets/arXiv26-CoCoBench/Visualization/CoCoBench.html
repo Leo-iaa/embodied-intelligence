@@ -3314,8 +3314,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3524,9 +3524,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">这套 AI2-THOR 室内多机考场跑起来特别直白。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>把 2–4 台家用机器人在 AI2-THOR 3D 房间里组队做日常整理与家务，专门把“多机协作难在哪”拆成 4 类考题——分工别扎堆（D1 负载均衡）、前后不能抢跑（D2 时序依赖，比如先切片再放盘）、抢同一把刀或水槽怎么让路（D3 资源互斥），以及隔区接力递东西（D4 接力传递），看 VLM 多脑到底在哪一环掉链子。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>2–4 台机只看自己 400×400 第一视角图（看不见队友画面），配上本机编号动作菜单、自己近 6 步私有历史和手持物——注意源码有个小“捷径”，每轮会把全局 <code>[✓/✗]</code> 任务进度条发给全员。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>每台机只吐 <code>REASON / ACTION / MSG</code> 三行短文本，代码抽 <code>ACTION</code> 编号查表落地，理由和聊天文案一分不给。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>默认 D1 模式下几台独立 VLM（视觉语言模型）同帧并发盲想、动作按顺序串行落盘抢物暴露撞车，全员落地后才把 <code>MSG</code> 贴共享留言板，队友下轮才看得到（也可切 D0 闭嘴或 C0 集中单脑）。</p>

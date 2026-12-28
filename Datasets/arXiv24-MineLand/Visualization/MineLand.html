@@ -2967,8 +2967,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3177,9 +3177,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">MineLand 是在 Fabric 服务器里能跑 2–48+ 名活体 Alex 智能体的大规模多脑生存与社会沙盒。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>搭了一个能同时塞进 2 到 48+ 个活体 Minecraft 角色的大型多脑生存与社会沙盒，覆盖 7 大类、3,298 项任务——包括全员不能死一个人的荒野生存、分工采矿采集、组队打怪战斗、照蓝图合建建筑、甚至排练舞台剧和个人竞争。核心亮点是给每个角色装了真实饥饿/血量/氧气和 50 格近距听觉限制，彻底告别“全图上帝视角”，考大规模群体在信息残缺下的自主配合。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>彻底砍掉上帝视角外挂，每 tick 每名角色只拿第一视角 RGB、脚边极小的 <code>3×3×3</code> 局部体素、真实的血量/饥饿/氧气生理值、私有背包，以及仅限 <strong>50 格以内</strong> 的聊天和受伤事件（建造题额外附蓝图 PNG），还注入大五人格。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>各子脑按 Pydantic 强约束吐结构化 JSON（如 <code>ActionInfo{Explain, Plan, Code}</code>），其中 <code>Code</code> 允许自由写带循环和 <code>bot.chat</code> 的整段异步 Mineflayer JS 协程；<code>Explain</code>、<code>Plan</code> 和内部 <code>Critic</code> 自评全不计分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>采用低频思考 + 高频协程双速引擎——平时 <code>SelfCheck</code> 秒回 <code>Action.RESUME</code> 零 LLM 消耗续跑；一旦 50 格内被队友点名喊话、自己受伤、协程满 500 tick 超时或连报错，立刻用 <code>AbortController</code> 掐断旧协程重规划，靠近距喊话与丢物互助配合（另支持个人竞争模式）。</p>

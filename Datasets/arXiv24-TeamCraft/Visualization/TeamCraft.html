@@ -3077,8 +3077,8 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 }
 .mft-plain-body p.mft-plain-lead {
   color: #0f172a;
-  font-weight: 600;
-  padding-bottom: 6px;
+  font-weight: 400;
+  padding-bottom: 8px;
   border-bottom: 1px dashed #bae6fd;
 }
 .mft-plain-body p.mft-plain-item {
@@ -3277,9 +3277,9 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 
     <!-- mft-plain-story-v1 -->
     <div class="mft-plain-story">
-      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体流程（大致任务 → 拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
       <div class="mft-plain-body">
-        <p class="mft-plain-lead">TeamCraft 在 Minecraft 5×5 平台上考 2–4 台机协同建造、拆除、耕种与冶炼。</p>
+        <p class="mft-plain-lead"><strong class="mft-plain-tag">🎯 这篇论文大致任务是干啥的：</strong>把 2–4 个 Minecraft 机器人放到一块 5×5 的方块平台上，靠“眼睛看图、不靠嘴聊”默契干活。任务一共四大类：照着三视图蓝图搭 3D 积木建筑、把场上多余建筑拆除清空、合伙开垦种庄稼，以及用熔炉协同烧矿冶炼，重点考多机在全盲无语音交流的情况下能不能看懂彼此进度、不放错方块。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📥 先看每个智能体拿啥信息：</strong>开局由隐身旁观者 <code>bot4</code> 从三个正交方位拍 1 张固定 <code>2×2</code> 三视图蓝图（建造题拍完清空平台）；之后去中心化 <code>dec</code> 模式下，每机只吃「固定 2×2 蓝图 + 自己最新第一视角 RGB」两张图和私有历史——注意源码默认 <code>--mode cen</code> 是全队拼图的集中单脑，且 <code>dec</code> 首轮仍会列出全队初始背包，第 2 轮起才只报本机背包。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">📤 再看大脑输出啥：</strong>微调过的 7B VLA 直接吐单行相对坐标 JS 原语（如 <code>placeItem(bot1, 'dirt', new Vec3(0,0,0))</code>），不能写推理也不准自由写循环，代码加上平台中心还原绝对坐标后包进 <code>Promise.all</code> 并发执行，夹废话直接报错不给分。</p>
         <p class="mft-plain-item"><strong class="mft-plain-tag">🗣️ 队友之间怎么通信配合：</strong>彻底<strong>零机间语言通信</strong>（评测从不把聊天喂进 Prompt），各机在同一冻结快照上盲选动作，跨轮全靠眼睛看平台上刚放好的方块、队友站位和各异的初始材料配比来隐式补空。</p>
