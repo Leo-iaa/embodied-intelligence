@@ -1,8 +1,10 @@
-# 大型外部代码仓库与原始数据集保留在本地（同时保留全部 43 个 Code/.git 嵌套仓库原样）
+# 大型外部代码仓库、原始数据集与本地压缩包保留在本地（同时保留全部 43 个 Code/.git 嵌套仓库原样）
 Datasets/*/Code/
 Datasets/*/Data/
 Datasets/*/code/
 Datasets/*/data/
+Datasets/*/*.zip
+Datasets/*/*.tar.gz
 
 # 系统与临时文件
 .DS_Store
