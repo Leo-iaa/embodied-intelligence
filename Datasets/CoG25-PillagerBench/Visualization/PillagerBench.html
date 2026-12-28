@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3121,6 +3159,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">PillagerBench 是 2v2 限时 120 秒的 Minecraft 实时对抗赛（蘑菇争夺战 &amp; 公共农场做菜）：<strong>先看每个智能体拿啥信息：</strong>源码实测 <strong>100% 纯文本零图像</strong>！赛前高层复盘吃规则、13 处 POI 精确坐标/分值表及上局落盘的因果图、敌我聊天与代码；开赛后红队两队员在独立线程各自吃本机分工、局部体素/背包、<code>onError</code> 报错栈和去重压缩后的聊天流。<strong>再看大脑输出啥：</strong>赛前高层吐因果三元组 JSON、敌情推断与 <code>[tactics]</code> 分工并预热首段代码；赛中两台独立 Voyager 吐单参 <code>async function(bot)</code> 异步 JS 函数，经 <code>@babel/core</code> AST 语法树硬校验后包进 <code>Promise.race</code> 限时跑，因果图、战术和喊话都不计分。<strong>队友之间怎么通信配合：</strong>巧妙拆成<strong>赛前集中演进 + 赛中双线程并行</strong>——不计时赛前由全队共享高层跑 <code>Causal → Opponent → Tactics</code> 定分工（如一人清史莱姆抢菇、一人跨区倒史莱姆破坏）；120 秒开赛后双机独立端口跑 JS 并在线 <code>Critic → Action</code> 改代码（最多 10 次），除对战 5 类脚本对手还支持红蓝 4 线程全 LLM 20 回合自博弈。<strong>最后怎么算分：</strong>裁判 Bot 实时写游戏 <code>Scores</code> 记分板每秒落盘——蘑菇战每采 1 朵 +1 分（史莱姆 <code>≤7</code> 块才再生），做菜战每 40 tick 结算递给服务员的前 3 种锁定食物（第 4 种直接吞掉），离线汇总得分、净分差、胜率与跨回合适应曲线。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

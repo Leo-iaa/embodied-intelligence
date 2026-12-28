@@ -3044,6 +3044,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3226,6 +3264,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">PARTNR 是 Habitat 3.0 住宅里的人机长程家务考场，有个极易搞混的真相：<strong>先看每个智能体拿啥信息：</strong>RGB-D 画面只给底层感知和技能网用，<strong>喂进大模型大脑的全是纯文本</strong>！机器人和仿真人类各自读私有局部符号 <code>WorldGraph</code>（已探索出的房间家具物体文字表）、上步技能 <code>Result:</code> 回执，以及刻意不对称的工具箱（机器人只会搬运，人类独占清洁/注水/通电等 5 项状态技能），还可用实时 EBNF 语法锁防胡编物体名。<strong>再看大脑输出啥：</strong>每次醒来吐一段 ReAct 文本（<code>Thought</code> + 单条符号技能如 <code>Rearrange</code>、<code>Fill</code> 或瞬时查询），交给底层跑几十帧的多步技能落地，思考文案不计分。<strong>队友之间怎么通信配合：</strong>底层物理每步齐走，大脑是<strong>事件驱动异步唤醒</strong>——谁的技能先干完或报错谁才单独调 LLM；默认没有聊天室，全靠看局部世界图变化、<code>Wait[]</code> 等前置以及调 <code>FindAgentActionTool</code> 偷瞄队友正干啥来隐式配合（另设集中单脑对照）。<strong>最后怎么算分：</strong>逐帧记录每条物理谓词首次成立时刻，终局拿时空约束矩阵（先后 DAG、终态保持、同/异家具）一票否决抢跑或搞乱终态的命题，算出合规完成度 PC 和成功率 SR。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

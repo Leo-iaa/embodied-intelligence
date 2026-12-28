@@ -3044,6 +3044,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3217,6 +3255,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">TeamCraft 在 Minecraft 5×5 平台上考 2–4 台机协同建造、拆除、耕种与冶炼：<strong>先看每个智能体拿啥信息：</strong>开局由隐身旁观者 <code>bot4</code> 从三个正交方位拍 1 张固定 <code>2×2</code> 三视图蓝图（建造题拍完清空平台）；之后去中心化 <code>dec</code> 模式下，每机只吃「固定 2×2 蓝图 + 自己最新第一视角 RGB」两张图和私有历史——注意源码默认 <code>--mode cen</code> 是全队拼图的集中单脑，且 <code>dec</code> 首轮仍会列出全队初始背包，第 2 轮起才只报本机背包。<strong>再看大脑输出啥：</strong>微调过的 7B VLA 直接吐单行相对坐标 JS 原语（如 <code>placeItem(bot1, 'dirt', new Vec3(0,0,0))</code>），不能写推理也不准自由写循环，代码加上平台中心还原绝对坐标后包进 <code>Promise.all</code> 并发执行，夹废话直接报错不给分。<strong>队友之间怎么通信配合：</strong>彻底<strong>零机间语言通信</strong>（评测从不把聊天喂进 Prompt），各机在同一冻结快照上盲选动作，跨轮全靠眼睛看平台上刚放好的方块、队友站位和各异的初始材料配比来隐式补空。<strong>最后怎么算分：</strong>直接读服务器真实体素与背包产量——建造用 <code>命中数 ÷ max(应放数, 实放数)</code> 专罚乱放废块，拆除算清空率，耕种冶炼算全队净产出，满 <code>1.0</code> 才算成功 SR 并按 5 档泛化分桶出表。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

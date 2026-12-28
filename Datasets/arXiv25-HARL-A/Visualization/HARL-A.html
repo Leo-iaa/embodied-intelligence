@@ -3279,6 +3279,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3361,6 +3399,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">HARL-A 是基于 NVIDIA Isaac Lab <code>DirectMARLEnv</code>、可并发 4,096 块场地的跨形态异构多机器人协同与对抗基准，属于<strong>原生异构 MARL 非大模型</strong>：<strong>先看每个智能体拿啥信息：</strong>彻底告别强行补零对齐维度——同一场地里每种形态只拿匹配自身本体的传感器张量字典，比如四足 ANYmal-C 看 48/66 维（含 12 腿关节）、人形 H1 看 72 维（含 19 关节）、轮车 Leatherback 看 24 维、炮台 MiniTank 看 10 维、无人机 Crazyflie 看 12 维，默认纯物理状态无图像（局部预留鱼眼深度相机）。<strong>再看大脑输出啥：</strong>策略输出异构连续动作字典 <code>{robot_i: Tensor}</code>，在同一 200Hz 物理步分流给 4 种截然不同的执行器——四足 12 维关节位置伺服、人形 19 维直接关节力矩、轮车 2 维油门转向、炮台 2 维转速或无人机 4 维总推力加三轴力矩，无自然语言输出。<strong>队友之间怎么通信配合：</strong>零显式通信，因不同形态维度不等必须关参数共享（<code>share_param=False</code>）配独立维度 MLP Actor——合作任务用 <code>HAPPO</code> 随机轮序更新配集中 Critic 对齐步频，双队异构对抗（四足狗 vs 轮车踢球、炮台打无人机）用 <code>HAPPO_ADV</code> 支持 <code>parallel</code>、<code>ladder</code> 交替冻结胜方和 <code>leapfrog</code> 蛙跳三种课程防早崩（同构任务另配 <code>MAPPO</code> 共享/去共享对照）。<strong>最后怎么算分：</strong>重置瞬间把硬胜负写进日志彻底防刷密集奖——2v2 足球看真实入球 <code>±20</code> 零和奖和队级进球率，3D Galaga 看炮管 <code>&lt;0.05 rad</code> 截获胜率 vs 无人机 <code>&lt;0.2m</code> 突防胜率，跨形态控球则按物体实测速度误差算按秒归一化回报（任一机跌倒全队重置）。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

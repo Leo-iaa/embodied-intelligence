@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3108,6 +3146,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">Lies-We-Can-See 把 2v6 具身狼人杀搬进 MineLand 3D Minecraft 太空船（2 名互知身份伪装者 vs 6 名船员）：<strong>先看每个智能体拿啥信息：</strong>8 名独立 <code>Aria</code> 大脑每步拿各自第一视角 RGB 帧（VLM 模式直接送击杀/报警/环视模块）、<code>StateBuilder</code> 状态（注意默认 <code>--state-mode privileged</code> 会跨步记住见过的人位置，且死亡名单全局同步）、私有 <code>SemanticMemory</code> 怀疑度档案和 <code>SkillMemory</code> 经验（也能抹除 RGB 切无视觉/规则消融）。<strong>再看大脑输出啥：</strong>各子模块强约束吐 JSON（<code>json_object</code>）——移动与任务现场生成异步 Mineflayer JS 落地，击杀/报警/逃跑改写物理状态，会议和投票模块分别吐公开辩词与投票目标/<code>skip</code>；辩词写得再花哨也不直接加分，必须真说服别人投对/投错票。<strong>队友之间怎么通信配合：</strong>全剧在<strong>并发漫游 ↔ 3 轮轮流会议</strong>间切换——漫游期 8 脑并发跑潜行背刺、假做任务或船员多步环视抓现行（死掉船员变幽灵仍继续做任务）；遇尸体或拍灯立刻全员中断进会议，先反思更新怀疑度，再按顺序辩论 3 轮甩锅互保，最后并发投票驱逐（源码另有细节：推理模型上船员思考深度被压成 <code>minimal</code>）。<strong>最后怎么算分：</strong>满 200 步或分胜负写 <code>game.log</code>（任一 Bot 掉线判 <code>INVALID</code>），离线正则自动抽阵营胜负与 4 种赢法、暗杀击杀数、船员投票准确率 <code>vote_accuracy</code>、伪装者自报率及 144 组跨模型精确美元成本。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

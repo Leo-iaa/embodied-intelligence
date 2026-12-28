@@ -3279,6 +3279,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3361,6 +3399,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">MQE 是 Isaac Gym GPU 并行仿真里的 13 个多四足机器狗协作基准（牧羊、推箱、跷跷板、足球等），属于<strong>原生 MARL 神经网络而非大模型</strong>：<strong>先看每个智能体拿啥信息：</strong>高低层观测彻底分层——高层策略只吃 14–34 维紧凑连续物理状态向量（<code>one-hot</code> 狗号 + 自身 6D 位姿 + 经 <code>torch.flip</code> 对称翻转拼接的队友 6D 位姿 + 羊/箱/窄门坐标，默认无图像），底层步态网独自消化 30 步×70 维 = 2100 维高频关节历史。<strong>再看大脑输出啥：</strong>高层每只 Unitree Go1 机器狗只吐 3 维连续底盘速度指令 <code>[vx, vy, vyaw]</code>（经双重缩放限幅），交由预训练冻结的 <code>Walk-These-Ways</code> 步态网和执行器网实时译成 12 个电机力矩，经 PhysX 推 4 子步，无任何文本输出。<strong>队友之间怎么通信配合：</strong>零显式语言通信，全靠观测张量里的身份位和队友位姿隐式分边包抄，支持三种 OpenRL MARL 算法切换——<code>DPPO/PPO</code> 共享循环 GRU 策略摊平并行、<code>JRPO</code> 训练期联合优化整队动作概率比防震荡，以及 <code>MAT</code> 用 Transformer 把多只狗当序列自回归依次出动作防挤门撞车。<strong>最后怎么算分：</strong>纯物理刚体实时计分——各任务 Wrapper 按过门羊数/近门指数分、箱子 X 向位移或跷跷板抬高与防跌落惩罚算出团队共享标量奖发给全队（任一狗翻倒或超时局部重置该场），经 <code>batch_rewards()</code> 归一化写进 TensorBoard / WandB 对比收敛与回报。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

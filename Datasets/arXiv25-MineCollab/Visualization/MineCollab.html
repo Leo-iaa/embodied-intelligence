@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3122,6 +3160,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">MineCollab 把 2–5 名 Minecraft 角色拆成独立 OS Node.js 子进程来做合成树、烹饪和 3D 建造：<strong>先看每个智能体拿啥信息：</strong>标准评测默认关视觉，<strong>100% 纯文本符号输入</strong>！每轮动态把本机目标、实时坐标周边方块、完全私有的 36 格背包、≤500 字滚动记忆和被黑名单裁剪后的合法 <code>!command</code> 手册填进模板——考卷常把材料拆成互补、地狱厨房更是互换对方食谱或封禁查配方命令。<strong>再看大脑输出啥：</strong>每轮说一段给队友听的自然语言，顺带敲至多 1 条内联命令（如 <code>!givePlayer</code>、<code>!craftRecipe</code>、<code>!checkBlueprintLevel</code>）；全局黑名单硬封 <code>!newAction</code> 严禁自己写 JS，物品名过 <code>mcdata</code> 强校验，聊天话术不给分。<strong>队友之间怎么通信配合：</strong>无中央队长，各进程经 Mindserver Socket.IO 开展行动级 1v1 点对点私聊——带 1v1 占线拒绝锁防群聊串台，收到队友消息立刻暂停自驱响应，等 30 秒没回按 30s→60s→120s 指数催促防死锁，聊完走近 <code>!givePlayer</code> 物理递料。<strong>最后怎么算分：</strong>每 <code>300ms</code> 自动轮询——普通合成/烹饪任意一机背包凑齐即得 <code>1</code> 分，地狱厨房走共享文件双锁必须两人各自做出己方菜才通关，3D 建造则逐格比对全部体素（含空气格）算 <code>0–100%</code> 匹配率。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

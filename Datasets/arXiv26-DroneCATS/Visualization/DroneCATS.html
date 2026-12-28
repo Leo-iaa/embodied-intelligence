@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3117,6 +3155,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">DroneCATS 在 AirSim 3D 里考 4 架无人机并行找车牌、绕高墙找标牌或“三红牌数字求和进对应走廊”：<strong>先看每个智能体拿啥信息：</strong>主模式 <code>head_body</code> 严格上下分层——1 个总指挥 <code>HeadAgent</code> 静默抄送 4 机前视 RGB（可选加 1 张不印字体的俯视雷达图）、各机简报和近 40 轮私有账本；4 架飞行员 <code>BodyAgent</code> 在各自独立线程只看自己眼前 1 张前视图、最新自然语言 <code>order</code> 和近 5 步动作史，互不偷看队友画面也不看总指挥账本。<strong>再看大脑输出啥：</strong>总指挥吐 <code>{Drone_i: {state, order}}</code> JSON（严禁写像素坐标、转角或步长，只发物体关系收敛指令或 <code>HOLD</code>）；飞行员吐 4 选 1 飞控 JSON（<code>go</code> 带 <code>[0..1000]</code> 归一化像素点与估距、<code>rotate</code> 硬截断 <code>±90°</code>、<code>think</code> 二段自检、或 <code>finished</code> 报到达），经针孔反投影和自适应步长转 3D 飞行，账本和思考全不计分。<strong>队友之间怎么通信配合：</strong>建 <code>2N+N</code> 条隔离 RPC 跑 <strong>1+4 异步分层指挥</strong>——4 机各飞各的互不拖慢，总指挥维护 <code>UNCHECKED / RULED OUT / CONFIRMED</code> 账本防扎堆、跨机求和再派 4 号机穿走廊；另设 <code>order_ttl</code> 防失联、报 <code>FINISHED</code> 瞬间唤醒总指挥复核（并配无队长盲飞和集中单脑 2×2 锁步对照）。<strong>最后怎么算分：</strong>任一机报到达或满 60 步，独立裁判 <code>judge.py</code> 用全局坐标量到目标锚点（车牌题取前后双牌最近值）<code>≤5.0m</code>，<strong>并且</strong>零延迟调 <code>simGetDetections</code> 确认目标在视野无遮挡才算成功。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

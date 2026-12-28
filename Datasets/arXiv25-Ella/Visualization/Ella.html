@@ -3044,6 +3044,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3217,6 +3255,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">Ella 是在纽约 3D 开放社区里跑 15 个独立操作系统进程的终身社交仿真：<strong>先看每个智能体拿啥信息：</strong>彻底去中心化无上帝视角，每位市民只看自己第一视角 <code>512×512</code> RGB-D 和近距语音，把走过的街景沉淀成私有双层记忆——室外 <code>0.1m</code>/室内 <code>0.025m</code> 3D 语义体素图（能 0.5m 反查说话人真名）加 FAISS 时空情景库（无 GT 分割时调 VLM 看图写描述），随身受 <code>$50</code> 现金和双手限拿 2 件约束。<strong>再看大脑输出啥：</strong>15 个进程并发吐 <code>converse / navigate / enter / buy / pick / put</code> 高层动作字典交 Genesis <code>VicoEnv</code> 同步步进；嘴上答应得再好听也不直接加分。<strong>队友之间怎么通信配合：</strong>没广播也没中央队长，必须真走到对方面前发起限长 15 秒的面对面聊天回调，聊完各自动态改写个人 <code>hourly_schedule</code> 作息表去履约；领袖采购赛还故意只把 4 类采购清单发给组长，逼全组圆桌开会拆单。<strong>最后怎么算分：</strong>零 LLM 裁判，离线遍历全天上万步轨迹和现金账本——派对拉票赛（IB）严卡 <code>14:30–15:00</code> 核验全城肉身进屋或距广场 <code>&lt;5m</code> 的到场率；领袖采购赛（LQ）对 4 类商品按 <code>min(交付, 目标)</code> 截断防超买刷分，再算总花销与沟通次数。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

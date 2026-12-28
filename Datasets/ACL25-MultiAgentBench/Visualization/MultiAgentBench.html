@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3117,6 +3155,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">MultiAgentBench（MARBLE）的 Minecraft 赛道在 100 道蓝图建房题里专测多脑协作拓扑：<strong>先看每个智能体拿啥信息：</strong>3 个独立端口的 <code>BaseAgent</code> <strong>全程纯文本/JSON 输入、无 RGB 截图</strong>；每轮灌入角色画像（1 号取材放块、2 号排施工序、3 号搭拆脚手架）、8 条施工常识卡、压缩蓝图坐标、可私聊邻居表，以及各自<strong>实际彼此隔离的私有记忆</strong>（虽挂共享记忆名但源码每机独立建 <code>BaseMemory</code>），查箱子或周边方块必须花一轮主动调感知工具。<strong>再看大脑输出啥：</strong>走 OpenAI Function Calling，每轮只执行吐出的第 1 个工具调用（11 个建造原语如 <code>withdrawItem / placeBlock / erectDirtLadder / handoverBlock</code> 加 1 个私聊工具，遇截断自动 4 倍 token 重试），思考文本与私聊全不计分（该赛道显式关掉 LLM 裁判）。<strong>队友之间怎么通信配合：</strong>一键切换 4 种拓扑——<code>Graph</code> 平级自规划、<code>Star</code> 中央工头派单、<code>Chain</code> 单棒接力、<code>Tree</code> 树状递归分包；任意拓扑都能调 <code>new_communication_session</code> 原地拉起最多 5 轮乒乓私聊，但发私聊会耗掉本轮唯一动作机会。<strong>最后怎么算分：</strong>旁观者裁判 Bot <code>build_judger.py</code> 定时实地逐格查方块，位置、材质、朝向全对才算命中，算 <code>block_hit_rate × 5</code> 总分，外加抓漏拆脚手架的五视图轮廓分、并发效率 <code>efficiency</code> 和负载均衡 <code>BAUS</code>。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

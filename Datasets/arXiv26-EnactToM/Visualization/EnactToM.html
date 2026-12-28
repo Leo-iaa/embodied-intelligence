@@ -3279,6 +3279,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3361,6 +3399,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">EnactToM 是在 Habitat 3.0 多房住宅里专考 2–6 台去中心化机器人“不仅干完活，还要真懂别人脑子里知道啥”的高阶心智基准（300 题）：<strong>先看每个智能体拿啥信息：</strong>标准模式下每台机上下文严格隔离，只拿公共任务、独享的 <code>agent_secrets</code> 私有秘密、本机合法工具、定向收件箱和沿途周边文本摘要（开视觉模式才加 <code>VisualObservationStore</code> 按需挑帧句柄）；考卷还叠房间门禁、动作反转和跨房远程 <code>state_mirroring</code> 镜像机关制造天然盲区。<strong>再看大脑输出啥：</strong>分两拍交卷——回合内吐 <code>Thought + Action[args]</code>（Habitat 技能或定向 <code>Communicate</code>），物理回合结束立刻追加“终局心智笔试”，各机带着整局记忆按严格 JSON 签名回答 1–3 阶嵌套知识探针（如“预测队友 1 会怎么回答 38 号柜开没开”）。<strong>队友之间怎么通信配合：</strong>常把通信图切成长链（如 <code>0↔1↔2</code>）且硬卡每人仅 <code>1–3</code> 条消息的极限带宽，逼多脑极限压缩信息、找中间人接力传话，混杂利益题里乱广播还会泄密；同时提供全知 <code>baseline</code>（共享全部秘密并注入 <code>ReadAgentTrajectoryTool</code> 直接偷看队友思考链）作天花板对照。<strong>最后怎么算分：</strong>同时过三关加稳定性校验——① Habitat PDDL 物理谓词硬核验算功能成功率；② 终局嵌套探针分（2/3 阶探针先问被预测队友拿真实回答再逐字段比对，只算最外层根探针）；③ 请 LLM 裁判审计防泄密分与带宽效率；④ 多次重跑同时算 <code>pass@k</code> 与看次次全成的 <code>pass^k</code>。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

@@ -3279,6 +3279,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3361,6 +3399,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">CHAIC 是 ThreeDWorld 里覆盖室内外 8 类身体物理受限（轮椅被堵、高处够不着、低处弯不下、限重 100kg 搬不动家具、户外骑车看娃）的隐式助人考场：<strong>先看每个智能体拿啥信息：</strong>核心是<strong>故意制造信息不对称</strong>——受限人类（Agent 0）握精确清单但身体受限，助手机器人（Agent 1）只拿宽泛候选大集合，全靠自己 <code>256×256</code> 第一视角 RGB-D 反投影建 2D 占据图、每 15 帧跑一次 <code>MMAction</code> 视频行为识别器看人类抓/放成败（VLM 模式外加近 10 帧图）以及人类历史手持物来“无声读心”。<strong>再看大脑输出啥：</strong>助手空闲时从动态合法菜单单选 1 条高层子计划（如 <code>remove obstacle</code> 清障、拿篮子装 3 件、送床或追娃，另支持 <code>SmartHelp</code> 5 帧滑窗对手建模网络），经 A* 拆成几十帧底层离散字典驱动 TDW；思维链和清障本身不直接给完成率加分子。<strong>队友之间怎么通信配合：</strong>全程<strong>零语音、异步空闲触发</strong>——人类绝不开口求助，谁动作结束谁重规划；助手得从视觉和行为识别里读懂人类在哪 <code>pick up, fail</code> 或被路障卡壳并主动补位，3 机户外购物局里儿童还有 20% 概率乱跑，助手得放下搬运贴近 2.5m 内哄回（另配 <code>--oracle</code> 上界对照）。<strong>最后怎么算分：</strong>纯物理落位硬核验（3,000 帧预算，户外家具 1,500 帧）——目标物落区 200 帧内自动冻结防滚落，室内按正确件数算搬运率 <code>avg_finish</code>（搬错非目标记 0），户外家具按质量加权，3 机局另算儿童走失率 <code>avg_emergency_rate</code>。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">

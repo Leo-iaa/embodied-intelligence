@@ -2934,6 +2934,44 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
+
+/* mft-plain-story-css-v1 */
+.mft-plain-story {
+  background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
+  border: 1.5px solid #bae6fd;
+  border-left: 5px solid #0284c7;
+  border-radius: 14px;
+  padding: 15px 19px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.06);
+  overflow-wrap: anywhere;
+}
+.mft-plain-head {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+}
+.mft-plain-body {
+  font-size: 13.6px;
+  line-height: 1.82;
+  color: #1e293b;
+  margin: 0;
+}
+.mft-plain-body strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.mft-plain-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  background: rgba(2, 132, 199, 0.09);
+  color: #0369a1;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+/* /mft-plain-story-css-v1 */
 </style>
 </head>
 <body>
@@ -3117,6 +3155,13 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <h2 class="sec-title"><span class="sec-num num-slate">3</span>以多脑为中心的端到端数据流、交互与评分图解（可展开树状流程图）</h2>
       <span class="sec-sub">先看 5 步竖向主干秒懂全局 · 点每张卡片右侧 ＋ 展开详细字段、多脑交互与评分公式</span>
     </div>
+
+    <!-- mft-plain-story-v1 -->
+    <div class="mft-plain-story">
+      <div class="mft-plain-head">🗣️ 一分钟大白话讲透整体数据流（拿啥信息 → 吐啥输出 → 怎么通信 → 怎么算分）</div>
+      <p class="mft-plain-body">MineLand 是在 Fabric 服务器里能跑 2–48+ 名活体 Alex 智能体的大规模多脑生存与社会沙盒：<strong>先看每个智能体拿啥信息：</strong>彻底砍掉上帝视角外挂，每 tick 每名角色只拿第一视角 RGB、脚边极小的 <code>3×3×3</code> 局部体素、真实的血量/饥饿/氧气生理值、私有背包，以及仅限 <strong>50 格以内</strong> 的聊天和受伤事件（建造题额外附蓝图 PNG），还注入大五人格。<strong>再看大脑输出啥：</strong>各子脑按 Pydantic 强约束吐结构化 JSON（如 <code>ActionInfo{Explain, Plan, Code}</code>），其中 <code>Code</code> 允许自由写带循环和 <code>bot.chat</code> 的整段异步 Mineflayer JS 协程；<code>Explain</code>、<code>Plan</code> 和内部 <code>Critic</code> 自评全不计分。<strong>队友之间怎么通信配合：</strong>采用低频思考 + 高频协程双速引擎——平时 <code>SelfCheck</code> 秒回 <code>Action.RESUME</code> 零 LLM 消耗续跑；一旦 50 格内被队友点名喊话、自己受伤、协程满 500 tick 超时或连报错，立刻用 <code>AbortController</code> 掐断旧协程重规划，靠近距喊话与丢物互助配合（另支持个人竞争模式）。<strong>最后怎么算分：</strong>7 类任务配 5 套自动裁判——协作生存死 1 人全队计时立刻清零重算，采集/战斗查背包总量或真实击杀，开放建造靠固定相机算相对空地的 ORB/MineCLIP 视觉分，舞台剧算字符级 LCS 召回率与防废话精准率。</p>
+    </div>
+    <!-- /mft-plain-story-v1 -->
 
     <div class="mft-shell" id="mftFlowTree">
       <div class="mft-topbar">
