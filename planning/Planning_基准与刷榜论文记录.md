@@ -1,6 +1,6 @@
 # 多智能体具身规划 — 基准引用量与刷榜论文记录
 
-> **更新时间**：2026-12-28 · **数据源**：OpenAlex + Semantic Scholar 实时引文图谱（共扫描 900 篇施引文献） · **离线交互版**：[Planning_Benchmark_SOTA_Report.html](Planning_Benchmark_SOTA_Report.html)
+> **更新时间**：2026-12-28 · **数据源**：OpenAlex + Semantic Scholar 实时引文图谱（共扫描 900 篇施引文献）+ 25 篇基准与 24 篇刷榜方法原文表格逐字核验 · **离线交互总榜**：[Planning_Benchmark_SOTA_Report.html](Planning_Benchmark_SOTA_Report.html) · **每篇基准页内嵌三线表**：全部 25 篇基准 HTML 均已新增「⑥ 刷榜展示」（共 69 张子表 / 597 条零编造实测行）
 
 ## 一、全库 25 篇基准实时引用量排名
 
@@ -29,7 +29,7 @@
 | 21 | **VehicleArena** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 1 | 0 | 2609.35916 |
 | 22 | **CoCoBench** | arXiv 2026 | 展示 | 室内多机物体操作类 | 0 | 0 | 2608.28266 |
 | 23 | **HM3D-M3** | arXiv 2026 | 展示 | 多机广域协同目标搜索类 | 0 | 0 | 2610.20121 |
-| 24 | **MDrive** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 0 | 0 | 2506.03152 |
+| 24 | **MDrive** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 0 | 0 | 2605.10904 |
 | 25 | **COOK-E** | arXiv 2026 | 展示 | 室内多机物体操作类 | 0 | 0 | 2612.27404 |
 
 ## 二、重点基准刷榜方法三线表汇总
@@ -46,7 +46,7 @@ ThreeDWorld 多机搬运（TDW-MAT，24/48 题，指标 Transport Rate ↑ / Eff
 |---|---|---|---|---|---|---|
 | **CoELA (官方基线)** | ICLR 2024 | 真去中心化双脑 | GPT-4 / Llama-2 | TDW-MAT 24 题 & C-WAH 10 题（RGB-D 建图转文本 + 自然语言通信） | TDW-MAT TR ≈ 62.5%–71.0%（随感知设定）；C-WAH ≈ 60.4–70+ 步（基线参照） | arXiv:2307.02485 Table 1–2 |
 | **REVECA** | AAAI 2025 (23引) | 真去中心化双脑 | GPT-4 / GPT-3.5 | TDW-MAT & C-WAH（信息相关性按需通信 + 相对邻近度 + 轨迹信念校验） | TDW-MAT TR 达 ~81.25%（跨房撞活显著减少），C-WAH 步数与通信频次双降 | arXiv:2405.16751 Table 1–2 |
-| **COMBO** | ICLR 2025 | 去中心化（零通信视觉脑补） | 视频扩散世界模型 + LLM | TDW-MaCo / TDW-MAT（无语言通信，靠组合世界模型与束搜索推演队友意图） | 在零通信条件下显著提升多机协作完成率并逼近有通信基线（默认配 1 COMBO + 规则队友） | arXiv:2406.10212 Table 1 |
+| **COMBO** | ICLR 2025 | 去中心化（零通信视觉脑补） | 视频扩散世界模型 + LLM | TDW-Game / TDW-Cook（独立零通信协议，靠组合世界模型与束搜索推演队友意图） | 在零通信条件下显著提升多机协作完成率并逼近有通信基线（详见 `TDW-MAT-CWAH.html` Table 6F 单列对照） | arXiv:2404.10775 Table 1 |
 | **CaPo** | ICLR 2025 (32引) | 去中心化元计划讨论 ⚠️无源码 | GPT-4 / GPT-4o-mini | TDW-MAT（w/o & w/ Oracle）& C-WAH；多轮讨论生成共享 Meta-Plan + 进度自适应重排 | TDW-MAT TR 约 73.3%–84.0%（较 CoELA +25% 效率增益，1000 步紧预算优势更明显）；C-WAH ~60.82 步（4o-mini） | arXiv:2411.04679 Table 1 |
 | **CoTS** | CVPR 2025 (34引) | ⚠️ 高层 MCTS 仅 Alice 全局运行 | GPT-4 / GPT-4o-mini | TDW-MAT & C-WAH（协作蒙特卡洛树搜索 + 下游双机独立规划） | TDW-MAT TR 达 75.0%+（对比 CoELA 稳定提效）；C-WAH ~64.0 步（4o-mini） | CVPR 2025 Table 1 |
 | **LIET (Learn as Individuals, Evolve as a Team)** | arXiv 2025 (9引) | 去中心化（关键帧广播 + 演化记忆） | GPT-4 / 开源 LLM | C-WAH（Vis. Obs. & Sym. Obs.）& TDW-MAT（仅在关键时间步广播通信） | C-WAH 视觉与符号感知下均刷新平均完成步数（↓），并在 TDW-MAT 保持高 TR | arXiv:2506.07232 Table 1–2 |
