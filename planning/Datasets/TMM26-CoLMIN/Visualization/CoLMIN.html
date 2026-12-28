@@ -2482,14 +2482,15 @@ body {
 }
 .mft-main-slot { display: flex; align-items: center; flex-shrink: 0; position: relative; }
 .mft-main-card {
-  width: 416px; background: #ffffff; border: 1.6px solid #cbd5e1;
+  width: 416px; max-width: 416px; background: #ffffff; border: 1.6px solid #cbd5e1;
   border-left: 6px solid var(--mc, #2563eb); border-radius: 14px;
   padding: 14px 20px 13px 16px; box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
   transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
 }
 .mft-main-card:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, 0.11); border-color: var(--mc, #2563eb); }
 .mft-main-card.is-hub {
-  width: 432px; background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  width: 432px; max-width: 432px; background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
   color: #ffffff; border: 2px solid #8b5cf6; border-left: 6px solid #a78bfa;
   box-shadow: 0 10px 30px rgba(76, 29, 149, 0.25);
 }
@@ -2499,14 +2500,16 @@ body {
 .mft-main-card.is-hub .mft-mini-chip {
   background: rgba(255, 255, 255, 0.14); color: #f5f3ff; border-color: rgba(196, 181, 253, 0.35);
 }
-.mft-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.mft-kicker { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--mc, #2563eb); }
-.mft-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.32; margin-bottom: 5px; }
-.mft-brief { font-size: 12.6px; line-height: 1.56; color: #334155; margin-bottom: 8px; }
+.mft-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.mft-kicker { font-family: var(--mono); font-size: 10.6px; font-weight: 800; color: var(--mc, #2563eb); overflow-wrap: anywhere; }
+.mft-title { font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.32; margin-bottom: 5px; overflow-wrap: anywhere; }
+.mft-brief { font-size: 12.6px; line-height: 1.56; color: #334155; margin-bottom: 8px; overflow-wrap: anywhere; word-break: break-word; }
+.mft-main-card code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
 .mft-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .mft-mini-chip {
   font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
   background: var(--msoft, #eff6ff); color: var(--mc, #1d4ed8); border: 1px solid var(--mbd, #bfdbfe);
+  max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .mft-plus {
   width: 28px; height: 28px; border-radius: 999px;
@@ -2526,40 +2529,46 @@ body {
 .mft-children { display: flex; flex-direction: column; gap: 12px; margin-left: 54px; padding-top: 2px; }
 .mft-children.is-hidden { display: none; }
 .mft-child {
-  width: 530px; background: #ffffff; border: 1.4px solid var(--mbd, #cbd5e1);
+  width: 580px; max-width: 580px; background: #ffffff; border: 1.4px solid var(--mbd, #cbd5e1);
   border-left: 4.5px solid var(--mc, #2563eb); border-radius: 12px;
   padding: 12px 15px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
   transition: opacity 0.18s ease, filter 0.18s ease;
+  overflow: hidden; overflow-wrap: anywhere; word-break: break-word;
 }
 .mft-child.is-dim-mode { opacity: 0.42; filter: grayscale(0.45); border-style: dashed; }
 .mft-child-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-.mft-child-title { font-size: 13.4px; font-weight: 800; color: #0f172a; }
+.mft-child-title { font-size: 13.4px; font-weight: 800; color: #0f172a; overflow-wrap: anywhere; }
 .mft-child-tag {
   font-family: var(--mono); font-size: 10.4px; font-weight: 700; padding: 1.5px 7px;
   border-radius: 6px; background: var(--msoft, #f1f5f9); color: var(--mc, #334155); border: 1px solid var(--mbd, #cbd5e1);
+  max-width: 100%; overflow-wrap: anywhere;
 }
 .mft-off-badge {
   display: none; font-size: 10.5px; font-weight: 800; background: #fee2e2; color: #991b1b;
   border: 1px solid #fca5a5; padding: 1px 7px; border-radius: 999px;
 }
 .mft-child.is-dim-mode .mft-off-badge { display: inline-block; }
-.mft-child-body { font-size: 12.6px; line-height: 1.62; color: #334155; }
+.mft-child-body { font-size: 12.6px; line-height: 1.62; color: #334155; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+.mft-child-body code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .mft-child-body ul { margin: 4px 0 0; padding-left: 18px; }
 .mft-child-body li { margin: 4px 0; }
 table.mft-kv-table {
-  width: 100%; border-collapse: collapse; margin-top: 6px;
+  width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 6px;
   font-size: 11.8px; line-height: 1.52; background: #ffffff;
   border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
 }
 table.mft-kv-table th, table.mft-kv-table td {
   padding: 6px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top;
+  white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 table.mft-kv-table th {
-  background: #f8fafc; color: #475569; font-weight: 800; font-size: 11.2px; white-space: nowrap;
+  background: #f8fafc; color: #475569; font-weight: 800; font-size: 11.2px;
 }
 table.mft-kv-table tr:last-child td { border-bottom: none; }
-table.mft-kv-table td:first-child { white-space: nowrap; font-weight: 700; color: #1e3a8a; }
-table.mft-kv-table code { font-size: 10.8px; word-break: break-all; }
+table.mft-kv-table th:first-child, table.mft-kv-table td:first-child {
+  width: 28%; font-weight: 700; color: #1e3a8a;
+}
+table.mft-kv-table code { font-size: 10.8px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .mft-warn-note {
   margin-top: 6px; padding: 6px 10px; border-radius: 7px;
   background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; font-size: 12px; line-height: 1.52;
@@ -5338,6 +5347,8 @@ document.addEventListener("keydown", e => {
 
 
 
+
+
 <script>
 /* collapsible-sections-js-v1 */
 (function initCollapsibleSections() {
@@ -5472,6 +5483,10 @@ document.addEventListener("keydown", e => {
   }
 })();
 </script>
+
+
+
+
 
 
 
