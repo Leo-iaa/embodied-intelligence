@@ -6340,7 +6340,7 @@ class MinitankAdversarialEnvCfg(DirectMARLEnvCfg):
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：4（OpenAlex / S2 · 2026-12）</span>
         <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
-        <span class="lb-chip">📏 核心评测划分：3 Adversarial Suites (Sumo / Soccer / 3D Galaga, 1,000 Eval Envs, 10^10 Steps)</span>
+        <span class="lb-chip">📏 核心评测划分：3 类异构对抗套件（相扑 / 足球 / 3D 太空大战 · 1,000 并行评测环境 · 10^10 步）</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
@@ -6348,42 +6348,42 @@ class MinitankAdversarialEnvCfg(DirectMARLEnvCfg):
         <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
         <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
       </div>
-    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code> 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO / QTRAN 等多算法刷榜提供标准起点。</p>
+    <p class="lb-intro">HARL-A（犹他州立大学与美国陆军研究实验室 DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code> 作为唯一内置训练算法（见第 VIII 节局限性），并将 <code>3D Galaga</code>（MiniTank vs 无人机）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>原图 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>表 6A</strong> 严格依据原文第 III、V 节与原图 6 汇总官方基线机制与收敛态（零目测造数）；<strong>表 6B</strong> 逐项摘录官方 <strong>原表 II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO / QTRAN 等多算法刷榜提供标准起点。</p>
     
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6A · Official HARL-A Adversarial Training Regimes &amp; Convergence Findings (arXiv:2510.01264v2, Fig. 6 &amp; Sec. V)</div>
-    <p class="lb-subtable-desc">Evaluated on NVIDIA RTX PRO 6000 Blackwell GPUs up to 10^10 training steps; each checkpoint is evaluated across 1,000 parallel environments against the fixed initial baseline policy. Because the paper reports win-rate curves only (Fig. 6) without a numerical table, cells strictly document verbatim findings.</p>
+    <div class="lb-subtable-title">表 6A · HARL-A 官方对抗训练体制与收敛结论（arXiv:2510.01264v2 原图 6 与第 V 节）</div>
+    <p class="lb-subtable-desc">在 NVIDIA RTX PRO 6000 Blackwell GPU 上训练至 10^10 步；每个检查点均在 1,000 个并行环境中与固定初始基线策略对弈评测。鉴于原论文仅以胜率曲线（原图 6）呈现而未附数值表，本表严格据原文定性记录。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
-        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>3D Galaga (MiniTank)</th><th>Sumo (Hetero 2v2)</th><th>Soccer (Hetero 1v1)</th><th>Critic Design</th><th class="lb-col-eff">Training Regime &amp; Emergent Findings (Sec. V)</th></tr></thead>
+        <thead><tr class="lb-single-row"><th class="lb-col-method">方法 / 模型</th><th class="lb-col-source">来源论文</th><th>3D 太空大战 (MiniTank)</th><th>相扑 (异构 2v2)</th><th>足球 (异构 1v1)</th><th>评论家架构</th><th class="lb-col-eff">训练体制与涌现行为（第 V 节）</th></tr></thead>
         <tbody>
-          <tr class="lb-cat-row"><td colspan="7">Official HAPPO Adversarial &amp; Baseline Regimes (HARL-A, arXiv:2510.01264v2 Fig. 6)</td></tr>
-<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">HAPPO-Adv (Adversarial / Leapfrog)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">Converged (Fast, Fig. 6)</td><td class="lb-td-num">Converged + Roles (Fig. 6–7)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Team-Isolated Critics</td><td class="lb-td-eff">10^10 steps · Emergent leg-targeting (rover) &amp; limb-dragging (quadruped)</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">HAPPO (Fixed-Opponent Baseline)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Team-Isolated Critics</td><td class="lb-td-eff">10^10 steps · Exploits static baseline policy (no co-evolution)</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">HAPPO (Shared-Critic Ablation)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">Starting Ckpt Only (Tab. II)</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">Shared Critic (Collapses)</td><td class="lb-td-eff">Sec. III-B: V(s_t) → 0 in zero-sum rewards; HF ablation checkpoint provided</td></tr>
-<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Algorithm / Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">Exact Win % + Cross-Play</td><td class="lb-td-num">Exact Win % + Elo</td><td class="lb-td-num">Exact Win % + Elo</td><td class="lb-td-num">Beyond HAPPO (e.g. HATRPO / VGN)</td><td class="lb-td-eff">Establish first multi-algorithm numerical leaderboard &amp; cross-play exploitability matrix</td></tr>
+          <tr class="lb-cat-row"><td colspan="7">官方 HAPPO 对抗与基线体制（HARL-A, arXiv:2510.01264v2 原图 6）</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">HAPPO-Adv（对抗交替演进）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">快速收敛 (图6)</td><td class="lb-td-num">收敛并涌现分工 (图6–7)</td><td class="lb-td-num">收敛 (图6)</td><td class="lb-td-num">分队隔离 Critic</td><td class="lb-td-eff">10^10 步 · 涌现轮车撞腿与四足拖拽对抗战术</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HAPPO（固定对手基线）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">收敛 (图6)</td><td class="lb-td-num">收敛 (图6)</td><td class="lb-td-num">收敛 (图6)</td><td class="lb-td-num">分队隔离 Critic</td><td class="lb-td-eff">10^10 步 · 仅利用静态基线策略（无协同进化）</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HAPPO（共享 Critic 消融）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">仅含起始权重 (原表 II)</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">共享 Critic（崩溃）</td><td class="lb-td-eff">第 III-B 节：零和奖励下 V(s_t) → 0 致崩溃；提供 HF 消融权重</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours（本课题拟提出多脑方法目标）</td><td class="lb-td-source">本课题拟提出方法</td><td class="lb-td-num">精确胜率 + 跨策略对弈</td><td class="lb-td-num">精确胜率 + Elo</td><td class="lb-td-num">精确胜率 + Elo</td><td class="lb-td-num">超越 HAPPO（如 HATRPO / VGN）</td><td class="lb-td-eff">建立首个多算法精确数值榜单与跨策略可利用度矩阵</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote"><strong>出处</strong>：HARL-A (Peterson et al., arXiv:2510.01264v2) Section III-B、Section V-A/B/C、Section VIII 与 Fig. 6–8。原文明确说明目前仅内置 HAPPO 一种算法且仅以 Fig. 6 曲线汇报相对固定初始策略的胜率，未给出数值表格；GPU 吞吐量方面（Fig. 8 &amp; Sec. V-C），4 机异构 Sumo 在约 5,000 并行环境达到吞吐饱和，单机 Stage 1 可扩展至 10,000+ 环境。</div>
+    <div class="lb-footnote"><strong>出处</strong>：HARL-A (Peterson et al., arXiv:2510.01264v2) 第 III-B 节、第 V-A/B/C 节、第 VIII 节与原图 6–8。原文明确说明目前仅内置 HAPPO 一种算法且仅以原图 6 曲线汇报相对固定初始策略的胜率，未给出数值表格；GPU 吞吐量方面（原图 8 与第 V-C 节），4 机异构相扑在约 5,000 并行环境达到吞吐饱和，单机 Stage 1 可扩展至 10,000+ 环境。</div>
   </div>
 
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6B · Official HARL-A Benchmark Suite &amp; Hugging Face Pretrained Policy Coverage (arXiv:2510.01264v2, Table II)</div>
-    <p class="lb-subtable-desc">Verbatim summary of the 16 open-source IsaacLab environments and Hugging Face checkpoints grouped by benchmark category (Starting = initialization policy available; Trained = fully trained policy available).</p>
+    <div class="lb-subtable-title">表 6B · HARL-A 官方基准套件与 Hugging Face 预训练策略覆盖矩阵（arXiv:2510.01264v2 原表 II）</div>
+    <p class="lb-subtable-desc">逐项汇总原论文公开发布的 16 个 IsaacLab 开源环境与 Hugging Face 检查点覆盖情况（起始权重 = 提供课程初始化策略；训练权重 = 提供完全训练策略）。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
-        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Envs (Tab. II)</th><th>Starting Ckpt</th><th>Trained Ckpt</th><th>Morphologies</th><th class="lb-col-eff">Key Environment IDs (Verbatim Table II)</th></tr></thead>
+        <thead><tr class="lb-single-row"><th class="lb-col-method">方法 / 模型</th><th class="lb-col-source">来源论文</th><th>环境数 (表II)</th><th>起始权重</th><th>训练权重</th><th>机器人形态</th><th class="lb-col-eff">核心环境 ID（原表 II 原文）</th></tr></thead>
         <tbody>
-          <tr class="lb-cat-row"><td colspan="7">Official Benchmark Task Categories (HARL-A, arXiv:2510.01264v2 Table II)</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">Sumo (Contact-Rich Pushing)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">4 / 7 YES</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Sumo-Stage2-Hetero-v0 (YES/YES), Hetero-By-Team, Same-Critic variants</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">Soccer (Ball-Skill Competition)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Leatherback-Stage1/2, AnymalC Stage0/1/2, AnymalC-VS-Leatherback</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">3D Galaga (Pursuit &amp; Interception)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">MiniTank + Quadrotor Drone</td><td class="lb-td-eff">Minitank-Adversarial-Direct-v0 (YES/YES, 0.02-rad laser cone)</td></tr>
-<tr class="lb-data-row"><td class="lb-td-method">Multi-Agent Locomotion (Base)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">Multi-Agent Anymal C</td><td class="lb-td-eff">Isaac-Multi-Agent-Flat-AnymalC-Direct-v0 (YES/YES)</td></tr>
+          <tr class="lb-cat-row"><td colspan="7">官方基准任务类别（HARL-A, arXiv:2510.01264v2 原表 II）</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">相扑 Sumo（强接触推挤）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 有</td><td class="lb-td-num">4 / 7 有</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Sumo-Stage2-Hetero-v0（起始/训练均有）、Hetero-By-Team、Same-Critic 变体</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">足球 Soccer（控球对抗）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 有</td><td class="lb-td-num">5 / 7 有</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Leatherback-Stage1/2、AnymalC Stage0/1/2、AnymalC-VS-Leatherback</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">3D 太空大战 3D Galaga（追击拦截）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 有</td><td class="lb-td-num">1 / 1 有</td><td class="lb-td-num">MiniTank + 四旋翼无人机</td><td class="lb-td-eff">Minitank-Adversarial-Direct-v0（起始/训练均有，0.02 弧度激光锥）</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">多机运动控制（基础任务）</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 有</td><td class="lb-td-num">1 / 1 有</td><td class="lb-td-num">多机 Anymal C</td><td class="lb-td-eff">Isaac-Multi-Agent-Flat-AnymalC-Direct-v0（起始/训练均有）</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote"><strong>出处</strong>：HARL-A (arXiv:2510.01264v2) Table II（共 16 项环境，其中 11 项提供完全训练好的 Trained 权重，12 项提供课程起始 Starting 权重，托管于 Hugging Face）。</div>
+    <div class="lb-footnote"><strong>出处</strong>：HARL-A (arXiv:2510.01264v2) 原表 II（共 16 项环境，其中 11 项提供完全训练好的训练权重，12 项提供课程起始权重，托管于 Hugging Face）。</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->
