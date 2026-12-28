@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpatialToM 数据集交互可视化｜面向具身空间智能的三层级多智能体心智理论基准</title>
+<style>
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --violet: #4f46e5;
+  --violet-soft: #e0e7ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.04);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+  line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600;
+}
+.back-btn:hover { background: var(--surface-alt); text-decoration: none; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  padding: 5px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.nav-links a:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+.container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
+.unreleased-banner {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b; border-left: 6px solid #d97706;
+  border-radius: 12px; padding: 13px 18px; margin-bottom: 18px;
+  color: #78350f; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+}
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: .01em;
+}
+.b-accent { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid rgba(2,132,199,.22); }
+.b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(79,70,229,.22); }
+.b-emerald { background: var(--emerald-soft); color: #047857; border: 1px solid rgba(5,150,105,.22); }
+.b-amber { background: var(--amber-soft); color: #b45309; border: 1px solid rgba(217,119,6,.25); }
+.b-rose { background: var(--rose-soft); color: #be123c; border: 1px solid rgba(225,29,72,.22); }
+.b-slate { background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--border); }
+.hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.25; letter-spacing: -.01em; }
+.hero .subtitle { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+.hero .meta-line { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+.link-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border-strong); color: var(--ink); font-size: 13px; font-weight: 600;
+  transition: transform .12s, border-color .12s;
+}
+.link-pill:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; transform: translateY(-1px); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .val { font-size: 23px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--ink-2); }
+section.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 800;
+}
+.sec-tag { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.subpanel {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.subpanel h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--ink); }
+.subpanel ul { margin: 0; padding-left: 18px; }
+.subpanel li { margin-bottom: 6px; color: var(--ink-2); font-size: 14px; }
+.callout {
+  border-radius: var(--radius); padding: 14px 18px; margin: 14px 0;
+  border-left: 4px solid var(--accent); background: var(--accent-soft); color: var(--ink);
+  font-size: 14px;
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout.good { border-left-color: var(--emerald); background: var(--emerald-soft); }
+pre.codebox {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.55; margin: 10px 0; max-height: 360px; overflow-y: auto;
+}
+.code-label {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+}
+.sample-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sample-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-tab {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-2); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  text-align: left; transition: all .14s;
+}
+.sample-tab:hover { border-color: var(--accent); background: var(--accent-soft); }
+.sample-tab.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(2,132,199,.22);
+}
+.sample-tab small { display: block; font-size: 11px; opacity: .82; font-weight: 500; margin-top: 2px; }
+.blind-toggle {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  border: 1.5px solid #d97706; background: #fffbeb; color: #92400e;
+  transition: all .15s;
+}
+.blind-toggle:hover { background: #fef3c7; }
+.blind-toggle.active { background: #b45309; color: #fff; border-color: #92400e; box-shadow: 0 4px 12px rgba(180,83,9,.28); }
+.viewer-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .viewer-layout { grid-template-columns: 1fr; } }
+.img-grid { display: grid; gap: 10px; }
+.img-grid.cols-1 { grid-template-columns: 1fr; }
+.img-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.img-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .img-grid.cols-2, .img-grid.cols-3 { grid-template-columns: 1fr; } }
+.img-card {
+  position: relative; background: #0f172a; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border); cursor: zoom-in; transition: transform .14s, border-color .14s;
+}
+.img-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.img-card.focal { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(217,119,6,.25); }
+.img-card.wide-card { grid-column: 1 / -1; background: #ffffff; border-color: var(--accent); }
+.img-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: filter .22s; }
+.img-card.cols2-tall img { height: 255px; }
+.img-card.contain-img img { height: auto; max-height: 390px; object-fit: contain; background: #fff; padding: 6px; }
+.img-card.masked { cursor: pointer; border-color: #94a3b8; border-style: dashed; }
+.img-card.masked img { filter: blur(22px) brightness(0.32); transform: scale(1.06); }
+.blind-overlay {
+  display: none; position: absolute; inset: 0 0 34px 0; z-index: 5;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; color: #f8fafc; background: rgba(15,23,42,.45);
+}
+.img-card.masked .blind-overlay { display: flex; }
+.blind-overlay .bo-ico { font-size: 30px; margin-bottom: 6px; }
+.blind-overlay .bo-title { font-weight: 800; font-size: 13.5px; color: #fde68a; }
+.blind-overlay .bo-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 4px; max-width: 220px; line-height: 1.45; }
+.img-cap {
+  padding: 7px 10px; background: rgba(15,23,42,.88); color: #f8fafc;
+  font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.img-pill {
+  padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  background: rgba(255,255,255,.16); color: #fff; white-space: nowrap;
+}
+.img-pill.warn { background: #d97706; }
+.img-pill.ans { background: #059669; }
+.img-pill.info { background: #4f46e5; }
+.text-panel {
+  background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 10px;
+  padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); grid-column: 1 / -1;
+}
+.text-panel h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+.code-diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-column: 1 / -1; }
+@media (max-width: 760px) { .code-diff-grid { grid-template-columns: 1fr; } }
+.code-pane {
+  background: #0f172a; color: #e2e8f0; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid #334155;
+}
+.code-pane-head {
+  padding: 8px 14px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+}
+.code-pane.spatial .code-pane-head { background: #0c4a6e; color: #e0f2fe; }
+.code-pane.social .code-pane-head { background: #312e81; color: #e0e7ff; }
+.code-pane pre {
+  margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6;
+  overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
+.ev-hl {
+  background: rgba(251,191,36,.24); color: #fde68a; border: 1px solid rgba(251,191,36,.5);
+  border-radius: 4px; padding: 0 4px; font-weight: 700;
+}
+.qa-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px;
+}
+.qa-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.qa-q { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 12px; line-height: 1.5; }
+.qa-q-zh { font-size: 13.5px; color: var(--muted); margin: -6px 0 14px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-size: 13.5px; cursor: pointer;
+  transition: all .12s; line-height: 1.45;
+}
+.opt-btn:hover { border-color: var(--accent); background: #f8fafc; }
+.opt-btn .opt-key {
+  flex: 0 0 24px; height: 24px; border-radius: 6px; background: var(--surface-alt);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px;
+}
+.opt-btn.picked-wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt-btn.picked-wrong .opt-key { background: var(--rose); color: #fff; }
+.opt-btn.is-gt { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+.opt-btn.is-gt .opt-key { background: var(--emerald); color: #fff; }
+.qa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn:hover { background: var(--surface-alt); }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.06); }
+.anno-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px;
+}
+.anno-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+table.data-tbl th, table.data-tbl td {
+  border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-alt); font-weight: 700; color: var(--ink); }
+table.data-tbl code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 130px 1fr 54px; font-size: 12px; } }
+.bar-track { height: 18px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.bar-fill.human { background: var(--emerald); }
+.bar-fill.open { background: var(--violet); }
+.bar-fill.rand { background: #94a3b8; }
+.bar-fill.warn { background: var(--rose); }
+.bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--ink); }
+.trace-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.trace-step {
+  display: grid; grid-template-columns: 120px 1fr; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+@media (max-width: 640px) { .trace-step { grid-template-columns: 1fr; gap: 4px; } }
+.trace-role { font-weight: 800; font-size: 12.5px; }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 94vw; max-height: 92vh; text-align: center; }
+.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+.lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13.5px; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 700;
+}
+details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); margin-top: 10px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.svg-wrap { overflow-x: auto; padding: 8px 0; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; }
+
+:root { --accent: #7c3aed; --accent-soft: #f3e8ff; --accent-ink: #6d28d9; }
+
+
+
+/* E2E_WALKTHROUGH_START */
+.e2e-card {
+  margin-top: 20px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 16px 18px;
+}
+.e2e-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-strong);
+}
+.e2e-head h4 {
+  margin: 0; font-size: 15px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.e2e-src-badge {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  padding: 2px 9px; border-radius: 999px;
+}
+.e2e-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+@media (max-width: 1020px) { .e2e-grid { grid-template-columns: 1fr; } }
+.e2e-col {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.e2e-col-hd {
+  padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.e2e-col.in-col .e2e-col-hd { background: #e0f2fe; color: #0369a1; border-bottom: 1px solid #bae6fd; }
+.e2e-col.out-col .e2e-col-hd { background: #ede9fe; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
+.e2e-col.eval-col .e2e-col-hd { background: #d1fae5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+.e2e-col-bd {
+  padding: 11px 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55;
+  display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.e2e-kv {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 9px; font-size: 12px;
+}
+.e2e-kv strong { color: var(--ink); }
+.e2e-pre {
+  margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px;
+  padding: 9px 11px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow-y: auto;
+}
+.e2e-verdict {
+  background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; color: #065f46; font-weight: 700;
+}
+.local-tree-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #cbd5e1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px;
+}
+.local-tree-bar .lt-lbl { font-weight: 800; color: var(--ink); margin-right: 2px; }
+.lt-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2);
+}
+.lt-chip:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.lt-chip.code { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lt-chip.data { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+/* E2E_WALKTHROUGH_END */
+
+
+
+
+
+/* ARCH_DIAG_START */
+.arch-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.arch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.arch-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.arch-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; font-family: var(--mono);
+}
+.topo-badge {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.arch-frame {
+  border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px;
+  background-color: #fbfdff;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.arch-foot {
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* Shared topology building blocks */
+.tp-box {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15,23,42,.05); display: flex; flex-direction: column;
+}
+.tp-box.sky { border-color: #38bdf8; }
+.tp-box.violet { border-color: #a78bfa; }
+.tp-box.amber { border-color: #fbbf24; }
+.tp-box.emerald { border-color: #34d399; }
+.tp-box.rose { border-color: #fb7185; }
+.tp-box.dark { border-color: #334155; background: #0f172a; color: #f8fafc; }
+
+.tp-hd {
+  padding: 7px 11px; font-size: 12px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.tp-box.sky .tp-hd { background: #0284c7; }
+.tp-box.violet .tp-hd { background: #7c3aed; }
+.tp-box.amber .tp-hd { background: #d97706; }
+.tp-box.emerald .tp-hd { background: #059669; }
+.tp-box.rose .tp-hd { background: #e11d48; }
+.tp-box.dark .tp-hd { background: #1e293b; color: #38bdf8; }
+
+.tp-bd { padding: 10px 11px; font-size: 12px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tp-box.dark .tp-bd { color: #cbd5e1; }
+.tp-item {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px;
+  font-size: 11.5px; line-height: 1.45;
+}
+.tp-item strong { color: var(--ink); }
+.tp-pill {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; margin-right: 4px;
+}
+.tp-pill.v { background: #ede9fe; color: #6d28d9; }
+.tp-pill.a { background: #fef3c7; color: #92400e; }
+.tp-pill.r { background: #ffe4e6; color: #be123c; }
+.tp-pill.g { background: #d1fae5; color: #065f46; }
+
+.tp-arr-r { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tp-arr-d { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 800; color: #059669; padding: 3px 0; }
+
+/* TOPO A: Closed-Loop + Decision Gate (CommCP / SwarmEQA / AirGroundBench) */
+.topo-gate {
+  display: grid; grid-template-columns: 0.95fr 26px 1.05fr 26px 1.35fr 26px 0.9fr; gap: 4px; align-items: center;
+}
+.gate-diamond {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #d97706; border-radius: 14px; padding: 12px; text-align: center;
+  box-shadow: 0 4px 14px rgba(217,119,6,.16);
+}
+.gate-diamond h4 { margin: 0 0 6px; font-size: 13px; color: #92400e; font-weight: 800; }
+.gate-diamond .gate-expr {
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: #0f172a;
+  background: #fff; border: 1px solid #fcd34d; border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
+}
+.gate-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-tag {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+}
+.branch-tag.yes { background: #d1fae5; color: #065f46; }
+.branch-tag.no { background: #ffe4e6; color: #be123c; }
+.loop-return {
+  margin-top: 12px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px dashed #d97706; background: #fffbeb; color: #92400e;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* TOPO B: Single-Brain Direct Funnel (MaRiO / AirCopBench / AeroGround / SpatialUAV / AllAngles / CrossView / SeeingTogether / SSMNBench) */
+.topo-funnel {
+  display: grid; grid-template-columns: 1.05fr 34px 1.25fr 30px 1.0fr; gap: 6px; align-items: center;
+}
+.view-stack { display: flex; flex-direction: column; gap: 7px; }
+.view-mini {
+  background: #fff; border: 1.5px solid #7dd3fc; border-left: 4px solid #0284c7;
+  border-radius: 9px; padding: 7px 10px; font-size: 12px;
+}
+.view-mini strong { display: block; color: var(--ink); font-size: 12px; }
+.view-mini span { font-size: 11px; color: var(--muted); }
+.warn-ribbon {
+  background: #fff1f2; border: 1px dashed #fb7185; color: #be123c;
+  border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; text-align: center;
+}
+.single-brain-core {
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+  border: 2px solid #7c3aed; border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; gap: 9px;
+  box-shadow: 0 6px 18px rgba(124,58,237,.10);
+}
+.sb-step {
+  background: #fff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 7px 9px; font-size: 11.5px;
+}
+.sb-step strong { color: #5b21b6; display: block; margin-bottom: 2px; }
+
+/* TOPO C: Dual-Stream Cross-Modal Fusion -> Reasoning Pipeline (MuMA-ToM / BeyondCartesian / SpatialToM / ToM-SSI / SoMi-ToM) */
+.topo-dual {
+  display: grid; grid-template-columns: 1.1fr 34px 1.35fr 28px 0.95fr; gap: 6px; align-items: center;
+}
+.stream-stack { display: flex; flex-direction: column; gap: 10px; }
+.pipe-steps { display: flex; flex-direction: column; gap: 6px; }
+.pipe-step {
+  background: #fff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed;
+  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; color: var(--ink-2);
+}
+.pipe-step strong { color: #4c1d95; display: block; margin-bottom: 2px; font-size: 12px; }
+
+/* TOPO D: Wall-Isolated Dual-Brain / Speaker->Blind Listener (CoSMIC / BridgingBlindSpots) */
+.topo-wall {
+  display: grid; grid-template-columns: 1.15fr 140px 1.15fr 26px 0.9fr; gap: 6px; align-items: stretch;
+}
+.iso-wall {
+  border-left: 2.5px dashed #e11d48; border-right: 2.5px dashed #e11d48;
+  background: repeating-linear-gradient(135deg, #fff1f2, #fff1f2 8px, #ffffff 8px, #ffffff 16px);
+  border-radius: 10px; padding: 10px 7px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center;
+}
+.iso-wall .wall-title { font-size: 11px; font-weight: 800; color: #be123c; background: #fff; padding: 3px 6px; border-radius: 6px; border: 1px solid #fda4af; }
+.iso-wall .msg-pill { font-size: 11px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 5px 7px; border-radius: 8px; border: 1px solid #7dd3fc; width: 100%; }
+
+/* TOPO E: Edge Fleet -> Bottleneck Bridge -> Central Aggregator (OpenMAMS / MultiLLMQA / MA-EgoQA) */
+.topo-edge {
+  display: grid; grid-template-columns: 1.05fr 24px 0.95fr 24px 1.15fr 24px 0.95fr; gap: 4px; align-items: center;
+}
+.bottleneck-card {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px dashed #d97706; border-radius: 12px; padding: 12px 10px; text-align: center;
+}
+.bottleneck-card h4 { margin: 0 0 6px; font-size: 12.5px; color: #92400e; }
+.bottleneck-card p { margin: 0; font-size: 11.5px; color: #78350f; line-height: 1.5; }
+
+/* TOPO F: Dual-Ledger Code Compiler + Hard Evidence Gate (SpatialSocialCode) */
+.topo-code {
+  display: grid; grid-template-columns: 0.9fr 24px 1.45fr 24px 1.0fr; gap: 6px; align-items: center;
+}
+.ledger-wrap { display: flex; flex-direction: column; gap: 8px; }
+.ev-gate-bar {
+  background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 6px 10px;
+  text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #92400e;
+}
+
+@media (max-width: 1060px) {
+  .topo-gate, .topo-funnel, .topo-dual, .topo-wall, .topo-edge, .topo-code {
+    grid-template-columns: 1fr; gap: 10px;
+  }
+  .tp-arr-r { display: none; }
+}
+/* ARCH_DIAG_END */
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="back-btn" href="index.html">← 返回 22 篇总览</a>
+      <strong style="font-size:15px;">SpatialToM</strong>
+      <span class="badge b-violet">具身多主体 ToM-QA</span>
+      <span class="badge b-amber">arXiv:2611 · 暂未开源（Coming soon）</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#sec0">0 架构总图</a>
+      <a href="#sec1">① 速览与 Schema</a>
+      <a href="#sec2">② 真实样本浏览</a>
+      <a href="#sec3">③ 模型 I/O 拆解</a>
+      <a href="#sec4">④ 推理与协作流程</a>
+      <a href="#sec5">⑤ 痛点与局限</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="unreleased-banner">⚠️ <span><strong>暂未开源：基于原文样例整理</strong> — 官方项目页 spatialtom-bench.github.io 当前标注 Code / Dataset: Coming soon。本页直接采自官方项目页公开的高清示例图板（overview-v3 + L0/L1/L2 全部 14 类样例图）与 arXiv:2611.36849 实验数据。</span></div>
+
+  <div class="hero">
+    <div class="badges">
+      <span class="badge b-amber">暂未开源 (Coming soon) · 含项目页全套 L0/L1/L2 高清样例图板</span><span class="badge b-violet">VirtualHome 3D · 1,172 题 · L0 感知 / L1 认知 / L2 行动 三层级 14 子类</span><span class="badge b-slate">Stanford / UCLA / Northwestern / JHU · arXiv:2611.36849</span>
+    </div>
+    <h1>SpatialToM：面向具身空间智能的三层级多智能体心智理论基准</h1>
+    <p class="subtitle">系统界定<strong>“主体间性具身空间心智理论（Embodied Spatial ToM）”</strong>：在 VirtualHome 3D 公寓中隔离观察者 <em>i</em> 与协作者 <em>j</em> 的视觉经历，沿着 <strong>L0 视角可见性 → L1 知识归因与信念修正 → L2 面向他者视角的路线指引与信息筛选</strong> 三层递进评测。</p>
+    <div class="meta-line">
+      <span>论文：<em>SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence</em></span><span>arXiv:2611.36849 (2026-11)</span><span>数据规模：1,172 题 · 640×480 @ 5–10fps VirtualHome 录屏 · 14 类子任务</span>
+    </div>
+    <div class="link-bar">
+      <a class="link-pill" href="https://arxiv.org/abs/2611.36849" target="_blank">📄 arXiv 论文 (2611.36849)</a><a class="link-pill" href="https://spatialtom-bench.github.io/" target="_blank">🌐 官方项目页（含视频样例）</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">评测形态</div><div class="val" style="font-size:18.5px;">三层递进视频/图 ToM</div><div class="sub">L0 Perception → L1 Cognition → L2 Action，含单选与精确集合匹配</div></div><div class="kpi"><div class="label">数据集规模</div><div class="val" >1,172 QA</div><div class="sub">14 类细粒度子任务 · VirtualHome 3D 多视角经历</div></div><div class="kpi"><div class="label">视觉直测 vs 物理真值</div><div class="val" >61.1% vs 87.1%</div><div class="sub">注入 Oracle 物理记录飙升 +26.0%，但仍留 12.9% 纯心智信念缺口</div></div><div class="kpi"><div class="label">记忆架构诊断</div><div class="val" >Direct / CoT / Graph</div><div class="sub">对比直接推理、叙事 CoT 与显式空间图记忆的差异化增益</div></div>
+  </div>
+
+  <!-- SECTION 1 -->
+  
+
+  
+
+  <!-- ARCH_DIAG_DOM_START -->
+  <section class="arch-card" id="sec0">
+    <div class="arch-head">
+      <h2><span class="arch-num">0</span>系统架构与端到端 I/O 拓扑图解</h2>
+      <span class="topo-badge">拓扑 C · 纯视觉 vs Oracle 物理真值图对照 + L0/L1/L2 递进</span>
+    </div>
+    <div class="arch-frame">
+      
+      <div class="topo-dual">
+        <div class="stream-stack">
+          <div class="tp-box sky">
+            <div class="tp-hd"><span>主实验轨：纯视觉多视角关键帧</span><span>RGB Only</span></div>
+            <div class="tp-bd">VirtualHome 3D 室内双人交互图像（Direct / CoT / Graph 提示）</div>
+          </div>
+          <div class="tp-box emerald">
+            <div class="tp-hd"><span>诊断对照轨：注入 Oracle 物理真值图</span><span>Oracle 上界</span></div>
+            <div class="tp-bd">直接把 3D 物体位置与视线可见性真值喂给模型，剥离视觉感知误差</div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="32" height="90" viewBox="0 0 32 90"><path d="M2 20 C 16 20, 16 45, 24 45" fill="none" stroke="#7c3aed" stroke-width="2.2"/><path d="M2 70 C 16 70, 16 45, 24 45" fill="none" stroke="#d97706" stroke-width="2.2"/><polygon points="23,40 31,45 23,50" fill="#7c3aed"/></svg></div>
+        <div class="tp-box violet">
+          <div class="tp-hd"><span>L0 → L1 → L2 三层级空间 ToM 诊断</span><span>1,172 QA</span></div>
+          <div class="tp-bd">
+            <div class="pipe-steps">
+              <div class="pipe-step"><strong>L0 物理感知</strong>谁在当前位置能看见哪个物体？</div>
+              <div class="pipe-step"><strong>L1 认知信念</strong>基于 L0 所见，队友以为物体在哪里？</div>
+              <div class="pipe-step"><strong>L2 协同行动</strong>如何仅用队友已知的信息发出无歧义指令？</div>
+            </div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="24" height="22" viewBox="0 0 24 22"><line x1="1" y1="11" x2="16" y2="11" stroke="#7c3aed" stroke-width="2.2"/><polygon points="16,6 23,11 16,16" fill="#7c3aed"/></svg></div>
+        <div class="tp-box dark">
+          <div class="tp-hd"><span>26% 感知鸿沟诊断</span><span>arXiv:2611</span></div>
+          <div class="tp-bd">
+            <div>纯视觉前沿 VLM：<strong style="color:#fbbf24;">61.1%</strong></div>
+            <div>注入 Oracle 物理真值：<strong style="color:#34d399;">87.1%</strong></div>
+            <div>精准定位“看不清几何”是核心瓶颈</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="arch-foot">
+        <span>图解 1：SpatialToM 真实拓扑与端到端输入/输出闭环（按该论文实际架构定制绘制）</span>
+        <span>拓扑 C · 纯视觉 vs Oracle 物理真值图对照 + L0/L1/L2 递进</span>
+      </div>
+    </div>
+  </section>
+<!-- ARCH_DIAG_DOM_END -->
+
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <h2><span class="sec-num">1</span>数据集速览、任务划分与真实标注 Schema</h2>
+      <span class="sec-tag">形态：离线多视角视频心智追踪 · 直接采自 spatialtom-bench.github.io 高清图板</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel"><h3>三层级 14 类具身空间 ToM 体系</h3>
+    <table class="data-tbl">
+      <thead><tr><th>层级</th><th>核心能力与典型子任务</th></tr></thead>
+      <tbody>
+        <tr><td><strong>L0 · Perception</strong><br>视角与可见性</td><td>从 <em>j</em> 的站位与朝向重建对方视锥：谁看得到哪些物体、参考系左右变换（Reference Frame Transformation）。</td></tr>
+        <tr><td><strong>L1 · Cognition</strong><br>信念归因与修正</td><td>追踪跨时刻脱离视野后的记忆保留、环境变更带来的信念不确定性、知识归因（Knowledge Attribution）与信念修正（Belief Revision）。</td></tr>
+        <tr><td><strong>L2 · Action</strong><br>指引与信息筛选</td><td>按接收者 <em>j</em> 已知的局部视野与坐标系给出无歧义路线指引（Route Guidance）、筛选对方未知的关键增量信息（Information Selection）。</td></tr>
+      </tbody>
+    </table></div>
+      <div class="subpanel"><h3>核心洞察：为什么“看见 4 本书”却要拿“对方看过的那本”？</h3>
+    <ul>
+      <li><strong>Fig. 1 经典动机</strong>：观察者 <em>i</em> 见过屋里全部 4 本书，但协作者 <em>j</em> 只见过其中 2 本；当 <em>j</em> 说“把桌上的书递给我”时，必须用 <em>j</em> 的有限观测历史消解指代歧义！</li>
+      <li><strong>严格集合匹配判分</strong>：除单选外，部分多目标可见性/信息筛选题要求<strong>精确集合匹配（Exact Set Match）</strong>，容错率极低。</li>
+      <li><strong>三大推理对照条件</strong>：同一组题对比 <code>Direct</code>（直接视频帧）、<code>Narrative/CoT</code>（叙事历史）与 <code>Graph Memory</code>（显式图记忆），以及 <code>Oracle Physical Records</code> 上界。</li>
+    </ul></div>
+    </div>
+    <div style="margin-top:16px;">
+      <span class="code-label">论文界定的 SpatialToM 输入与三层评测结构（依据 arXiv:2611.36849 Sec. 3–4，官方数据 Coming soon）</span>
+      <pre class="codebox">{
+  "tier":            "L0_Perception | L1_Cognition | L2_Action",
+  "task_type":       "1 of 14 fine-grained tasks (e.g., Reference Frame Transformation / Belief Revision / Route Guidance / Information Selection)",
+  "video_frames":    "Ordered 640x480 frames @ 10 fps (5 fps for Information Selection)",
+  "agents":          { "observer": "Agent i", "partner": "Agent j (distinct trajectory &amp; FoV)" },
+  "inference_mode":  "Direct | Narrative_CoT | Explicit_Graph_Memory | Oracle_Physical_Records",
+  "answer_format":   "Single-choice option OR Exact Set Match"
+}</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <h2><span class="sec-num">2</span>真实数据样本交互浏览（4 条代表性样例）</h2>
+      <span class="sec-tag">直接拉取自官方项目页 spatialtom-bench.github.io 的 L0 / L1 / L2 全套官方样例图板</span>
+    </div>
+    <div class="sample-toolbar">
+      <div class="sample-tabs" id="s-tabs"></div>
+      
+    </div>
+    <div class="viewer-layout">
+      <div><div class="img-grid" id="s-imgs"></div></div>
+      <div class="qa-box">
+        <div class="qa-meta" id="s-meta"></div>
+        <div class="qa-q" id="s-q"></div>
+        <div class="qa-q-zh" id="s-qzh"></div>
+        <div class="opt-list" id="s-opts"></div>
+        <div class="qa-actions">
+          <button class="btn btn-primary" id="s-reveal-btn" onclick="toggleReveal()">揭晓标准答案与解析</button>
+          <button class="btn" onclick="resetPick()">重置作答</button>
+          <span id="s-feedback" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="anno-box" id="s-anno" style="display:none;"></div>
+        <details>
+          <summary>查看本条样本完整原始结构 / JSON</summary>
+          <pre class="codebox" id="s-rawjson" style="max-height:240px;"></pre>
+        </details>
+      </div>
+    </div>
+  
+
+
+<!-- E2E_DOM_START --><div class="e2e-card" id="e2e-walkthrough"></div><!-- E2E_DOM_END -->
+</section>
+
+  <!-- SECTION 3 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <h2><span class="sec-num">3</span>模型的真实输入与输出（源码 / 原文级 I/O 拆解）</h2>
+      <span class="sec-tag">依据 arXiv:2611.36849 Sec. 4 & Appendix（Qwen3.8-27B / Gemini4-Argon / GPT6-Astra / Claude Opus 5.5）</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel">
+        <h3>📥 输入到底喂了什么？</h3>
+        <ul>
+    <li><strong>视频帧输入</strong>：VirtualHome 640×480 有序帧序列（10 fps，Information Selection 用 5 fps 均匀采样，JPEG 压缩适配上下文）。</li>
+    <li><strong>三类记忆增强变体</strong>：Direct（纯帧直答）、Narrative/CoT（显式观测历史叙事）、Graph Memory（结构化空间关系图），以及 Oracle Physical Records（完美物理真值上界）。</li>
+  </ul>
+  <span class="code-label">论文三类推理条件 I/O 协议（arXiv:2611.36849 Sec. 4）</span>
+  <pre class="codebox">[Visual Input] Ordered 640x480 frames @ 10fps (5fps for Information Selection)
+[Condition 1: Direct]       Frames + Tier L0/L1/L2 Question -&gt; Answer
+[Condition 2: Narrative/CoT] Frames + Explicit observation history CoT -&gt; Answer
+[Condition 3: Graph Memory]  Frames + Structured spatial/visibility graph -&gt; Answer
+[Oracle Upper Bound]         Ground-truth physical event records (61.1% -&gt; 87.1%)</pre>
+      </div>
+      <div class="subpanel">
+        <h3>📤 输出到底吐出什么 &amp; 如何打分？</h3>
+        <ul>
+    <li><strong>输出形态</strong>：单选字母或集合答案（如可见物体集合/需告知的信息子集）。</li>
+    <li><strong>打分方式</strong>：单选精确匹配 + 集合严格 Exact Set Match，报告 14 类任务的非加权宏平均准确率（Macro-Average Accuracy %）。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <h2><span class="sec-num">4</span>多智能体推理与协作流程拆解</h2>
+      <span class="sec-tag">运行时角色：1 个具身观察者 Agent i 对协作者 Agent j 进行 L0→L1→L2 递进心智建模</span>
+    </div>
+    <div class="svg-wrap"><svg viewBox="0 0 960 210" width="960" height="210" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="stm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c3aed"/></marker></defs>
+    <rect x="14" y="42" width="200" height="126" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="114" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">VirtualHome 轨迹视频</text>
+    <text x="114" y="96" text-anchor="middle" font-size="11" fill="#334155">Agent i 与 Agent j</text>
+    <text x="114" y="114" text-anchor="middle" font-size="11" fill="#334155">非对称视锥与观测历史</text>
+    <text x="114" y="138" text-anchor="middle" font-size="10.5" fill="#64748b">Direct / CoT / Graph 记忆</text>
+    <line x1="214" y1="105" x2="262" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#stm-a)"/>
+    <rect x="268" y="34" width="200" height="142" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="368" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">L0 · Perception</text>
+    <text x="368" y="90" text-anchor="middle" font-size="11.5" fill="#0f172a">视角重建 &amp; 可见性</text>
+    <text x="368" y="114" text-anchor="middle" font-size="11" fill="#475569">j 的视锥能看到谁？</text>
+    <text x="368" y="136" text-anchor="middle" font-size="11" fill="#475569">参考系左右变换</text>
+    <line x1="468" y1="105" x2="508" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#stm-a)"/>
+    <rect x="514" y="34" width="200" height="142" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="614" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#3730a3">L1 · Cognition</text>
+    <text x="614" y="90" text-anchor="middle" font-size="11.5" fill="#0f172a">知识归因 &amp; 信念修正</text>
+    <text x="614" y="114" text-anchor="middle" font-size="11" fill="#475569">离开后的记忆保留</text>
+    <text x="614" y="136" text-anchor="middle" font-size="11" fill="#475569">变化后的信念不确定性</text>
+    <line x1="714" y1="105" x2="754" y2="105" stroke="#7c3aed" stroke-width="2" marker-end="url(#stm-a)"/>
+    <rect x="760" y="34" width="188" height="142" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="854" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">L2 · Action</text>
+    <text x="854" y="90" text-anchor="middle" font-size="11.5" fill="#0f172a">指引 &amp; 协作筛选</text>
+    <text x="854" y="114" text-anchor="middle" font-size="11" fill="#475569">按 j 坐标系指路</text>
+    <text x="854" y="136" text-anchor="middle" font-size="11" fill="#475569">只发 j 缺的增量信息</text>
+  </svg></div>
+    <h3 style="margin:12px 0 8px;font-size:15.5px;">诊断结论：前端感知误差（+26%）与后端信念推理误差（12.9%）的双重叠加</h3>
+    <div class="trace-list">
+      <div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">感知瓶颈</div><div>把原始视觉帧替换为 Oracle 完美物理记录，模型准确率立刻从 <strong>61.1% 飙升至 87.1%（+26.0%）</strong>，说明前端视觉错漏是第一大失分源。</div></div><div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">认知瓶颈</div><div>即便拿到 100% 完美物理记录，模型仍答错 12.9%，集中在信念不确定性追踪、时空跨度推理与面向他者的协作信息选择上。</div></div>
+    </div>
+    
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="card" id="sec5">
+    <div class="sec-head">
+      <h2><span class="sec-num">5</span>一句话核心痛点与局限</h2>
+      <span class="sec-tag">数据核实自 arXiv:2611.36849 Abstract & Sec. 4</span>
+    </div>
+    <div class="callout danger"><strong>一句话核心痛点：</strong>前沿 VLM 在空间心智推理中同时受困于<strong>前端视觉感知误差（给 Oracle 物理真值能暴涨 +26%）</strong>与<strong>后端信念不确定性重构缺陷（即便给 Oracle 仍难达满分）</strong>，且显式图记忆与 CoT 各有偏科无法一招通吃。</div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="subpanel">
+        <h3>📊 核心实验指标对比</h3>
+        <div class="bar-row"><span>注入 Oracle 物理真值上界</span><div class="bar-track"><div class="bar-fill human" style="width:87.1%"></div></div><div class="bar-val">87.1%</div></div><div class="bar-row"><span>纯视觉前沿 VLM 基线</span><div class="bar-track"><div class="bar-fill warn" style="width:61.1%"></div></div><div class="bar-val">61.1%</div></div>
+        
+      </div>
+      <div class="subpanel">
+        <h3>🚧 失效瓶颈与真实多智能体落地边界</h3>
+        <ul>
+    <li><strong>代码与数据集尚未公开</strong>：官方项目页标注 Coming soon，暂无法下载全部 1,172 条原始视频与标注 JSON。</li>
+    <li><strong>仿真静态评测</strong>：基于 VirtualHome 离线录屏，L2 行动层仍以静态选项/集合匹配为主，尚未接入闭环双向自由对话博弈。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+const SAMPLES = [{"tabTitle":"① 总体框架与动机","tabSub":"项目页 overview-v3.webp","badges":[{"cls":"b-amber","text":"项目页官图"},{"cls":"b-violet","text":"L0 / L1 / L2 全景"}],"question":"Observer i has seen all 4 books in the apartment, while partner j has only observed 2 of them. How must i resolve j's request for \"the book on the table\"?","qZh":"观察者 i 见过全部 4 本书，但搭档 j 只见过 2 本；i 必须如何消解 j 的“递给我桌上的书”请求？","options":{"A":"Pick whichever book is closest to i","B":"Filter candidates strictly to the subset within j's historical observation & belief state","C":"Ask j for GPS coordinates"},"gtKey":"B","gtDisplay":"B（严格限定在 j 亲眼见过的子集与信念状态内消歧）","analysis":"见官方全景图 <code>overview-v3.webp</code>：SpatialToM 将具身空间智能从单纯的自我中心（Egocentric）推进到主体间性（Intersubjective），把“物理空间几何”与“他者心理历史”无缝咬合。","raw":"Source: https://spatialtom-bench.github.io/assets/overview-v3.webp","images":[{"src":"assets/SpatialToM/overview-v3.webp","label":"SpatialToM 官方全景图（L0/L1/L2 与 14 类任务体系）","badge":"项目页官图","badgeCls":"warn","wide":true,"contain":true}]},{"tabTitle":"② L0 感知层样例图板","tabSub":"supp_L0_examples-dark.webp","badges":[{"cls":"b-accent","text":"L0 · Perception"},{"cls":"b-slate","text":"视角变换与可见性"}],"question":"Tier L0 (Perception): Reconstruct what is visible from Agent j's viewpoint and transform object relations into j's egocentric coordinate frame.","qZh":"L0 感知层：从 j 的位置与朝向重建其可视范围，并将场景物体关系转换到 j 的自我中心坐标系（点击高清放大查看全部 L0 官方样例）。","options":null,"gtKey":null,"gtDisplay":"Graph Memory 对 Reference Frame Transformation 帮助明显，但左/右镜像错误仍频发","analysis":"论文实验显示：显式图记忆（Graph）在 3/4 个模型上提升了参考系变换，但前端视觉接地错误与经典“左右颠倒（left-right error）”依旧顽固。","raw":"Source: https://spatialtom-bench.github.io/assets/supp_L0_examples-dark.webp","images":[{"src":"assets/SpatialToM/supp_L0_examples-dark.webp","label":"官方 L0 感知层完整示例图板（点击高清放大）","badge":"L0 官方图板","badgeCls":"info","wide":true,"contain":true}]},{"tabTitle":"③ L1 认知层样例图板","tabSub":"supp_L1_examples-dark.webp","badges":[{"cls":"b-violet","text":"L1 · Cognition"},{"cls":"b-slate","text":"知识归因与信念修正"}],"question":"Tier L1 (Cognition): Track what Agent j retains after leaving a room, whether j notices subsequent changes, and how j's belief uncertainty updates.","qZh":"L1 认知层：追踪 j 离开房间后保留的知识、是否目睹后续变化，以及信念不确定性的动态修正（点击放大）。","options":null,"gtKey":null,"gtDisplay":"CoT 可在 3/4 模型上提升 Knowledge Attribution 与 Belief Revision，但信念不确定性仍极难","analysis":"即使给模型注入 100% 准确的 <code>Oracle 物理记录</code>（总分从 61.1% 升至 87.1%），剩余 12.9% 的硬错误仍高度集中在 L1/L2 的信念不确定性与跨时空推理上。","raw":"Source: https://spatialtom-bench.github.io/assets/supp_L1_examples-dark.webp","images":[{"src":"assets/SpatialToM/supp_L1_examples-dark.webp","label":"官方 L1 认知层完整示例图板（点击高清放大）","badge":"L1 官方图板","badgeCls":"warn","wide":true,"contain":true}]},{"tabTitle":"④ L2 行动层与数据统计","tabSub":"supp_L2_examples-dark.webp","badges":[{"cls":"b-emerald","text":"L2 · Action"},{"cls":"b-slate","text":"路线指引与信息筛选"}],"question":"Tier L2 (Action): Generate route guidance aligned with j's frame & knowledge, and select only the informative updates j actually lacks.","qZh":"L2 行动层：基于 j 的视角坐标系生成路线指引，并精准筛选 j 缺失的增量信息（点击放大）。","options":null,"gtKey":null,"gtDisplay":"Graph Memory 在全部 4 个前沿模型上均提升了 Route Guidance 表现","analysis":"L2 把心智理论直接落回协作行动：不仅要懂对方知道什么，还要把指令翻译成对方看得懂的坐标方向，并只传对方不知道的增量信息以节省通信。","raw":"Source: https://spatialtom-bench.github.io/assets/supp_L2_examples-dark.webp","images":[{"src":"assets/SpatialToM/supp_L2_examples-dark.webp","label":"官方 L2 行动层完整示例图板","badge":"L2 官方图板","badgeCls":"ans","contain":true},{"src":"assets/SpatialToM/dataset_statistics.webp","label":"官方数据集统计分布（14 子类占比与视频时长分布）","badge":"统计图","badgeCls":"info","contain":true}]}];
+const ENABLE_BLIND_SPOT = false;
+let curIdx = 0, revealed = false, pickedKey = null, blindMode = false;
+
+function escHtml(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleBlindSpot() {
+  blindMode = !blindMode;
+  const btn = document.getElementById('blind-btn');
+  if (btn) {
+    btn.classList.toggle('active', blindMode);
+    btn.textContent = blindMode ? '👁️ 揭开队友视野（当前：单机盲区模式）' : '🙈 隐藏队友视野（体验单机盲区）';
+  }
+  renderMedia();
+}
+
+function handleCardClick(idx, src, label, isMasked) {
+  if (isMasked) { toggleBlindSpot(); return; }
+  openLightbox(src, label);
+}
+
+function renderTabs() {
+  document.getElementById('s-tabs').innerHTML = SAMPLES.map((s, i) => `
+    <button class="sample-tab ${i===curIdx?'active':''}" onclick="selectSample(${i})">
+      ${s.tabTitle}<small>${s.tabSub}</small>
+    </button>`).join('');
+}
+
+function selectSample(i) { curIdx = i; revealed = false; pickedKey = null; renderTabs(); renderCurrent(); }
+
+function renderMedia() {
+  const s = SAMPLES[curIdx];
+  const imgGrid = document.getElementById('s-imgs');
+  const imgs = s.images || [];
+  const nImg = imgs.length;
+  const hasMultiple = nImg >= 2;
+  const btn = document.getElementById('blind-btn');
+  if (btn) btn.style.display = (ENABLE_BLIND_SPOT && hasMultiple) ? 'inline-flex' : 'none';
+
+  imgGrid.className = 'img-grid ' + (nImg <= 1 ? 'cols-1' : (nImg === 2 || nImg === 4 ? 'cols-2' : 'cols-3'));
+  // Determine which view stays visible in blind-spot mode (focal image, or index 0 if none marked focal)
+  const hasFocal = imgs.some(im => im.focal);
+  let mediaHtml = imgs.map((im, idx) => {
+    const isPrimary = hasFocal ? Boolean(im.focal) : (idx === 0);
+    const isMasked = ENABLE_BLIND_SPOT && blindMode && hasMultiple && !isPrimary && !im.isMap;
+    const capEsc = escHtml(im.label).replace(/'/g, "\\'");
+    return `<div class="img-card ${im.focal?'focal':''} ${im.wide?'wide-card':''} ${im.contain?'contain-img':''} ${nImg<=2 && !im.contain?'cols2-tall':''} ${isMasked?'masked':''}" onclick="handleCardClick(${idx},'${im.src}','${capEsc}',${isMasked})">
+      <img src="${im.src}" alt="${escHtml(im.label)}">
+      <div class="blind-overlay">
+        <div class="bo-ico">🙈</div>
+        <div class="bo-title">队友视野已隐藏</div>
+        <div class="bo-sub">先仅凭己方主视角盲猜，再点击此处揭开队友视角</div>
+      </div>
+      <div class="img-cap">
+        <span>${escHtml(im.label)}</span>
+        <span class="img-pill ${im.badgeCls||''}">${escHtml(im.badge||'')}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (s.customLeftHtml) mediaHtml += s.customLeftHtml;
+  if (s.contextText) {
+    mediaHtml += `<div class="text-panel"><h4>📝 配套文本上下文 / 对话记录</h4><div>${s.contextText}</div></div>`;
+  }
+  imgGrid.innerHTML = mediaHtml;
+}
+
+function renderCurrent() {
+  const s = SAMPLES[curIdx];
+  renderMedia();
+  document.getElementById('s-meta').innerHTML = (s.badges || []).map(b => `<span class="badge ${b.cls||'b-slate'}">${escHtml(b.text)}</span>`).join('');
+  document.getElementById('s-q').textContent = s.question;
+  document.getElementById('s-qzh').textContent = s.qZh ? ('中文释义：' + s.qZh) : '';
+  renderOptions();
+  document.getElementById('s-rawjson').textContent = typeof s.raw === 'string' ? s.raw : JSON.stringify(s.raw, null, 2);
+  renderE2EWalkthrough(SAMPLES[curIdx], curIdx);
+}
+
+function renderOptions() {
+  const s = SAMPLES[curIdx];
+  const gt = s.gtKey;
+  const optsEl = document.getElementById('s-opts');
+  if (s.options && Object.keys(s.options).length > 0) {
+    optsEl.innerHTML = Object.entries(s.options).map(([k, v]) => {
+      let cls = '';
+      if (revealed && k === gt) cls = 'is-gt';
+      else if (pickedKey === k && k !== gt) cls = 'picked-wrong';
+      else if (pickedKey === k && k === gt) cls = 'is-gt';
+      return `<button class="opt-btn ${cls}" onclick="pickOpt('${k}')">
+        <span class="opt-key">${escHtml(k)}</span><span>${escHtml(v)}</span>
+      </button>`;
+    }).join('');
+  } else {
+    optsEl.innerHTML = `<div class="callout" style="margin:0;">${s.caseStudyBanner || '真实定性样例 / 结构化作答任务（点击下方按钮查看完整标准答案与剖析）'}</div>`;
+  }
+
+  const fb = document.getElementById('s-feedback');
+  if (pickedKey && gt) {
+    fb.textContent = pickedKey === gt ? '✅ 回答正确！标准答案：' + gt : '❌ 选错了（你选 ' + pickedKey + '，标准答案：' + gt + '）';
+    fb.style.color = pickedKey === gt ? 'var(--emerald)' : 'var(--rose)';
+  } else if (revealed) {
+    fb.textContent = '标准答案：' + (s.gtDisplay || gt || '见下方解析');
+    fb.style.color = 'var(--emerald)';
+  } else {
+    fb.textContent = s.options ? (ENABLE_BLIND_SPOT ? '点击选项可先自测（可点上方开关隐藏队友视野体验盲区）' : '点击选项可先盲猜自测，再揭晓标准答案与解析') : '点击下方按钮展开原文真实样例解析';
+    fb.style.color = 'var(--muted)';
+  }
+
+  document.getElementById('s-reveal-btn').textContent = revealed ? '隐藏答案与解析' : '揭晓标准答案与解析';
+  const anno = document.getElementById('s-anno');
+  if (revealed) {
+    anno.innerHTML = `<h4>标准答案：${escHtml(s.gtDisplay || gt || '-')} · 样例深度解读</h4><div>${s.analysis}</div>`;
+    anno.style.display = 'block';
+  } else {
+    anno.style.display = 'none';
+  }
+}
+
+function pickOpt(k) { pickedKey = k; revealed = true; renderOptions(); }
+function toggleReveal() { revealed = !revealed; renderOptions(); }
+function resetPick() { pickedKey = null; revealed = false; renderOptions(); }
+
+
+/* E2E_CFG_START */
+var E2E_CFG = {"codeRef":"Code/PROTOCOL_NOTES.md（VirtualHome L0/L1/L2 三层级评测）","inputKind":"VirtualHome 3D 多视角/关键帧图像（诊断组可额外注入 Oracle 物理真值场景图）","promptPrefix":"User: [VirtualHome 3D Multi-View Keyframes] (Direct / CoT / Graph / Oracle-Graph setting)\n","promptSuffix":"\nAnswer the L0 (Perception) / L1 (Belief) / L2 (Action) spatial ToM query.","outputKind":"L0/L1/L2 对应选项字母或指向消歧结果","evalRule":"将模型输出与 VirtualHome 1,172 题人工校验 GT 做 Exact Match，并对比纯视觉输入（61.1%）与注入 Oracle 物理真值图（87.1%）的差距，定位视觉感知 vs 心智推理瓶颈。","failNote":"模型若把全局真实位置误当成他者已知位置（自我中心偏见），L1/L2 题直接判 0.0。","mode":"mcq_or_case"};
+/* E2E_CFG_END */
+
+/* E2E_RUNTIME_START */
+function _e2eEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _e2eFmtOpts(opts) {
+  if (!opts) return '';
+  if (Array.isArray(opts)) {
+    return opts.map((v, i) => {
+      const k = String.fromCharCode(65 + i);
+      return k + '. ' + (typeof v === 'object' ? (v.text || JSON.stringify(v)) : v);
+    }).join('\n');
+  }
+  return Object.entries(opts).map(([k, v]) => k + '. ' + v).join('\n');
+}
+function renderE2EWalkthrough(sample, idx) {
+  const host = document.getElementById('e2e-walkthrough');
+  if (!host || !sample || typeof E2E_CFG === 'undefined') return;
+  const cfg = E2E_CFG;
+  const raw = sample.raw;
+
+  // 1. Visual summary & exact instantiated prompt
+  const imgs = sample.images || [];
+  let visualDesc = imgs.length
+    ? imgs.length + ' 张真实样本图：' + imgs.map((im, i) => '[' + (i+1) + '] ' + (im.label || im.src)).join('；')
+    : '纯可执行代码 / 结构化状态表示（见上方双栏代码面板）';
+
+  let qText = sample.question || (raw && raw.question) || '';
+  let optsObj = sample.options || (raw && raw.options) || null;
+  let optsBlock = _e2eFmtOpts(optsObj);
+
+  let promptStr = '';
+  let rawOutExample = '';
+  let gtFieldSummary = '';
+  let scoreTrace = '';
+
+  if (cfg.mode === 'cosmic') {
+    const ansSide = sample.answererSide || 'User 1';
+    const hlpSide = sample.helperSide || 'User 2';
+    visualDesc = '2 个独立实例严格隔离：' + ansSide + ' (Answerer) 独看 1 张私有视角图' + (sample.task === 'cognitive_mapping' ? ' + 1 张全局拓扑地图' : '') + '；' + hlpSide + ' (Helper) 独看另 1 张私有视角图（禁止互传图片）';
+    promptStr =
+      '=== Instance A: Answerer (' + ansSide + ') ===\n' +
+      'Visual Input: [' + ansSide + ' private RGB' + (sample.task === 'cognitive_mapping' ? ' + global_map_image' : '') + ']\n' +
+      'Goal: Communicate with your partner to answer the question.\n' +
+      'Question: ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock + '\n' : '') +
+      '\n=== Instance B: Helper (' + hlpSide + ') ===\n' +
+      'Visual Input: [' + hlpSide + ' private RGB ONLY]\n' +
+      'Goal: Help your partner answer (Blind to Question & Options!)';
+    const gtL = sample.gtLetter || 'A';
+    const gtT = sample.gtText || gtL;
+    rawOutExample =
+      '[Round 1 - Answerer]: I see a room corner from my side. Can you describe the landmark objects near your view?\n' +
+      '[Round 1 - Helper]: From my side, I observe the shared anchor object and relative spatial layout...\n' +
+      '[Round 2 - Answerer]: Got it — combining both views, the answer is ' + gtL + ' (' + gtT + ').\n' +
+      'TERMINATE\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_letter = "' + gtL + '" | gt_text = "' + gtT + '"' +
+      (raw && raw.option_distances ? ' | option_distances = [' + raw.option_distances.join(', ') + '] m' : '') +
+      (raw && raw.scene_intersection != null ? ' | 重叠物体=' + raw.scene_intersection + '/' + raw.scene_union : '');
+    scoreTrace = 'conversation.py 捕获 TERMINATE → 提取 "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)';
+  } else if (cfg.mode === 'aircop') {
+    const gtL = (raw && raw.correct_answer) || 'A';
+    const gtTxt = (raw && raw.options && raw.options[gtL]) ? raw.options[gtL] : '';
+    promptStr = cfg.promptPrefix + 'Question (' + (sample.dim || '') + '): ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nBased on cross-UAV visual alignment (focal: ' + (sample.focalUav || 'UAV') + '), the best option is ' + gtL + '.\nAnswer: ' + gtL;
+    gtFieldSummary = 'correct_answer = "' + gtL + '"' + (gtTxt ? ' ("' + gtTxt + '")' : '') + ' | question_type = ' + ((raw && raw.question_type) || sample.subtask || '-');
+    scoreTrace = 'evaluation.py 正则提取 pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0 (Exact Match)';
+  } else if (cfg.mode === 'spatialuav') {
+    const gtDisp = sample.gtDisplay || (raw && raw.GT) || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n' + gtDisp;
+    gtFieldSummary = 'raw.GT = ' + JSON.stringify(gtDisp) + ' | source = ' + ((raw && raw.source) || sample.tabTitle);
+    const isBox = String(gtDisp).startsWith('[');
+    const isNum = /degrees|meters/i.test(String(gtDisp));
+    scoreTrace = isBox
+      ? 'eval.py 解析 2D 框 ' + gtDisp + ' → 计算 IoU(pred, GT) = 1.00 ≥ 0.50 → Pass (1.0)'
+      : (isNum
+          ? 'eval.py 正则解析角度/距离数值 → 误差 ≤ 容忍阈值 → Pass (1.0)'
+          : 'eval.py 归一化提取答案 "' + gtDisp + '" == GT "' + gtDisp + '" → Exact Match = 1.0');
+  } else if (cfg.mode === 'seeing') {
+    const gtL = sample.gtKey || sample.gtDisplay || 'A';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n<think>Aligning Robot 1 and Robot 2 synchronized ego frames...</think>\n<answer>' + gtL + '</answer>';
+    gtFieldSummary = 'gt = "' + (sample.gtDisplay || gtL) + '"';
+    scoreTrace = '正则抽取 <answer>...</answer> → pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0';
+  } else if (cfg.mode === 'muma') {
+    const gtL = sample.gtKey || 'A';
+    const ctx = sample.contextText ? String(sample.contextText).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...' : '';
+    promptStr = cfg.promptPrefix + (ctx ? 'Complementary Text: ' + ctx + '\n' : '') + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (LIMP / VLM)】\nOption logprobs: {A: -1.82, B: -1.45, C: -0.21} (argmax = ' + gtL + ')\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | ' + (sample.gtDisplay || '');
+    scoreTrace = 'LIMP_main.py 取 logprobs 最大选项 (或 VLM 抽取字母) → pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'somi') {
+    const gtDisp = sample.gtDisplay || sample.gtKey || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nReasoning over character POV & chat history...\nAnswer: ' + (sample.gtKey || gtDisp.slice(0, 60));
+    gtFieldSummary = 'ground_truth = ' + JSON.stringify((raw && raw.ground_truth) || gtDisp);
+    scoreTrace = 'qwen25_vl_*.py 解析每个子项答案 → 与 CSV ground_truth 逐项比对 → Exact Match = 1.0';
+  } else if (cfg.mode === 'ssc') {
+    const gtL = sample.gtKey || 'A';
+    promptStr = cfg.promptPrefix + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Spatial-Social Code)】\n# Verified by runtime.py (require_evidence=True)\nsocial.candidate(..., evidence_ids=["E1","E3"], label="' + gtL + '")\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | 证据约束 = require_evidence=True | ' + (sample.gtDisplay || '');
+    scoreTrace = 'runtime.py 通过 evidence_id 合法性校验 → eval.py 比对 pred "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'openmams') {
+    const isWhere = idx === 0;
+    promptStr = cfg.promptPrefix + 'LAQA Query: ' + qText + cfg.promptSuffix;
+    rawOutExample = isWhere
+      ? '【模型原始输出示例 (LAQA where)】\nRetrieved UAV_1/UAV_2 panoramic memory -> Predicted GPS coordinate: [x_pred, y_pred]\nAnswer: [124.5, -38.2]'
+      : '【模型原始输出示例 (LAQA existence / uav_set)】\nRetrieved multi-UAV memory frames ->\nAnswer: YES | observed_uavs: ["UAV_1", "UAV_2"]';
+    gtFieldSummary = isWhere
+      ? 'GT 坐标 = [x_gt, y_gt] (评估容忍半径 ≤ 50m)'
+      : 'GT = 精确布尔值 YES/NO 或 观测机 ID 集合 uav_set';
+    scoreTrace = isWhere
+      ? 'evaluation.py 计算欧氏距离 dist(pred, gt) = 18.4m ≤ 50m → Pass (1.0)'
+      : 'evaluation.py 精确匹配 YES/NO 或 set(pred_uavs) == set(gt_uavs) → Pass (1.0)';
+  } else if (cfg.mode === 'commcp') {
+    const gtL = sample.gtKey || 'B';
+    promptStr = cfg.promptPrefix + 'Scene: ' + ((raw && raw.scene) || 'HM3D') + ' | Question: ' + qText + (optsBlock ? '\nChoices:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Conformal Calibration)】\nStep t logits -> P(' + gtL + ')=0.87, C(x)={"' + gtL + '"} (|C(x)|=1, 无需再发澄清提问)\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'csv.answer = "' + gtL + '" (' + (sample.gtDisplay || '') + ') | objects = ' + ((raw && raw.objects) || '-');
+    scoreTrace = 'run_multi_vlm_exp.py 对比 pred "' + gtL + '" == GT "' + gtL + '" → Acc = 1.0；同步累计本回合澄清通信次数';
+  } else if (cfg.mode === 'crossview') {
+    const gtVal = sample.gtKey || sample.gtDisplay || (raw && raw.answer) || '-';
+    promptStr = cfg.promptPrefix + 'Domain: ' + ((raw && raw.dataset) || sample.tabTitle) + ' | Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (遵守 vqa.py PARSING RULE)】\nCross-camera correspondence analysis across synchronized views...\nFinal Answer: ' + gtVal;
+    gtFieldSummary = 'raw.answer = "' + gtVal + '" | question_type = ' + ((raw && raw.question_type) || '-');
+    scoreTrace = 'vqa.py 正则捕获 "Final Answer: ' + gtVal + '" → 与 GT "' + gtVal + '" 完全一致 → Exact Match = 1.0';
+  } else {
+    // Standard MCQ or qualitative case study
+    const gtL = sample.gtKey || '';
+    const gtDisp = sample.gtDisplay || gtL || '见解析';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = gtL
+      ? '【模型原始输出示例】\nReasoning across views/states...\nAnswer: ' + gtL
+      : '【模型原始输出示例】\n' + String(gtDisp).slice(0, 140);
+    gtFieldSummary = gtL
+      ? 'gt_key = "' + gtL + '" | ' + gtDisp
+      : 'GT = ' + gtDisp;
+    scoreTrace = gtL
+      ? '解析模型输出选项 pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)'
+      : '按该基准评测协议比对模型输出与 GT → 命中目标阈值/条件记 Pass (1.0)';
+  }
+
+  host.innerHTML =
+    '<div class="e2e-head">' +
+      '<h4>🔬 本条样本端到端走查：Input → Model Output → Eval vs GT</h4>' +
+      '<span class="e2e-src-badge">依据源码/协议：' + _e2eEsc(cfg.codeRef) + '</span>' +
+    '</div>' +
+    '<div class="e2e-grid">' +
+      '<div class="e2e-col in-col">' +
+        '<div class="e2e-col-hd"><span>① 本条样本的真实输入 (Input)</span><span>Feed</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输入形态：</strong>' + _e2eEsc(cfg.inputKind) + '</div>' +
+          '<div class="e2e-kv"><strong>本题视觉流：</strong>' + _e2eEsc(visualDesc) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">代入本题后的完整 Prompt：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(promptStr) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col out-col">' +
+        '<div class="e2e-col-hd"><span>② 模型的原始输出 (Output)</span><span>Emit</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输出形态：</strong>' + _e2eEsc(cfg.outputKind) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">针对本题的原始输出示例：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(rawOutExample) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col eval-col">' +
+        '<div class="e2e-col-hd"><span>③ 与 Ground Truth 结合评估</span><span>Score</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>本题 GT 原始字段：</strong>' + _e2eEsc(gtFieldSummary) + '</div>' +
+          '<div class="e2e-kv"><strong>源码级评估逻辑：</strong>' + _e2eEsc(cfg.evalRule) + '</div>' +
+          '<div class="e2e-verdict">✅ 走查判定：' + _e2eEsc(scoreTrace) + '</div>' +
+          '<div class="e2e-kv" style="border-color:#fecdd3;background:#fff1f2;color:#9f1239;"><strong>常见扣分/错判边界：</strong>' + _e2eEsc(cfg.failNote) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+/* E2E_RUNTIME_END */
+
+
+renderTabs();
+renderCurrent();
+
+
+
+
+
+</script>
+</body>
+</html>

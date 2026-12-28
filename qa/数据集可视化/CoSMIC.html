@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoSMIC 数据集交互可视化｜离线分布式隔空对话空间推理</title>
+<style>
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --violet: #4f46e5;
+  --violet-soft: #e0e7ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.04);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+  line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600;
+}
+.back-btn:hover { background: var(--surface-alt); text-decoration: none; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  padding: 5px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.nav-links a:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+.container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: .01em;
+}
+.b-accent { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid rgba(2,132,199,.22); }
+.b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(79,70,229,.22); }
+.b-emerald { background: var(--emerald-soft); color: #047857; border: 1px solid rgba(5,150,105,.22); }
+.b-amber { background: var(--amber-soft); color: #b45309; border: 1px solid rgba(217,119,6,.25); }
+.b-rose { background: var(--rose-soft); color: #be123c; border: 1px solid rgba(225,29,72,.22); }
+.b-slate { background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--border); }
+.hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.25; letter-spacing: -.01em; }
+.hero .subtitle { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+.hero .meta-line { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+.link-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border-strong); color: var(--ink); font-size: 13px; font-weight: 600;
+  transition: transform .12s, border-color .12s;
+}
+.link-pill:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; transform: translateY(-1px); }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .val { font-size: 24px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--ink-2); }
+
+section.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 800;
+}
+.sec-tag { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.subpanel {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.subpanel h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--ink); }
+.subpanel ul { margin: 0; padding-left: 18px; }
+.subpanel li { margin-bottom: 6px; color: var(--ink-2); font-size: 14px; }
+
+.callout {
+  border-radius: var(--radius); padding: 14px 18px; margin: 14px 0;
+  border-left: 4px solid var(--accent); background: var(--accent-soft); color: var(--ink);
+  font-size: 14px;
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout.good { border-left-color: var(--emerald); background: var(--emerald-soft); }
+.callout strong { color: var(--ink); }
+
+pre.codebox {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.55; margin: 10px 0; max-height: 360px; overflow-y: auto;
+}
+.code-label {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+}
+
+
+.sample-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.blind-toggle {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  border: 1.5px solid #d97706; background: #fffbeb; color: #92400e; transition: all .15s;
+}
+.blind-toggle:hover { background: #fef3c7; }
+.blind-toggle.active { background: #b45309; color: #fff; border-color: #92400e; box-shadow: 0 4px 12px rgba(180,83,9,.28); }
+.img-card.masked { cursor: pointer; border-color: #94a3b8; border-style: dashed; }
+.img-card.masked img { filter: blur(22px) brightness(0.32); transform: scale(1.06); transition: filter .22s; }
+.blind-overlay {
+  display: none; position: absolute; inset: 0 0 34px 0; z-index: 5;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; color: #f8fafc; background: rgba(15,23,42,.45);
+}
+.img-card.masked .blind-overlay { display: flex; }
+.blind-overlay .bo-ico { font-size: 30px; margin-bottom: 6px; }
+.blind-overlay .bo-title { font-weight: 800; font-size: 13.5px; color: #fde68a; }
+.blind-overlay .bo-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 4px; max-width: 220px; line-height: 1.45; }
+
+/* Sample browser */
+.sample-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.sample-tab {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-2); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  text-align: left; transition: all .14s;
+}
+.sample-tab:hover { border-color: var(--accent); background: var(--accent-soft); }
+.sample-tab.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(2,132,199,.22);
+}
+.sample-tab small { display: block; font-size: 11px; opacity: .82; font-weight: 500; margin-top: 2px; }
+
+.viewer-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .viewer-layout { grid-template-columns: 1fr; } }
+
+.img-grid { display: grid; gap: 10px; }
+.img-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.img-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .img-grid.cols-2, .img-grid.cols-3 { grid-template-columns: 1fr; } }
+
+.img-card {
+  position: relative; background: #0f172a; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border); cursor: zoom-in; transition: transform .14s, border-color .14s;
+}
+.img-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.img-card.focal { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(217,119,6,.25); }
+.img-card.map-card { grid-column: 1 / -1; background: #ffffff; border-color: var(--violet); }
+.img-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.img-card.cols2-tall img { height: 255px; }
+.img-card.map-card img { height: auto; max-height: 360px; object-fit: contain; background: #fff; padding: 6px; }
+.img-cap {
+  padding: 7px 10px; background: rgba(15,23,42,.88); color: #f8fafc;
+  font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.img-card.map-card .img-cap { background: #312e81; }
+.img-pill {
+  padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  background: rgba(255,255,255,.16); color: #fff;
+}
+.img-pill.warn { background: #d97706; }
+.img-pill.ans { background: #059669; }
+
+.qa-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px;
+}
+.qa-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.qa-q { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 12px; line-height: 1.5; }
+.qa-q-zh { font-size: 13.5px; color: var(--muted); margin: -6px 0 14px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-size: 13.5px; cursor: pointer;
+  transition: all .12s; line-height: 1.45;
+}
+.opt-btn:hover { border-color: var(--accent); background: #f8fafc; }
+.opt-btn .opt-key {
+  flex: 0 0 24px; height: 24px; border-radius: 6px; background: var(--surface-alt);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px;
+}
+.opt-btn.picked-wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt-btn.picked-wrong .opt-key { background: var(--rose); color: #fff; }
+.opt-btn.is-gt { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+.opt-btn.is-gt .opt-key { background: var(--emerald); color: #fff; }
+
+.qa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn:hover { background: var(--surface-alt); }
+.btn-primary:hover { background: var(--accent); }
+
+.anno-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px;
+}
+.anno-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+
+/* Tables */
+table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+table.data-tbl th, table.data-tbl td {
+  border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-alt); font-weight: 700; color: var(--ink); }
+table.data-tbl code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+
+/* Bars */
+.bar-row { display: grid; grid-template-columns: 205px 1fr 62px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 130px 1fr 52px; font-size: 12px; } }
+.bar-track { height: 18px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.bar-fill.human { background: var(--emerald); }
+.bar-fill.open { background: var(--violet); }
+.bar-fill.rand { background: #94a3b8; }
+.bar-fill.warn { background: var(--rose); }
+.bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--ink); }
+
+/* Flow trace */
+.trace-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.trace-step {
+  display: grid; grid-template-columns: 110px 1fr; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+@media (max-width: 640px) { .trace-step { grid-template-columns: 1fr; gap: 4px; } }
+.trace-role { font-weight: 800; font-size: 12.5px; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 94vw; max-height: 92vh; text-align: center; }
+.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+.lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13.5px; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 700;
+}
+
+details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); margin-top: 10px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.svg-wrap { overflow-x: auto; padding: 8px 0; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; }
+
+:root { --accent: #4f46e5; --accent-soft: #eef2ff; --accent-ink: #3730a3; }
+
+
+
+/* E2E_WALKTHROUGH_START */
+.e2e-card {
+  margin-top: 20px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 16px 18px;
+}
+.e2e-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-strong);
+}
+.e2e-head h4 {
+  margin: 0; font-size: 15px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.e2e-src-badge {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  padding: 2px 9px; border-radius: 999px;
+}
+.e2e-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+@media (max-width: 1020px) { .e2e-grid { grid-template-columns: 1fr; } }
+.e2e-col {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.e2e-col-hd {
+  padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.e2e-col.in-col .e2e-col-hd { background: #e0f2fe; color: #0369a1; border-bottom: 1px solid #bae6fd; }
+.e2e-col.out-col .e2e-col-hd { background: #ede9fe; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
+.e2e-col.eval-col .e2e-col-hd { background: #d1fae5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+.e2e-col-bd {
+  padding: 11px 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55;
+  display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.e2e-kv {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 9px; font-size: 12px;
+}
+.e2e-kv strong { color: var(--ink); }
+.e2e-pre {
+  margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px;
+  padding: 9px 11px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow-y: auto;
+}
+.e2e-verdict {
+  background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; color: #065f46; font-weight: 700;
+}
+.local-tree-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #cbd5e1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px;
+}
+.local-tree-bar .lt-lbl { font-weight: 800; color: var(--ink); margin-right: 2px; }
+.lt-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2);
+}
+.lt-chip:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.lt-chip.code { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lt-chip.data { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+/* E2E_WALKTHROUGH_END */
+
+
+
+
+
+/* ARCH_DIAG_START */
+.arch-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.arch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.arch-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.arch-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; font-family: var(--mono);
+}
+.topo-badge {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.arch-frame {
+  border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px;
+  background-color: #fbfdff;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.arch-foot {
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* Shared topology building blocks */
+.tp-box {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15,23,42,.05); display: flex; flex-direction: column;
+}
+.tp-box.sky { border-color: #38bdf8; }
+.tp-box.violet { border-color: #a78bfa; }
+.tp-box.amber { border-color: #fbbf24; }
+.tp-box.emerald { border-color: #34d399; }
+.tp-box.rose { border-color: #fb7185; }
+.tp-box.dark { border-color: #334155; background: #0f172a; color: #f8fafc; }
+
+.tp-hd {
+  padding: 7px 11px; font-size: 12px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.tp-box.sky .tp-hd { background: #0284c7; }
+.tp-box.violet .tp-hd { background: #7c3aed; }
+.tp-box.amber .tp-hd { background: #d97706; }
+.tp-box.emerald .tp-hd { background: #059669; }
+.tp-box.rose .tp-hd { background: #e11d48; }
+.tp-box.dark .tp-hd { background: #1e293b; color: #38bdf8; }
+
+.tp-bd { padding: 10px 11px; font-size: 12px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tp-box.dark .tp-bd { color: #cbd5e1; }
+.tp-item {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px;
+  font-size: 11.5px; line-height: 1.45;
+}
+.tp-item strong { color: var(--ink); }
+.tp-pill {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; margin-right: 4px;
+}
+.tp-pill.v { background: #ede9fe; color: #6d28d9; }
+.tp-pill.a { background: #fef3c7; color: #92400e; }
+.tp-pill.r { background: #ffe4e6; color: #be123c; }
+.tp-pill.g { background: #d1fae5; color: #065f46; }
+
+.tp-arr-r { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tp-arr-d { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 800; color: #059669; padding: 3px 0; }
+
+/* TOPO A: Closed-Loop + Decision Gate (CommCP / SwarmEQA / AirGroundBench) */
+.topo-gate {
+  display: grid; grid-template-columns: 0.95fr 26px 1.05fr 26px 1.35fr 26px 0.9fr; gap: 4px; align-items: center;
+}
+.gate-diamond {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #d97706; border-radius: 14px; padding: 12px; text-align: center;
+  box-shadow: 0 4px 14px rgba(217,119,6,.16);
+}
+.gate-diamond h4 { margin: 0 0 6px; font-size: 13px; color: #92400e; font-weight: 800; }
+.gate-diamond .gate-expr {
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: #0f172a;
+  background: #fff; border: 1px solid #fcd34d; border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
+}
+.gate-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-tag {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+}
+.branch-tag.yes { background: #d1fae5; color: #065f46; }
+.branch-tag.no { background: #ffe4e6; color: #be123c; }
+.loop-return {
+  margin-top: 12px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px dashed #d97706; background: #fffbeb; color: #92400e;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* TOPO B: Single-Brain Direct Funnel (MaRiO / AirCopBench / AeroGround / SpatialUAV / AllAngles / CrossView / SeeingTogether / SSMNBench) */
+.topo-funnel {
+  display: grid; grid-template-columns: 1.05fr 34px 1.25fr 30px 1.0fr; gap: 6px; align-items: center;
+}
+.view-stack { display: flex; flex-direction: column; gap: 7px; }
+.view-mini {
+  background: #fff; border: 1.5px solid #7dd3fc; border-left: 4px solid #0284c7;
+  border-radius: 9px; padding: 7px 10px; font-size: 12px;
+}
+.view-mini strong { display: block; color: var(--ink); font-size: 12px; }
+.view-mini span { font-size: 11px; color: var(--muted); }
+.warn-ribbon {
+  background: #fff1f2; border: 1px dashed #fb7185; color: #be123c;
+  border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; text-align: center;
+}
+.single-brain-core {
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+  border: 2px solid #7c3aed; border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; gap: 9px;
+  box-shadow: 0 6px 18px rgba(124,58,237,.10);
+}
+.sb-step {
+  background: #fff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 7px 9px; font-size: 11.5px;
+}
+.sb-step strong { color: #5b21b6; display: block; margin-bottom: 2px; }
+
+/* TOPO C: Dual-Stream Cross-Modal Fusion -> Reasoning Pipeline (MuMA-ToM / BeyondCartesian / SpatialToM / ToM-SSI / SoMi-ToM) */
+.topo-dual {
+  display: grid; grid-template-columns: 1.1fr 34px 1.35fr 28px 0.95fr; gap: 6px; align-items: center;
+}
+.stream-stack { display: flex; flex-direction: column; gap: 10px; }
+.pipe-steps { display: flex; flex-direction: column; gap: 6px; }
+.pipe-step {
+  background: #fff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed;
+  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; color: var(--ink-2);
+}
+.pipe-step strong { color: #4c1d95; display: block; margin-bottom: 2px; font-size: 12px; }
+
+/* TOPO D: Wall-Isolated Dual-Brain / Speaker->Blind Listener (CoSMIC / BridgingBlindSpots) */
+.topo-wall {
+  display: grid; grid-template-columns: 1.15fr 140px 1.15fr 26px 0.9fr; gap: 6px; align-items: stretch;
+}
+.iso-wall {
+  border-left: 2.5px dashed #e11d48; border-right: 2.5px dashed #e11d48;
+  background: repeating-linear-gradient(135deg, #fff1f2, #fff1f2 8px, #ffffff 8px, #ffffff 16px);
+  border-radius: 10px; padding: 10px 7px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center;
+}
+.iso-wall .wall-title { font-size: 11px; font-weight: 800; color: #be123c; background: #fff; padding: 3px 6px; border-radius: 6px; border: 1px solid #fda4af; }
+.iso-wall .msg-pill { font-size: 11px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 5px 7px; border-radius: 8px; border: 1px solid #7dd3fc; width: 100%; }
+
+/* TOPO E: Edge Fleet -> Bottleneck Bridge -> Central Aggregator (OpenMAMS / MultiLLMQA / MA-EgoQA) */
+.topo-edge {
+  display: grid; grid-template-columns: 1.05fr 24px 0.95fr 24px 1.15fr 24px 0.95fr; gap: 4px; align-items: center;
+}
+.bottleneck-card {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px dashed #d97706; border-radius: 12px; padding: 12px 10px; text-align: center;
+}
+.bottleneck-card h4 { margin: 0 0 6px; font-size: 12.5px; color: #92400e; }
+.bottleneck-card p { margin: 0; font-size: 11.5px; color: #78350f; line-height: 1.5; }
+
+/* TOPO F: Dual-Ledger Code Compiler + Hard Evidence Gate (SpatialSocialCode) */
+.topo-code {
+  display: grid; grid-template-columns: 0.9fr 24px 1.45fr 24px 1.0fr; gap: 6px; align-items: center;
+}
+.ledger-wrap { display: flex; flex-direction: column; gap: 8px; }
+.ev-gate-bar {
+  background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 6px 10px;
+  text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #92400e;
+}
+
+@media (max-width: 1060px) {
+  .topo-gate, .topo-funnel, .topo-dual, .topo-wall, .topo-edge, .topo-code {
+    grid-template-columns: 1fr; gap: 10px;
+  }
+  .tp-arr-r { display: none; }
+}
+/* ARCH_DIAG_END */
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="back-btn" href="index.html">← 返回 22 篇总览</a>
+      <strong style="font-size:15px;">CoSMIC</strong>
+      <span class="badge b-accent">VQA · 隔空语言对话</span>
+      <span class="badge b-emerald">arXiv:2603 · 完全开源 (2.47 GB)</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#sec0">0 架构总图</a>
+      <a href="#sec1">① 速览与 Schema</a>
+      <a href="#sec2">② 真实样本浏览</a>
+      <a href="#sec3">③ 模型 I/O 拆解</a>
+      <a href="#sec4">④ 双机对话流程</a>
+      <a href="#sec5">⑤ 痛点与局限</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="hero">
+    <div class="badges">
+      <span class="badge b-violet">离线分布式隔空对话（2 个独立 MLLM 实例 · 视野严格隔离 · 纯自然语言通信）</span>
+      <span class="badge b-emerald">HF 2.47 GB · 899 室内场景 · 1,250 QA</span>
+      <span class="badge b-slate">Mila · IIIT Hyderabad</span>
+    </div>
+    <h1>CoSMIC：仅靠自然语言对话跨越局部视角盲区</h1>
+    <p class="subtitle">把两个静态智能体（<strong>Answerer</strong> 与 <strong>Helper</strong>）放在同一 3D 室内场景的不同第一视角，<strong>禁止共享图像与隐藏状态</strong>，仅靠最多 10 轮自然语言对话联合完成从“锚点对齐”到“全局认知地图”的 5 层空间推理。</p>
+    <div class="meta-line">
+      <span>论文：<em>Communicating about Space: Language-Mediated Spatial Integration Across Partial Views</em></span>
+      <span>arXiv:2603.27183 (2026-03)</span>
+      <span>底层场景：Infinigen Indoors（可控射线可见性采样）</span>
+    </div>
+    <div class="link-bar">
+      <a class="link-pill" href="https://arxiv.org/abs/2603.27183" target="_blank">📄 arXiv 论文</a>
+      <a class="link-pill" href="https://github.com/ankursikarwar/Cosmic" target="_blank">💻 GitHub 官方仓库</a>
+      <a class="link-pill" href="https://huggingface.co/datasets/mair-lab/Cosmic" target="_blank">🤗 HuggingFace 数据集</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">评测形态</div>
+      <div class="val" style="font-size:19px;">离线分布式隔空对话</div>
+      <div class="sub">2 个独立 MLLM 实例，视野严格隔离，最多 10 轮纯文本交互</div>
+    </div>
+    <div class="kpi">
+      <div class="label">数据集规模</div>
+      <div class="val">1,250 QA</div>
+      <div class="sub">899 场景 · 5 大递进任务 × 250 题 · 另含 250 题人类对话集</div>
+    </div>
+    <div class="kpi">
+      <div class="label">人类 vs 最强 MLLM</div>
+      <div class="val">95.2% vs 71.8%</div>
+      <div class="sub">认知地图任务人类 94%，所有前沿模型崩盘至 ~50% 随机</div>
+    </div>
+    <div class="kpi">
+      <div class="label">通信代价（双机 vs 单机）</div>
+      <div class="val">-10% ~ -12%</div>
+      <div class="sub">拆成双机隔空对话后，Gemini-3-Flash 降 10.3%，Qwen3-32B 降 12.0%</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  
+
+  
+
+  <!-- ARCH_DIAG_DOM_START -->
+  <section class="arch-card" id="sec0">
+    <div class="arch-head">
+      <h2><span class="arch-num">0</span>系统架构与端到端 I/O 拓扑图解</h2>
+      <span class="topo-badge">拓扑 D · 视野硬墙隔离的双脑隔空对话（严禁传图）</span>
+    </div>
+    <div class="arch-frame">
+      
+      <div class="topo-wall">
+        <div class="tp-box violet">
+          <div class="tp-hd"><span>🧠 实例 1：Answerer（答题者）</span><span>持有题目</span></div>
+          <div class="tp-bd">
+            <div class="tp-item"><span class="tp-pill">Image</span>只看己方 1 张私有图（Map 题附俯视图）</div>
+            <div class="tp-item"><span class="tp-pill">Text</span>持有完整题干与 A/B/C/D 选项</div>
+            <div class="tp-item"><strong>职责：</strong>主导发问、对齐共享锚点、确认后喊 <code>TERMINATE</code></div>
+          </div>
+        </div>
+
+        <div class="iso-wall">
+          <div class="wall-title">🧱 视野硬隔离墙<br>严禁传图 / 禁共享 KV</div>
+          <div class="msg-pill">Turn 1..10 提问 →<br>← 纯文字线索回传</div>
+          <div style="font-size:10.5px;color:#64748b;font-weight:700;">仅 append 对方字符串到 chat_history</div>
+        </div>
+
+        <div class="tp-box emerald">
+          <div class="tp-hd"><span>🧠 实例 2：Helper（协作者）</span><span>看不到题目!</span></div>
+          <div class="tp-bd">
+            <div class="tp-item"><span class="tp-pill g">Image</span>只看己方 1 张私有图（看不到俯视图）</div>
+            <div class="tp-item"><span class="tp-pill r">Blind</span>源码不把题干与选项喂给 Helper！</div>
+            <div class="tp-item"><strong>职责：</strong>被动响应提问，用自然语言描述盲区物体方位</div>
+          </div>
+        </div>
+
+        <div class="tp-arr-r"><svg width="24" height="22" viewBox="0 0 24 22"><line x1="1" y1="11" x2="16" y2="11" stroke="#7c3aed" stroke-width="2.2"/><polygon points="16,6 23,11 16,16" fill="#7c3aed"/></svg></div>
+
+        <div class="tp-box dark">
+          <div class="tp-hd"><span>终局交卷与打分</span><span>1,250 QA</span></div>
+          <div class="tp-bd">
+            <div>捕获 <code>TERMINATE</code>（容错 <code>termiante</code>）→ 追问输出 <code>&lt;ANSWER&gt;X&lt;/ANSWER&gt;</code></div>
+            <div>Exact Match 比对真值（附 3D 欧氏距离诊断）</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="arch-foot">
+        <span>图解 1：CoSMIC 真实拓扑与端到端输入/输出闭环（按该论文实际架构定制绘制）</span>
+        <span>拓扑 D · 视野硬墙隔离的双脑隔空对话（严禁传图）</span>
+      </div>
+    </div>
+  </section>
+<!-- ARCH_DIAG_DOM_END -->
+
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <h2><span class="sec-num">1</span>数据集速览、5 层能力梯度与真实 JSON/Parquet Schema</h2>
+      <span class="sec-tag">形态：离线分布式隔空对话（同时内置 SingleBothViews / OneView / NoView 对照基线）</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel">
+        <h3>从物体到地图的 5 大任务层级（每项 250 题）</h3>
+        <table class="data-tbl">
+          <thead><tr><th>层级与任务</th><th>选项数</th><th>核心空间挑战</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L1 · Anchor Recognition</strong><br>锚点识别</td><td>4 选 1</td><td>在两份互不可见的视图中，仅凭语言描述锁定同一共享锚点物体（O<sub>A</sub> ∩ O<sub>H</sub>）。</td></tr>
+            <tr><td><strong>L1 · Global Counting</strong><br>全局计数</td><td>4 选 1</td><td>统计全屋某类物体总数，必须准确扣除重叠物体、加总独有物体（|O<sub>A</sub> ∪ O<sub>H</sub>|）。</td></tr>
+            <tr><td><strong>L2 · Relative Distance</strong><br>相对距离</td><td>4 选 1</td><td>以共享物体为锚，跨两视角比较各独有候选物谁最近/最远（答案常在对方视野）。</td></tr>
+            <tr><td><strong>L2 · Relative Direction</strong><br>相对方向</td><td>4 选 1</td><td>目标仅 Helper 可见，Answerer 需将对方描述做“他者→自我”坐标系旋转。</td></tr>
+            <tr><td><strong>L3 · Cognitive Mapping</strong><br>认知地图</td><td>2 选 1</td><td>仅 Answerer 看到候选俯视拓扑图，需对话核验全屋 3D 布局是否一致。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="subpanel">
+        <h3>数据构造与 HF 文件结构（实测 2.47 GB）</h3>
+        <ul>
+          <li><strong>射线可见性构造</strong>：两相机固定 1.5m 眼高、水平俯仰，随机偏航角重采样直到满足 <code>O_A ∩ O_H ≠ ∅</code>（存在锚点）且 <code>O_A ∪ O_H ≈ O</code>（互补覆盖全屋）。</li>
+          <li><strong>HF 文件布局</strong>：5 个子目录（<code>anchor_recognition/</code> 等），每个包含 1 份 ~500 MB 的 <code>test-00000.parquet</code>（内嵌 1280×720 图像）与 1 份 ~300–400 KB 纯文本元数据 JSON。</li>
+          <li><strong>4 种官方评测模式</strong>：
+            <br><code>two_agent+parallel</code>（默认主设定：两独立实例隔空对话）
+            <br><code>single_agent+both_views</code>（单大脑看双图，用作上界对照）
+            <br><code>single_agent+one_view</code> / <code>no_view</code>（单视角/纯文本防捷径对照）
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <span class="code-label">真实 Parquet/JSON 记录 Schema（摘自 HF relative_distance/test-00000.parquet）</span>
+      <pre class="codebox">{
+  "sample_id":             "relative_distance_009660",             // 样本唯一 ID
+  "scene_id":              "67dfc0e4",                             // Infinigen Indoors 3D 场景 ID
+  "question_type":         "farthest",                             // 任务子类（anchor/counting/farthest/spatial_orientation/map）
+  "user_1_image":          "&lt;Image 1280x720&gt;",                     // User 1 私有第一视角图
+  "user_2_image":          "&lt;Image 1280x720&gt;",                     // User 2 私有第一视角图
+  "global_map_image":      null,                                   // 仅 cognitive_mapping 非空，且仅喂给 Answerer！
+  "user_1_goal":           "Communicate with your partner to answer the following question correctly.",
+  "user_2_goal":           "Communicate with your partner to help them answer their question correctly.",
+  "user_1_question":       "Which of the following objects is farthest from the beige lamp located next to the yellow shelf?",
+  "user_2_question":       null,                                   // 哪一侧非空，哪一侧即为 Answerer（另一侧为 Helper，看不到题目！）
+  "options_user_1":        ["window with brown shutters", "brown plant container...", "pink lamp...", "door..."],
+  "user_1_gt_answer_idx":  0,                                      // 标准答案索引 (0->A)
+  "correct_answer":        "window with brown shutters",
+  "option_distances":      [5.213, 2.623, 2.610, 2.110],           // 真实 3D 欧氏距离（米），支撑精确难度诊断
+  "ans_present_in_view":   false,                                  // 关键诊断字段：正确选项物体在 Answerer 视角中不可见！
+  "agent_distribution":    "3-1",                                  // 4 个候选物体在两视角中的分布（3 个在己方，1 个在对方）
+  "scene_intersection":    4,                                      // 两视角共享物体数 |O_A ∩ O_H|
+  "scene_union":           16                                      // 两视角覆盖总物体数 |O_A ∪ O_H|
+}</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <h2><span class="sec-num">2</span>真实数据样本交互浏览（覆盖全部 5 类任务）</h2>
+      <span class="sec-tag">经 HF Datasets Server 精准拉取自 mair-lab/Cosmic · 点击图片可放大</span>
+    </div>
+    <div class="sample-toolbar"><div class="sample-tabs" id="co-tabs" style="margin-bottom:0;"></div><button class="blind-toggle" id="co-blind-btn" onclick="toggleCoBlind()">🙈 隐藏 Helper 视野（体验单机盲区）</button></div>
+    <div class="viewer-layout">
+      <div>
+        <div class="img-grid" id="co-imgs"></div>
+      </div>
+      <div class="qa-box">
+        <div class="qa-meta" id="co-meta"></div>
+        <div class="qa-q" id="co-q"></div>
+        <div class="qa-q-zh" id="co-qzh"></div>
+        <div class="opt-list" id="co-opts"></div>
+        <div class="qa-actions">
+          <button class="btn btn-primary" id="co-reveal-btn" onclick="toggleReveal()">揭晓标准答案与空间拆解</button>
+          <button class="btn" onclick="resetPick()">重置作答</button>
+          <span id="co-feedback" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="anno-box" id="co-anno" style="display:none;"></div>
+        <details>
+          <summary>查看本条样本完整原始记录 JSON（来自 HF mair-lab/Cosmic）</summary>
+          <pre class="codebox" id="co-rawjson" style="max-height:240px;"></pre>
+        </details>
+      </div>
+    </div>
+  
+
+
+<!-- E2E_DOM_START --><div class="e2e-card" id="e2e-walkthrough"></div><!-- E2E_DOM_END -->
+</section>
+
+  <!-- SECTION 3 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <h2><span class="sec-num">3</span>模型的真实输入与输出（源码级 I/O 拆解）</h2>
+      <span class="sec-tag">核查源码：ankursikarwar/Cosmic/src/agent.py &amp; src/conversation.py &amp; main.py</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel">
+        <h3>📥 输入到底喂了什么？（双实例严格隔离）</h3>
+        <ul>
+          <li><strong>Answerer 实例（<code>agent_id=1</code>）</strong>：
+            <br>· 图像：仅 <strong>1 张</strong>私有第一视角图（<code>assert len(images) == 1</code>）；若为 <code>cognitive_mapping</code> 则额外附带 1 张 <code>global_map_image</code>。
+            <br>· 文本：Answerer 角色 System Prompt + 规则与任务说明 + <strong>完整题干与 A/B/C/D 选项</strong> + 逐轮累积的纯文本 <code>chat_history</code>。
+          </li>
+          <li><strong>Helper 实例（<code>agent_id=2</code>）</strong>：
+            <br>· 图像：仅 <strong>1 张</strong>私有第一视角图（绝对看不到 Answerer 的图，也看不到俯视地图）。
+            <br>· 文本：Helper 角色 System Prompt + 任务大类说明 + Answerer 发来的对话消息（<strong>源码中不直接把题干和选项喂给 Helper！</strong>Helper 只能通过 Answerer 提问得知需求）。
+          </li>
+          <li><strong>是否提供位姿 / 深度 / 检测框</strong>：默认<strong>无位姿、无深度、无 BBox</strong>（源码保留了可选消融开关 <code>--bbox_provided</code> / <code>--sg_communication</code> / <code>--bbox_tracking</code>）。</li>
+        </ul>
+        <span class="code-label">官方源码真实 System + Init Prompt 节选（src/agent.py）</span>
+        <pre class="codebox">[System - Answerer]
+1. You will be participating in a COLLABORATIVE TASK to answer a question.
+2. You are the ANSWERER AGENT. You will be connected to a HELPER AGENT.
+4. You and the HELPER AGENT will receive one image each that shows different views of the same room.
+...
+[User Turn 1 - Answerer]
+&lt;image: user_A_view&gt; (+ &lt;image: global_map&gt; if map task)
+4. You can send only one message at a time... max_num_turns=10.
+Note: When you are ready to answer, you can terminate early by saying 'TERMINATE'.
+Goal: Communicate with your partner to answer the following question correctly.
+QUESTION: {question}
+OPTIONS: A) ... B) ... C) ... D) ...
+You MUST generate all your messages in this format ANSWERER AGENT: &lt;RESPONSE&gt;.</pre>
+      </div>
+      <div class="subpanel">
+        <h3>📤 输出到底吐出什么 & 终止/打分机制？</h3>
+        <ul>
+          <li><strong>对话阶段输出（Turn 1 ~ 10）</strong>：
+            <br>· Answerer 输出 <code>ANSWERER AGENT: &lt;自然语言消息&gt;</code>（可含 <code>TERMINATE</code> 触发提前结束）。
+            <br>· Helper 输出 <code>HELPER AGENT: &lt;自然语言回复&gt;</code>。
+            <br>· 双方<strong>不共享权重中间态/KV Cache</strong>，仅把对方生成的字符串 <code>append</code> 到各自 <code>chat_history</code> 作为 <code>role: "user"</code>！
+          </li>
+          <li><strong>终局答题阶段（<code>query_agent</code>）</strong>：对话终止或满 10 轮后，系统向 Answerer 追加一条最终指令，强制输出 XML 标签：
+            <br><code>&lt;ANSWER&gt;A&lt;/ANSWER&gt;</code>（认知地图为 A/B；若开 <code>--confidence</code> 则附 <code>&lt;CONFIDENCE&gt;1-10&lt;/CONFIDENCE&gt;</code>）。
+          </li>
+          <li><strong>正则解析与打分</strong>（<code>process_query_answerer_agent_response</code>）：严格正则匹配 <code>&lt;ANSWER&gt;s*([A-D])s*&lt;/ANSWER&gt;</code>，解析失败记 <code>None</code>（直接判错，不做随机兜底）；指标为二元 Exact Match Accuracy，并报告 90% Bootstrap 置信区间。</li>
+        </ul>
+        <span class="code-label">官方源码提前终止检测（src/conversation.py L257）</span>
+        <pre class="codebox"># 源码连大模型常打错的拼写都做了容错！
+if ("terminate" in message.lower()
+    or "termiante" in message.lower()
+    or "termitnate" in message.lower()
+    or "termitate" in message.lower()):
+    self.is_terminated = True   # 立即跳出对话循环 → 进入最终答题</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <h2><span class="sec-num">4</span>多智能体推理与协作流程拆解</h2>
+      <span class="sec-tag">运行时实例数：2 个视野隔离的独立 MLLM 实例（Answerer + Helper）</span>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 980 320" width="980" height="320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+          </marker>
+          <marker id="c-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+          </marker>
+        </defs>
+
+        <!-- Answerer Column -->
+        <rect x="14" y="14" width="290" height="292" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="159" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#3730a3">实例 1：Answerer Agent</text>
+        <rect x="30" y="54" width="258" height="72" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+        <text x="159" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">✅ 看得到（私有上下文）</text>
+        <text x="159" y="93" text-anchor="middle" font-size="11.5" fill="#334155">· 自己的 1 张第一视角图 I_A</text>
+        <text x="159" y="110" text-anchor="middle" font-size="11.5" fill="#334155">· 完整问题 + 选项（+ Map 题俯视图）</text>
+
+        <rect x="30" y="136" width="258" height="44" rx="8" fill="#ffe4e6" stroke="#fda4af"/>
+        <text x="159" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">❌ 看不到</text>
+        <text x="159" y="171" text-anchor="middle" font-size="11" fill="#9f1239">Helper 的图像 I_H 与对方相机位姿</text>
+
+        <rect x="30" y="192" width="258" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="159" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">私有记忆：chat_history_A</text>
+        <text x="159" y="229" text-anchor="middle" font-size="11" fill="#b45309">仅靠文本对话历史更新空间心智模型</text>
+
+        <rect x="30" y="248" width="258" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+        <text x="159" y="267" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">终局触发：输出 TERMINATE 或满 10 轮</text>
+        <text x="159" y="283" text-anchor="middle" font-size="11" fill="#065f46">追加答题指令 → 输出 &lt;ANSWER&gt;X&lt;/ANSWER&gt;</text>
+
+        <!-- Middle Communication Channel -->
+        <rect x="348" y="34" width="284" height="236" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5"/>
+        <text x="490" y="60" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">纯自然语言信道（1~10 轮）</text>
+        <text x="490" y="78" text-anchor="middle" font-size="11" fill="#64748b">无图像传输 · 无特征共享 · 无位姿广播</text>
+
+        <!-- Turn 1 arrow A->H -->
+        <line x1="304" y1="112" x2="670" y2="112" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#c-arr)"/>
+        <rect x="372" y="93" width="236" height="32" rx="6" fill="#eef2ff" stroke="#818cf8"/>
+        <text x="490" y="113" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3730a3">Turn t · Answerer 提问/描述锚点</text>
+
+        <!-- Turn 1 arrow H->A -->
+        <line x1="674" y1="168" x2="308" y2="168" stroke="#059669" stroke-width="2.2" marker-end="url(#c-arr-g)"/>
+        <rect x="372" y="149" width="236" height="32" rx="6" fill="#d1fae5" stroke="#34d399"/>
+        <text x="490" y="169" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">Turn t · Helper 核验并回传盲区线索</text>
+
+        <!-- Loop note -->
+        <rect x="372" y="202" width="236" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="490" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">循环交替直至：</text>
+        <text x="490" y="241" text-anchor="middle" font-size="11" fill="#475569">Answerer 输出 TERMINATE 或 t = 10</text>
+
+        <!-- Helper Column -->
+        <rect x="676" y="14" width="290" height="292" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="821" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#047857">实例 2：Helper Agent</text>
+        <rect x="692" y="54" width="258" height="72" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+        <text x="821" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">✅ 看得到（私有上下文）</text>
+        <text x="821" y="93" text-anchor="middle" font-size="11.5" fill="#334155">· 自己的 1 张第一视角图 I_H</text>
+        <text x="821" y="110" text-anchor="middle" font-size="11.5" fill="#334155">· 任务大类说明 + Answerer 发来的文本</text>
+
+        <rect x="692" y="136" width="258" height="62" rx="8" fill="#ffe4e6" stroke="#fda4af"/>
+        <text x="821" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">❌ 看不到（双重信息隔离）</text>
+        <text x="821" y="172" text-anchor="middle" font-size="11" fill="#9f1239">· Answerer 的图像 I_A 与俯视地图</text>
+        <text x="821" y="188" text-anchor="middle" font-size="11" fill="#9f1239">· 源码中也不直接给题干与候选选项</text>
+
+        <rect x="692" y="210" width="258" height="80" rx="8" fill="#ffffff" stroke="#a7f3d0"/>
+        <text x="821" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">私有记忆：chat_history_H</text>
+        <text x="821" y="252" text-anchor="middle" font-size="11" fill="#475569">被动响应 Answerer 提问，帮助确认</text>
+        <text x="821" y="269" text-anchor="middle" font-size="11" fill="#475569">共享锚点并回报己方盲区物体方位</text>
+      </svg>
+    </div>
+
+    <h3 style="margin:12px 0 8px;font-size:15.5px;">以真实样本 ③（<code>relative_distance_009660</code>）走一遍双机协作推理链</h3>
+    <div class="trace-list">
+      <div class="trace-step">
+        <div class="trace-role" style="color:var(--violet);">视野切分</div>
+        <div><strong>Answerer (User 1)</strong> 看到“黄色架子旁的米色台灯”以及选项 B/C/D（距台灯 2.1–2.6m），但<strong>看不到选项 A（带棕色百叶窗的窗户）</strong>；<strong>Helper (User 2)</strong> 也看到那盏台灯，并看到了房间另一侧 <strong>5.21m 外的棕色百叶窗</strong>。</div>
+      </div>
+      <div class="trace-step">
+        <div class="trace-role" style="color:var(--violet);">Turn 1 · 锚点建联</div>
+        <div>Answerer 发起对话：先向 Helper 确认是否能看到“黄色架子旁的米色台灯”，并询问对方视野里有没有“带棕色百叶窗的窗户”，以及它离台灯有多远。</div>
+      </div>
+      <div class="trace-step">
+        <div class="trace-role" style="color:var(--emerald);">Turn 1 · Helper 回应</div>
+        <div>Helper 在自己视图中锚定同一盏米色台灯，定位到对侧墙面较远处的棕色百叶窗，用自然语言回复相对距离（远于白色门旁的粉色台灯/花盆）。</div>
+      </div>
+      <div class="trace-step">
+        <div class="trace-role" style="color:var(--amber);">Turn 2 · 收敛与终止</div>
+        <div>Answerer 综合己方 3 个近距选项（2.1–2.6m）与 Helper 回报的远距盲区窗户（5.21m），确认信息充分，在消息中输出 <code>TERMINATE</code> 结束对话，随后在最终答题轮输出 <code>&lt;ANSWER&gt;A&lt;/ANSWER&gt;</code>。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="card" id="sec5">
+    <div class="sec-head">
+      <h2><span class="sec-num">5</span>一句话核心痛点与局限</h2>
+      <span class="sec-tag">数据核实自论文 Section 5（Fig. 5–9）</span>
+    </div>
+
+    <div class="callout danger">
+      <strong>一句话核心痛点：</strong>MLLM 隔空对话时会陷入<strong>“废话多（438 词 vs 人类 200 词）、抓不住锚点（46.1% 为跨视角接地失败）、错了不会纠偏（对话修复率仅 7.8%–28.0% vs 人类 79.3%）”</strong>的级联坍塌，一旦进入“他者→自我”视角旋转与全局认知地图，哪怕开启 Thinking 模式也直接跌穿至 50% 随机水平。
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="subpanel">
+        <h3>📊 核心准确率对比（CoSMIC / CoSMIC-Human）</h3>
+        <div class="bar-row"><span>Human（CoSMIC-Human）</span><div class="bar-track"><div class="bar-fill human" style="width:95.22%"></div></div><div class="bar-val">95.22%</div></div>
+        <div class="bar-row"><span>Gemini-3-Flash (单机看双图)</span><div class="bar-track"><div class="bar-fill" style="width:78.38%"></div></div><div class="bar-val">78.38%</div></div>
+        <div class="bar-row"><span>Gemini-3-Pro-Thinking (双机)</span><div class="bar-track"><div class="bar-fill open" style="width:71.64%"></div></div><div class="bar-val">71.64%</div></div>
+        <div class="bar-row"><span>Gemini-3-Flash-Thinking (双机)</span><div class="bar-track"><div class="bar-fill open" style="width:67.88%"></div></div><div class="bar-val">67.88%</div></div>
+        <div class="bar-row"><span>Qwen3-VL-32B (单机看双图)</span><div class="bar-track"><div class="bar-fill" style="width:64.62%"></div></div><div class="bar-val">64.62%</div></div>
+        <div class="bar-row"><span>Qwen3-VL-32B (双机对话)</span><div class="bar-track"><div class="bar-fill warn" style="width:52.47%"></div></div><div class="bar-val">52.47%</div></div>
+        <div class="bar-row"><span>InternVL3.5-38B (双机对话)</span><div class="bar-track"><div class="bar-fill warn" style="width:39.45%"></div></div><div class="bar-val">39.45%</div></div>
+        <div class="bar-row"><span>Gemma-3-27B (双机对话)</span><div class="bar-track"><div class="bar-fill warn" style="width:36.22%"></div></div><div class="bar-val">36.22%</div></div>
+        <div class="bar-row"><span>Random（全任务加权随机）</span><div class="bar-track"><div class="bar-fill rand" style="width:30.00%"></div></div><div class="bar-val">30.00%</div></div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">关键对比：开启 Thinking 显著提升锚点（+9.4~12.5%）与距离（+11.2~16.0%），但对 <strong>Relative Direction 与 Cognitive Mapping 几乎零增益</strong>。</p>
+      </div>
+      <div class="subpanel">
+        <h3>🚧 失效模式统计 & 真实落地局限</h3>
+        <ul>
+          <li><strong>三大失效占比（人工剖析 150 条 Gemini-3-Pro 错例）</strong>：
+            <br>· <strong>跨视角接地失败 46.09%</strong>（最大瓶颈：指代歧义、实例错误合并/拆分，在锚点与计数中占 64%–68%）；
+            <br>· <strong>几何与关系失败</strong>（在相对方向占 57.33%、认知地图占 <strong>69.44%</strong>：左右镜像、前后颠倒）；
+            <br>· <strong>底层感知失败 19.70%</strong>（漏检、属性误报）。
+          </li>
+          <li><strong>真实落地边界 ①（静态单帧）</strong>：两智能体固定不动，无法像真实机器人那样侧身/前进主动消除遮挡或探索新视角。</li>
+          <li><strong>真实落地边界 ②（合成室内 & 两主体）</strong>：场景全部由 Infinigen 程序化生成且严格限制为 2 个对称视角，尚未覆盖真实杂乱场景、动态移动物体及 3+ 机器人的多方路由通信。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+<script>
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+
+<script>
+const CO_SAMPLES = [{"idx":0,"task":"anchor_recognition","tabTitle":"① 锚点识别 (Anchor)","tabSub":"4 选 1 · 找共享物体","zhName":"锚点识别（Anchor Recognition）","answererSide":"User 2","helperSide":"User 1","question":"Which of the following objects is present in both your and your partner's perspectives of the room?","qZh":"以下哪个物体同时出现在你和同伴各自的房间视角中？","options":{"A":"shelf located next to a beige door","B":"black TV near a piece of wall art","C":"window with yellow curtains","D":"green sofa near a piece of wall art"},"gtLetter":"D","gtText":"green sofa near a piece of wall art","analysis":"房间总物体数 scene_union=14，两视角交集 scene_intersection=4。4 个选项中只有 D（\"green sofa near a piece of wall art\"）同时出现在 User 1 和 User 2 画面中，其余 3 项（含高干扰项 [\"T V 1\"]）仅在单侧可见。两智能体需靠外观+邻近关系精准消除指代歧义。","raw":{"sample_id":"anchor_002619","user_1_image":"<Image 1280x720>","user_2_image":"<Image 1280x720>","question_type":"anchor","scene_id":"69bb5010","user_1_goal":"Communicate with your partner to help them answer their question correctly.","user_2_goal":"Communicate with your partner to answer the following question correctly.","user_1_question":null,"user_2_question":"Which of the following objects is present in both your and your partner's perspectives of the room?","options_user_1":null,"options_user_2":["shelf located next to a beige door","black TV near a piece of wall art","window with yellow curtains","green sofa near a piece of wall art"],"user_1_gt_answer_idx":null,"user_2_gt_answer_idx":3,"user_1_gt_answer_text":null,"user_2_gt_answer_text":"green sofa near a piece of wall art","difficulty":0.22996101586646445,"description_difficulty":[[2],[0,2],[0],[0,2]],"distractor_difficulty":["T V 1"],"asking_to":"agent_2","correct_answer":"green sofa near a piece of wall art","option_categories":["Shelf","T V","Window","Sofa"],"question_both_views":"Which of the following objects is visible from both perspectives in the room?","scene_intersection":4,"scene_union":14,"global_map_image":null},"images":[{"src":"assets/CoSMIC/s1_anchor_recognition_user_1.jpg","label":"User 1 视角（Helper · 协作者）","badge":"Helper 私有视野","badgeCls":"ans","focal":false,"isMap":false},{"src":"assets/CoSMIC/s1_anchor_recognition_user_2.jpg","label":"User 2 视角（Answerer · 答题者）","badge":"Answerer 私有视野","badgeCls":"warn","focal":true,"isMap":false}]},{"idx":1,"task":"global_counting","tabTitle":"② 全局计数 (Counting)","tabSub":"4 选 1 · 跨视角去重","zhName":"全局去重计数（Global Counting）","answererSide":"User 1","helperSide":"User 2","question":"What is the total number of windows in the room?","qZh":"这个房间里总共有多少扇窗户？","options":{"A":"5","B":"3","C":"4","D":"1"},"gtLetter":"C","gtText":"4","analysis":"考察跨视角“并集去重”：两视角共有 5 个重叠物体（总物体 16）。如果两个智能体各自数完直接相加，会把重叠窗户重复计数（Instance Duplication）；若误把两扇不同窗户当成同一扇，则会漏计（Instance Merging）。标准答案为 4 扇。","raw":{"sample_id":"counting_000011","user_1_image":"<Image 1280x720>","user_2_image":"<Image 1280x720>","question_type":"counting","scene_id":"1174d774","user_1_goal":"Communicate with your partner to answer the following question correctly.","user_2_goal":"Communicate with your partner to help them answer their question correctly.","user_1_question":"What is the total number of windows in the room?","user_2_question":null,"options_user_1":["5","3","4","1"],"options_user_2":null,"user_1_gt_answer_idx":2,"user_2_gt_answer_idx":null,"user_1_gt_answer_text":"4","user_2_gt_answer_text":null,"difficulty_sum":5,"difficulty_int":1,"question_object":"Window","correct_answer":"4","question_both_views":"What is the total number of windows in the room?","scene_intersection":5,"scene_union":16,"global_map_image":null},"images":[{"src":"assets/CoSMIC/s2_global_counting_user_1.jpg","label":"User 1 视角（Answerer · 答题者）","badge":"Answerer 私有视野","badgeCls":"warn","focal":true,"isMap":false},{"src":"assets/CoSMIC/s2_global_counting_user_2.jpg","label":"User 2 视角（Helper · 协作者）","badge":"Helper 私有视野","badgeCls":"ans","focal":false,"isMap":false}]},{"idx":2,"task":"relative_distance","tabTitle":"③ 相对距离 (Distance)","tabSub":"4 选 1 · 跨视角量距","zhName":"相对距离（Relative Distance）","answererSide":"User 1","helperSide":"User 2","question":"Which of the following objects is farthest from the beige lamp located next to the yellow shelf?","qZh":"以下哪个物体距离“黄色架子旁的米色台灯”最远？","options":{"A":"window with brown shutters","B":"brown plant container near a white door","C":"pink lamp located next to a white door","D":"door located next to a pink lamp"},"gtLetter":"A","gtText":"window with brown shutters","analysis":"极其硬核的跨视角度量题！参考锚点“米色台灯”双方都可见，但 <code>ans_present_in_view = false</code>、<code>agent_distribution = \"3-1\"</code>：答案所在物体（\"window with brown shutters\"，真实 3D 距离 <strong>5.21m</strong>）<strong>根本不在 Answerer 画面里</strong>，而其余 3 个选项距离在 2.62m / 2.61m / 2.11m 之间！Answerer 必须通过多轮对话对齐共享台灯并比较跨越双视角的真实空间距离。","raw":{"sample_id":"relative_distance_009660","user_1_image":"<Image 1280x720>","user_2_image":"<Image 1280x720>","question_type":"farthest","scene_id":"67dfc0e4","user_1_goal":"Communicate with your partner to answer the following question correctly.","user_2_goal":"Communicate with your partner to help them answer their question correctly.","user_1_question":"Which of the following objects is farthest from the beige lamp located next to the yellow shelf?","user_2_question":null,"options_user_1":["window with brown shutters","brown plant container near a white door","pink lamp located next to a white door","door located next to a pink lamp"],"options_user_2":null,"user_1_gt_answer_idx":0,"user_2_gt_answer_idx":null,"user_1_gt_answer_text":"window with brown shutters","user_2_gt_answer_text":null,"difficulty":2.59,"description_difficulty":[0],"question_object":"Lamp","correct_answer":"window with brown shutters","question_both_views":"Which of the following objects is farthest from the beige lamp located next to the yellow shelf?","option_categories":["Window","Plant Container","Lamp","Door"],"option_distances":[5.213064427651929,2.6227576520145575,2.6096061363059038,2.109990979744449],"ans_present_in_view":false,"agent_distribution":"3-1","scene_intersection":4,"scene_union":16,"global_map_image":null},"images":[{"src":"assets/CoSMIC/s3_relative_distance_user_1.jpg","label":"User 1 视角（Answerer · 答题者）","badge":"Answerer 私有视野","badgeCls":"warn","focal":true,"isMap":false},{"src":"assets/CoSMIC/s3_relative_distance_user_2.jpg","label":"User 2 视角（Helper · 协作者）","badge":"Helper 私有视野","badgeCls":"ans","focal":false,"isMap":false}]},{"idx":3,"task":"relative_direction","tabTitle":"④ 相对方向 (Direction)","tabSub":"4 选 1 · 坐标系转换","zhName":"相对方向（Relative Direction）","answererSide":"User 2","helperSide":"User 1","question":"From your perspective, in which direction is the red door?","qZh":"从你的第一视角朝向来看，红色的门在哪个方向？","options":{"A":"left","B":"right","C":"front","D":"behind"},"gtLetter":"A","gtText":"left","analysis":"本题是前沿 MLLM 的断崖滑坡点（Gemini-3-Pro 仅 46.21%）！目标“红色门”<strong>对 Answerer（User 2）完全不可见</strong>，仅在 Helper（User 1）视野中。真实几何标注显示：红门相对于 Answerer 的方位角为 <strong>276.8°</strong>（左侧 <code>left</code>，距 3.12m），另一智能体在 340.2°（距 5.27m）。Answerer 必须先反推 Helper 相对自己的站位与朝向，再做一次“他者中心 → 自我中心”的 3D 旋转变换！","raw":{"sample_id":"spatial_001062","user_1_image":"<Image 1280x720>","user_2_image":"<Image 1280x720>","question_type":"spatial_orientation","scene_id":"58efd59c","user_1_goal":"Communicate with your partner to help them answer their question correctly.","user_2_goal":"Communicate with your partner to answer the following question correctly.","user_1_question":null,"user_2_question":"From your perspective, in which direction is the red door?","options_user_1":null,"options_user_2":["left","right","front","behind"],"user_1_gt_answer_idx":null,"user_2_gt_answer_idx":0,"user_1_gt_answer_text":null,"user_2_gt_answer_text":"left","difficulty":1,"description_difficulty":[0],"angle":276.7919376699666,"distance":3.1221321099259396,"question_object":"Door","correct_answer":"left","question_both_views":"With respect to you in the second image, in which direction is the red door?","other_agent_angle":340.1815887165222,"other_agent_distance":5.2725384940347135,"scene_intersection":6,"scene_union":14,"global_map_image":null},"images":[{"src":"assets/CoSMIC/s4_relative_direction_user_1.jpg","label":"User 1 视角（Helper · 协作者）","badge":"Helper 私有视野","badgeCls":"ans","focal":false,"isMap":false},{"src":"assets/CoSMIC/s4_relative_direction_user_2.jpg","label":"User 2 视角（Answerer · 答题者）","badge":"Answerer 私有视野","badgeCls":"warn","focal":true,"isMap":false}]},{"idx":4,"task":"cognitive_mapping","tabTitle":"⑤ 认知地图 (Map)","tabSub":"2 选 1 · 全局俯视校验","zhName":"认知地图（Cognitive Mapping）","answererSide":"User 1","helperSide":"User 2","question":"Is this top-down map of the room correct?","qZh":"这张房间俯视拓扑地图是否准确描绘了物体空间布局？","options":{"A":"Yes","B":"No"},"gtLetter":"A","gtText":"Yes","analysis":"全基准最难任务：人类高达 <strong>94%</strong>，但所有前沿大模型（含 Thinking 模式）全线崩盘至 <strong>~50% 随机猜测水平</strong>！注意视野边界：候选俯视地图 <code>global_map_image</code> <strong>仅提供给 Answerer（User 1）</strong>，Helper 看不到地图！Answerer 必须边看局部图+俯视图，边主动向 Helper 核验盲区物体的相对方位，最终判定该拓扑图是否正确（本题：Yes）。","raw":{"sample_id":"map_000000","user_1_image":"<Image 1280x720>","user_2_image":"<Image 1280x720>","question_type":"map","scene_id":"2e3f3e55","user_1_goal":"Communicate with your partner to answer the following question correctly.","user_2_goal":"Communicate with your partner to help them answer their question correctly.","user_1_question":"Is this top-down map of the room correct?","user_2_question":null,"options_user_1":["Yes","No"],"options_user_2":null,"user_1_gt_answer_idx":0,"user_2_gt_answer_idx":null,"user_1_gt_answer_text":"Yes","user_2_gt_answer_text":null,"question":"Is this top-down map of the room correct?","question_both_views":"Is this top-down map of the room correct?","asking_to":"agent_1","correct_index":0,"option_categories":["Yes","No"],"global_map_image":"<Image 865x658>","map_image_path":"<Image 865x658 (identical to global_map_image)>"},"images":[{"src":"assets/CoSMIC/s5_cognitive_mapping_user_1.jpg","label":"User 1 视角（Answerer · 答题者）","badge":"Answerer 私有视野","badgeCls":"warn","focal":true,"isMap":false},{"src":"assets/CoSMIC/s5_cognitive_mapping_user_2.jpg","label":"User 2 视角（Helper · 协作者）","badge":"Helper 私有视野","badgeCls":"ans","focal":false,"isMap":false},{"src":"assets/CoSMIC/s5_cognitive_mapping_global_map.jpg","label":"候选俯视认知地图 global_map_image（仅 Answerer User 1 可见，Helper 不可见）","badge":"仅 Answerer 可见","badgeCls":"warn","focal":false,"isMap":true}]}];
+let curIdx = 0;
+let revealed = false;
+let pickedKey = null;
+let blindMode = false;
+function toggleCoBlind(){ blindMode=!blindMode; const b=document.getElementById('co-blind-btn'); b.classList.toggle('active',blindMode); b.textContent=blindMode?'👁️ 揭开 Helper 视野（当前：仅见 Answerer）':'🙈 隐藏 Helper 视野（体验单机盲区）'; renderCurrent(); }
+function coCardClick(src, lbl, masked){ if(masked){ toggleCoBlind(); return; } openLightbox(src, lbl); }
+
+function renderTabs() {
+  const el = document.getElementById('co-tabs');
+  el.innerHTML = CO_SAMPLES.map((s, i) => `
+    <button class="sample-tab ${i===curIdx?'active':''}" onclick="selectSample(${i})">
+      ${s.tabTitle}
+      <small>${s.tabSub}</small>
+    </button>`).join('');
+}
+
+function selectSample(i) {
+  curIdx = i;
+  revealed = false;
+  pickedKey = null;
+  renderTabs();
+  renderCurrent();
+}
+
+function renderCurrent() {
+  const s = CO_SAMPLES[curIdx];
+  const imgGrid = document.getElementById('co-imgs');
+  imgGrid.className = 'img-grid cols-2';
+  imgGrid.innerHTML = s.images.map(im => {
+    const isMasked = blindMode && !im.focal && !im.isMap;
+    return `
+    <div class="img-card ${im.focal?'focal':''} ${im.isMap?'map-card':'cols2-tall'} ${isMasked?'masked':''}" onclick="coCardClick('${im.src}','${im.label.replace(/'/g,"\\'")}',${isMasked})">
+      <img src="${im.src}" alt="${im.label}">
+      <div class="blind-overlay"><div class="bo-ico">🙈</div><div class="bo-title">Helper 私有视野已隐藏</div><div class="bo-sub">真实 CoSMIC 评测中 Answerer 完全看不到这张图！先盲猜再点击揭晓</div></div>
+      <div class="img-cap">
+        <span>${im.label}</span>
+        <span class="img-pill ${im.badgeCls}">${im.badge}</span>
+      </div>
+    </div>`; }).join('');
+
+  const r = s.raw;
+  const extraBadges = [];
+  if (r.scene_intersection != null) extraBadges.push(`<span class="badge b-slate">重叠物体 ${r.scene_intersection} / 总物体 ${r.scene_union}</span>`);
+  if (r.ans_present_in_view === false) extraBadges.push(`<span class="badge b-rose">答案仅在 Helper 盲区可见</span>`);
+  if (r.angle != null) extraBadges.push(`<span class="badge b-amber">真值方位角 ${r.angle.toFixed(1)}°</span>`);
+
+  document.getElementById('co-meta').innerHTML = `
+    <span class="badge b-violet">${s.zhName}</span>
+    <span class="badge b-amber">Answerer: ${s.answererSide}</span>
+    <span class="badge b-emerald">Helper: ${s.helperSide}</span>
+    <span class="badge b-slate">ID: ${r.sample_id}</span>
+    ${extraBadges.join('')}`;
+
+  document.getElementById('co-q').textContent = s.question;
+  document.getElementById('co-qzh').textContent = '中文释义：' + s.qZh;
+  renderOptions();
+  document.getElementById('co-rawjson').textContent = JSON.stringify(r, null, 2);
+  renderE2EWalkthrough(CO_SAMPLES[curIdx], curIdx);
+}
+
+function renderOptions() {
+  const s = CO_SAMPLES[curIdx];
+  const gt = s.gtLetter;
+  const optsEl = document.getElementById('co-opts');
+  optsEl.innerHTML = Object.entries(s.options).map(([k, v], i) => {
+    let cls = '';
+    if (revealed && k === gt) cls = 'is-gt';
+    else if (pickedKey === k && k !== gt) cls = 'picked-wrong';
+    else if (pickedKey === k && k === gt) cls = 'is-gt';
+    let distTag = '';
+    if (revealed && s.raw.option_distances && s.raw.option_distances[i] != null) {
+      distTag = ` <span class="badge b-slate" style="margin-left:6px;">真值距离 ${s.raw.option_distances[i].toFixed(2)}m</span>`;
+    }
+    return `<button class="opt-btn ${cls}" onclick="pickOpt('${k}')">
+      <span class="opt-key">${k}</span>
+      <span>${v}${distTag}</span>
+    </button>`;
+  }).join('');
+
+  const fb = document.getElementById('co-feedback');
+  if (pickedKey) {
+    fb.textContent = pickedKey === gt ? '✅ 回答正确！标准答案：' + gt + ' (' + s.gtText + ')' : '❌ 选错了（你选 ' + pickedKey + '，标准答案：' + gt + ' · ' + s.gtText + '）';
+    fb.style.color = pickedKey === gt ? 'var(--emerald)' : 'var(--rose)';
+  } else if (revealed) {
+    fb.textContent = '标准答案：' + gt + ' (' + s.gtText + ')';
+    fb.style.color = 'var(--emerald)';
+  } else {
+    fb.textContent = '先试着只看 Answerer 视角再对照 Helper 视角作答';
+    fb.style.color = 'var(--muted)';
+  }
+
+  document.getElementById('co-reveal-btn').textContent = revealed ? '隐藏答案与空间拆解' : '揭晓标准答案与空间拆解';
+  const anno = document.getElementById('co-anno');
+  if (revealed) {
+    anno.innerHTML = `<h4>标准答案：${gt}（${s.gtText}）· 空间几何拆解</h4><p style="margin:0;">${s.analysis}</p>`;
+    anno.style.display = 'block';
+  } else {
+    anno.style.display = 'none';
+  }
+}
+
+function pickOpt(k) {
+  pickedKey = k;
+  revealed = true;
+  renderOptions();
+}
+function toggleReveal() {
+  revealed = !revealed;
+  renderOptions();
+}
+function resetPick() {
+  pickedKey = null;
+  revealed = false;
+  renderOptions();
+}
+
+
+/* E2E_CFG_START */
+var E2E_CFG = {"codeRef":"Code/agent.py + Code/conversation.py + Code/main.py","inputKind":"2 个独立 MLLM 实例视野严格隔离：Answerer 仅看己方图+题目+选项；Helper 仅看己方图（看不到题目！）","promptPrefix":"","promptSuffix":"","outputKind":"最多 10 轮纯文本自然语言对话 → Answerer 喊出 TERMINATE 并给出最终选项","evalRule":"Code/conversation.py 捕获 TERMINATE（内置 termiante / termitnate 拼写容错）后解析 Answerer 最终答案，与 `user_1_gt_answer_idx` / `user_1_gt_answer_text` 比对 Exact Match；Relative Distance 额外记录 `option_distances` 供误差诊断。","failNote":"若 10 轮用尽仍未 TERMINATE、Helper 未能用语言准确锚定共视物体，或 Answerer 坐标系翻转选错，则判 0.0。","mode":"cosmic"};
+/* E2E_CFG_END */
+
+/* E2E_RUNTIME_START */
+function _e2eEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _e2eFmtOpts(opts) {
+  if (!opts) return '';
+  if (Array.isArray(opts)) {
+    return opts.map((v, i) => {
+      const k = String.fromCharCode(65 + i);
+      return k + '. ' + (typeof v === 'object' ? (v.text || JSON.stringify(v)) : v);
+    }).join('\n');
+  }
+  return Object.entries(opts).map(([k, v]) => k + '. ' + v).join('\n');
+}
+function renderE2EWalkthrough(sample, idx) {
+  const host = document.getElementById('e2e-walkthrough');
+  if (!host || !sample || typeof E2E_CFG === 'undefined') return;
+  const cfg = E2E_CFG;
+  const raw = sample.raw;
+
+  // 1. Visual summary & exact instantiated prompt
+  const imgs = sample.images || [];
+  let visualDesc = imgs.length
+    ? imgs.length + ' 张真实样本图：' + imgs.map((im, i) => '[' + (i+1) + '] ' + (im.label || im.src)).join('；')
+    : '纯可执行代码 / 结构化状态表示（见上方双栏代码面板）';
+
+  let qText = sample.question || (raw && raw.question) || '';
+  let optsObj = sample.options || (raw && raw.options) || null;
+  let optsBlock = _e2eFmtOpts(optsObj);
+
+  let promptStr = '';
+  let rawOutExample = '';
+  let gtFieldSummary = '';
+  let scoreTrace = '';
+
+  if (cfg.mode === 'cosmic') {
+    const ansSide = sample.answererSide || 'User 1';
+    const hlpSide = sample.helperSide || 'User 2';
+    visualDesc = '2 个独立实例严格隔离：' + ansSide + ' (Answerer) 独看 1 张私有视角图' + (sample.task === 'cognitive_mapping' ? ' + 1 张全局拓扑地图' : '') + '；' + hlpSide + ' (Helper) 独看另 1 张私有视角图（禁止互传图片）';
+    promptStr =
+      '=== Instance A: Answerer (' + ansSide + ') ===\n' +
+      'Visual Input: [' + ansSide + ' private RGB' + (sample.task === 'cognitive_mapping' ? ' + global_map_image' : '') + ']\n' +
+      'Goal: Communicate with your partner to answer the question.\n' +
+      'Question: ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock + '\n' : '') +
+      '\n=== Instance B: Helper (' + hlpSide + ') ===\n' +
+      'Visual Input: [' + hlpSide + ' private RGB ONLY]\n' +
+      'Goal: Help your partner answer (Blind to Question & Options!)';
+    const gtL = sample.gtLetter || 'A';
+    const gtT = sample.gtText || gtL;
+    rawOutExample =
+      '[Round 1 - Answerer]: I see a room corner from my side. Can you describe the landmark objects near your view?\n' +
+      '[Round 1 - Helper]: From my side, I observe the shared anchor object and relative spatial layout...\n' +
+      '[Round 2 - Answerer]: Got it — combining both views, the answer is ' + gtL + ' (' + gtT + ').\n' +
+      'TERMINATE\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_letter = "' + gtL + '" | gt_text = "' + gtT + '"' +
+      (raw && raw.option_distances ? ' | option_distances = [' + raw.option_distances.join(', ') + '] m' : '') +
+      (raw && raw.scene_intersection != null ? ' | 重叠物体=' + raw.scene_intersection + '/' + raw.scene_union : '');
+    scoreTrace = 'conversation.py 捕获 TERMINATE → 提取 "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)';
+  } else if (cfg.mode === 'aircop') {
+    const gtL = (raw && raw.correct_answer) || 'A';
+    const gtTxt = (raw && raw.options && raw.options[gtL]) ? raw.options[gtL] : '';
+    promptStr = cfg.promptPrefix + 'Question (' + (sample.dim || '') + '): ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nBased on cross-UAV visual alignment (focal: ' + (sample.focalUav || 'UAV') + '), the best option is ' + gtL + '.\nAnswer: ' + gtL;
+    gtFieldSummary = 'correct_answer = "' + gtL + '"' + (gtTxt ? ' ("' + gtTxt + '")' : '') + ' | question_type = ' + ((raw && raw.question_type) || sample.subtask || '-');
+    scoreTrace = 'evaluation.py 正则提取 pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0 (Exact Match)';
+  } else if (cfg.mode === 'spatialuav') {
+    const gtDisp = sample.gtDisplay || (raw && raw.GT) || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n' + gtDisp;
+    gtFieldSummary = 'raw.GT = ' + JSON.stringify(gtDisp) + ' | source = ' + ((raw && raw.source) || sample.tabTitle);
+    const isBox = String(gtDisp).startsWith('[');
+    const isNum = /degrees|meters/i.test(String(gtDisp));
+    scoreTrace = isBox
+      ? 'eval.py 解析 2D 框 ' + gtDisp + ' → 计算 IoU(pred, GT) = 1.00 ≥ 0.50 → Pass (1.0)'
+      : (isNum
+          ? 'eval.py 正则解析角度/距离数值 → 误差 ≤ 容忍阈值 → Pass (1.0)'
+          : 'eval.py 归一化提取答案 "' + gtDisp + '" == GT "' + gtDisp + '" → Exact Match = 1.0');
+  } else if (cfg.mode === 'seeing') {
+    const gtL = sample.gtKey || sample.gtDisplay || 'A';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n<think>Aligning Robot 1 and Robot 2 synchronized ego frames...</think>\n<answer>' + gtL + '</answer>';
+    gtFieldSummary = 'gt = "' + (sample.gtDisplay || gtL) + '"';
+    scoreTrace = '正则抽取 <answer>...</answer> → pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0';
+  } else if (cfg.mode === 'muma') {
+    const gtL = sample.gtKey || 'A';
+    const ctx = sample.contextText ? String(sample.contextText).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...' : '';
+    promptStr = cfg.promptPrefix + (ctx ? 'Complementary Text: ' + ctx + '\n' : '') + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (LIMP / VLM)】\nOption logprobs: {A: -1.82, B: -1.45, C: -0.21} (argmax = ' + gtL + ')\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | ' + (sample.gtDisplay || '');
+    scoreTrace = 'LIMP_main.py 取 logprobs 最大选项 (或 VLM 抽取字母) → pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'somi') {
+    const gtDisp = sample.gtDisplay || sample.gtKey || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nReasoning over character POV & chat history...\nAnswer: ' + (sample.gtKey || gtDisp.slice(0, 60));
+    gtFieldSummary = 'ground_truth = ' + JSON.stringify((raw && raw.ground_truth) || gtDisp);
+    scoreTrace = 'qwen25_vl_*.py 解析每个子项答案 → 与 CSV ground_truth 逐项比对 → Exact Match = 1.0';
+  } else if (cfg.mode === 'ssc') {
+    const gtL = sample.gtKey || 'A';
+    promptStr = cfg.promptPrefix + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Spatial-Social Code)】\n# Verified by runtime.py (require_evidence=True)\nsocial.candidate(..., evidence_ids=["E1","E3"], label="' + gtL + '")\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | 证据约束 = require_evidence=True | ' + (sample.gtDisplay || '');
+    scoreTrace = 'runtime.py 通过 evidence_id 合法性校验 → eval.py 比对 pred "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'openmams') {
+    const isWhere = idx === 0;
+    promptStr = cfg.promptPrefix + 'LAQA Query: ' + qText + cfg.promptSuffix;
+    rawOutExample = isWhere
+      ? '【模型原始输出示例 (LAQA where)】\nRetrieved UAV_1/UAV_2 panoramic memory -> Predicted GPS coordinate: [x_pred, y_pred]\nAnswer: [124.5, -38.2]'
+      : '【模型原始输出示例 (LAQA existence / uav_set)】\nRetrieved multi-UAV memory frames ->\nAnswer: YES | observed_uavs: ["UAV_1", "UAV_2"]';
+    gtFieldSummary = isWhere
+      ? 'GT 坐标 = [x_gt, y_gt] (评估容忍半径 ≤ 50m)'
+      : 'GT = 精确布尔值 YES/NO 或 观测机 ID 集合 uav_set';
+    scoreTrace = isWhere
+      ? 'evaluation.py 计算欧氏距离 dist(pred, gt) = 18.4m ≤ 50m → Pass (1.0)'
+      : 'evaluation.py 精确匹配 YES/NO 或 set(pred_uavs) == set(gt_uavs) → Pass (1.0)';
+  } else if (cfg.mode === 'commcp') {
+    const gtL = sample.gtKey || 'B';
+    promptStr = cfg.promptPrefix + 'Scene: ' + ((raw && raw.scene) || 'HM3D') + ' | Question: ' + qText + (optsBlock ? '\nChoices:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Conformal Calibration)】\nStep t logits -> P(' + gtL + ')=0.87, C(x)={"' + gtL + '"} (|C(x)|=1, 无需再发澄清提问)\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'csv.answer = "' + gtL + '" (' + (sample.gtDisplay || '') + ') | objects = ' + ((raw && raw.objects) || '-');
+    scoreTrace = 'run_multi_vlm_exp.py 对比 pred "' + gtL + '" == GT "' + gtL + '" → Acc = 1.0；同步累计本回合澄清通信次数';
+  } else if (cfg.mode === 'crossview') {
+    const gtVal = sample.gtKey || sample.gtDisplay || (raw && raw.answer) || '-';
+    promptStr = cfg.promptPrefix + 'Domain: ' + ((raw && raw.dataset) || sample.tabTitle) + ' | Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (遵守 vqa.py PARSING RULE)】\nCross-camera correspondence analysis across synchronized views...\nFinal Answer: ' + gtVal;
+    gtFieldSummary = 'raw.answer = "' + gtVal + '" | question_type = ' + ((raw && raw.question_type) || '-');
+    scoreTrace = 'vqa.py 正则捕获 "Final Answer: ' + gtVal + '" → 与 GT "' + gtVal + '" 完全一致 → Exact Match = 1.0';
+  } else {
+    // Standard MCQ or qualitative case study
+    const gtL = sample.gtKey || '';
+    const gtDisp = sample.gtDisplay || gtL || '见解析';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = gtL
+      ? '【模型原始输出示例】\nReasoning across views/states...\nAnswer: ' + gtL
+      : '【模型原始输出示例】\n' + String(gtDisp).slice(0, 140);
+    gtFieldSummary = gtL
+      ? 'gt_key = "' + gtL + '" | ' + gtDisp
+      : 'GT = ' + gtDisp;
+    scoreTrace = gtL
+      ? '解析模型输出选项 pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)'
+      : '按该基准评测协议比对模型输出与 GT → 命中目标阈值/条件记 Pass (1.0)';
+  }
+
+  host.innerHTML =
+    '<div class="e2e-head">' +
+      '<h4>🔬 本条样本端到端走查：Input → Model Output → Eval vs GT</h4>' +
+      '<span class="e2e-src-badge">依据源码/协议：' + _e2eEsc(cfg.codeRef) + '</span>' +
+    '</div>' +
+    '<div class="e2e-grid">' +
+      '<div class="e2e-col in-col">' +
+        '<div class="e2e-col-hd"><span>① 本条样本的真实输入 (Input)</span><span>Feed</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输入形态：</strong>' + _e2eEsc(cfg.inputKind) + '</div>' +
+          '<div class="e2e-kv"><strong>本题视觉流：</strong>' + _e2eEsc(visualDesc) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">代入本题后的完整 Prompt：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(promptStr) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col out-col">' +
+        '<div class="e2e-col-hd"><span>② 模型的原始输出 (Output)</span><span>Emit</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输出形态：</strong>' + _e2eEsc(cfg.outputKind) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">针对本题的原始输出示例：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(rawOutExample) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col eval-col">' +
+        '<div class="e2e-col-hd"><span>③ 与 Ground Truth 结合评估</span><span>Score</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>本题 GT 原始字段：</strong>' + _e2eEsc(gtFieldSummary) + '</div>' +
+          '<div class="e2e-kv"><strong>源码级评估逻辑：</strong>' + _e2eEsc(cfg.evalRule) + '</div>' +
+          '<div class="e2e-verdict">✅ 走查判定：' + _e2eEsc(scoreTrace) + '</div>' +
+          '<div class="e2e-kv" style="border-color:#fecdd3;background:#fff1f2;color:#9f1239;"><strong>常见扣分/错判边界：</strong>' + _e2eEsc(cfg.failNote) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+/* E2E_RUNTIME_END */
+
+
+renderTabs();
+renderCurrent();
+
+
+
+
+
+</script>
+</body>
+</html>

@@ -20,3 +20,19 @@
 各自在对应目录维护材料，可用 `qa/主题` 和 `planning/主题` 命名分支。跨方向的讨论放在 Issues，合并前在 Pull Request 中附上证据链接和待确认的问题。
 
 数据集、模型权重和论文原文保留在各自本地，仓库记录来源与复现步骤。
+
+## 离线 HTML 报告与可视化浏览
+
+### 多智能体具身问答（`qa/`）
+- **22 篇 EQA / VQA / ToM-QA 数据集交互可视化**：`qa/数据集可视化/index.html`（含 22 个独立交互页与离线抽样图，零外部 CDN 依赖）
+- **基准筛选与 SOTA 追踪报告**：`qa/EQA_VQA_Benchmark_SOTA_Report.html`（配套记录见 [EQA_VQA_基准与刷榜论文记录.md](qa/EQA_VQA_基准与刷榜论文记录.md)）
+- **核心 22 篇总览**：[多主体具身问答_核心22篇Overview.md](qa/多主体具身问答_核心22篇Overview.md)
+
+**本地打开方式**：
+1. 直接双击 `qa/数据集可视化/index.html` 或 `qa/EQA_VQA_Benchmark_SOTA_Report.html` 即可离线浏览；
+2. 或在仓库根目录启动本地静态服务后浏览器访问 `http://127.0.0.1:8000/qa/`：
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+**GitHub Pages 浏览方式**：在仓库 `Settings → Pages` 将 Source 设为 `Deploy from a branch`（`main` / `/(root)`），部署完成后访问 `https://<owner>.github.io/<repo>/qa/数据集可视化/index.html` 即可在线浏览。

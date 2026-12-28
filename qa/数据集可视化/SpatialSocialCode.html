@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spatial–Social Code 数据集交互可视化｜以可执行空间–社交双库代码破解视频心智推理（方法+5基准套件）</title>
+<style>
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --violet: #4f46e5;
+  --violet-soft: #e0e7ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.04);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+  line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600;
+}
+.back-btn:hover { background: var(--surface-alt); text-decoration: none; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  padding: 5px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.nav-links a:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+.container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
+.unreleased-banner {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b; border-left: 6px solid #d97706;
+  border-radius: 12px; padding: 13px 18px; margin-bottom: 18px;
+  color: #78350f; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+}
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: .01em;
+}
+.b-accent { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid rgba(2,132,199,.22); }
+.b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(79,70,229,.22); }
+.b-emerald { background: var(--emerald-soft); color: #047857; border: 1px solid rgba(5,150,105,.22); }
+.b-amber { background: var(--amber-soft); color: #b45309; border: 1px solid rgba(217,119,6,.25); }
+.b-rose { background: var(--rose-soft); color: #be123c; border: 1px solid rgba(225,29,72,.22); }
+.b-slate { background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--border); }
+.hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.25; letter-spacing: -.01em; }
+.hero .subtitle { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+.hero .meta-line { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+.link-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border-strong); color: var(--ink); font-size: 13px; font-weight: 600;
+  transition: transform .12s, border-color .12s;
+}
+.link-pill:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; transform: translateY(-1px); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .val { font-size: 23px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--ink-2); }
+section.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 800;
+}
+.sec-tag { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.subpanel {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.subpanel h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--ink); }
+.subpanel ul { margin: 0; padding-left: 18px; }
+.subpanel li { margin-bottom: 6px; color: var(--ink-2); font-size: 14px; }
+.callout {
+  border-radius: var(--radius); padding: 14px 18px; margin: 14px 0;
+  border-left: 4px solid var(--accent); background: var(--accent-soft); color: var(--ink);
+  font-size: 14px;
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout.good { border-left-color: var(--emerald); background: var(--emerald-soft); }
+pre.codebox {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.55; margin: 10px 0; max-height: 360px; overflow-y: auto;
+}
+.code-label {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+}
+.sample-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sample-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-tab {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-2); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  text-align: left; transition: all .14s;
+}
+.sample-tab:hover { border-color: var(--accent); background: var(--accent-soft); }
+.sample-tab.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(2,132,199,.22);
+}
+.sample-tab small { display: block; font-size: 11px; opacity: .82; font-weight: 500; margin-top: 2px; }
+.blind-toggle {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  border: 1.5px solid #d97706; background: #fffbeb; color: #92400e;
+  transition: all .15s;
+}
+.blind-toggle:hover { background: #fef3c7; }
+.blind-toggle.active { background: #b45309; color: #fff; border-color: #92400e; box-shadow: 0 4px 12px rgba(180,83,9,.28); }
+.viewer-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .viewer-layout { grid-template-columns: 1fr; } }
+.img-grid { display: grid; gap: 10px; }
+.img-grid.cols-1 { grid-template-columns: 1fr; }
+.img-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.img-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .img-grid.cols-2, .img-grid.cols-3 { grid-template-columns: 1fr; } }
+.img-card {
+  position: relative; background: #0f172a; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border); cursor: zoom-in; transition: transform .14s, border-color .14s;
+}
+.img-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.img-card.focal { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(217,119,6,.25); }
+.img-card.wide-card { grid-column: 1 / -1; background: #ffffff; border-color: var(--accent); }
+.img-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: filter .22s; }
+.img-card.cols2-tall img { height: 255px; }
+.img-card.contain-img img { height: auto; max-height: 390px; object-fit: contain; background: #fff; padding: 6px; }
+.img-card.masked { cursor: pointer; border-color: #94a3b8; border-style: dashed; }
+.img-card.masked img { filter: blur(22px) brightness(0.32); transform: scale(1.06); }
+.blind-overlay {
+  display: none; position: absolute; inset: 0 0 34px 0; z-index: 5;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; color: #f8fafc; background: rgba(15,23,42,.45);
+}
+.img-card.masked .blind-overlay { display: flex; }
+.blind-overlay .bo-ico { font-size: 30px; margin-bottom: 6px; }
+.blind-overlay .bo-title { font-weight: 800; font-size: 13.5px; color: #fde68a; }
+.blind-overlay .bo-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 4px; max-width: 220px; line-height: 1.45; }
+.img-cap {
+  padding: 7px 10px; background: rgba(15,23,42,.88); color: #f8fafc;
+  font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.img-pill {
+  padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  background: rgba(255,255,255,.16); color: #fff; white-space: nowrap;
+}
+.img-pill.warn { background: #d97706; }
+.img-pill.ans { background: #059669; }
+.img-pill.info { background: #4f46e5; }
+.text-panel {
+  background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 10px;
+  padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); grid-column: 1 / -1;
+}
+.text-panel h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+.code-diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-column: 1 / -1; }
+@media (max-width: 760px) { .code-diff-grid { grid-template-columns: 1fr; } }
+.code-pane {
+  background: #0f172a; color: #e2e8f0; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid #334155;
+}
+.code-pane-head {
+  padding: 8px 14px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+}
+.code-pane.spatial .code-pane-head { background: #0c4a6e; color: #e0f2fe; }
+.code-pane.social .code-pane-head { background: #312e81; color: #e0e7ff; }
+.code-pane pre {
+  margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6;
+  overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
+.ev-hl {
+  background: rgba(251,191,36,.24); color: #fde68a; border: 1px solid rgba(251,191,36,.5);
+  border-radius: 4px; padding: 0 4px; font-weight: 700;
+}
+.qa-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px;
+}
+.qa-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.qa-q { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 12px; line-height: 1.5; }
+.qa-q-zh { font-size: 13.5px; color: var(--muted); margin: -6px 0 14px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-size: 13.5px; cursor: pointer;
+  transition: all .12s; line-height: 1.45;
+}
+.opt-btn:hover { border-color: var(--accent); background: #f8fafc; }
+.opt-btn .opt-key {
+  flex: 0 0 24px; height: 24px; border-radius: 6px; background: var(--surface-alt);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px;
+}
+.opt-btn.picked-wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt-btn.picked-wrong .opt-key { background: var(--rose); color: #fff; }
+.opt-btn.is-gt { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+.opt-btn.is-gt .opt-key { background: var(--emerald); color: #fff; }
+.qa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn:hover { background: var(--surface-alt); }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.06); }
+.anno-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px;
+}
+.anno-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+table.data-tbl th, table.data-tbl td {
+  border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-alt); font-weight: 700; color: var(--ink); }
+table.data-tbl code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 130px 1fr 54px; font-size: 12px; } }
+.bar-track { height: 18px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.bar-fill.human { background: var(--emerald); }
+.bar-fill.open { background: var(--violet); }
+.bar-fill.rand { background: #94a3b8; }
+.bar-fill.warn { background: var(--rose); }
+.bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--ink); }
+.trace-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.trace-step {
+  display: grid; grid-template-columns: 120px 1fr; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+@media (max-width: 640px) { .trace-step { grid-template-columns: 1fr; gap: 4px; } }
+.trace-role { font-weight: 800; font-size: 12.5px; }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 94vw; max-height: 92vh; text-align: center; }
+.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+.lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13.5px; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 700;
+}
+details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); margin-top: 10px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.svg-wrap { overflow-x: auto; padding: 8px 0; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; }
+
+:root { --accent: #4f46e5; --accent-soft: #eef2ff; --accent-ink: #3730a3; }
+
+
+
+/* E2E_WALKTHROUGH_START */
+.e2e-card {
+  margin-top: 20px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 16px 18px;
+}
+.e2e-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-strong);
+}
+.e2e-head h4 {
+  margin: 0; font-size: 15px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.e2e-src-badge {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  padding: 2px 9px; border-radius: 999px;
+}
+.e2e-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+@media (max-width: 1020px) { .e2e-grid { grid-template-columns: 1fr; } }
+.e2e-col {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.e2e-col-hd {
+  padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.e2e-col.in-col .e2e-col-hd { background: #e0f2fe; color: #0369a1; border-bottom: 1px solid #bae6fd; }
+.e2e-col.out-col .e2e-col-hd { background: #ede9fe; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
+.e2e-col.eval-col .e2e-col-hd { background: #d1fae5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+.e2e-col-bd {
+  padding: 11px 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55;
+  display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.e2e-kv {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 9px; font-size: 12px;
+}
+.e2e-kv strong { color: var(--ink); }
+.e2e-pre {
+  margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px;
+  padding: 9px 11px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow-y: auto;
+}
+.e2e-verdict {
+  background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; color: #065f46; font-weight: 700;
+}
+.local-tree-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #cbd5e1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px;
+}
+.local-tree-bar .lt-lbl { font-weight: 800; color: var(--ink); margin-right: 2px; }
+.lt-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2);
+}
+.lt-chip:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.lt-chip.code { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lt-chip.data { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+/* E2E_WALKTHROUGH_END */
+
+
+
+
+
+/* ARCH_DIAG_START */
+.arch-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.arch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.arch-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.arch-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; font-family: var(--mono);
+}
+.topo-badge {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.arch-frame {
+  border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px;
+  background-color: #fbfdff;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.arch-foot {
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* Shared topology building blocks */
+.tp-box {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15,23,42,.05); display: flex; flex-direction: column;
+}
+.tp-box.sky { border-color: #38bdf8; }
+.tp-box.violet { border-color: #a78bfa; }
+.tp-box.amber { border-color: #fbbf24; }
+.tp-box.emerald { border-color: #34d399; }
+.tp-box.rose { border-color: #fb7185; }
+.tp-box.dark { border-color: #334155; background: #0f172a; color: #f8fafc; }
+
+.tp-hd {
+  padding: 7px 11px; font-size: 12px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.tp-box.sky .tp-hd { background: #0284c7; }
+.tp-box.violet .tp-hd { background: #7c3aed; }
+.tp-box.amber .tp-hd { background: #d97706; }
+.tp-box.emerald .tp-hd { background: #059669; }
+.tp-box.rose .tp-hd { background: #e11d48; }
+.tp-box.dark .tp-hd { background: #1e293b; color: #38bdf8; }
+
+.tp-bd { padding: 10px 11px; font-size: 12px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tp-box.dark .tp-bd { color: #cbd5e1; }
+.tp-item {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px;
+  font-size: 11.5px; line-height: 1.45;
+}
+.tp-item strong { color: var(--ink); }
+.tp-pill {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; margin-right: 4px;
+}
+.tp-pill.v { background: #ede9fe; color: #6d28d9; }
+.tp-pill.a { background: #fef3c7; color: #92400e; }
+.tp-pill.r { background: #ffe4e6; color: #be123c; }
+.tp-pill.g { background: #d1fae5; color: #065f46; }
+
+.tp-arr-r { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tp-arr-d { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 800; color: #059669; padding: 3px 0; }
+
+/* TOPO A: Closed-Loop + Decision Gate (CommCP / SwarmEQA / AirGroundBench) */
+.topo-gate {
+  display: grid; grid-template-columns: 0.95fr 26px 1.05fr 26px 1.35fr 26px 0.9fr; gap: 4px; align-items: center;
+}
+.gate-diamond {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #d97706; border-radius: 14px; padding: 12px; text-align: center;
+  box-shadow: 0 4px 14px rgba(217,119,6,.16);
+}
+.gate-diamond h4 { margin: 0 0 6px; font-size: 13px; color: #92400e; font-weight: 800; }
+.gate-diamond .gate-expr {
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: #0f172a;
+  background: #fff; border: 1px solid #fcd34d; border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
+}
+.gate-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-tag {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+}
+.branch-tag.yes { background: #d1fae5; color: #065f46; }
+.branch-tag.no { background: #ffe4e6; color: #be123c; }
+.loop-return {
+  margin-top: 12px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px dashed #d97706; background: #fffbeb; color: #92400e;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* TOPO B: Single-Brain Direct Funnel (MaRiO / AirCopBench / AeroGround / SpatialUAV / AllAngles / CrossView / SeeingTogether / SSMNBench) */
+.topo-funnel {
+  display: grid; grid-template-columns: 1.05fr 34px 1.25fr 30px 1.0fr; gap: 6px; align-items: center;
+}
+.view-stack { display: flex; flex-direction: column; gap: 7px; }
+.view-mini {
+  background: #fff; border: 1.5px solid #7dd3fc; border-left: 4px solid #0284c7;
+  border-radius: 9px; padding: 7px 10px; font-size: 12px;
+}
+.view-mini strong { display: block; color: var(--ink); font-size: 12px; }
+.view-mini span { font-size: 11px; color: var(--muted); }
+.warn-ribbon {
+  background: #fff1f2; border: 1px dashed #fb7185; color: #be123c;
+  border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; text-align: center;
+}
+.single-brain-core {
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+  border: 2px solid #7c3aed; border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; gap: 9px;
+  box-shadow: 0 6px 18px rgba(124,58,237,.10);
+}
+.sb-step {
+  background: #fff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 7px 9px; font-size: 11.5px;
+}
+.sb-step strong { color: #5b21b6; display: block; margin-bottom: 2px; }
+
+/* TOPO C: Dual-Stream Cross-Modal Fusion -> Reasoning Pipeline (MuMA-ToM / BeyondCartesian / SpatialToM / ToM-SSI / SoMi-ToM) */
+.topo-dual {
+  display: grid; grid-template-columns: 1.1fr 34px 1.35fr 28px 0.95fr; gap: 6px; align-items: center;
+}
+.stream-stack { display: flex; flex-direction: column; gap: 10px; }
+.pipe-steps { display: flex; flex-direction: column; gap: 6px; }
+.pipe-step {
+  background: #fff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed;
+  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; color: var(--ink-2);
+}
+.pipe-step strong { color: #4c1d95; display: block; margin-bottom: 2px; font-size: 12px; }
+
+/* TOPO D: Wall-Isolated Dual-Brain / Speaker->Blind Listener (CoSMIC / BridgingBlindSpots) */
+.topo-wall {
+  display: grid; grid-template-columns: 1.15fr 140px 1.15fr 26px 0.9fr; gap: 6px; align-items: stretch;
+}
+.iso-wall {
+  border-left: 2.5px dashed #e11d48; border-right: 2.5px dashed #e11d48;
+  background: repeating-linear-gradient(135deg, #fff1f2, #fff1f2 8px, #ffffff 8px, #ffffff 16px);
+  border-radius: 10px; padding: 10px 7px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center;
+}
+.iso-wall .wall-title { font-size: 11px; font-weight: 800; color: #be123c; background: #fff; padding: 3px 6px; border-radius: 6px; border: 1px solid #fda4af; }
+.iso-wall .msg-pill { font-size: 11px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 5px 7px; border-radius: 8px; border: 1px solid #7dd3fc; width: 100%; }
+
+/* TOPO E: Edge Fleet -> Bottleneck Bridge -> Central Aggregator (OpenMAMS / MultiLLMQA / MA-EgoQA) */
+.topo-edge {
+  display: grid; grid-template-columns: 1.05fr 24px 0.95fr 24px 1.15fr 24px 0.95fr; gap: 4px; align-items: center;
+}
+.bottleneck-card {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px dashed #d97706; border-radius: 12px; padding: 12px 10px; text-align: center;
+}
+.bottleneck-card h4 { margin: 0 0 6px; font-size: 12.5px; color: #92400e; }
+.bottleneck-card p { margin: 0; font-size: 11.5px; color: #78350f; line-height: 1.5; }
+
+/* TOPO F: Dual-Ledger Code Compiler + Hard Evidence Gate (SpatialSocialCode) */
+.topo-code {
+  display: grid; grid-template-columns: 0.9fr 24px 1.45fr 24px 1.0fr; gap: 6px; align-items: center;
+}
+.ledger-wrap { display: flex; flex-direction: column; gap: 8px; }
+.ev-gate-bar {
+  background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 6px 10px;
+  text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #92400e;
+}
+
+@media (max-width: 1060px) {
+  .topo-gate, .topo-funnel, .topo-dual, .topo-wall, .topo-edge, .topo-code {
+    grid-template-columns: 1fr; gap: 10px;
+  }
+  .tp-arr-r { display: none; }
+}
+/* ARCH_DIAG_END */
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="back-btn" href="index.html">← 返回 22 篇总览</a>
+      <strong style="font-size:15px;">Spatial–Social Code</strong>
+      <span class="badge b-violet">具身多主体 ToM-QA</span>
+      <span class="badge b-emerald">arXiv:2611 · 完全开源 (251 MB)</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#sec0">0 架构总图</a>
+      <a href="#sec1">① 速览与 Schema</a>
+      <a href="#sec2">② 真实样本浏览</a>
+      <a href="#sec3">③ 模型 I/O 拆解</a>
+      <a href="#sec4">④ 推理与协作流程</a>
+      <a href="#sec5">⑤ 痛点与局限</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  
+
+  <div class="hero">
+    <div class="badges">
+      <span class="badge b-violet">方法与多基准评测套件（Spatial Code + Social Code 链接双存储）</span><span class="badge b-emerald">GH glue25/Spatial_Social_Code · 覆盖 MMToM / MA-EgoQA / CoMind / Habitat / InfoHistory</span><span class="badge b-slate">Johns Hopkins University / CUHK (Alan Yuille, Tianmin Shu 等)</span>
+    </div>
+    <h1>Spatial–Social Code：以可执行空间–社交双库代码破解视频心智推理（方法+5基准套件）</h1>
+    <p class="subtitle">直击视频心智推理的根本症结——<strong>“物体实际在哪里”与“某人以为物体在哪里”必须分离存储</strong>：设计受限可执行记录语言 <strong>Spatial–Social Code (SSC)</strong>，通过证据引用指针把物理事件与各参与者私有观测/信念显式解耦并在线更新。</p>
+    <div class="meta-line">
+      <span>论文：<em>Thinking with Spatial-Social Code for Social Reasoning in Videos</em></span><span>作者：Xiaoyuan Zhang, Zhaowei Zhang, Wenbo Li, Alan Yuille, Tianmin Shu, Jieneng Chen (JHU / CUHK)</span><span>开源内容：共享运行时 + 5 大基准适配器 + 单元测试套件（MIT License）</span>
+    </div>
+    <div class="link-bar">
+      <a class="link-pill" href="https://github.com/glue25/Spatial_Social_Code" target="_blank">💻 GitHub 官方仓库</a><a class="link-pill" href="https://www.alphaxiv.org/abs/2611.spatial-social-code-video-reasoning" target="_blank">📄 alphaXiv 论文页</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">核心范式</div><div class="val" style="font-size:18.5px;">双库可执行状态码</div><div class="sub">Spatial Code（物理真值）+ Social Code（主体信念）+ 证据指针</div></div><div class="kpi"><div class="label">MMToM-QA 提升</div><div class="val" >73.3% → 78.3%</div><div class="sub">目标推断从 49.33% 暴涨至 75.67%（+26.3 个百分点）</div></div><div class="kpi"><div class="label">MA-EgoQA 提升</div><div class="val" >ToM +6.4%</div><div class="sub">同底座同片段总体 48.71% → 51.92%，ToM 41.28% → 47.66%</div></div><div class="kpi"><div class="label">Habitat 具身闭环</div><div class="val" >22.2% → 66.7%</div><div class="sub">12 个 EnactToM 任务 × 3 种子：Dynamic SSC 成功 24/36 vs Direct 8/36</div></div>
+  </div>
+
+  <!-- SECTION 1 -->
+  
+
+  
+
+  <!-- ARCH_DIAG_DOM_START -->
+  <section class="arch-card" id="sec0">
+    <div class="arch-head">
+      <h2><span class="arch-num">0</span>系统架构与端到端 I/O 拓扑图解</h2>
+      <span class="topo-badge">拓扑 F · 物理/心智双代码账本 + 硬证据指针门控</span>
+    </div>
+    <div class="arch-frame">
+      
+      <div class="topo-code">
+        <div class="tp-box sky">
+          <div class="tp-hd"><span>① 多模态观测输入</span><span>5 基准套件</span></div>
+          <div class="tp-bd">
+            <div class="tp-item">MMToM / MA-EgoQA / CoMind 视频与对话流</div>
+            <div class="tp-item">Habitat EnactToM 在线动作反馈与确认消息</div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="24" height="22" viewBox="0 0 24 22"><line x1="1" y1="11" x2="16" y2="11" stroke="#0284c7" stroke-width="2.2"/><polygon points="16,6 23,11 16,16" fill="#0284c7"/></svg></div>
+        <div class="ledger-wrap">
+          <div class="tp-box sky">
+            <div class="tp-hd"><span>📘 账本 1：SpatialMemory（客观物理库）</span><span>只记真值</span></div>
+            <div class="tp-bd">编译客观事实并逐条配发唯一编号：<code>E1</code> (t=1放桌) · <code>E2</code> (t=2移柜) · <code>E3</code> (t=2 Bob不可见)</div>
+          </div>
+          <div class="ev-gate-bar">🔗 硬证据指针门控：require_evidence=True（禁止引用主体未看见的 E2！）</div>
+          <div class="tp-box violet">
+            <div class="tp-hd"><span>📕 账本 2：SocialMemory（私有心智库）</span><span>按主体隔离</span></div>
+            <div class="tp-bd">记录 <code>Bob</code> 的信念时强制绑定 <code>evidence_ids=["E1","E3"]</code>，彻底堵死“上帝视角泄漏”</div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="24" height="22" viewBox="0 0 24 22"><line x1="1" y1="11" x2="16" y2="11" stroke="#7c3aed" stroke-width="2.2"/><polygon points="16,6 23,11 16,16" fill="#7c3aed"/></svg></div>
+        <div class="tp-box emerald">
+          <div class="tp-hd"><span>② 受限运行时校验与评估</span><span>runtime.py</span></div>
+          <div class="tp-bd">
+            <div class="tp-item"><span class="tp-pill g">硬校验</span>先检 <code>evidence_id</code> 合法性，拒绝幻觉信念</div>
+            <div class="tp-item"><strong>消融铁证：</strong>有指针信念翻转 97.5%，删指针骤降至 0–1.9%；Habitat 22.2% → 66.7%</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="arch-foot">
+        <span>图解 1：Thinking with Spatial-Social Code (SSC) 真实拓扑与端到端输入/输出闭环（按该论文实际架构定制绘制）</span>
+        <span>拓扑 F · 物理/心智双代码账本 + 硬证据指针门控</span>
+      </div>
+    </div>
+  </section>
+<!-- ARCH_DIAG_DOM_END -->
+
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <h2><span class="sec-num">1</span>数据集速览、任务划分与真实标注 Schema</h2>
+      <span class="sec-tag">形态：通用结构化推理表示与在线状态更新器（横跨离线视频 QA 与在线 Habitat 交互）</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel"><h3>双库分离记录架构（Spatial Code ↔ Social Code）</h3>
+    <table class="data-tbl">
+      <thead><tr><th>存储库</th><th>记录内容</th><th>关键机制</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Spatial Code</strong><br>物理空间库</td><td>实体、空间关系、物理事件、各主体每帧的<strong>感知可达性（perceptual access）</strong></td><td>只反映客观物理世界发生了什么</td></tr>
+        <tr><td><strong>Social Code</strong><br>社交心智库</td><td>按参与者索引的<strong>归因观测、收到消息、信念/目标/意图假设</strong></td><td>每条信念必须绑定指向 Spatial Code 的<strong>证据引用 ID</strong></td></tr>
+        <tr><td><strong>Restricted Runtime</strong></td><td>受限可执行验证器 + 在线状态更新器（Dynamic SSC）</td><td>结构校验 + 依据新观测/动作反馈/消息送达确认增量更新</td></tr>
+      </tbody>
+    </table></div>
+      <div class="subpanel"><h3>仓库内置的 5 大评测基准适配器（benchmarks/）</h3>
+    <ul>
+      <li><code>benchmarks/mmtom/</code>：MMToM-QA 600 题多模态信念与目标推断。</li>
+      <li><code>benchmarks/ma_egoqa/</code>：MA-EgoQA 1,741 题 6 人 266h 长视频问答。</li>
+      <li><code>benchmarks/habitat/</code>：Habitat / EnactToM 12 个在线具身交互任务。</li>
+      <li><code>benchmarks/comind/</code> 与 <code>benchmarks/information_history/</code>：多主体协同接地与反事实观测历史对照测试（消融“删除证据指针”对信念更新的毁灭性打击）。</li>
+    </ul></div>
+    </div>
+    <div style="margin-top:16px;">
+      <span class="code-label">官方仓库真实核心数据结构代码（摘自 spatial_social_code/social_code.py）</span>
+      <pre class="codebox">"""Compilers and state inference for the Social Code representation.
+
+The default paths emit answer-independent observations, beliefs, goals, and
+intents.  Answer choices are hidden from the neural state compiler. Historical
+answer-directed ``query_evidence`` behavior is quarantined behind explicit
+``legacy_*`` source names and is not accepted by the public runtime.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+import math
+import re
+from collections import OrderedDict, defaultdict
+from dataclasses import dataclass, field
+from typing import Any, Callable, Iterable
+
+from runtime import UnsafeProgram, execute_social, execute_social_legacy
+
+
+SOCIAL_SOURCES = (
+    "neural",
+    "rules",
+    "bayesian",
+    "neural_rules",
+    "hybrid",
+    "legacy_bayesian",
+    "legacy_hybrid",
+)
+
+
+NEURAL_SOCIAL_PROMPT = """You are the Social Code state compiler in a video understanding system.
+Infer only socially relevant mental state from the question premise, action history, and ordered RGB frames. Answer choices are hidden from you. Separate observation, belief, goal, and immediate</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <h2><span class="sec-num">2</span>真实数据样本交互浏览（3 条代表性样例）</h2>
+      <span class="sec-tag">3 条真实 Spatial Code ↔ Social Code 双栏可执行代码对照（高亮 evidence_id 引用指针）</span>
+    </div>
+    <div class="sample-toolbar">
+      <div class="sample-tabs" id="s-tabs"></div>
+      
+    </div>
+    <div class="viewer-layout">
+      <div><div class="img-grid" id="s-imgs"></div></div>
+      <div class="qa-box">
+        <div class="qa-meta" id="s-meta"></div>
+        <div class="qa-q" id="s-q"></div>
+        <div class="qa-q-zh" id="s-qzh"></div>
+        <div class="opt-list" id="s-opts"></div>
+        <div class="qa-actions">
+          <button class="btn btn-primary" id="s-reveal-btn" onclick="toggleReveal()">揭晓标准答案与解析</button>
+          <button class="btn" onclick="resetPick()">重置作答</button>
+          <span id="s-feedback" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="anno-box" id="s-anno" style="display:none;"></div>
+        <details>
+          <summary>查看本条样本完整原始结构 / JSON</summary>
+          <pre class="codebox" id="s-rawjson" style="max-height:240px;"></pre>
+        </details>
+      </div>
+    </div>
+  
+
+
+<!-- E2E_DOM_START --><div class="e2e-card" id="e2e-walkthrough"></div><!-- E2E_DOM_END -->
+</section>
+
+  <!-- SECTION 3 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <h2><span class="sec-num">3</span>模型的真实输入与输出（源码 / 原文级 I/O 拆解）</h2>
+      <span class="sec-tag">核查源码：glue25/Spatial_Social_Code/spatial_social_code/runtime.py & evaluate_spatial_social.py</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel">
+        <h3>📥 输入到底喂了什么？</h3>
+        <ul>
+    <li><strong>离线视频模式（MMToM / MA-EgoQA）</strong>：视频片段 + 问题 → Spatial Compiler 生成 <code>SpatialMemory</code> 程序（<code>fact/event/visible/unknown</code>）→ Social Compiler 生成 <code>SocialMemory</code> 程序（强制绑定合法 <code>evidence_id</code>）。</li>
+    <li><strong>在线交互模式（Habitat）</strong>：每步增量输入新观测帧、动作执行反馈与消息送达确认，由在线更新器（Online Updater）实时 patch 双库记录。</li>
+  </ul>
+  <span class="code-label">官方源码受限运行时硬校验逻辑（spatial_social_code/runtime.py L252-272）</span>
+  <pre class="codebox">class SocialMemory(_Memory):
+  def __init__(self, valid_evidence_ids=None, require_evidence=False):
+    self.valid_evidence_ids = valid_evidence_ids
+    self.require_evidence = require_evidence
+
+  def _evidence_references(self, evidence_ids: str):
+    refs = [v.strip() for v in str(evidence_ids).split(",") if v.strip()]
+    if self.require_evidence and not refs:
+      raise ValueError("social record requires at least one spatial evidence_id")
+    if any(v not in self.valid_evidence_ids for v in refs):
+      raise ValueError(f"invalid or unknown social evidence_ids")</pre>
+      </div>
+      <div class="subpanel">
+        <h3>📤 输出到底吐出什么 &amp; 如何打分？</h3>
+        <ul>
+    <li><strong>中间表示输出</strong>：严格受限的可执行结构化记录代码（比无损自然语言散文节省 <strong>22.2% Token</strong>，同时精度更高 95.0% vs 92.5%）。</li>
+    <li><strong>终局输出</strong>：离线 QA 输出选项答案；在线 Habitat 输出协同规划动作或澄清消息，按任务成功率与物理目标完成率判分。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <h2><span class="sec-num">4</span>多智能体推理与协作流程拆解</h2>
+      <span class="sec-tag">架构定位：为单/多智能体提供共享可验证的“物理真值库 + 参与者心智库”显式接口</span>
+    </div>
+    <div class="svg-wrap"><svg viewBox="0 0 960 225" width="960" height="225" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="ssc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#4f46e5"/></marker></defs>
+    <rect x="12" y="54" width="180" height="116" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="102" y="86" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">多主体视频 / 交互流</text>
+    <text x="102" y="110" text-anchor="middle" font-size="11" fill="#475569">参与者拥有不同</text>
+    <text x="102" y="128" text-anchor="middle" font-size="11" fill="#475569">局部观测与消息历史</text>
+    <line x1="192" y1="88" x2="262" y2="62" stroke="#4f46e5" stroke-width="2" marker-end="url(#ssc-a)"/>
+    <line x1="192" y1="136" x2="262" y2="162" stroke="#4f46e5" stroke-width="2" marker-end="url(#ssc-a)"/>
+    <rect x="268" y="20" width="290" height="84" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="413" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Spatial Code（物理真值库）</text>
+    <text x="413" y="68" text-anchor="middle" font-size="11.5" fill="#0f172a">实体 · 空间关系 · 移动事件 · 感知可达性</text>
+    <text x="413" y="88" text-anchor="middle" font-size="10.5" fill="#0369a1">回答“物体物理上实际在哪里”</text>
+    <rect x="268" y="122" width="290" height="84" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+    <text x="413" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#3730a3">Social Code（参与者心智库）</text>
+    <text x="413" y="170" text-anchor="middle" font-size="11.5" fill="#0f172a">归因观测 · 收到消息 · 信念/目标/意图假设</text>
+    <text x="413" y="190" text-anchor="middle" font-size="10.5" fill="#4338ca">回答“某人以为物体在哪里 / 想做什么”</text>
+    <line x1="413" y1="104" x2="413" y2="122" stroke="#d97706" stroke-width="2.2"/>
+    <rect x="352" y="102" width="122" height="22" rx="11" fill="#fef3c7" stroke="#d97706"/>
+    <text x="413" y="117" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">证据引用指针 Link</text>
+    <line x1="558" y1="62" x2="628" y2="100" stroke="#4f46e5" stroke-width="2" marker-end="url(#ssc-a)"/>
+    <line x1="558" y1="164" x2="628" y2="126" stroke="#4f46e5" stroke-width="2" marker-end="url(#ssc-a)"/>
+    <rect x="634" y="42" width="314" height="142" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="791" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">Restricted Runtime &amp; Online Updater</text>
+    <text x="791" y="100" text-anchor="middle" font-size="11.5" fill="#0f172a">① 语法/引用一致性校验</text>
+    <text x="791" y="124" text-anchor="middle" font-size="11.5" fill="#0f172a">② 动作反馈 &amp; 消息送达确认触发增量更新</text>
+    <text x="791" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">→ 精准支撑 QA 推理或在线协作规划</text>
+  </svg></div>
+    <h3 style="margin:12px 0 8px;font-size:15.5px;">为何“受限代码双库”比“直接长上下文散文”更稳？</h3>
+    <div class="trace-list">
+      <div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">防止信念污染</div><div>纯文本散文里，新事件（“Bob 移走了杯子”）极易在注意力里覆写 Alice 的旧记忆；SSC 用显式指针只把“Alice 亲眼看见或被告知的事件”写入 <code>SocialCode[Alice]</code>。</div></div><div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">更少 Token 更准</div><div>在无损散文对照实验中，SSC 比保留全部字段的自然语言散文还省 <strong>22.2% Token</strong>，同时成对正确率更高（95.0% vs 92.5%）。</div></div><div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">跨 5 基准通用</div><div>同一套 Runtime 无缝适配离线视频（MMToM/MA-EgoQA）、协同接地（CoMind）与在线闭环（Habitat/EnactToM）。</div></div>
+    </div>
+    
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="card" id="sec5">
+    <div class="sec-head">
+      <h2><span class="sec-num">5</span>一句话核心痛点与局限</h2>
+      <span class="sec-tag">数据核实自 Spatial-Social Code Table 1 & Table 2</span>
+    </div>
+    <div class="callout danger"><strong>一句话核心痛点：</strong>该工作精准指明了现有视频 MLLM 做多主体 ToM 的死穴：<strong>把物理世界真值与各参与者私有观测历史混在同一个隐式上下文里</strong>，缺乏可寻址、可校验、可增量更新的证据归因接口。</div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="subpanel">
+        <h3>📊 核心实验指标对比</h3>
+        <div class="bar-row"><span>SSC 信念翻转对照 (带证据指针)</span><div class="bar-track"><div class="bar-fill human" style="width:97.5%"></div></div><div class="bar-val">97.5%</div></div><div class="bar-row"><span>MMToM-QA Goal (SSC vs Direct 49.3%)</span><div class="bar-track"><div class="bar-fill " style="width:75.67%"></div></div><div class="bar-val">75.7%</div></div><div class="bar-row"><span>Habitat 在线协作 (Dynamic SSC)</span><div class="bar-track"><div class="bar-fill open" style="width:66.67%"></div></div><div class="bar-val">66.7%</div></div><div class="bar-row"><span>Habitat 在线协作 (Direct 基线)</span><div class="bar-track"><div class="bar-fill warn" style="width:22.22%"></div></div><div class="bar-val">22.2%</div></div><div class="bar-row"><span>删去证据指针后信念翻转率</span><div class="bar-track"><div class="bar-fill warn" style="width:2%"></div></div><div class="bar-val">0–1.9%</div></div>
+        
+      </div>
+      <div class="subpanel">
+        <h3>🚧 失效瓶颈与真实多智能体落地边界</h3>
+        <ul>
+    <li><strong>依赖上游编译质量</strong>：Spatial/Social Compiler 仍依赖强 VLM/LLM 从原始视频正确抽取原子事件；若前端视觉看漏关键动作，后端再严谨的 Runtime 也无米可炊。</li>
+    <li><strong>协同接地任务收益不均</strong>：论文坦承不同接地子任务上收益存在波动，仍非放之四海而皆准的银弹。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+const SAMPLES = [{"tabTitle":"① MMToM 移物错误信念","tabSub":"Spatial vs Social 双库指针对照","badges":[{"cls":"b-violet","text":"benchmarks/mmtom/"},{"cls":"b-amber","text":"evidence_id 硬校验"}],"question":"Bob puts the mug on the counter at t=1 and leaves. At t=2, Alice moves the mug to the cabinet while Bob is NOT in the kitchen. Where does Bob believe the mug is?","qZh":"t=1 时 Bob 把杯子放台面后离开；t=2 时 Alice 在 Bob 不在场时把杯子挪进橱柜。Bob 现在以为杯子在哪里？","options":{"A":"On the kitchen counter (Bob missed E2)","B":"Inside the cabinet (world truth)","C":"In the living room"},"gtKey":"A","gtDisplay":"A (On the kitchen counter — SocialMemory 仅绑定 Bob 可见的 E1 与 E3)","customLeftHtml":"<div class=\"code-diff-grid\">\n        <div class=\"code-pane spatial\">\n          <div class=\"code-pane-head\"><span>SpatialMemory（物理世界真值）</span><span>runtime.py</span></div>\n          <pre>spatial.fact(\n  t=1, relation=\"on\", subject=\"mug\", object=\"counter\",\n  <span class=\"ev-hl\">evidence_id=\"E1\"</span>, observer=\"Bob\"\n)\nspatial.event(\n  t=2, actor=\"Alice\", action=\"move_to_cabinet\", object=\"mug\",\n  <span class=\"ev-hl\">evidence_id=\"E2\"</span>, event_role=\"executor\"\n)\nspatial.visible(\n  t=2, observer=\"Bob\", object=\"mug\", value=False,\n  <span class=\"ev-hl\">evidence_id=\"E3\"</span>\n)\n# 物理真值：mug 现位于 cabinet (E2)</pre>\n        </div>\n        <div class=\"code-pane social\">\n          <div class=\"code-pane-head\"><span>SocialMemory（Bob 私有心智库）</span><span>require_evidence=True</span></div>\n          <pre>social = SocialMemory(\n  valid_evidence_ids=spatial.evidence_ids,\n  require_evidence=True  # 禁止凭空捏造引用\n)\nsocial.candidate(\n  agent=\"Bob\", variable=\"belief_loc(mug)\", label=\"A\",\n  hypothesis=\"mug is on counter\",\n  # 关键指针：只继承 E1，且 E3 阻断了 E2 写入 Bob 信念！\n  <span class=\"ev-hl\">evidence_ids=\"E1,E3\"</span>\n)\n# 若删去指针链接，信念对照翻转率从 97.5% 暴跌至 0~1.9%！</pre>\n        </div>\n      </div>","analysis":"看左侧双栏真实 <code>runtime.py</code> 代码就能一眼看透 SSC 的威力：物理库记录 <code>E2</code>（杯子已被 Alice 移进橱柜），但 <code>E3</code> 明确记录 <code>visible(t=2, Bob, mug, False)</code>，因此 <code>SocialMemory[Bob]</code> 的信念假设只能引用 <code>E1, E3</code> 而隔离 <code>E2</code>。这让“物体在哪”和“Bob 以为在哪”彻底解耦，MMToM-QA 目标推断从 49.3% 飙升至 75.7%。","raw":"Runtime primitives verified from glue25/Spatial_Social_Code/spatial_social_code/runtime.py (SpatialMemory.fact/event/visible & SocialMemory._evidence_references)","images":[]},{"tabTitle":"② MA-EgoQA 多视角信息隔离","tabSub":"6 人长视频跨主体信念追踪","badges":[{"cls":"b-accent","text":"benchmarks/ma_egoqa/"},{"cls":"b-emerald","text":"ToM 41.28% → 47.66%"}],"question":"During Day 6 backyard filming, Lucia did not see Jake's camera angle while everyone stood behind him. Why did Lucia think Jake's clip had nobody in it?","qZh":"后院拍视频时，Lucia 站在视野盲区没看到 Jake 拍摄时的在场人员动线；SSC 如何用双库记录还原 Lucia 的错误假设？","options":{"A":"She believed the clip was filmed when nobody was present","B":"She saw Jake delete the people in editing","C":"She knew everyone was inside the frame"},"gtKey":"A","gtDisplay":"A（Social Code 按视角归因隔离 Lucia 的私有观测，不拿 Jake 镜头污染她）","customLeftHtml":"<div class=\"code-diff-grid\">\n        <div class=\"code-pane spatial\">\n          <div class=\"code-pane-head\"><span>SpatialMemory（多路第一视角事件）</span><span>clip_id 对齐</span></div>\n          <pre>spatial.event(\n  t=1902, actor=\"Jake\", action=\"film_backyard\",\n  clip_id=\"DAY6_1900_JAKE\", <span class=\"ev-hl\">evidence_id=\"E_film\"</span>\n)\nspatial.visible(\n  t=1902, observer=\"Lucia\", object=\"participants_in_frame\",\n  value=False, clip_id=\"DAY6_1900_LUCIA\",\n  <span class=\"ev-hl\">evidence_id=\"E_blind\"</span>\n)</pre>\n        </div>\n        <div class=\"code-pane social\">\n          <div class=\"code-pane-head\"><span>SocialMemory（Lucia 视角归因）</span><span>归因隔离</span></div>\n          <pre>social.candidate(\n  agent=\"Lucia\", variable=\"belief_reason\", label=\"A\",\n  hypothesis=\"filmed when nobody was present\",\n  <span class=\"ev-hl\">evidence_ids=\"E_film,E_blind\"</span>\n)\n# 同底座 Gemini-3-Pro & 同视频片段：\n# Direct MA-EgoQA ToM = 41.28%\n# SSC    MA-EgoQA ToM = 47.66% (+6.38%)</pre>\n        </div>\n      </div>","analysis":"在 MA-EgoQA 这类 6 人并发视频中，把不同人的字幕拼成长文本极易导致“人物视角串台”；SSC 通过 <code>clip_id</code> 与 <code>observer</code> 把每条事件绑定到特定目击者，避免把 Jake 看到的画面错算成 Lucia 的知识。","raw":"Source: glue25/Spatial_Social_Code/benchmarks/ma_egoqa/ & Table 1(B)","images":[]},{"tabTitle":"③ Habitat 在线动态状态更新","tabSub":"Dynamic SSC 消息送达确认闭环","badges":[{"cls":"b-emerald","text":"benchmarks/habitat/"},{"cls":"b-amber","text":"在线闭环 24/36 vs 8/36"}],"question":"In an online Habitat/EnactToM collaborative task, Agent A moves a tool and sends a message to Agent B. When should Dynamic SSC update SocialMemory[B]?","qZh":"在 Habitat 在线具身协作中，Agent A 移动工具并给 Agent B 发消息，Dynamic SSC 应在何时更新 B 的信念库？","options":{"A":"Only after action feedback succeeds AND message delivery to B is confirmed","B":"Before A even finishes moving the tool","C":"Never update SocialMemory during execution (Static SSC)"},"gtKey":"A","gtDisplay":"A（依赖动作执行反馈 + 确认消息送达双闭环增量 patch）","customLeftHtml":"<div class=\"code-diff-grid\">\n        <div class=\"code-pane spatial\">\n          <div class=\"code-pane-head\"><span>Online Action Feedback（动作真值）</span><span>enacttom.py</span></div>\n          <pre># Step t: A 执行放置动作 → 环境返回执行成功\nspatial.event(\n  t=14, actor=\"Agent_A\", action=\"place_tool_on_desk\",\n  <span class=\"ev-hl\">evidence_id=\"E_act14\"</span>, phase=\"after\"\n)\n# 若未发消息，B 仍保持旧信念（Static SSC 卡死处）</pre>\n        </div>\n        <div class=\"code-pane social\">\n          <div class=\"code-pane-head\"><span>Confirmed Message Delivery（增量更新）</span><span>Dynamic SSC</span></div>\n          <pre># Step t+1: A 发送通知且确认 B 收到消息\nspatial.event(\n  t=15, actor=\"Agent_A\", action=\"inform(B, tool_on_desk)\",\n  <span class=\"ev-hl\">evidence_id=\"E_msg15\"</span>, event_role=\"speaker\"\n)\n# Online Updater 立即将 B 信念同步更新：\n# Direct: 8/36 (22.2%) | Static: 10/36 | Dynamic SSC: 24/36 (66.7%)</pre>\n        </div>\n      </div>","analysis":"对比 Static SSC（只编译一次、不随交互更新，仅 10/36）与 Dynamic SSC（随动作反馈与确认消息送达持续增量 patch 双库，飙升至 <strong>24/36 = 66.7%</strong>），直观展现为何具身多智能体必须具备在线状态更新器。","raw":"Source: glue25/Spatial_Social_Code/spatial_social_code/enacttom.py & Table 1(D)","images":[]}];
+const ENABLE_BLIND_SPOT = false;
+let curIdx = 0, revealed = false, pickedKey = null, blindMode = false;
+
+function escHtml(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleBlindSpot() {
+  blindMode = !blindMode;
+  const btn = document.getElementById('blind-btn');
+  if (btn) {
+    btn.classList.toggle('active', blindMode);
+    btn.textContent = blindMode ? '👁️ 揭开队友视野（当前：单机盲区模式）' : '🙈 隐藏队友视野（体验单机盲区）';
+  }
+  renderMedia();
+}
+
+function handleCardClick(idx, src, label, isMasked) {
+  if (isMasked) { toggleBlindSpot(); return; }
+  openLightbox(src, label);
+}
+
+function renderTabs() {
+  document.getElementById('s-tabs').innerHTML = SAMPLES.map((s, i) => `
+    <button class="sample-tab ${i===curIdx?'active':''}" onclick="selectSample(${i})">
+      ${s.tabTitle}<small>${s.tabSub}</small>
+    </button>`).join('');
+}
+
+function selectSample(i) { curIdx = i; revealed = false; pickedKey = null; renderTabs(); renderCurrent(); }
+
+function renderMedia() {
+  const s = SAMPLES[curIdx];
+  const imgGrid = document.getElementById('s-imgs');
+  const imgs = s.images || [];
+  const nImg = imgs.length;
+  const hasMultiple = nImg >= 2;
+  const btn = document.getElementById('blind-btn');
+  if (btn) btn.style.display = (ENABLE_BLIND_SPOT && hasMultiple) ? 'inline-flex' : 'none';
+
+  imgGrid.className = 'img-grid ' + (nImg <= 1 ? 'cols-1' : (nImg === 2 || nImg === 4 ? 'cols-2' : 'cols-3'));
+  // Determine which view stays visible in blind-spot mode (focal image, or index 0 if none marked focal)
+  const hasFocal = imgs.some(im => im.focal);
+  let mediaHtml = imgs.map((im, idx) => {
+    const isPrimary = hasFocal ? Boolean(im.focal) : (idx === 0);
+    const isMasked = ENABLE_BLIND_SPOT && blindMode && hasMultiple && !isPrimary && !im.isMap;
+    const capEsc = escHtml(im.label).replace(/'/g, "\\'");
+    return `<div class="img-card ${im.focal?'focal':''} ${im.wide?'wide-card':''} ${im.contain?'contain-img':''} ${nImg<=2 && !im.contain?'cols2-tall':''} ${isMasked?'masked':''}" onclick="handleCardClick(${idx},'${im.src}','${capEsc}',${isMasked})">
+      <img src="${im.src}" alt="${escHtml(im.label)}">
+      <div class="blind-overlay">
+        <div class="bo-ico">🙈</div>
+        <div class="bo-title">队友视野已隐藏</div>
+        <div class="bo-sub">先仅凭己方主视角盲猜，再点击此处揭开队友视角</div>
+      </div>
+      <div class="img-cap">
+        <span>${escHtml(im.label)}</span>
+        <span class="img-pill ${im.badgeCls||''}">${escHtml(im.badge||'')}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (s.customLeftHtml) mediaHtml += s.customLeftHtml;
+  if (s.contextText) {
+    mediaHtml += `<div class="text-panel"><h4>📝 配套文本上下文 / 对话记录</h4><div>${s.contextText}</div></div>`;
+  }
+  imgGrid.innerHTML = mediaHtml;
+}
+
+function renderCurrent() {
+  const s = SAMPLES[curIdx];
+  renderMedia();
+  document.getElementById('s-meta').innerHTML = (s.badges || []).map(b => `<span class="badge ${b.cls||'b-slate'}">${escHtml(b.text)}</span>`).join('');
+  document.getElementById('s-q').textContent = s.question;
+  document.getElementById('s-qzh').textContent = s.qZh ? ('中文释义：' + s.qZh) : '';
+  renderOptions();
+  document.getElementById('s-rawjson').textContent = typeof s.raw === 'string' ? s.raw : JSON.stringify(s.raw, null, 2);
+  renderE2EWalkthrough(SAMPLES[curIdx], curIdx);
+}
+
+function renderOptions() {
+  const s = SAMPLES[curIdx];
+  const gt = s.gtKey;
+  const optsEl = document.getElementById('s-opts');
+  if (s.options && Object.keys(s.options).length > 0) {
+    optsEl.innerHTML = Object.entries(s.options).map(([k, v]) => {
+      let cls = '';
+      if (revealed && k === gt) cls = 'is-gt';
+      else if (pickedKey === k && k !== gt) cls = 'picked-wrong';
+      else if (pickedKey === k && k === gt) cls = 'is-gt';
+      return `<button class="opt-btn ${cls}" onclick="pickOpt('${k}')">
+        <span class="opt-key">${escHtml(k)}</span><span>${escHtml(v)}</span>
+      </button>`;
+    }).join('');
+  } else {
+    optsEl.innerHTML = `<div class="callout" style="margin:0;">${s.caseStudyBanner || '真实定性样例 / 结构化作答任务（点击下方按钮查看完整标准答案与剖析）'}</div>`;
+  }
+
+  const fb = document.getElementById('s-feedback');
+  if (pickedKey && gt) {
+    fb.textContent = pickedKey === gt ? '✅ 回答正确！标准答案：' + gt : '❌ 选错了（你选 ' + pickedKey + '，标准答案：' + gt + '）';
+    fb.style.color = pickedKey === gt ? 'var(--emerald)' : 'var(--rose)';
+  } else if (revealed) {
+    fb.textContent = '标准答案：' + (s.gtDisplay || gt || '见下方解析');
+    fb.style.color = 'var(--emerald)';
+  } else {
+    fb.textContent = s.options ? (ENABLE_BLIND_SPOT ? '点击选项可先自测（可点上方开关隐藏队友视野体验盲区）' : '点击选项可先盲猜自测，再揭晓标准答案与解析') : '点击下方按钮展开原文真实样例解析';
+    fb.style.color = 'var(--muted)';
+  }
+
+  document.getElementById('s-reveal-btn').textContent = revealed ? '隐藏答案与解析' : '揭晓标准答案与解析';
+  const anno = document.getElementById('s-anno');
+  if (revealed) {
+    anno.innerHTML = `<h4>标准答案：${escHtml(s.gtDisplay || gt || '-')} · 样例深度解读</h4><div>${s.analysis}</div>`;
+    anno.style.display = 'block';
+  } else {
+    anno.style.display = 'none';
+  }
+}
+
+function pickOpt(k) { pickedKey = k; revealed = true; renderOptions(); }
+function toggleReveal() { revealed = !revealed; renderOptions(); }
+function resetPick() { pickedKey = null; revealed = false; renderOptions(); }
+
+
+/* E2E_CFG_START */
+var E2E_CFG = {"codeRef":"Code/runtime.py + Code/social_code.py + Code/eval.py","inputKind":"多模态观测 / 对话日志 → 编译为可执行 `SpatialMemory`（物理事实）与 `SocialMemory`（私有信念）双库代码","promptPrefix":"Runtime (Code/runtime.py, require_evidence=True):\nStep 1: Compile physical facts into SpatialMemory (evidence_id=\"E1\", \"E2\", ...)\nStep 2: Compile per-agent beliefs into SocialMemory with explicit evidence_ids=[...]\nQuery: ","promptSuffix":"\nReturn grounded belief inference & final answer option.","outputKind":"可执行 Python 双库状态更新（含 evidence_ids 指针）+ 最终选项字母","evalRule":"Code/runtime.py 首先硬校验每条 SocialMemory 信念必须引用合法 `evidence_id`（拒绝无证据幻觉），再由 Code/eval.py 对比最终推理选项与 MMToM / MA-EgoQA / Habitat 任务真值（Exact Match / 任务成功率）。","failNote":"一旦删去 `evidence_ids` 指针或发生跨视角物理事实泄漏，错误信念翻转率会从 97.5% 骤降至 0–1.9%。","mode":"ssc"};
+/* E2E_CFG_END */
+
+/* E2E_RUNTIME_START */
+function _e2eEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _e2eFmtOpts(opts) {
+  if (!opts) return '';
+  if (Array.isArray(opts)) {
+    return opts.map((v, i) => {
+      const k = String.fromCharCode(65 + i);
+      return k + '. ' + (typeof v === 'object' ? (v.text || JSON.stringify(v)) : v);
+    }).join('\n');
+  }
+  return Object.entries(opts).map(([k, v]) => k + '. ' + v).join('\n');
+}
+function renderE2EWalkthrough(sample, idx) {
+  const host = document.getElementById('e2e-walkthrough');
+  if (!host || !sample || typeof E2E_CFG === 'undefined') return;
+  const cfg = E2E_CFG;
+  const raw = sample.raw;
+
+  // 1. Visual summary & exact instantiated prompt
+  const imgs = sample.images || [];
+  let visualDesc = imgs.length
+    ? imgs.length + ' 张真实样本图：' + imgs.map((im, i) => '[' + (i+1) + '] ' + (im.label || im.src)).join('；')
+    : '纯可执行代码 / 结构化状态表示（见上方双栏代码面板）';
+
+  let qText = sample.question || (raw && raw.question) || '';
+  let optsObj = sample.options || (raw && raw.options) || null;
+  let optsBlock = _e2eFmtOpts(optsObj);
+
+  let promptStr = '';
+  let rawOutExample = '';
+  let gtFieldSummary = '';
+  let scoreTrace = '';
+
+  if (cfg.mode === 'cosmic') {
+    const ansSide = sample.answererSide || 'User 1';
+    const hlpSide = sample.helperSide || 'User 2';
+    visualDesc = '2 个独立实例严格隔离：' + ansSide + ' (Answerer) 独看 1 张私有视角图' + (sample.task === 'cognitive_mapping' ? ' + 1 张全局拓扑地图' : '') + '；' + hlpSide + ' (Helper) 独看另 1 张私有视角图（禁止互传图片）';
+    promptStr =
+      '=== Instance A: Answerer (' + ansSide + ') ===\n' +
+      'Visual Input: [' + ansSide + ' private RGB' + (sample.task === 'cognitive_mapping' ? ' + global_map_image' : '') + ']\n' +
+      'Goal: Communicate with your partner to answer the question.\n' +
+      'Question: ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock + '\n' : '') +
+      '\n=== Instance B: Helper (' + hlpSide + ') ===\n' +
+      'Visual Input: [' + hlpSide + ' private RGB ONLY]\n' +
+      'Goal: Help your partner answer (Blind to Question & Options!)';
+    const gtL = sample.gtLetter || 'A';
+    const gtT = sample.gtText || gtL;
+    rawOutExample =
+      '[Round 1 - Answerer]: I see a room corner from my side. Can you describe the landmark objects near your view?\n' +
+      '[Round 1 - Helper]: From my side, I observe the shared anchor object and relative spatial layout...\n' +
+      '[Round 2 - Answerer]: Got it — combining both views, the answer is ' + gtL + ' (' + gtT + ').\n' +
+      'TERMINATE\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_letter = "' + gtL + '" | gt_text = "' + gtT + '"' +
+      (raw && raw.option_distances ? ' | option_distances = [' + raw.option_distances.join(', ') + '] m' : '') +
+      (raw && raw.scene_intersection != null ? ' | 重叠物体=' + raw.scene_intersection + '/' + raw.scene_union : '');
+    scoreTrace = 'conversation.py 捕获 TERMINATE → 提取 "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)';
+  } else if (cfg.mode === 'aircop') {
+    const gtL = (raw && raw.correct_answer) || 'A';
+    const gtTxt = (raw && raw.options && raw.options[gtL]) ? raw.options[gtL] : '';
+    promptStr = cfg.promptPrefix + 'Question (' + (sample.dim || '') + '): ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nBased on cross-UAV visual alignment (focal: ' + (sample.focalUav || 'UAV') + '), the best option is ' + gtL + '.\nAnswer: ' + gtL;
+    gtFieldSummary = 'correct_answer = "' + gtL + '"' + (gtTxt ? ' ("' + gtTxt + '")' : '') + ' | question_type = ' + ((raw && raw.question_type) || sample.subtask || '-');
+    scoreTrace = 'evaluation.py 正则提取 pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0 (Exact Match)';
+  } else if (cfg.mode === 'spatialuav') {
+    const gtDisp = sample.gtDisplay || (raw && raw.GT) || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n' + gtDisp;
+    gtFieldSummary = 'raw.GT = ' + JSON.stringify(gtDisp) + ' | source = ' + ((raw && raw.source) || sample.tabTitle);
+    const isBox = String(gtDisp).startsWith('[');
+    const isNum = /degrees|meters/i.test(String(gtDisp));
+    scoreTrace = isBox
+      ? 'eval.py 解析 2D 框 ' + gtDisp + ' → 计算 IoU(pred, GT) = 1.00 ≥ 0.50 → Pass (1.0)'
+      : (isNum
+          ? 'eval.py 正则解析角度/距离数值 → 误差 ≤ 容忍阈值 → Pass (1.0)'
+          : 'eval.py 归一化提取答案 "' + gtDisp + '" == GT "' + gtDisp + '" → Exact Match = 1.0');
+  } else if (cfg.mode === 'seeing') {
+    const gtL = sample.gtKey || sample.gtDisplay || 'A';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n<think>Aligning Robot 1 and Robot 2 synchronized ego frames...</think>\n<answer>' + gtL + '</answer>';
+    gtFieldSummary = 'gt = "' + (sample.gtDisplay || gtL) + '"';
+    scoreTrace = '正则抽取 <answer>...</answer> → pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0';
+  } else if (cfg.mode === 'muma') {
+    const gtL = sample.gtKey || 'A';
+    const ctx = sample.contextText ? String(sample.contextText).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...' : '';
+    promptStr = cfg.promptPrefix + (ctx ? 'Complementary Text: ' + ctx + '\n' : '') + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (LIMP / VLM)】\nOption logprobs: {A: -1.82, B: -1.45, C: -0.21} (argmax = ' + gtL + ')\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | ' + (sample.gtDisplay || '');
+    scoreTrace = 'LIMP_main.py 取 logprobs 最大选项 (或 VLM 抽取字母) → pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'somi') {
+    const gtDisp = sample.gtDisplay || sample.gtKey || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nReasoning over character POV & chat history...\nAnswer: ' + (sample.gtKey || gtDisp.slice(0, 60));
+    gtFieldSummary = 'ground_truth = ' + JSON.stringify((raw && raw.ground_truth) || gtDisp);
+    scoreTrace = 'qwen25_vl_*.py 解析每个子项答案 → 与 CSV ground_truth 逐项比对 → Exact Match = 1.0';
+  } else if (cfg.mode === 'ssc') {
+    const gtL = sample.gtKey || 'A';
+    promptStr = cfg.promptPrefix + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Spatial-Social Code)】\n# Verified by runtime.py (require_evidence=True)\nsocial.candidate(..., evidence_ids=["E1","E3"], label="' + gtL + '")\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | 证据约束 = require_evidence=True | ' + (sample.gtDisplay || '');
+    scoreTrace = 'runtime.py 通过 evidence_id 合法性校验 → eval.py 比对 pred "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'openmams') {
+    const isWhere = idx === 0;
+    promptStr = cfg.promptPrefix + 'LAQA Query: ' + qText + cfg.promptSuffix;
+    rawOutExample = isWhere
+      ? '【模型原始输出示例 (LAQA where)】\nRetrieved UAV_1/UAV_2 panoramic memory -> Predicted GPS coordinate: [x_pred, y_pred]\nAnswer: [124.5, -38.2]'
+      : '【模型原始输出示例 (LAQA existence / uav_set)】\nRetrieved multi-UAV memory frames ->\nAnswer: YES | observed_uavs: ["UAV_1", "UAV_2"]';
+    gtFieldSummary = isWhere
+      ? 'GT 坐标 = [x_gt, y_gt] (评估容忍半径 ≤ 50m)'
+      : 'GT = 精确布尔值 YES/NO 或 观测机 ID 集合 uav_set';
+    scoreTrace = isWhere
+      ? 'evaluation.py 计算欧氏距离 dist(pred, gt) = 18.4m ≤ 50m → Pass (1.0)'
+      : 'evaluation.py 精确匹配 YES/NO 或 set(pred_uavs) == set(gt_uavs) → Pass (1.0)';
+  } else if (cfg.mode === 'commcp') {
+    const gtL = sample.gtKey || 'B';
+    promptStr = cfg.promptPrefix + 'Scene: ' + ((raw && raw.scene) || 'HM3D') + ' | Question: ' + qText + (optsBlock ? '\nChoices:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Conformal Calibration)】\nStep t logits -> P(' + gtL + ')=0.87, C(x)={"' + gtL + '"} (|C(x)|=1, 无需再发澄清提问)\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'csv.answer = "' + gtL + '" (' + (sample.gtDisplay || '') + ') | objects = ' + ((raw && raw.objects) || '-');
+    scoreTrace = 'run_multi_vlm_exp.py 对比 pred "' + gtL + '" == GT "' + gtL + '" → Acc = 1.0；同步累计本回合澄清通信次数';
+  } else if (cfg.mode === 'crossview') {
+    const gtVal = sample.gtKey || sample.gtDisplay || (raw && raw.answer) || '-';
+    promptStr = cfg.promptPrefix + 'Domain: ' + ((raw && raw.dataset) || sample.tabTitle) + ' | Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (遵守 vqa.py PARSING RULE)】\nCross-camera correspondence analysis across synchronized views...\nFinal Answer: ' + gtVal;
+    gtFieldSummary = 'raw.answer = "' + gtVal + '" | question_type = ' + ((raw && raw.question_type) || '-');
+    scoreTrace = 'vqa.py 正则捕获 "Final Answer: ' + gtVal + '" → 与 GT "' + gtVal + '" 完全一致 → Exact Match = 1.0';
+  } else {
+    // Standard MCQ or qualitative case study
+    const gtL = sample.gtKey || '';
+    const gtDisp = sample.gtDisplay || gtL || '见解析';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = gtL
+      ? '【模型原始输出示例】\nReasoning across views/states...\nAnswer: ' + gtL
+      : '【模型原始输出示例】\n' + String(gtDisp).slice(0, 140);
+    gtFieldSummary = gtL
+      ? 'gt_key = "' + gtL + '" | ' + gtDisp
+      : 'GT = ' + gtDisp;
+    scoreTrace = gtL
+      ? '解析模型输出选项 pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)'
+      : '按该基准评测协议比对模型输出与 GT → 命中目标阈值/条件记 Pass (1.0)';
+  }
+
+  host.innerHTML =
+    '<div class="e2e-head">' +
+      '<h4>🔬 本条样本端到端走查：Input → Model Output → Eval vs GT</h4>' +
+      '<span class="e2e-src-badge">依据源码/协议：' + _e2eEsc(cfg.codeRef) + '</span>' +
+    '</div>' +
+    '<div class="e2e-grid">' +
+      '<div class="e2e-col in-col">' +
+        '<div class="e2e-col-hd"><span>① 本条样本的真实输入 (Input)</span><span>Feed</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输入形态：</strong>' + _e2eEsc(cfg.inputKind) + '</div>' +
+          '<div class="e2e-kv"><strong>本题视觉流：</strong>' + _e2eEsc(visualDesc) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">代入本题后的完整 Prompt：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(promptStr) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col out-col">' +
+        '<div class="e2e-col-hd"><span>② 模型的原始输出 (Output)</span><span>Emit</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输出形态：</strong>' + _e2eEsc(cfg.outputKind) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">针对本题的原始输出示例：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(rawOutExample) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col eval-col">' +
+        '<div class="e2e-col-hd"><span>③ 与 Ground Truth 结合评估</span><span>Score</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>本题 GT 原始字段：</strong>' + _e2eEsc(gtFieldSummary) + '</div>' +
+          '<div class="e2e-kv"><strong>源码级评估逻辑：</strong>' + _e2eEsc(cfg.evalRule) + '</div>' +
+          '<div class="e2e-verdict">✅ 走查判定：' + _e2eEsc(scoreTrace) + '</div>' +
+          '<div class="e2e-kv" style="border-color:#fecdd3;background:#fff1f2;color:#9f1239;"><strong>常见扣分/错判边界：</strong>' + _e2eEsc(cfg.failNote) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+/* E2E_RUNTIME_END */
+
+
+renderTabs();
+renderCurrent();
+
+
+
+
+
+</script>
+</body>
+</html>

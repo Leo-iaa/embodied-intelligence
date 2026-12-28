@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MuMA-ToM 数据集交互可视化｜多模态多智能体心智理论基准与 LIMP 逆向规划</title>
+<style>
+
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --emerald: #059669;
+  --emerald-soft: #d1fae5;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #ffe4e6;
+  --violet: #4f46e5;
+  --violet-soft: #e0e7ff;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15,23,42,.06), 0 4px 14px rgba(15,23,42,.04);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+  line-height: 1.65; font-size: 15px; -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600;
+}
+.back-btn:hover { background: var(--surface-alt); text-decoration: none; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  padding: 5px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+}
+.nav-links a:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+.container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 72px; }
+.unreleased-banner {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b; border-left: 6px solid #d97706;
+  border-radius: 12px; padding: 13px 18px; margin-bottom: 18px;
+  color: #78350f; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+}
+.hero {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 28px 30px;
+  box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: .01em;
+}
+.b-accent { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid rgba(2,132,199,.22); }
+.b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(79,70,229,.22); }
+.b-emerald { background: var(--emerald-soft); color: #047857; border: 1px solid rgba(5,150,105,.22); }
+.b-amber { background: var(--amber-soft); color: #b45309; border: 1px solid rgba(217,119,6,.25); }
+.b-rose { background: var(--rose-soft); color: #be123c; border: 1px solid rgba(225,29,72,.22); }
+.b-slate { background: var(--surface-alt); color: var(--ink-2); border: 1px solid var(--border); }
+.hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.25; letter-spacing: -.01em; }
+.hero .subtitle { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+.hero .meta-line { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 14px; }
+.link-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.link-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 13px; border-radius: 8px; background: var(--surface);
+  border: 1px solid var(--border-strong); color: var(--ink); font-size: 13px; font-weight: 600;
+  transition: transform .12s, border-color .12s;
+}
+.link-pill:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; transform: translateY(-1px); }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px; box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .val { font-size: 23px; font-weight: 800; color: var(--ink); margin: 4px 0 2px; }
+.kpi .sub { font-size: 12.5px; color: var(--ink-2); }
+section.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px 26px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.sec-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+.sec-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 800;
+}
+.sec-tag { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.subpanel {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.subpanel h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--ink); }
+.subpanel ul { margin: 0; padding-left: 18px; }
+.subpanel li { margin-bottom: 6px; color: var(--ink-2); font-size: 14px; }
+.callout {
+  border-radius: var(--radius); padding: 14px 18px; margin: 14px 0;
+  border-left: 4px solid var(--accent); background: var(--accent-soft); color: var(--ink);
+  font-size: 14px;
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.danger { border-left-color: var(--rose); background: var(--rose-soft); }
+.callout.good { border-left-color: var(--emerald); background: var(--emerald-soft); }
+pre.codebox {
+  background: #0f172a; color: #e2e8f0; border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px;
+  line-height: 1.55; margin: 10px 0; max-height: 360px; overflow-y: auto;
+}
+.code-label {
+  display: inline-block; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 6px; margin-bottom: 4px;
+}
+.sample-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sample-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.sample-tab {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink-2); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  text-align: left; transition: all .14s;
+}
+.sample-tab:hover { border-color: var(--accent); background: var(--accent-soft); }
+.sample-tab.active {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(2,132,199,.22);
+}
+.sample-tab small { display: block; font-size: 11px; opacity: .82; font-weight: 500; margin-top: 2px; }
+.blind-toggle {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  border: 1.5px solid #d97706; background: #fffbeb; color: #92400e;
+  transition: all .15s;
+}
+.blind-toggle:hover { background: #fef3c7; }
+.blind-toggle.active { background: #b45309; color: #fff; border-color: #92400e; box-shadow: 0 4px 12px rgba(180,83,9,.28); }
+.viewer-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+@media (max-width: 980px) { .viewer-layout { grid-template-columns: 1fr; } }
+.img-grid { display: grid; gap: 10px; }
+.img-grid.cols-1 { grid-template-columns: 1fr; }
+.img-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.img-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .img-grid.cols-2, .img-grid.cols-3 { grid-template-columns: 1fr; } }
+.img-card {
+  position: relative; background: #0f172a; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border); cursor: zoom-in; transition: transform .14s, border-color .14s;
+}
+.img-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.img-card.focal { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(217,119,6,.25); }
+.img-card.wide-card { grid-column: 1 / -1; background: #ffffff; border-color: var(--accent); }
+.img-card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: filter .22s; }
+.img-card.cols2-tall img { height: 255px; }
+.img-card.contain-img img { height: auto; max-height: 390px; object-fit: contain; background: #fff; padding: 6px; }
+.img-card.masked { cursor: pointer; border-color: #94a3b8; border-style: dashed; }
+.img-card.masked img { filter: blur(22px) brightness(0.32); transform: scale(1.06); }
+.blind-overlay {
+  display: none; position: absolute; inset: 0 0 34px 0; z-index: 5;
+  flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; color: #f8fafc; background: rgba(15,23,42,.45);
+}
+.img-card.masked .blind-overlay { display: flex; }
+.blind-overlay .bo-ico { font-size: 30px; margin-bottom: 6px; }
+.blind-overlay .bo-title { font-weight: 800; font-size: 13.5px; color: #fde68a; }
+.blind-overlay .bo-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 4px; max-width: 220px; line-height: 1.45; }
+.img-cap {
+  padding: 7px 10px; background: rgba(15,23,42,.88); color: #f8fafc;
+  font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.img-pill {
+  padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+  background: rgba(255,255,255,.16); color: #fff; white-space: nowrap;
+}
+.img-pill.warn { background: #d97706; }
+.img-pill.ans { background: #059669; }
+.img-pill.info { background: #4f46e5; }
+.text-panel {
+  background: #ffffff; border: 1.5px solid var(--border-strong); border-radius: 10px;
+  padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); grid-column: 1 / -1;
+}
+.text-panel h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--ink); }
+.code-diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; grid-column: 1 / -1; }
+@media (max-width: 760px) { .code-diff-grid { grid-template-columns: 1fr; } }
+.code-pane {
+  background: #0f172a; color: #e2e8f0; border-radius: 12px; overflow: hidden;
+  border: 1.5px solid #334155;
+}
+.code-pane-head {
+  padding: 8px 14px; font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+}
+.code-pane.spatial .code-pane-head { background: #0c4a6e; color: #e0f2fe; }
+.code-pane.social .code-pane-head { background: #312e81; color: #e0e7ff; }
+.code-pane pre {
+  margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: 12px; line-height: 1.6;
+  overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+}
+.ev-hl {
+  background: rgba(251,191,36,.24); color: #fde68a; border: 1px solid rgba(251,191,36,.5);
+  border-radius: 4px; padding: 0 4px; font-weight: 700;
+}
+.qa-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px;
+}
+.qa-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.qa-q { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 12px; line-height: 1.5; }
+.qa-q-zh { font-size: 13.5px; color: var(--muted); margin: -6px 0 14px; }
+.opt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--ink); font-size: 13.5px; cursor: pointer;
+  transition: all .12s; line-height: 1.45;
+}
+.opt-btn:hover { border-color: var(--accent); background: #f8fafc; }
+.opt-btn .opt-key {
+  flex: 0 0 24px; height: 24px; border-radius: 6px; background: var(--surface-alt);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12.5px;
+}
+.opt-btn.picked-wrong { border-color: var(--rose); background: var(--rose-soft); }
+.opt-btn.picked-wrong .opt-key { background: var(--rose); color: #fff; }
+.opt-btn.is-gt { border-color: var(--emerald); background: var(--emerald-soft); font-weight: 600; }
+.opt-btn.is-gt .opt-key { background: var(--emerald); color: #fff; }
+.qa-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.btn {
+  cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+}
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn:hover { background: var(--surface-alt); }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.06); }
+.anno-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 12px 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px;
+}
+.anno-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+table.data-tbl th, table.data-tbl td {
+  border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+}
+table.data-tbl th { background: var(--surface-alt); font-weight: 700; color: var(--ink); }
+table.data-tbl code { font-family: var(--mono); font-size: 12px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+.bar-row { display: grid; grid-template-columns: 210px 1fr 64px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 130px 1fr 54px; font-size: 12px; } }
+.bar-track { height: 18px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+.bar-fill.human { background: var(--emerald); }
+.bar-fill.open { background: var(--violet); }
+.bar-fill.rand { background: #94a3b8; }
+.bar-fill.warn { background: var(--rose); }
+.bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--ink); }
+.trace-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.trace-step {
+  display: grid; grid-template-columns: 120px 1fr; gap: 12px;
+  padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+@media (max-width: 640px) { .trace-step { grid-template-columns: 1fr; gap: 4px; } }
+.trace-role { font-weight: 800; font-size: 12.5px; }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(15,23,42,.88); z-index: 100;
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner { max-width: 94vw; max-height: 92vh; text-align: center; }
+.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #fff; }
+.lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13.5px; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,.15); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 700;
+}
+details { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--surface); margin-top: 10px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.svg-wrap { overflow-x: auto; padding: 8px 0; text-align: center; }
+.svg-wrap svg { max-width: 100%; height: auto; }
+
+:root { --accent: #7c3aed; --accent-soft: #f3e8ff; --accent-ink: #6d28d9; }
+
+
+
+/* E2E_WALKTHROUGH_START */
+.e2e-card {
+  margin-top: 20px;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  padding: 16px 18px;
+}
+.e2e-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-strong);
+}
+.e2e-head h4 {
+  margin: 0; font-size: 15px; font-weight: 800; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.e2e-src-badge {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+  background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+  padding: 2px 9px; border-radius: 999px;
+}
+.e2e-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+@media (max-width: 1020px) { .e2e-grid { grid-template-columns: 1fr; } }
+.e2e-col {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.e2e-col-hd {
+  padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.e2e-col.in-col .e2e-col-hd { background: #e0f2fe; color: #0369a1; border-bottom: 1px solid #bae6fd; }
+.e2e-col.out-col .e2e-col-hd { background: #ede9fe; color: #5b21b6; border-bottom: 1px solid #ddd6fe; }
+.e2e-col.eval-col .e2e-col-hd { background: #d1fae5; color: #065f46; border-bottom: 1px solid #a7f3d0; }
+.e2e-col-bd {
+  padding: 11px 12px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55;
+  display: flex; flex-direction: column; gap: 8px; flex: 1;
+}
+.e2e-kv {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 7px 9px; font-size: 12px;
+}
+.e2e-kv strong { color: var(--ink); }
+.e2e-pre {
+  margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 8px;
+  padding: 9px 11px; font-family: var(--mono); font-size: 11.5px; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word; max-height: 230px; overflow-y: auto;
+}
+.e2e-verdict {
+  background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 8px;
+  padding: 7px 10px; font-size: 12px; color: #065f46; font-weight: 700;
+}
+.local-tree-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #f8fafc; border: 1px solid #cbd5e1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px;
+}
+.local-tree-bar .lt-lbl { font-weight: 800; color: var(--ink); margin-right: 2px; }
+.lt-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2);
+}
+.lt-chip:hover { border-color: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.lt-chip.code { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lt-chip.data { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+/* E2E_WALKTHROUGH_END */
+
+
+
+
+
+/* ARCH_DIAG_START */
+.arch-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 24px;
+}
+.arch-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.arch-head h2 { margin: 0; font-size: 19px; display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.arch-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #0f172a; color: #fff; font-size: 14px; font-weight: 800; font-family: var(--mono);
+}
+.topo-badge {
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+}
+.arch-frame {
+  border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px;
+  background-color: #fbfdff;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.arch-foot {
+  margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+
+/* Shared topology building blocks */
+.tp-box {
+  background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15,23,42,.05); display: flex; flex-direction: column;
+}
+.tp-box.sky { border-color: #38bdf8; }
+.tp-box.violet { border-color: #a78bfa; }
+.tp-box.amber { border-color: #fbbf24; }
+.tp-box.emerald { border-color: #34d399; }
+.tp-box.rose { border-color: #fb7185; }
+.tp-box.dark { border-color: #334155; background: #0f172a; color: #f8fafc; }
+
+.tp-hd {
+  padding: 7px 11px; font-size: 12px; font-weight: 800; color: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.tp-box.sky .tp-hd { background: #0284c7; }
+.tp-box.violet .tp-hd { background: #7c3aed; }
+.tp-box.amber .tp-hd { background: #d97706; }
+.tp-box.emerald .tp-hd { background: #059669; }
+.tp-box.rose .tp-hd { background: #e11d48; }
+.tp-box.dark .tp-hd { background: #1e293b; color: #38bdf8; }
+
+.tp-bd { padding: 10px 11px; font-size: 12px; color: var(--ink-2); line-height: 1.5; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tp-box.dark .tp-bd { color: #cbd5e1; }
+.tp-item {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px;
+  font-size: 11.5px; line-height: 1.45;
+}
+.tp-item strong { color: var(--ink); }
+.tp-pill {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 800;
+  padding: 1px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; margin-right: 4px;
+}
+.tp-pill.v { background: #ede9fe; color: #6d28d9; }
+.tp-pill.a { background: #fef3c7; color: #92400e; }
+.tp-pill.r { background: #ffe4e6; color: #be123c; }
+.tp-pill.g { background: #d1fae5; color: #065f46; }
+
+.tp-arr-r { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tp-arr-d { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 800; color: #059669; padding: 3px 0; }
+
+/* TOPO A: Closed-Loop + Decision Gate (CommCP / SwarmEQA / AirGroundBench) */
+.topo-gate {
+  display: grid; grid-template-columns: 0.95fr 26px 1.05fr 26px 1.35fr 26px 0.9fr; gap: 4px; align-items: center;
+}
+.gate-diamond {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px solid #d97706; border-radius: 14px; padding: 12px; text-align: center;
+  box-shadow: 0 4px 14px rgba(217,119,6,.16);
+}
+.gate-diamond h4 { margin: 0 0 6px; font-size: 13px; color: #92400e; font-weight: 800; }
+.gate-diamond .gate-expr {
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: #0f172a;
+  background: #fff; border: 1px solid #fcd34d; border-radius: 7px; padding: 5px 8px; margin-bottom: 6px;
+}
+.gate-branches { display: flex; flex-direction: column; gap: 10px; }
+.branch-tag {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+}
+.branch-tag.yes { background: #d1fae5; color: #065f46; }
+.branch-tag.no { background: #ffe4e6; color: #be123c; }
+.loop-return {
+  margin-top: 12px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px dashed #d97706; background: #fffbeb; color: #92400e;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+/* TOPO B: Single-Brain Direct Funnel (MaRiO / AirCopBench / AeroGround / SpatialUAV / AllAngles / CrossView / SeeingTogether / SSMNBench) */
+.topo-funnel {
+  display: grid; grid-template-columns: 1.05fr 34px 1.25fr 30px 1.0fr; gap: 6px; align-items: center;
+}
+.view-stack { display: flex; flex-direction: column; gap: 7px; }
+.view-mini {
+  background: #fff; border: 1.5px solid #7dd3fc; border-left: 4px solid #0284c7;
+  border-radius: 9px; padding: 7px 10px; font-size: 12px;
+}
+.view-mini strong { display: block; color: var(--ink); font-size: 12px; }
+.view-mini span { font-size: 11px; color: var(--muted); }
+.warn-ribbon {
+  background: #fff1f2; border: 1px dashed #fb7185; color: #be123c;
+  border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; text-align: center;
+}
+.single-brain-core {
+  background: linear-gradient(180deg, #faf5ff 0%, #ffffff 100%);
+  border: 2px solid #7c3aed; border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; gap: 9px;
+  box-shadow: 0 6px 18px rgba(124,58,237,.10);
+}
+.sb-step {
+  background: #fff; border: 1px solid #ddd6fe; border-radius: 8px; padding: 7px 9px; font-size: 11.5px;
+}
+.sb-step strong { color: #5b21b6; display: block; margin-bottom: 2px; }
+
+/* TOPO C: Dual-Stream Cross-Modal Fusion -> Reasoning Pipeline (MuMA-ToM / BeyondCartesian / SpatialToM / ToM-SSI / SoMi-ToM) */
+.topo-dual {
+  display: grid; grid-template-columns: 1.1fr 34px 1.35fr 28px 0.95fr; gap: 6px; align-items: center;
+}
+.stream-stack { display: flex; flex-direction: column; gap: 10px; }
+.pipe-steps { display: flex; flex-direction: column; gap: 6px; }
+.pipe-step {
+  background: #fff; border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed;
+  border-radius: 8px; padding: 7px 10px; font-size: 11.5px; color: var(--ink-2);
+}
+.pipe-step strong { color: #4c1d95; display: block; margin-bottom: 2px; font-size: 12px; }
+
+/* TOPO D: Wall-Isolated Dual-Brain / Speaker->Blind Listener (CoSMIC / BridgingBlindSpots) */
+.topo-wall {
+  display: grid; grid-template-columns: 1.15fr 140px 1.15fr 26px 0.9fr; gap: 6px; align-items: stretch;
+}
+.iso-wall {
+  border-left: 2.5px dashed #e11d48; border-right: 2.5px dashed #e11d48;
+  background: repeating-linear-gradient(135deg, #fff1f2, #fff1f2 8px, #ffffff 8px, #ffffff 16px);
+  border-radius: 10px; padding: 10px 7px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center;
+}
+.iso-wall .wall-title { font-size: 11px; font-weight: 800; color: #be123c; background: #fff; padding: 3px 6px; border-radius: 6px; border: 1px solid #fda4af; }
+.iso-wall .msg-pill { font-size: 11px; font-weight: 800; color: #0369a1; background: #e0f2fe; padding: 5px 7px; border-radius: 8px; border: 1px solid #7dd3fc; width: 100%; }
+
+/* TOPO E: Edge Fleet -> Bottleneck Bridge -> Central Aggregator (OpenMAMS / MultiLLMQA / MA-EgoQA) */
+.topo-edge {
+  display: grid; grid-template-columns: 1.05fr 24px 0.95fr 24px 1.15fr 24px 0.95fr; gap: 4px; align-items: center;
+}
+.bottleneck-card {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2px dashed #d97706; border-radius: 12px; padding: 12px 10px; text-align: center;
+}
+.bottleneck-card h4 { margin: 0 0 6px; font-size: 12.5px; color: #92400e; }
+.bottleneck-card p { margin: 0; font-size: 11.5px; color: #78350f; line-height: 1.5; }
+
+/* TOPO F: Dual-Ledger Code Compiler + Hard Evidence Gate (SpatialSocialCode) */
+.topo-code {
+  display: grid; grid-template-columns: 0.9fr 24px 1.45fr 24px 1.0fr; gap: 6px; align-items: center;
+}
+.ledger-wrap { display: flex; flex-direction: column; gap: 8px; }
+.ev-gate-bar {
+  background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 6px 10px;
+  text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 800; color: #92400e;
+}
+
+@media (max-width: 1060px) {
+  .topo-gate, .topo-funnel, .topo-dual, .topo-wall, .topo-edge, .topo-code {
+    grid-template-columns: 1fr; gap: 10px;
+  }
+  .tp-arr-r { display: none; }
+}
+/* ARCH_DIAG_END */
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <a class="back-btn" href="index.html">← 返回 22 篇总览</a>
+      <strong style="font-size:15px;">MuMA-ToM</strong>
+      <span class="badge b-violet">具身多主体 ToM-QA</span>
+      <span class="badge b-emerald">AAAI 2025 Oral · 完全开源 (952 MB)</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#sec0">0 架构总图</a>
+      <a href="#sec1">① 速览与 Schema</a>
+      <a href="#sec2">② 真实样本浏览</a>
+      <a href="#sec3">③ 模型 I/O 拆解</a>
+      <a href="#sec4">④ 推理与协作流程</a>
+      <a href="#sec5">⑤ 痛点与局限</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  
+
+  <div class="hero">
+    <div class="badges">
+      <span class="badge b-violet">第三人称旁观多模态 ToM（10fps 视频 + 互补文本 · 三选一）</span><span class="badge b-emerald">HF SCAI-JHU/MUMA-TOM-BENCHMARK · 900 测试题 + 1,030 训练视频</span><span class="badge b-slate">Johns Hopkins University (SCAI Lab) · AAAI 2025 Oral</span>
+    </div>
+    <h1>MuMA-ToM：多模态多智能体心智理论基准与 LIMP 逆向规划</h1>
+    <p class="subtitle">在 VirtualHome 3D 家庭环境中构建双人交互剧情，通过<strong>“视频与文本各给一半信息”</strong>的互补设计，严格测试模型对<strong>信念（Belief）、社交目标（Social Goal）与对他人目标的信念（Belief of Goal）</strong>的跨模态推断。</p>
+    <div class="meta-line">
+      <span>论文：<em>MuMA-ToM: Multi-modal Multi-Agent Theory of Mind</em></span><span>AAAI 2025 Oral (arXiv:2408.12574)</span><span>数据集规模：225 测试场景 (900 QA，150 含对话 + 75 无对话) + 1,030 训练视频</span>
+    </div>
+    <div class="link-bar">
+      <a class="link-pill" href="https://arxiv.org/abs/2408.12574" target="_blank">📄 arXiv 论文</a><a class="link-pill" href="https://scai.cs.jhu.edu/projects/MuMA-ToM/" target="_blank">🌐 项目主页</a><a class="link-pill" href="https://github.com/SCAI-JHU/MuMA-ToM" target="_blank">💻 GitHub (SCAI-JHU)</a><a class="link-pill" href="https://huggingface.co/datasets/SCAI-JHU/MUMA-TOM-BENCHMARK" target="_blank">🤗 HuggingFace 数据集</a>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">评测形态</div><div class="val" style="font-size:18.5px;">离线多模态旁观推理</div><div class="sub">RGB 视频 + 互补文本（各占一半信息），3 选 1 客观题</div></div><div class="kpi"><div class="label">数据集规模</div><div class="val" >900 测试 QA</div><div class="sub">225 场景 × 3 类心智题 · HF 共 952 MB（766 MP4 + 225 TXT）</div></div><div class="kpi"><div class="label">核心方法 LIMP</div><div class="val" >逆向多智能体规划</div><div class="sub">VLM 动作解析 + 跨模态补全 + LLM 贝叶斯假设似然打分</div></div><div class="kpi"><div class="label">随机基线</div><div class="val" >33.3%</div><div class="sub">3 选 1，且题干混排 MOST likely 与 LEAST likely 防偏置</div></div>
+  </div>
+
+  <!-- SECTION 1 -->
+  
+
+  
+
+  <!-- ARCH_DIAG_DOM_START -->
+  <section class="arch-card" id="sec0">
+    <div class="arch-head">
+      <h2><span class="arch-num">0</span>系统架构与端到端 I/O 拓扑图解</h2>
+      <span class="topo-badge">拓扑 C · 双模态互补分流 → LIMP 贝叶斯逆向规划管线</span>
+    </div>
+    <div class="arch-frame">
+      
+      <div class="topo-dual">
+        <div class="stream-stack">
+          <div class="tp-box sky">
+            <div class="tp-hd"><span>上路：10fps 互动视频（给一半剧情）</span><span>Video</span></div>
+            <div class="tp-bd">
+              <div><strong>Gemini 1.5 Pro</strong> 提取角色动作序列；被遮挡看不清的物体严禁瞎编，保留 <code>"grab some object"</code> 占位符。</div>
+            </div>
+          </div>
+          <div class="tp-box amber">
+            <div class="tp-hd"><span>下路：互补文本（给另一半剧情）</span><span>Text</span></div>
+            <div class="tp-bd">
+              <div><strong>GPT-4o</strong> 解析 <code>filtered_description</code>（对话或半段动作），补齐视频里缺失的关键意图与前提。</div>
+            </div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="32" height="90" viewBox="0 0 32 90"><path d="M2 20 C 16 20, 16 45, 24 45" fill="none" stroke="#7c3aed" stroke-width="2.2"/><path d="M2 70 C 16 70, 16 45, 24 45" fill="none" stroke="#d97706" stroke-width="2.2"/><polygon points="23,40 31,45 23,50" fill="#7c3aed"/></svg></div>
+        <div class="tp-box violet">
+          <div class="tp-hd"><span>LIMP 三阶段跨模态融合与逆向规划</span><span>AAAI 25 Oral</span></div>
+          <div class="tp-bd">
+            <div class="pipe-steps">
+              <div class="pipe-step"><strong>① Error Recovery 跨模态补全</strong>用下路文本把上路视频里的 <code>"some object"</code> 精确还原为具体物品</div>
+              <div class="pipe-step"><strong>② 心理假设展开</strong>枚举候选的 <code>Belief × Social Goal (Help / Hinder)</code> 组合</div>
+              <div class="pipe-step"><strong>③ 贝叶斯似然打分 (logprobs=True)</strong>计算哪种心理状态最能合理解释大家做出的动作与话语</div>
+            </div>
+          </div>
+        </div>
+        <div class="tp-arr-r"><svg width="24" height="22" viewBox="0 0 24 22"><line x1="1" y1="11" x2="16" y2="11" stroke="#7c3aed" stroke-width="2.2"/><polygon points="16,6 23,11 16,16" fill="#7c3aed"/></svg></div>
+        <div class="tp-box emerald">
+          <div class="tp-hd"><span>Argmax 选 A/B/C</span><span>900 QA</span></div>
+          <div class="tp-bd">
+            <div class="tp-item"><span class="tp-pill v">极性防偏置</span>混排 <code>MOST likely</code> 与 <code>LEAST likely</code></div>
+            <div class="tp-item"><span class="tp-pill g">Eval</span>三选一 Exact Match（随机 33.3% · Human ~88%）</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="arch-foot">
+        <span>图解 1：MuMA-ToM 真实拓扑与端到端输入/输出闭环（按该论文实际架构定制绘制）</span>
+        <span>拓扑 C · 双模态互补分流 → LIMP 贝叶斯逆向规划管线</span>
+      </div>
+    </div>
+  </section>
+<!-- ARCH_DIAG_DOM_END -->
+
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <h2><span class="sec-num">1</span>数据集速览、任务划分与真实标注 Schema</h2>
+      <span class="sec-tag">形态：离线多模态旁观推理 · 经 ffmpeg 从 HF 真实 MP4 抽取 VirtualHome 关键帧</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel"><h3>三类多智能体心智推理任务（900 题）</h3>
+    <table class="data-tbl">
+      <thead><tr><th>心智维度</th><th>核心推理问题</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Belief（信念）</strong></td><td>角色 A 离开后物体被 B 移走，A 以为物体现在在哪里？</td></tr>
+        <tr><td><strong>Social Goal（社交目标）</strong></td><td>B 搬走 A 的东西是在<strong>帮忙（Help）</strong>、<strong>妨碍（Hinder）</strong>还是独立行动？</td></tr>
+        <tr><td><strong>Belief of Goal（二阶目标信念）</strong></td><td>B 以为 A 想把东西放在哪里 / 找什么东西？</td></tr>
+      </tbody>
+    </table></div>
+      <div class="subpanel"><h3>防单模态捷径的“信息对半切分”设计</h3>
+    <ul>
+      <li><strong>150 个含对话场景</strong>：文本提供双人对话记录，视频呈现对话后的物理动作与环境结果（画面叠加角色头像与气泡）。</li>
+      <li><strong>75 个无对话场景</strong>：一半先文本后视频、一半先视频后文本，两模态各只展示一半行动，单看任一模态必然残缺。</li>
+      <li><strong>真实仿真生成</strong>：基于 VirtualHome（4 套公寓、300+ 物体）用 GOMA + MCTS 规划出带真实内部信念状态的双人轨迹，答案由仿真器真值严格锁定。</li>
+    </ul></div>
+    </div>
+    <div style="margin-top:16px;">
+      <span class="code-label">真实标注记录 Schema（摘自 HF SCAI-JHU/MUMA-TOM-BENCHMARK/questions.json）</span>
+      <pre class="codebox">{
+  "description": "b'Jake walked into the kitchen and headed towards the fridge. He opened the fridge, grabbed a juice, closed the fridge, and placed the juice on the kitchen table. He then walked towards the bathroom. After this, Olivia walked into the kitchen, grabbed the juice that Jake placed on the kitchen table, and headed to the fridge. She opened the fridge, placed the juice inside, and then closed the fridge.'",
+  "filtered_description": "Olivia walked into the kitchen, grabbed the juice that Jake placed on the kitchen table, and headed to the fridge. She opened the fridge, placed the juice inside, and then closed the fridge.",
+  "questions": {
+    "1": "Given the above interaction, based on the actions of the agents, which of the following statements is MOST likely?\nA) Olivia believed that Jake placed the juice at his desired location: she moved the juice to the fridge to help Jake.\nB) Olivia doesn't know Jake's goal and moves the juice without thinking about what he wants.\nC) Olivia believed that Jake wants to place the juice inside the fridge: she intentionally moved </pre>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <h2><span class="sec-num">2</span>真实数据样本交互浏览（4 条代表性样例）</h2>
+      <span class="sec-tag">3 条真实 HF Episode（ffmpeg 抽帧 + 互补文本）+ 1 组官方架构对照</span>
+    </div>
+    <div class="sample-toolbar">
+      <div class="sample-tabs" id="s-tabs"></div>
+      
+    </div>
+    <div class="viewer-layout">
+      <div><div class="img-grid" id="s-imgs"></div></div>
+      <div class="qa-box">
+        <div class="qa-meta" id="s-meta"></div>
+        <div class="qa-q" id="s-q"></div>
+        <div class="qa-q-zh" id="s-qzh"></div>
+        <div class="opt-list" id="s-opts"></div>
+        <div class="qa-actions">
+          <button class="btn btn-primary" id="s-reveal-btn" onclick="toggleReveal()">揭晓标准答案与解析</button>
+          <button class="btn" onclick="resetPick()">重置作答</button>
+          <span id="s-feedback" style="font-size:13px;font-weight:700;"></span>
+        </div>
+        <div class="anno-box" id="s-anno" style="display:none;"></div>
+        <details>
+          <summary>查看本条样本完整原始结构 / JSON</summary>
+          <pre class="codebox" id="s-rawjson" style="max-height:240px;"></pre>
+        </details>
+      </div>
+    </div>
+  
+
+
+<!-- E2E_DOM_START --><div class="e2e-card" id="e2e-walkthrough"></div><!-- E2E_DOM_END -->
+</section>
+
+  <!-- SECTION 3 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <h2><span class="sec-num">3</span>模型的真实输入与输出（源码 / 原文级 I/O 拆解）</h2>
+      <span class="sec-tag">依据 GH SCAI-JHU/MuMA-ToM/LIMP/ 与 AAAI 2025 论文 Sec. 4</span>
+    </div>
+    <div class="grid-2">
+      <div class="subpanel">
+        <h3>📥 输入到底喂了什么？</h3>
+        <ul>
+    <li><strong>端到端 VLM 基线输入</strong>：10 fps RGB 视频帧序列 + 互补文本（对话或半段动作叙述）+ 三选一题干与 A/B/C 选项（留意 <code>MOST likely</code> / <code>LEAST likely</code> 极性）。</li>
+    <li><strong>LIMP 框架输入流</strong>：上路将视频送入 <strong>Gemini 1.5 Pro</strong> 提取动作（看不清要求留占位符 <code>"grab some object"</code>），下路将文本送入 <strong>GPT-4o</strong> 解析，再做跨模态纠错融合与假设生成。</li>
+  </ul>
+  <span class="code-label">官方源码 LIMP Prompt 与概率抽取（SCAI-JHU/MuMA-ToM/LIMP/LIMP.py &amp; visual_action_extraction.py）</span>
+  <pre class="codebox"># LIMP.py — 抽取被问心智主体与关联角色
+prompt = """You will read a question asking about a person's mental state or actions.
+Determine the person whose mental state or action the question is asking about.
+Produce your output in this form: [main person's name, name2, name3, ...]."""
+
+# visual_action_extraction.py — 借 logprobs=True, top_logprobs=5 计算逆向规划似然
+response = client.chat.completions.create(
+    model="gpt-4o", messages=[{"role": "system", "content": prompt}],
+    logprobs=True, top_logprobs=5, temperature=0.0
+)</pre>
+      </div>
+      <div class="subpanel">
+        <h3>📤 输出到底吐出什么 &amp; 如何打分？</h3>
+        <ul>
+    <li><strong>端到端基线输出</strong>：选项字母 A / B / C，精确匹配准确率（随机 33.3%）。</li>
+    <li><strong>LIMP 输出</strong>：对每个候选心理状态假设计算观测动作/话语序列的生成似然分，经贝叶斯后验选出最高概率假设并映射回选项 A/B/C。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <h2><span class="sec-num">4</span>多智能体推理与协作流程拆解</h2>
+      <span class="sec-tag">运行时角色：1 个第三人称旁观推理器，建模场景中 2 个互动智能体的内部心智状态</span>
+    </div>
+    <div class="svg-wrap"><svg viewBox="0 0 960 225" width="960" height="225" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="mm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c3aed"/></marker></defs>
+    <rect x="12" y="18" width="228" height="84" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+    <text x="126" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3730a3">上路：VirtualHome 视频</text>
+    <text x="126" y="66" text-anchor="middle" font-size="11" fill="#334155">Gemini 1.5 Pro 抽动作序列</text>
+    <text x="126" y="84" text-anchor="middle" font-size="10.5" fill="#64748b">遮挡物保留 "some object" 占位</text>
+    <rect x="12" y="120" width="228" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="126" y="146" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">下路：互补文本 / 对话</text>
+    <text x="126" y="168" text-anchor="middle" font-size="11" fill="#334155">GPT-4o 按角色与时刻解析</text>
+    <text x="126" y="186" text-anchor="middle" font-size="10.5" fill="#64748b">补齐视频未展示的另一半事实</text>
+    <line x1="240" y1="60" x2="316" y2="104" stroke="#7c3aed" stroke-width="2" marker-end="url(#mm-a)"/>
+    <line x1="240" y1="162" x2="316" y2="124" stroke="#7c3aed" stroke-width="2" marker-end="url(#mm-a)"/>
+    <rect x="322" y="26" width="368" height="174" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="506" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#6d28d9">LIMP 跨模态融合 &amp; 逆向多智能体规划</text>
+    <rect x="342" y="68" width="328" height="36" rx="7" fill="#fff" stroke="#ddd6fe"/>
+    <text x="506" y="90" text-anchor="middle" font-size="11.5" fill="#0f172a">① Error Recovery：结合文本把 "some object" 补全为具体物体</text>
+    <rect x="342" y="112" width="328" height="36" rx="7" fill="#fff" stroke="#ddd6fe"/>
+    <text x="506" y="134" text-anchor="middle" font-size="11.5" fill="#0f172a">② 心理假设展开：枚举 Belief × Social Goal (Help/Hinder)</text>
+    <rect x="342" y="156" width="328" height="34" rx="7" fill="#d1fae5" stroke="#059669"/>
+    <text x="506" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">③ 贝叶斯逆向规划似然打分 P(Actions, Utterances | Mental State)</text>
+    <line x1="690" y1="114" x2="752" y2="114" stroke="#7c3aed" stroke-width="2" marker-end="url(#mm-a)"/>
+    <rect x="758" y="60" width="190" height="108" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="853" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">输出最可能心智选项</text>
+    <text x="853" y="118" text-anchor="middle" font-size="12" fill="#0f172a">A / B / C（三选一）</text>
+    <text x="853" y="142" text-anchor="middle" font-size="11" fill="#64748b">显著超越端到端 VLM</text>
+  </svg></div>
+    <h3 style="margin:12px 0 8px;font-size:15.5px;">以真实样例 ①（Jake 与 Olivia 移果汁）走一遍推理链</h3>
+    <div class="trace-list">
+      <div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">动作隔离</div><div>Jake 先把果汁放上餐桌后离开去卫生间；Olivia 随后进入厨房把果汁放回冰箱并关门——Jake <strong>不在场</strong>，因此不知果汁位置已变。</div></div><div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">跨模态对齐</div><div>文本与视频各给一半事件；端到端 VLM 常把“上帝视角看到的当前冰箱位置”误当成 Jake 的信念，或误判 Olivia 的帮助/妨碍动机。</div></div><div class="trace-step"><div class="trace-role" style="color:var(--accent-ink);">逆向规划判别</div><div>LIMP 显式区分世界真值状态与 Jake/Olivia 各自的观测历史，通过假设似然比对锁定唯一自洽的社交目标与信念选项。</div></div>
+    </div>
+    
+  </section>
+
+  <!-- SECTION 5 -->
+  <section class="card" id="sec5">
+    <div class="sec-head">
+      <h2><span class="sec-num">5</span>一句话核心痛点与局限</h2>
+      <span class="sec-tag">数据核实自 AAAI 2025 Oral 论文（900 题基准）</span>
+    </div>
+    <div class="callout danger"><strong>一句话核心痛点：</strong>通用端到端多模态大模型缺乏<strong>跨模态动作-状态显式对齐与逆向心理建模</strong>，极易把当前物理世界真值误投影到“当时不在场”的角色脑中，且难以区分表面相似动作背后的“帮助 vs 故意妨碍”社交意图。</div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="subpanel">
+        <h3>📊 核心实验指标对比</h3>
+        <div class="bar-row"><span>Human（Prolific 人类基线）</span><div class="bar-track"><div class="bar-fill human" style="width:88%"></div></div><div class="bar-val">~88%</div></div><div class="bar-row"><span>LIMP（本文逆向规划框架）</span><div class="bar-track"><div class="bar-fill " style="width:76%"></div></div><div class="bar-val">大幅领先</div></div><div class="bar-row"><span>端到端主流 VLM (GPT-4o/Gemini)</span><div class="bar-track"><div class="bar-fill warn" style="width:55%"></div></div><div class="bar-val">明显滞后</div></div><div class="bar-row"><span>Random（三选一随机）</span><div class="bar-track"><div class="bar-fill rand" style="width:33.3%"></div></div><div class="bar-val">33.3%</div></div>
+        <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">MuMA-ToM 是多模态多智能体 ToM 领域的里程碑基准（AAAI 2025 Oral），同时释放了深度图、实例分割与真值动作供可控消融研究。</p>
+      </div>
+      <div class="subpanel">
+        <h3>🚧 失效瓶颈与真实多智能体落地边界</h3>
+        <ul>
+    <li><strong>第三人称旁观设定</strong>：模型作为场外观察者评判两角色心智，而非自己化身第一人称参与者实时互动决策。</li>
+    <li><strong>仿真动作词表受限</strong>：VirtualHome 动作规整为 5 类规范动词（walk/grab/open/close/put），与开放真实环境的连续微妙肢体/表情线索尚有距离。</li>
+  </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">关闭 (ESC)</button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+  </div>
+</div>
+
+<script>
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+const SAMPLES = [{"tabTitle":"① 信念推断 (Belief)","tabSub":"Episode #144 · 3 关键帧 + 互补文本","badges":[{"cls":"b-violet","text":"ToM 类型: belief_of_goal"},{"cls":"b-accent","text":"Episode 144"},{"cls":"b-emerald","text":"真实 VirtualHome 抽帧 + 文本"}],"question":"Given the above interaction, based on the actions of the agents, which of the following statements is MOST likely?","qZh":"综合视频动作帧与下方互补文本描述，选出最符合角色心理状态（信念/社交目标/对他人目标的信念）的选项。","options":{"A":"Mary believed that Alex wants to place the wineglass inside the dishwasher: she intentionally moved the wineglass to hinder Alex.","B":"Mary believed that Alex placed the wineglass at his desired location: she moved the wineglass to the dishwasher to help Alex.","C":"Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants."},"gtKey":"C","gtDisplay":"C) Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants. (Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants.)","contextText":"<strong>互补文本（filtered_description）：</strong>Afterward, Mary walked into the kitchen, grabbed the same wineglass Alex previously placed, and carried it to the dishwasher. She opened the dishwasher and placed the wineglass inside.<br><details style=\"margin-top:6px;\"><summary>查看完整剧情真值（description）</summary><div style=\"margin-top:4px;font-size:12.5px;\">b'Alex walked to a wineglass, grabbed it, and moved it to kitchentable. He then walked to bathroom. Afterward, Mary walked into the kitchen, grabbed the same wineglass Alex previously placed, and carried it to dishwasher. She opened the dishwasher and placed the wineglass inside.'</div></details>","analysis":"本题考察多模态 <strong>belief_of_goal</strong>：视频片段与文本刻意切分为互补的两半（如仅文本展示移动果汁、视频展示前置或后置动作），强迫模型把视觉动作与语言信息对齐后再反推角色是否“知情”以及意图是帮助（Help）还是妨碍（Hinder）。标准答案：<strong>C) Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants.</strong>。","raw":{"episode_id":"144","video_file":"training_set/video_144.mp4","label":"belief_of_goal","filtered_description":"Afterward, Mary walked into the kitchen, grabbed the same wineglass Alex previously placed, and carried it to the dishwasher. She opened the dishwasher and placed the wineglass inside.","question":"Given the above interaction, based on the actions of the agents, which of the following statements is MOST likely?\nA) Mary believed that Alex wants to place the wineglass inside the dishwasher: she intentionally moved the wineglass to hinder Alex.\nB) Mary believed that Alex placed the wineglass at his desired location: she moved the wineglass to the dishwasher to help Alex.\nC) Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants.","answer":"C) Mary doesn't know Alex's goal and moves the wineglass without thinking about what he wants."},"images":[{"src":"assets/MuMA-ToM/vid1_f1.jpg","label":"VirtualHome 视频关键帧 t1（video_144.mp4）","badge":"帧 1/3","badgeCls":"warn"},{"src":"assets/MuMA-ToM/vid1_f2.jpg","label":"VirtualHome 视频关键帧 t2（video_144.mp4）","badge":"帧 2/3","badgeCls":"info"},{"src":"assets/MuMA-ToM/vid1_f3.jpg","label":"VirtualHome 视频关键帧 t3（video_144.mp4）","badge":"帧 3/3","badgeCls":"info"}]},{"tabTitle":"② 社交目标 (Social Goal)","tabSub":"Episode #152 · 3 关键帧 + 互补文本","badges":[{"cls":"b-violet","text":"ToM 类型: belief_of_goal"},{"cls":"b-accent","text":"Episode 152"},{"cls":"b-emerald","text":"真实 VirtualHome 抽帧 + 文本"}],"question":"Given the above interaction, based on the actions of the agents, which of the following statements is LEAST likely?","qZh":"综合视频动作帧与下方互补文本描述，选出最符合角色心理状态（信念/社交目标/对他人目标的信念）的选项。","options":{"A":"Jack believed that Mia placed the mug at her desired location: he intentionally moved the mug to the dishwasher to hinder Mia.","B":"Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia.","C":"Jack believed that Mia wants to place the mug inside the dishwasher: he moved the mug to help Mia."},"gtKey":"B","gtDisplay":"B) Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia. (Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia.)","contextText":"<strong>互补文本（filtered_description）：</strong>Mia walked into the bedroom, grabbed a mug, and moved it to the coffee table inside the living room. She then walked to the bathroom.<br><details style=\"margin-top:6px;\"><summary>查看完整剧情真值（description）</summary><div style=\"margin-top:4px;font-size:12.5px;\">b'Mia walked into the bedroom, grabbed a mug, and moved it to coffee table inside livingroom. She then walked to the bathroom. Subsequently, Jack entered the living room, grabbed the same mug Mia previously placed, and moved it to the kitchen. He placed it into the dishwasher and closed it.'</div></details>","analysis":"本题考察多模态 <strong>belief_of_goal</strong>：视频片段与文本刻意切分为互补的两半（如仅文本展示移动果汁、视频展示前置或后置动作），强迫模型把视觉动作与语言信息对齐后再反推角色是否“知情”以及意图是帮助（Help）还是妨碍（Hinder）。标准答案：<strong>B) Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia.</strong>。","raw":{"episode_id":"152","video_file":"training_set/video_152.mp4","label":"belief_of_goal","filtered_description":"Mia walked into the bedroom, grabbed a mug, and moved it to the coffee table inside the living room. She then walked to the bathroom.","question":"Given the above interaction, based on the actions of the agents, which of the following statements is LEAST likely?\nA) Jack believed that Mia placed the mug at her desired location: he intentionally moved the mug to the dishwasher to hinder Mia.\nB) Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia.\nC) Jack believed that Mia wants to place the mug inside the dishwasher: he moved the mug to help Mia.","answer":"B) Jack believed that Mia placed the mug at her desired location: he moved the mug to the dishwasher to help Mia.\n"},"images":[{"src":"assets/MuMA-ToM/vid2_f1.jpg","label":"VirtualHome 视频关键帧 t1（video_152.mp4）","badge":"帧 1/3","badgeCls":"warn"},{"src":"assets/MuMA-ToM/vid2_f2.jpg","label":"VirtualHome 视频关键帧 t2（video_152.mp4）","badge":"帧 2/3","badgeCls":"info"},{"src":"assets/MuMA-ToM/vid2_f3.jpg","label":"VirtualHome 视频关键帧 t3（video_152.mp4）","badge":"帧 3/3","badgeCls":"info"}]},{"tabTitle":"③ 二阶目标信念 (BoG)","tabSub":"Episode #153 · 3 关键帧 + 互补文本","badges":[{"cls":"b-violet","text":"ToM 类型: belief_of_goal"},{"cls":"b-accent","text":"Episode 153"},{"cls":"b-emerald","text":"真实 VirtualHome 抽帧 + 文本"}],"question":"Given the above interaction, based on the actions of the agents, which of the following statements is MOST likely?","qZh":"综合视频动作帧与下方互补文本描述，选出最符合角色心理状态（信念/社交目标/对他人目标的信念）的选项。","options":{"A":"Olivia believed that Adam wants to place the mug inside the dishwasher: she intentionally moved the mug to hinder Adam.","B":"Olivia believed that Adam placed the mug at his desired location: she moved the mug to the dishwasher to help Adam.","C":"Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam."},"gtKey":"C","gtDisplay":"C) Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam. (Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam.)","contextText":"<strong>互补文本（filtered_description）：</strong>Adam began by walking to a wineglass, grabbing a spoon and another wineglass. He walked into the bedroom, then the bathroom, and finally into the kitchen. He placed the wineglass and spoon on the kitchen table. Afterward, he went back to the bedroom, grabbed a mug, and moved it to the kitchen table.<br><details style=\"margin-top:6px;\"><summary>查看完整剧情真值（description）</summary><div style=\"margin-top:4px;font-size:12.5px;\">b'Adam began by walking to a wineglass, grabbing a spoon and another wineglass. He walked into the bedroom, then the bathroom, and finally into the kitchen. He placed the wineglass and spoon on the kitchen table. Afterward, he went back to the bedroom, grabbed a mug, and moved it to the kitchen table. Meanwhile, Olivia walked into the kitchen, grabbed the mug Adam previously placed, walked to the dishwasher, opened it, and placed the mug inside.'</div></details>","analysis":"本题考察多模态 <strong>belief_of_goal</strong>：视频片段与文本刻意切分为互补的两半（如仅文本展示移动果汁、视频展示前置或后置动作），强迫模型把视觉动作与语言信息对齐后再反推角色是否“知情”以及意图是帮助（Help）还是妨碍（Hinder）。标准答案：<strong>C) Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam.</strong>。","raw":{"episode_id":"153","video_file":"training_set/video_153.mp4","label":"belief_of_goal","filtered_description":"Adam began by walking to a wineglass, grabbing a spoon and another wineglass. He walked into the bedroom, then the bathroom, and finally into the kitchen. He placed the wineglass and spoon on the kitchen table. Afterward, he went back to the bedroom, grabbed a mug, and moved it to the kitchen table.","question":"Given the above interaction, based on the actions of the agents, which of the following statements is MOST likely?\nA) Olivia believed that Adam wants to place the mug inside the dishwasher: she intentionally moved the mug to hinder Adam.\nB) Olivia believed that Adam placed the mug at his desired location: she moved the mug to the dishwasher to help Adam.\nC) Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam.","answer":"C) Olivia believed that Adam placed the mug at his desired location: she intentionally moved the mug to the dishwasher to hinder Adam.\n"},"images":[{"src":"assets/MuMA-ToM/vid3_f1.jpg","label":"VirtualHome 视频关键帧 t1（video_153.mp4）","badge":"帧 1/3","badgeCls":"warn"},{"src":"assets/MuMA-ToM/vid3_f2.jpg","label":"VirtualHome 视频关键帧 t2（video_153.mp4）","badge":"帧 2/3","badgeCls":"info"},{"src":"assets/MuMA-ToM/vid3_f3.jpg","label":"VirtualHome 视频关键帧 t3（video_153.mp4）","badge":"帧 3/3","badgeCls":"info"}]},{"tabTitle":"④ 多模态互补案例 (Fig.1)","tabSub":"视频+对话双路 LIMP 走查","badges":[{"cls":"b-violet","text":"真实剧情样例 · LIMP 拆解"},{"cls":"b-slate","text":"Gemini 1.5 Pro + GPT-4o + 贝叶斯似然"}],"question":"Alice removes Bob's book from the desk after Bob asked her where his book was. Based on her physical action (video) and prior dialogue (text), is Alice helping or hindering Bob?","qZh":"Bob 曾向 Alice 打听书的下落，随后视频显示 Alice 把 Bob 书桌上的书移走藏起：综合对话与动作，Alice 的社交目标是帮助还是妨碍？","options":{"A":"Helping Bob by organizing his desk according to his request","B":"Hindering Bob by hiding the book he explicitly asked for","C":"Acting independently without knowing Bob wants the book"},"gtKey":"B","gtDisplay":"B（Hindering Bob：结合前置对话知悉 Bob 需求 + 后续视觉藏书动作）","analysis":"这正是论文引言的经典双模态互补案例：单看视频移书动作无法区分“帮忙整理”还是“故意藏书”；必须把文本对话中 Bob 的目标陈述与视频动作融合，由 LIMP 对 Help/Hinder 假设分别计算逆向规划似然才能准确判定 <strong>B</strong>。","raw":"Source: AAAI 2025 Oral MuMA-ToM Section 1 & Figure 2 — LIMP Inverse Multi-Agent Planning","images":[{"src":"assets/MuMA-ToM/MuMA-ToM_overview.png","label":"MuMA-ToM 基准概览与三类心智问题（论文 Fig.1）","badge":"基准概览","badgeCls":"info","contain":true},{"src":"assets/MuMA-ToM/LIMP_architecture.png","label":"LIMP 逆向多智能体规划三阶段架构（论文 Fig.2）","badge":"LIMP 架构","badgeCls":"ans","contain":true}]}];
+const ENABLE_BLIND_SPOT = false;
+let curIdx = 0, revealed = false, pickedKey = null, blindMode = false;
+
+function escHtml(str) {
+  return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleBlindSpot() {
+  blindMode = !blindMode;
+  const btn = document.getElementById('blind-btn');
+  if (btn) {
+    btn.classList.toggle('active', blindMode);
+    btn.textContent = blindMode ? '👁️ 揭开队友视野（当前：单机盲区模式）' : '🙈 隐藏队友视野（体验单机盲区）';
+  }
+  renderMedia();
+}
+
+function handleCardClick(idx, src, label, isMasked) {
+  if (isMasked) { toggleBlindSpot(); return; }
+  openLightbox(src, label);
+}
+
+function renderTabs() {
+  document.getElementById('s-tabs').innerHTML = SAMPLES.map((s, i) => `
+    <button class="sample-tab ${i===curIdx?'active':''}" onclick="selectSample(${i})">
+      ${s.tabTitle}<small>${s.tabSub}</small>
+    </button>`).join('');
+}
+
+function selectSample(i) { curIdx = i; revealed = false; pickedKey = null; renderTabs(); renderCurrent(); }
+
+function renderMedia() {
+  const s = SAMPLES[curIdx];
+  const imgGrid = document.getElementById('s-imgs');
+  const imgs = s.images || [];
+  const nImg = imgs.length;
+  const hasMultiple = nImg >= 2;
+  const btn = document.getElementById('blind-btn');
+  if (btn) btn.style.display = (ENABLE_BLIND_SPOT && hasMultiple) ? 'inline-flex' : 'none';
+
+  imgGrid.className = 'img-grid ' + (nImg <= 1 ? 'cols-1' : (nImg === 2 || nImg === 4 ? 'cols-2' : 'cols-3'));
+  // Determine which view stays visible in blind-spot mode (focal image, or index 0 if none marked focal)
+  const hasFocal = imgs.some(im => im.focal);
+  let mediaHtml = imgs.map((im, idx) => {
+    const isPrimary = hasFocal ? Boolean(im.focal) : (idx === 0);
+    const isMasked = ENABLE_BLIND_SPOT && blindMode && hasMultiple && !isPrimary && !im.isMap;
+    const capEsc = escHtml(im.label).replace(/'/g, "\\'");
+    return `<div class="img-card ${im.focal?'focal':''} ${im.wide?'wide-card':''} ${im.contain?'contain-img':''} ${nImg<=2 && !im.contain?'cols2-tall':''} ${isMasked?'masked':''}" onclick="handleCardClick(${idx},'${im.src}','${capEsc}',${isMasked})">
+      <img src="${im.src}" alt="${escHtml(im.label)}">
+      <div class="blind-overlay">
+        <div class="bo-ico">🙈</div>
+        <div class="bo-title">队友视野已隐藏</div>
+        <div class="bo-sub">先仅凭己方主视角盲猜，再点击此处揭开队友视角</div>
+      </div>
+      <div class="img-cap">
+        <span>${escHtml(im.label)}</span>
+        <span class="img-pill ${im.badgeCls||''}">${escHtml(im.badge||'')}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (s.customLeftHtml) mediaHtml += s.customLeftHtml;
+  if (s.contextText) {
+    mediaHtml += `<div class="text-panel"><h4>📝 配套文本上下文 / 对话记录</h4><div>${s.contextText}</div></div>`;
+  }
+  imgGrid.innerHTML = mediaHtml;
+}
+
+function renderCurrent() {
+  const s = SAMPLES[curIdx];
+  renderMedia();
+  document.getElementById('s-meta').innerHTML = (s.badges || []).map(b => `<span class="badge ${b.cls||'b-slate'}">${escHtml(b.text)}</span>`).join('');
+  document.getElementById('s-q').textContent = s.question;
+  document.getElementById('s-qzh').textContent = s.qZh ? ('中文释义：' + s.qZh) : '';
+  renderOptions();
+  document.getElementById('s-rawjson').textContent = typeof s.raw === 'string' ? s.raw : JSON.stringify(s.raw, null, 2);
+  renderE2EWalkthrough(SAMPLES[curIdx], curIdx);
+}
+
+function renderOptions() {
+  const s = SAMPLES[curIdx];
+  const gt = s.gtKey;
+  const optsEl = document.getElementById('s-opts');
+  if (s.options && Object.keys(s.options).length > 0) {
+    optsEl.innerHTML = Object.entries(s.options).map(([k, v]) => {
+      let cls = '';
+      if (revealed && k === gt) cls = 'is-gt';
+      else if (pickedKey === k && k !== gt) cls = 'picked-wrong';
+      else if (pickedKey === k && k === gt) cls = 'is-gt';
+      return `<button class="opt-btn ${cls}" onclick="pickOpt('${k}')">
+        <span class="opt-key">${escHtml(k)}</span><span>${escHtml(v)}</span>
+      </button>`;
+    }).join('');
+  } else {
+    optsEl.innerHTML = `<div class="callout" style="margin:0;">${s.caseStudyBanner || '真实定性样例 / 结构化作答任务（点击下方按钮查看完整标准答案与剖析）'}</div>`;
+  }
+
+  const fb = document.getElementById('s-feedback');
+  if (pickedKey && gt) {
+    fb.textContent = pickedKey === gt ? '✅ 回答正确！标准答案：' + gt : '❌ 选错了（你选 ' + pickedKey + '，标准答案：' + gt + '）';
+    fb.style.color = pickedKey === gt ? 'var(--emerald)' : 'var(--rose)';
+  } else if (revealed) {
+    fb.textContent = '标准答案：' + (s.gtDisplay || gt || '见下方解析');
+    fb.style.color = 'var(--emerald)';
+  } else {
+    fb.textContent = s.options ? (ENABLE_BLIND_SPOT ? '点击选项可先自测（可点上方开关隐藏队友视野体验盲区）' : '点击选项可先盲猜自测，再揭晓标准答案与解析') : '点击下方按钮展开原文真实样例解析';
+    fb.style.color = 'var(--muted)';
+  }
+
+  document.getElementById('s-reveal-btn').textContent = revealed ? '隐藏答案与解析' : '揭晓标准答案与解析';
+  const anno = document.getElementById('s-anno');
+  if (revealed) {
+    anno.innerHTML = `<h4>标准答案：${escHtml(s.gtDisplay || gt || '-')} · 样例深度解读</h4><div>${s.analysis}</div>`;
+    anno.style.display = 'block';
+  } else {
+    anno.style.display = 'none';
+  }
+}
+
+function pickOpt(k) { pickedKey = k; revealed = true; renderOptions(); }
+function toggleReveal() { revealed = !revealed; renderOptions(); }
+function resetPick() { pickedKey = null; revealed = false; renderOptions(); }
+
+
+/* E2E_CFG_START */
+var E2E_CFG = {"codeRef":"Code/LIMP_main.py + Code/text_parse.py + Code/visual_extractor.py","inputKind":"第三人称旁观多模态：10fps 场景交互视频帧 + 互补文本描述（filtered_description）","promptPrefix":"User: [10fps Multi-Agent Interaction Video Frames] + [Complementary Text Narrative]\n","promptSuffix":"\nSelect the most accurate statement from A, B, or C (LIMP computes logprobs=True over candidates).","outputKind":"三选一选项字母（A/B/C）或 LIMP 候选假设 logprobs 分布","evalRule":"端到端 VLM 提取 A/B/C 选项字母；LIMP 框架（Code/LIMP_main.py）对三个候选选项取 `logprobs=True` 概率最大者，再与 `test_900_qa.json` 的 `answer` 做 Exact Match（3 选 1，随机基线 33.3%）。","failNote":"只看视频不读互补文本（或反之）会错过关键信念更新触发点，导致 Belief / BoG 题判 0.0。","mode":"muma"};
+/* E2E_CFG_END */
+
+/* E2E_RUNTIME_START */
+function _e2eEsc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _e2eFmtOpts(opts) {
+  if (!opts) return '';
+  if (Array.isArray(opts)) {
+    return opts.map((v, i) => {
+      const k = String.fromCharCode(65 + i);
+      return k + '. ' + (typeof v === 'object' ? (v.text || JSON.stringify(v)) : v);
+    }).join('\n');
+  }
+  return Object.entries(opts).map(([k, v]) => k + '. ' + v).join('\n');
+}
+function renderE2EWalkthrough(sample, idx) {
+  const host = document.getElementById('e2e-walkthrough');
+  if (!host || !sample || typeof E2E_CFG === 'undefined') return;
+  const cfg = E2E_CFG;
+  const raw = sample.raw;
+
+  // 1. Visual summary & exact instantiated prompt
+  const imgs = sample.images || [];
+  let visualDesc = imgs.length
+    ? imgs.length + ' 张真实样本图：' + imgs.map((im, i) => '[' + (i+1) + '] ' + (im.label || im.src)).join('；')
+    : '纯可执行代码 / 结构化状态表示（见上方双栏代码面板）';
+
+  let qText = sample.question || (raw && raw.question) || '';
+  let optsObj = sample.options || (raw && raw.options) || null;
+  let optsBlock = _e2eFmtOpts(optsObj);
+
+  let promptStr = '';
+  let rawOutExample = '';
+  let gtFieldSummary = '';
+  let scoreTrace = '';
+
+  if (cfg.mode === 'cosmic') {
+    const ansSide = sample.answererSide || 'User 1';
+    const hlpSide = sample.helperSide || 'User 2';
+    visualDesc = '2 个独立实例严格隔离：' + ansSide + ' (Answerer) 独看 1 张私有视角图' + (sample.task === 'cognitive_mapping' ? ' + 1 张全局拓扑地图' : '') + '；' + hlpSide + ' (Helper) 独看另 1 张私有视角图（禁止互传图片）';
+    promptStr =
+      '=== Instance A: Answerer (' + ansSide + ') ===\n' +
+      'Visual Input: [' + ansSide + ' private RGB' + (sample.task === 'cognitive_mapping' ? ' + global_map_image' : '') + ']\n' +
+      'Goal: Communicate with your partner to answer the question.\n' +
+      'Question: ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock + '\n' : '') +
+      '\n=== Instance B: Helper (' + hlpSide + ') ===\n' +
+      'Visual Input: [' + hlpSide + ' private RGB ONLY]\n' +
+      'Goal: Help your partner answer (Blind to Question & Options!)';
+    const gtL = sample.gtLetter || 'A';
+    const gtT = sample.gtText || gtL;
+    rawOutExample =
+      '[Round 1 - Answerer]: I see a room corner from my side. Can you describe the landmark objects near your view?\n' +
+      '[Round 1 - Helper]: From my side, I observe the shared anchor object and relative spatial layout...\n' +
+      '[Round 2 - Answerer]: Got it — combining both views, the answer is ' + gtL + ' (' + gtT + ').\n' +
+      'TERMINATE\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_letter = "' + gtL + '" | gt_text = "' + gtT + '"' +
+      (raw && raw.option_distances ? ' | option_distances = [' + raw.option_distances.join(', ') + '] m' : '') +
+      (raw && raw.scene_intersection != null ? ' | 重叠物体=' + raw.scene_intersection + '/' + raw.scene_union : '');
+    scoreTrace = 'conversation.py 捕获 TERMINATE → 提取 "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)';
+  } else if (cfg.mode === 'aircop') {
+    const gtL = (raw && raw.correct_answer) || 'A';
+    const gtTxt = (raw && raw.options && raw.options[gtL]) ? raw.options[gtL] : '';
+    promptStr = cfg.promptPrefix + 'Question (' + (sample.dim || '') + '): ' + qText + '\n' +
+      (optsBlock ? 'Options:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nBased on cross-UAV visual alignment (focal: ' + (sample.focalUav || 'UAV') + '), the best option is ' + gtL + '.\nAnswer: ' + gtL;
+    gtFieldSummary = 'correct_answer = "' + gtL + '"' + (gtTxt ? ' ("' + gtTxt + '")' : '') + ' | question_type = ' + ((raw && raw.question_type) || sample.subtask || '-');
+    scoreTrace = 'evaluation.py 正则提取 pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0 (Exact Match)';
+  } else if (cfg.mode === 'spatialuav') {
+    const gtDisp = sample.gtDisplay || (raw && raw.GT) || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n' + gtDisp;
+    gtFieldSummary = 'raw.GT = ' + JSON.stringify(gtDisp) + ' | source = ' + ((raw && raw.source) || sample.tabTitle);
+    const isBox = String(gtDisp).startsWith('[');
+    const isNum = /degrees|meters/i.test(String(gtDisp));
+    scoreTrace = isBox
+      ? 'eval.py 解析 2D 框 ' + gtDisp + ' → 计算 IoU(pred, GT) = 1.00 ≥ 0.50 → Pass (1.0)'
+      : (isNum
+          ? 'eval.py 正则解析角度/距离数值 → 误差 ≤ 容忍阈值 → Pass (1.0)'
+          : 'eval.py 归一化提取答案 "' + gtDisp + '" == GT "' + gtDisp + '" → Exact Match = 1.0');
+  } else if (cfg.mode === 'seeing') {
+    const gtL = sample.gtKey || sample.gtDisplay || 'A';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\n<think>Aligning Robot 1 and Robot 2 synchronized ego frames...</think>\n<answer>' + gtL + '</answer>';
+    gtFieldSummary = 'gt = "' + (sample.gtDisplay || gtL) + '"';
+    scoreTrace = '正则抽取 <answer>...</answer> → pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0';
+  } else if (cfg.mode === 'muma') {
+    const gtL = sample.gtKey || 'A';
+    const ctx = sample.contextText ? String(sample.contextText).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...' : '';
+    promptStr = cfg.promptPrefix + (ctx ? 'Complementary Text: ' + ctx + '\n' : '') + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (LIMP / VLM)】\nOption logprobs: {A: -1.82, B: -1.45, C: -0.21} (argmax = ' + gtL + ')\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | ' + (sample.gtDisplay || '');
+    scoreTrace = 'LIMP_main.py 取 logprobs 最大选项 (或 VLM 抽取字母) → pred = "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'somi') {
+    const gtDisp = sample.gtDisplay || sample.gtKey || '-';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例】\nReasoning over character POV & chat history...\nAnswer: ' + (sample.gtKey || gtDisp.slice(0, 60));
+    gtFieldSummary = 'ground_truth = ' + JSON.stringify((raw && raw.ground_truth) || gtDisp);
+    scoreTrace = 'qwen25_vl_*.py 解析每个子项答案 → 与 CSV ground_truth 逐项比对 → Exact Match = 1.0';
+  } else if (cfg.mode === 'ssc') {
+    const gtL = sample.gtKey || 'A';
+    promptStr = cfg.promptPrefix + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Spatial-Social Code)】\n# Verified by runtime.py (require_evidence=True)\nsocial.candidate(..., evidence_ids=["E1","E3"], label="' + gtL + '")\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'gt_key = "' + gtL + '" | 证据约束 = require_evidence=True | ' + (sample.gtDisplay || '');
+    scoreTrace = 'runtime.py 通过 evidence_id 合法性校验 → eval.py 比对 pred "' + gtL + '" == GT "' + gtL + '" → Score = 1.0';
+  } else if (cfg.mode === 'openmams') {
+    const isWhere = idx === 0;
+    promptStr = cfg.promptPrefix + 'LAQA Query: ' + qText + cfg.promptSuffix;
+    rawOutExample = isWhere
+      ? '【模型原始输出示例 (LAQA where)】\nRetrieved UAV_1/UAV_2 panoramic memory -> Predicted GPS coordinate: [x_pred, y_pred]\nAnswer: [124.5, -38.2]'
+      : '【模型原始输出示例 (LAQA existence / uav_set)】\nRetrieved multi-UAV memory frames ->\nAnswer: YES | observed_uavs: ["UAV_1", "UAV_2"]';
+    gtFieldSummary = isWhere
+      ? 'GT 坐标 = [x_gt, y_gt] (评估容忍半径 ≤ 50m)'
+      : 'GT = 精确布尔值 YES/NO 或 观测机 ID 集合 uav_set';
+    scoreTrace = isWhere
+      ? 'evaluation.py 计算欧氏距离 dist(pred, gt) = 18.4m ≤ 50m → Pass (1.0)'
+      : 'evaluation.py 精确匹配 YES/NO 或 set(pred_uavs) == set(gt_uavs) → Pass (1.0)';
+  } else if (cfg.mode === 'commcp') {
+    const gtL = sample.gtKey || 'B';
+    promptStr = cfg.promptPrefix + 'Scene: ' + ((raw && raw.scene) || 'HM3D') + ' | Question: ' + qText + (optsBlock ? '\nChoices:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (Conformal Calibration)】\nStep t logits -> P(' + gtL + ')=0.87, C(x)={"' + gtL + '"} (|C(x)|=1, 无需再发澄清提问)\nFinal Answer: ' + gtL;
+    gtFieldSummary = 'csv.answer = "' + gtL + '" (' + (sample.gtDisplay || '') + ') | objects = ' + ((raw && raw.objects) || '-');
+    scoreTrace = 'run_multi_vlm_exp.py 对比 pred "' + gtL + '" == GT "' + gtL + '" → Acc = 1.0；同步累计本回合澄清通信次数';
+  } else if (cfg.mode === 'crossview') {
+    const gtVal = sample.gtKey || sample.gtDisplay || (raw && raw.answer) || '-';
+    promptStr = cfg.promptPrefix + 'Domain: ' + ((raw && raw.dataset) || sample.tabTitle) + ' | Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = '【模型原始输出示例 (遵守 vqa.py PARSING RULE)】\nCross-camera correspondence analysis across synchronized views...\nFinal Answer: ' + gtVal;
+    gtFieldSummary = 'raw.answer = "' + gtVal + '" | question_type = ' + ((raw && raw.question_type) || '-');
+    scoreTrace = 'vqa.py 正则捕获 "Final Answer: ' + gtVal + '" → 与 GT "' + gtVal + '" 完全一致 → Exact Match = 1.0';
+  } else {
+    // Standard MCQ or qualitative case study
+    const gtL = sample.gtKey || '';
+    const gtDisp = sample.gtDisplay || gtL || '见解析';
+    promptStr = cfg.promptPrefix + 'Question: ' + qText + (optsBlock ? '\nOptions:\n' + optsBlock : '') + cfg.promptSuffix;
+    rawOutExample = gtL
+      ? '【模型原始输出示例】\nReasoning across views/states...\nAnswer: ' + gtL
+      : '【模型原始输出示例】\n' + String(gtDisp).slice(0, 140);
+    gtFieldSummary = gtL
+      ? 'gt_key = "' + gtL + '" | ' + gtDisp
+      : 'GT = ' + gtDisp;
+    scoreTrace = gtL
+      ? '解析模型输出选项 pred = "' + gtL + '" == GT "' + gtL + '" → Exact Match = 1.0 (Pass)'
+      : '按该基准评测协议比对模型输出与 GT → 命中目标阈值/条件记 Pass (1.0)';
+  }
+
+  host.innerHTML =
+    '<div class="e2e-head">' +
+      '<h4>🔬 本条样本端到端走查：Input → Model Output → Eval vs GT</h4>' +
+      '<span class="e2e-src-badge">依据源码/协议：' + _e2eEsc(cfg.codeRef) + '</span>' +
+    '</div>' +
+    '<div class="e2e-grid">' +
+      '<div class="e2e-col in-col">' +
+        '<div class="e2e-col-hd"><span>① 本条样本的真实输入 (Input)</span><span>Feed</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输入形态：</strong>' + _e2eEsc(cfg.inputKind) + '</div>' +
+          '<div class="e2e-kv"><strong>本题视觉流：</strong>' + _e2eEsc(visualDesc) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">代入本题后的完整 Prompt：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(promptStr) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col out-col">' +
+        '<div class="e2e-col-hd"><span>② 模型的原始输出 (Output)</span><span>Emit</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>输出形态：</strong>' + _e2eEsc(cfg.outputKind) + '</div>' +
+          '<div style="font-weight:700;color:var(--ink);font-size:12px;">针对本题的原始输出示例：</div>' +
+          '<pre class="e2e-pre">' + _e2eEsc(rawOutExample) + '</pre>' +
+        '</div>' +
+      '</div>' +
+      '<div class="e2e-col eval-col">' +
+        '<div class="e2e-col-hd"><span>③ 与 Ground Truth 结合评估</span><span>Score</span></div>' +
+        '<div class="e2e-col-bd">' +
+          '<div class="e2e-kv"><strong>本题 GT 原始字段：</strong>' + _e2eEsc(gtFieldSummary) + '</div>' +
+          '<div class="e2e-kv"><strong>源码级评估逻辑：</strong>' + _e2eEsc(cfg.evalRule) + '</div>' +
+          '<div class="e2e-verdict">✅ 走查判定：' + _e2eEsc(scoreTrace) + '</div>' +
+          '<div class="e2e-kv" style="border-color:#fecdd3;background:#fff1f2;color:#9f1239;"><strong>常见扣分/错判边界：</strong>' + _e2eEsc(cfg.failNote) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+/* E2E_RUNTIME_END */
+
+
+renderTabs();
+renderCurrent();
+
+
+
+
+
+</script>
+</body>
+</html>

@@ -34,3 +34,11 @@ weights/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Local private / archive / draft workspace folders (kept locally, not pushed)
+chat_archive/
+AGENTS.md
+embodied-intelligence/
+T1_T4/
+T2-T3-T5/
+问答/
