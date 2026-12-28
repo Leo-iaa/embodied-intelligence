@@ -1,0 +1,5 @@
+﻿# Override root [Dd]atasets/ ignore strictly for offline Visualization HTML & figures
+!Datasets/
+Datasets/*/*
+!Datasets/*/Visualization/
+!Datasets/*/Visualization/**
