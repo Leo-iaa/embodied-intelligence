@@ -1,27 +1,27 @@
 # 多智能体具身规划 — 基准引用量与刷榜论文记录
 
-> **更新时间**：2026-12-28 · **数据源**：OpenAlex + Semantic Scholar 实时引文图谱（共扫描 900 篇施引文献）+ 25 篇基准与 24 篇刷榜方法原文表格逐字核验 · **离线交互总榜**：[Planning_Benchmark_SOTA_Report.html](Planning_Benchmark_SOTA_Report.html) · **每篇基准页内嵌三线表**：全部 25 篇基准 HTML 均已新增「⑥ 刷榜展示」（共 69 张子表 / 597 条零编造实测行）
+> **更新时间**：2026-12-28 · **数据源**：OpenAlex + Semantic Scholar 实时引文图谱（共扫描 900 篇施引文献） · **离线交互版**：[Planning_Benchmark_SOTA_Report.html](Planning_Benchmark_SOTA_Report.html)
 
 ## 一、全库 25 篇基准实时引用量排名
 
 | # | 基准 | 年份/会议 | 展示状态 | 所属考场 | 实时引用量 | 已核实刷榜方法数 | arXiv |
 |---|---|---|---|---|---:|---:|---|
-| 1 | **TDW-MAT & C-WAH** | ICLR 2024 | 展示 | 室内多机物体操作类 | 556 | 14 | 2307.02485 |
-| 2 | **MultiAgentBench (Minecraft)** | ACL 2025 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 471 | 1 | 2503.01935 |
-| 3 | **PARTNR** | ICLR 2025 | 展示 | 室内多机物体操作类 | 176 | 6 | 2411.00081 |
+| 1 | **TDW-MAT & C-WAH** | ICLR 2024 | 展示 | 室内多机物体操作类 | 556 | 18 | 2307.02485 |
+| 2 | **MultiAgentBench (Minecraft)** | ACL 2025 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 471 | 2 | 2503.01935 |
+| 3 | **PARTNR** | ICLR 2025 | 展示 | 室内多机物体操作类 | 176 | 8 | 2411.00081 |
 | 4 | **OmniDrones** | IEEE RA-L 2024 | 展示 | 多足/人形/无人机物理集群控制类 | 118 | 2 | 2309.12825 |
 | 5 | **MineCollab** | NeurIPS 2025 Workshop | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 39 | 2 | 2504.17950 |
 | 6 | **TeamCraft** | arXiv 2024 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 35 | 0 | 2412.05255 |
 | 7 | **MineLand** | arXiv 2024 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 28 | 1 | 2403.19267 |
 | 8 | **CHAIC** | NeurIPS 2024 D&B | 展示 | 室内多机物体操作类 | 22 | 0 | 2411.01796 |
-| 9 | **MQE** | IROS 2024 | 展示 | 多足/人形/无人机物理集群控制类 | 21 | 1 | 2403.16015 |
+| 9 | **MQE** | IROS 2024 | 展示 | 多足/人形/无人机物理集群控制类 | 21 | 3 | 2403.16015 |
 | 10 | **Ella** | arXiv 2025 | 展示 | 开放城市多机汇合与社交协作类 | 14 | 0 | 2506.24019 |
 | 11 | **EnactToM** | arXiv 2026 | 展示 | 室内多机物体操作类 | 12 | 0 | 2605.09826 |
 | 12 | **PillagerBench** | IEEE CoG 2025 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 10 | 0 | 2509.06235 |
 | 13 | **DeliveryBench** | arXiv 2025 | 展示 | 开放城市多机汇合与社交协作类 | 10 | 1 | 2512.19234 |
 | 14 | **MECoBench** | arXiv 2026 | 展示 | 室内多机物体操作类 | 6 | 0 | 2606.31966 |
 | 15 | **AGOS-Bench** | arXiv 2026 | 展示 | 多机广域协同目标搜索类 | 5 | 0 | 2609.08402 |
-| 16 | **CoLMDriver (InterDrive)** | ICCV 2025 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 5 | 2 | 2410.17535 |
+| 16 | **CoLMDriver (InterDrive)** | ICCV 2025 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 5 | 5 | 2410.17535 |
 | 17 | **DroneCATS** | arXiv 2026 | 展示 | 多机广域协同目标搜索类 | 4 | 0 | 2609.01404 |
 | 18 | **HARL-A** | arXiv 2025 | 展示 | 多足/人形/无人机物理集群控制类 | 4 | 0 | 2510.01264 |
 | 19 | **Lies-We-Can-See** | arXiv 2026 | 隐藏保留 | 可编辑体素沙盒类（Minecraft） | 3 | 0 | 2608.30428 |
@@ -29,7 +29,7 @@
 | 21 | **VehicleArena** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 1 | 0 | 2609.35916 |
 | 22 | **CoCoBench** | arXiv 2026 | 展示 | 室内多机物体操作类 | 0 | 0 | 2608.28266 |
 | 23 | **HM3D-M3** | arXiv 2026 | 展示 | 多机广域协同目标搜索类 | 0 | 0 | 2610.20121 |
-| 24 | **MDrive** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 0 | 0 | 2605.10904 |
+| 24 | **MDrive** | arXiv 2026 | 隐藏保留 | 连续动力学多车闭环驾驶类 | 0 | 1 | 2506.03152 |
 | 25 | **COOK-E** | arXiv 2026 | 展示 | 室内多机物体操作类 | 0 | 0 | 2612.27404 |
 
 ## 二、重点基准刷榜方法三线表汇总
@@ -46,7 +46,7 @@ ThreeDWorld 多机搬运（TDW-MAT，24/48 题，指标 Transport Rate ↑ / Eff
 |---|---|---|---|---|---|---|
 | **CoELA (官方基线)** | ICLR 2024 | 真去中心化双脑 | GPT-4 / Llama-2 | TDW-MAT 24 题 & C-WAH 10 题（RGB-D 建图转文本 + 自然语言通信） | TDW-MAT TR ≈ 62.5%–71.0%（随感知设定）；C-WAH ≈ 60.4–70+ 步（基线参照） | arXiv:2307.02485 Table 1–2 |
 | **REVECA** | AAAI 2025 (23引) | 真去中心化双脑 | GPT-4 / GPT-3.5 | TDW-MAT & C-WAH（信息相关性按需通信 + 相对邻近度 + 轨迹信念校验） | TDW-MAT TR 达 ~81.25%（跨房撞活显著减少），C-WAH 步数与通信频次双降 | arXiv:2405.16751 Table 1–2 |
-| **COMBO** | ICLR 2025 | 去中心化（零通信视觉脑补） | 视频扩散世界模型 + LLM | TDW-Game / TDW-Cook（独立零通信协议，靠组合世界模型与束搜索推演队友意图） | 在零通信条件下显著提升多机协作完成率并逼近有通信基线（详见 `TDW-MAT-CWAH.html` Table 6F 单列对照） | arXiv:2404.10775 Table 1 |
+| **COMBO** | ICLR 2025 | 去中心化（零通信视觉脑补） | 视频扩散世界模型 + LLM | TDW-Game / TDW-Cook（无语言通信，靠组合世界模型与束搜索推演队友意图） | 在零通信条件下显著提升多机协作完成率并逼近有通信基线（详见 TDW-MAT-CWAH.html Table 6F 单列） | arXiv:2404.10775 Table 1 |
 | **CaPo** | ICLR 2025 (32引) | 去中心化元计划讨论 ⚠️无源码 | GPT-4 / GPT-4o-mini | TDW-MAT（w/o & w/ Oracle）& C-WAH；多轮讨论生成共享 Meta-Plan + 进度自适应重排 | TDW-MAT TR 约 73.3%–84.0%（较 CoELA +25% 效率增益，1000 步紧预算优势更明显）；C-WAH ~60.82 步（4o-mini） | arXiv:2411.04679 Table 1 |
 | **CoTS** | CVPR 2025 (34引) | ⚠️ 高层 MCTS 仅 Alice 全局运行 | GPT-4 / GPT-4o-mini | TDW-MAT & C-WAH（协作蒙特卡洛树搜索 + 下游双机独立规划） | TDW-MAT TR 达 75.0%+（对比 CoELA 稳定提效）；C-WAH ~64.0 步（4o-mini） | CVPR 2025 Table 1 |
 | **LIET (Learn as Individuals, Evolve as a Team)** | arXiv 2025 (9引) | 去中心化（关键帧广播 + 演化记忆） | GPT-4 / 开源 LLM | C-WAH（Vis. Obs. & Sym. Obs.）& TDW-MAT（仅在关键时间步广播通信） | C-WAH 视觉与符号感知下均刷新平均完成步数（↓），并在 TDW-MAT 保持高 TR | arXiv:2506.07232 Table 1–2 |
@@ -55,6 +55,8 @@ ThreeDWorld 多机搬运（TDW-MAT，24/48 题，指标 Transport Rate ↑ / Eff
 | **PCE** | ICLR 2026 (12引) | 真去中心化双脑（概率信念熵最小化） | 多 LLM 底座 | TDW-MAT & C-WAH（无内存作弊，以信念树与不确定性感知规划减少冗余通信） | 跨多款 LLM 底座在 TDW-MAT 与 C-WAH 的成功率与步数效率均稳定超越通信中心基线（Token 开销持平） | arXiv:2602.04326 Table 1–2 |
 | **AgenticCache** | MLSys 2026 (9引) | 真去中心化双脑（语义动作缓存） | GPT-5 / 多模型 | TDW-MAT（面向 CoELA 构建逐机独立语义缓存 + 异步规划；源码仅发模板消息） | TDW-MAT (GPT-5)：端到端时延 41.34h → 22.27h（-46%），Token 5.8M → 4.1M，花费 $40.50 → $27.70；跨 4 基准均提 +22% SR / -65% 时延 | arXiv:2604.24039 Table 1–3 |
 | **LLawCo** | ICML 2026 (4引) | 真去中心化双脑（协作法则微调） | 4 款开源/闭源 LLM | TDW-MAT & PARTNR-Dialog（从失败轨迹提炼 5 条结构化协作法则微调双脑） | 跨 4 款底座在 TDW-MAT 平均成功率 +6.8%（优于 SOTA 开源通信框架），显著降低冲突与废话 | arXiv:2606.28182 Table 1–2 |
+| **FRAME (Edge Fact-Grounded Arbitration)** | arXiv 2026.12 | 半中心化事实仲裁 + 4B 端侧 VLM | Qwen3-VL-4B-Instruct | TDW-MAT & PARTNR（共享事实协调记忆 + 冲突仲裁，面向边缘小模型） | 4B 小模型在 TDW-MAT 上将 TR 从 71.25% 提至 79.17%（SR 4.17% → 16.67%），超越 32B 基线 | arXiv:2612.22655 Table I |
+| **BeliefAct (Grounded in Imagination)** | arXiv 2026.11 | 开放世界假设-验证信念规划 | Gemini 3.8 Flash / GPT-6.1 | C-WAH 标准 2 机（自由形式概率假设 + 检验动作更新） | C-WAH Table 9 刷新最低步数 39.2 步（低于 PCE 41.7 / BSG 43.3）、路径 33.2m，LLM 调用仅 24.0 次（较 PCE 暴降 60%） | arXiv:2611.37955 Table 9 |
 
 #### B. 协议变体 / 扩展设定（单独列出，不与标准 2 机协议混比）
 
@@ -65,6 +67,8 @@ ThreeDWorld 多机搬运（TDW-MAT，24/48 题，指标 Transport Rate ↑ / Eff
 | **Organized-LLM-Agents** | IEEE TCSS 2025 (140引) | 分层/多组织结构演化（N≥3） | GPT-4 / AutoGen | C-WAH 扩展至 N≥3 智能体 + 多种人类组织层级（树/链/平级）+ 自动批评演化 | 在 N≥3 多机家务场景显著降低总步数与领导者消息冗余，验证动态组织结构优于固定拓扑 | arXiv:2403.12482 Table 1–3 |
 | **DPGP** | arXiv 2026 | 真去中心化交替领航联合 A* | LLM 0–4 发现先验 + 联合 A* | HiddenCoop 变体：C-WAH 100 题 & TDW-MAT 48 题（隐藏强双人协作搬运约束） | 强协作任务成功率：C-WAH 达 99.3%、TDW-MAT 达 58.3%，同时大幅压缩执行时间与 Token | arXiv:2610.26359 Table 1–2 |
 | **CollabBench (GiGPO)** | ICML 2026 | 在线多脑 RL（策略 LLM + 30 性格队友 + 裁判） | Qwen RL 微调 (32路 Ray GiGPO) | C-WAH-MultiPlayer（引入 30 类大五人格独立 LLM 队友 + 情感/交互性裁判） | 通过 GiGPO 在线强化学习同时提升任务完成率与 5 分制 Helpfulness / Trustfulness / Empathy 得分 | ICML 2026 Table 1–2 |
+| **QD-Plan (Quality-Diversity Policy Archive)** | ACM MM 2026 | 质量-多样性策略库 + 卡死回滚切换 | GPT-4 / LLaMA-2 / CoLLaMA-2 | 单机 TDW-MAT（2000 步预算上限，行为空间归档 + 停滞检查点切换） | GPT-4 w/ QD 达 Food 51% / Stuff 43% / Total 47%（优于 CoELA 39%、ReAct 24%、Reflexion 27%）且省 Token | arXiv:2608.08523 Table 1–2 |
+| **From Belief Inference to Task Action** | arXiv 2026.10 | C-WAH 非对称 ToM 信念-行动断层评测 | Qwen3.5 / Claude 5.5 / Gemini 3.1 / GPT-6.1 | C-WAH 218 固定节点 + 40 闭环续写任务（对比直接决策与注入真值信念） | 揭示心智推断与执行断层：注入真值信念可令 Qwen3.5-27B 从 55.0% 升至 75.0%，GPT-6.1 Sol 达 100% | arXiv:2610.34759 Table 1 |
 
 ### PARTNR（Habitat 3.0 · ICLR 2025）刷榜总榜（176 引）
 
@@ -81,7 +85,9 @@ Meta AI 100k 住宅人机协作基准（Habitat 3.0 / HSSD，标准评估分片 
 | **LLawCo (PARTNR-Dialog)** | ICML 2026 (4引) | 真去中心化双脑（协作法则微调） | 4 款 LLM 底座 | PARTNR-Dialog（扩展对话协作协议，从失败轨迹归纳 5 条协作法则） | 跨 4 款底座在 PARTNR-Dialog 上平均成功率 +4.5%（优于开源通信框架），冗余消息显著下降 | arXiv:2606.28182 Table 1 |
 | **ObserveSharePredict (OAS × KE × OANA)** | TMLR 2026 / arXiv (2引) | 严格双边解耦去中心化双脑 | 多款开源/闭源 LLM | Decoupled PARTNR（复用 val_mini，2×2×2 析因拆解同室观测/知识交换/预测队友动作） | 完整汇报 8 种信息组合的 SR / PC / Simulation Steps / Excess Effort (EE%)，揭示噪声 KE 与 OANA 预测对减少多余劳动的量化贡献 | arXiv:2610.16895 Table I & III |
 | **Aligning World Models Through Dialogue** | SIGDIAL 2026 (8引) | 去中心化双脑（自然语言世界模型对齐） | 主流对话 LLM | PARTNR 部分可观测下启用自然语言对话信道对齐双方局部世界模型 | 反直觉发现：对话将动作冲突大降 40–93 个百分点，但因幻觉与对齐缺口反而导致整体 SR 低于静默基线 | arXiv:2605.12920 Table 1–2 |
-| **Evaluation of Habitat Robotics using LLMs** | IEEE HPEC 2025 (2引) | LLM 规划评测与对比分析 | 多款商用/推理 LLM | Habitat / PARTNR 评测管线横评不同 LLM 推理耗时与完成率权衡 | 给出不同规模 LLM 在 Habitat 人机协作中的成功率—延迟帕累托曲线与失效分类 | arXiv:2507.06157 §IV |
+| **Evaluation of Habitat Robotics using LLMs** | IEEE HPEC 2025 (2引) | LLM 规划评测与对比分析 | 多款商用/推理 LLM | Habitat / PARTNR 评测管线横评不同 LLM 推理耗时与完成率权衡 | 给出不同规模 LLM 在 Habitat 人机协作中的成功率—延迟帕累托曲线（o3-mini 达 77% SR / 92% PC） | arXiv:2507.06157 Table II |
+| **FRAME (Edge Fact-Grounded Arbitration)** | arXiv 2026.12 | 半中心化事实仲裁 + 异构大小模型协同 | Qwen3-VL-4B / GPT-5.5 | PARTNR 标准评测 + 异构双脑配对实验（Table I & III） | Qwen3-VL-4B SR 从 26.79% 升至 44.64%（GCR 48.02% → 63.15%）；异构 Qwen3-4B+GPT-5.5 达 55.36% SR / 76.81% PC | arXiv:2612.22655 Table I & III |
+| **ROTE (Modeling Others' Minds as Code)** | ICLR 2026 (11引) | 代码程序合成 + 概率伙伴心智推断 | DeepSeek-Coder-16B / Llama-3.1-8B | PARTNR LLM Agent 轨迹单步伙伴动作预测协议（Table 3） | PARTNR 预测准确率达 0.537（DeepSeek-Coder-16B）与 0.510（Llama-3.1-8B），较 NLLM 提升 +34–42pp、碾压 AutoToM (0.05) | arXiv:2510.01272 Table 3 |
 
 ### OmniDrones（118 引）· MQE（21 引）· HARL-A（4 引）物理集群基准刷榜状态（143 引）
 
@@ -95,7 +101,9 @@ Meta AI 100k 住宅人机协作基准（Habitat 3.0 / HSSD，标准评估分片 
 |---|---|---|---|---|---|---|
 | **OmniDrones 官方基准套件 (HAPPO / MAPPO / QMIX / MATD3)** | IEEE RA-L 2024 (118引) | 去中心化独立策略参数（非 LLM） | TorchRL MLP/Attention/GRU | Formation (7机) / TransportHover (4机缆绳吊运) / PayloadTrack / Rearrange（含下洗气流） | 建立 10+ 无人机物理任务标准基线：HAPPO 在异构与强耦合吊运任务中稳定性优于共享权重 MAPPO | arXiv:2309.12825 Table II–IV |
 | **What Matters in Zero-Shot Sim-to-Real RL for Quadrotor Control?** | IEEE RA-L 2025 (47引) | 基于 OmniDrones 物理引擎系统实证 | PPO / 域随机化 + 动作空间消融 | 基于 OmniDrones 仿真到真机零样本迁移系统消融（观测/动作空间/延迟/下洗动力学） | 量化对比 4 种动作空间（CTBR vs 电机推力）与域随机化因素对真机零样本追踪误差的决定性影响 | arXiv:2412.11764 Table I–III |
-| **MQE 官方多四足套件 (DPPO / JRPO / MAT / PPO)** | IROS 2024 (21引) | 分层多四足 MARL（非 LLM） | OpenRL + 冻结 Go1 步态底盘 | 11 类 Go1 任务（赶羊 / 推箱 / 跷跷板 / 开门 / 足球 / 拔河 / 摔跤） | JRPO 与 MAT 在强耦合合作推箱与多狗赶羊中显著优于独立 PPO；目前 21 篇引用以相关工作提及为主，外部刷榜仍在早期 | arXiv:2403.16015 Table II |
+| **MQE 官方多四足套件 (DPPO / JRPO / MAT / PPO)** | IROS 2024 (21引) | 分层多四足 MARL（非 LLM） | OpenRL + 冻结 Go1 步态底盘 | 11 类 Go1 任务（赶羊 / 推箱 / 跷跷板 / 开门 / 足球 / 拔河 / 摔跤） | MAT 在 Level-2 赶羊最佳，Level-3 推箱与足球原论文均未解；1,000 并行环境达 22k–27k FPS | arXiv:2403.16015 Fig. 3 & Table II |
+| **IWoL (Unifying Agent Interaction and World Info)** | arXiv 2025.09 (3引) | 交互-世界联合隐表征（支持零通信/显式通信双模） | MARL Representation Learning | MQE 三大高难任务实测：Go1Gate / Go1Sheep Hard / Go1Seesaw（4 seeds） | 首张 MQE 外部数值 SOTA 榜：Ex-IWoL 在 Go1Gate 达 99.3% SR；零通信 Im-IWoL 在 Go1Sheep Hard 达 48.2%（MAT 仅 16.8%），Avg Rew 2515.9 较 MAT +139% | arXiv:2509.25550 Table 1 |
+| **Skills2Strategy (Online World-Model + MPC Teacher)** | arXiv 2026.11 | 在线技能世界模型 + MPC 教师蒸馏去中心化策略 | Model-Based MARL + 预训练移动/带球/射门技能 | MQE Level-3 难题多四足机器人足球自博弈（10 seeds，40M 联合步） | 攻克多狗足球协同：对阵 MAPPO 胜率 59.47%、对阵离散 MAPPO 胜率 93.72%，40M 步全赛胜率达 80.0% | arXiv:2611.39423 Tables 1–2 |
 
 ### 2024–2026 新兴展示基准追踪（CHAIC / Ella / EnactToM / DeliveryBench / MECoBench / AGOS / DroneCATS / Sentinel / CoCoBench / HM3D-M3 / COOK-E）（73 引）
 
@@ -122,6 +130,10 @@ Meta AI 100k 住宅人机协作基准（Habitat 3.0 / HSSD，标准评估分片 
 | 方法论文 | 年份/会议 | 多脑核验属性 | 底座模型 | 测试划分与输入条件 | 核心刷榜指标 | 出处 |
 |---|---|---|---|---|---|---|
 | **Scaling Teams or Scaling Time? (LLMA-Mem)** | arXiv 2026 (17引) | 角色私有终身记忆多脑 | 多款 LLM 底座 | MultiAgentBench（含跨团队规模与终身记忆时间维度双轴评测） | 揭示单纯扩团队规模呈非单调收益天花板，而角色私有终身记忆（LLMA-Mem）在提高 Task Score / Coordination Score 同时降低 Token 成本 | arXiv:2604.03295 Table 1–3 |
+| **RoMem (Role-Owned Memory with Collaboration Traces)** | arXiv 2026.12 | 角色私有原始记忆池 + SegmentGraph 协作轨迹图 | DeepSeek / Qwen3.8 / GPT-5.6 | MARBLE / MultiAgentBench 四域（Coding/Research/Database/Bargaining）+ G-Memory | 11 项总均分达 67.94（超最强基线 DECENTMEM 62.25 达 +5.69 分），Coding TS 62.00 / Database TS 74.00 / Bargaining CS 93.68 全面刷新 | arXiv:2612.17124 Table 1 |
 | **MindForge** | NeurIPS 2025 (15引) | 双线程双世界模型 ToM（⚠️ 线程串扰 bug） | GPT-4o / DSPy | Minecraft (MineCollab / MineLand 协作建房与生存) | 通过对话实时维护自我/队友双世界模型显著提升协作完成率 | arXiv:2411.12977 Table 1 |
-| **CoLMIN & LangCoop** | TMM 2026 / arXiv 2025 | CARLA 多车协商 / 异构双 VLM | GPT-4o-mini / Gemini / Qwen-VL | 基于 CoLMDriver-InterDrive 46 条高危交互路线闭环扩展评测（2–8 车） | CoLMIN 引入逐车 4 策略提案 + 反思器；LangCoop 验证跨模型异构双 VLM 协同驾驶（源码详查见各自独立页） | IEEE TMM 2026 / arXiv 2025 |
+| **CoLMIN & LangCoop** | TMM 2026 / CVPR 2025 | CARLA 多车协商 / 异构双 VLM | GPT-4o-mini / Gemini / Qwen-VL | 基于 CoLMDriver-InterDrive 46 条高危交互路线闭环扩展评测（2–8 车） | CoLMIN 无/有背景车 DS 达 90.12 / 78.93（SR 0.81 / 0.67）；LangCoop 验证跨模型异构双 VLM 协同驾驶 | IEEE TMM 2026 / arXiv:2504.13406 |
+| **When2Go (Route-Time Conflict Maps)** | arXiv 2026.11 | V2V 意图共享 + 路径-时间冲突图 + 路权顺序门 | LiDAR 端到端单模型跨三榜 | 同时评测 InterDrive（无车+有车 46 路）与 MDrive（225 场景三子集） | 双榜破纪录：InterDrive 无车 DS 97.79 (SR 0.89) / 有车 DS 90.70 (SR 0.75) 远超 CoLMIN；成为 MDrive 首篇外部 SOTA（DS 88.16 / 95.0% 无碰撞） | arXiv:2611.13494 Table 1 & 4 |
+| **CoDriveD2T (Decision-to-Trajectory Grounding)** | arXiv 2026.12 | 动力学感知 LLM 协商 LCDM + 边界对齐 OBA + 轨迹精修 STR | LLM 共识 + 运动学轨迹细化 | InterDrive 46 路无背景车与有背景车闭环双榜 | 刷新 LLM 协商 SOTA：无车 DS 91.87 (SR 0.84, LC 75.99)、有车 DS 79.34 (SR 0.76, LM 100%)，单路耗时 27.56s 优于 CoLMDriver | arXiv:2612.09397 Table 1–2 & 5 |
+| **CoSafe (Cooperative Runtime Safety Assurance)** | arXiv 2026.11 | RSU 场景级多车运行期安全监测与轨迹接管层 | ADS 无关插件（适配 7 类 ADS） | InterDrive 46 路混合交通（对接 TCP / CoDriving / CoLMDriver / UniAD / VAD 等） | 平均提升 DS +70.03%、安全违规暴降 87.80%（TCP-CoSafe DS 92.42 / SR 82.61%；CoLMDriver-CoSafe DS 91.16 / Coll 18→6） | arXiv:2611.06204 Table I–II |
 

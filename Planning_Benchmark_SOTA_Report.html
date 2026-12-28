@@ -153,12 +153,12 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">🏆 已有实证刷榜的活跃基准</div>
-      <div class="kpi-val">9 个</div>
+      <div class="kpi-val">10 个</div>
       <div class="kpi-sub">以 TDW-MAT/C-WAH (14篇) 与 PARTNR (6篇) 最密集</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-lbl">📄 本地归档刷榜方法 PDF</div>
-      <div class="kpi-val">24 篇</div>
+      <div class="kpi-val">35 篇</div>
       <div class="kpi-sub">存放在本地 <code>刷榜方法论文库/</code>（不推送大文件至 Git）</div>
     </div>
   </div>
@@ -204,7 +204,7 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         </div>
         <div class="sec-pills">
           <span class="pill blue">📚 引用量 556</span>
-          <span class="pill purple">全库引用最高 · 刷榜最密集（14 篇）</span>
+          <span class="pill purple">全库引用最高 · 刷榜最密集（18 篇）</span>
         </div>
       </div>
       
@@ -253,14 +253,14 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
               </tr><tr>
                 <td>
                   <div class="m-name">COMBO</div>
-                  <div class="m-meta">ICLR 2025 · <span class="m-stat">本次新下载归档</span></div>
+                  <div class="m-meta">ICLR 2025 · <span class="m-stat">已归档</span></div>
                 </td>
                 <td><span class="badge b-cond">去中心化（零通信视觉脑补）</span></td>
                 <td><code>视频扩散世界模型 + LLM</code></td>
-                <td>TDW-MaCo / TDW-MAT（无语言通信，靠组合世界模型与束搜索推演队友意图）</td>
-                <td><strong>在零通信条件下显著提升多机协作完成率并逼近有通信基线（默认配 1 COMBO + 规则队友）</strong></td>
+                <td>TDW-Game / TDW-Cook（无语言通信，靠组合世界模型与束搜索推演队友意图）</td>
+                <td><strong>在零通信条件下显著提升多机协作完成率并逼近有通信基线（详见 TDW-MAT-CWAH.html Table 6F 单列）</strong></td>
                 <td>
-                  <div class="src-ref">arXiv:2406.10212 Table 1</div>
+                  <div class="src-ref">arXiv:2404.10775 Table 1</div>
                   <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_COMBO.pdf" target="_blank">📄 本地 PDF (4.35M)</a></div>
                 </td>
               </tr><tr>
@@ -367,6 +367,32 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
                   <div class="src-ref">arXiv:2606.28182 Table 1–2</div>
                   <div class="link-stack"><a class="mini-link vis" href="Datasets/ICML26-LLawCo/Visualization/LLawCo.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_LLawCo.pdf" target="_blank">📄 本地 PDF (1.2M)</a></div>
                 </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">FRAME (Edge Fact-Grounded Arbitration)</div>
+                  <div class="m-meta">arXiv 2026.12 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-cond">半中心化事实仲裁 + 4B 端侧 VLM</span></td>
+                <td><code>Qwen3-VL-4B-Instruct</code></td>
+                <td>TDW-MAT &amp; PARTNR（共享事实协调记忆 + 冲突仲裁，面向边缘小模型）</td>
+                <td><strong>4B 小模型在 TDW-MAT 上将 TR 从 71.25% 提至 79.17%（SR 4.17% → 16.67%），超越 32B 基线</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2612.22655 Table I</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_FRAME.pdf" target="_blank">📄 本地 PDF (3.69M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">BeliefAct (Grounded in Imagination)</div>
+                  <div class="m-meta">arXiv 2026.11 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">开放世界假设-验证信念规划</span></td>
+                <td><code>Gemini 3.8 Flash / GPT-6.1</code></td>
+                <td>C-WAH 标准 2 机（自由形式概率假设 + 检验动作更新）</td>
+                <td><strong>C-WAH Table 9 刷新最低步数 39.2 步（低于 PCE 41.7 / BSG 43.3）、路径 33.2m，LLM 调用仅 24.0 次（较 PCE 暴降 60%）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2611.37955 Table 9</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_BeliefAct_GroundedInImagination.pdf" target="_blank">📄 本地 PDF (4.15M)</a></div>
+                </td>
               </tr>
           </tbody>
         </table>
@@ -428,6 +454,32 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
                   <div class="src-ref">ICML 2026 Table 1–2</div>
                   <div class="link-stack"><a class="mini-link vis" href="Datasets/ICML26-CollabBench/Visualization/CollabBench.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_CollabBench-Method.pdf" target="_blank">📄 本地 PDF (15.46M)</a></div>
                 </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">QD-Plan (Quality-Diversity Policy Archive)</div>
+                  <div class="m-meta">ACM MM 2026 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-cond">质量-多样性策略库 + 卡死回滚切换</span></td>
+                <td><code>GPT-4 / LLaMA-2 / CoLLaMA-2</code></td>
+                <td>单机 TDW-MAT（2000 步预算上限，行为空间归档 + 停滞检查点切换）</td>
+                <td><strong>GPT-4 w/ QD 达 Food 51% / Stuff 43% / Total 47%（优于 CoELA 39%、ReAct 24%、Reflexion 27%）且省 Token</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2608.08523 Table 1–2</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_QD-Plan.pdf" target="_blank">📄 本地 PDF (1.01M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">From Belief Inference to Task Action</div>
+                  <div class="m-meta">arXiv 2026.10 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-cond">C-WAH 非对称 ToM 信念-行动断层评测</span></td>
+                <td><code>Qwen3.5 / Claude 5.5 / Gemini 3.1 / GPT-6.1</code></td>
+                <td>C-WAH 218 固定节点 + 40 闭环续写任务（对比直接决策与注入真值信念）</td>
+                <td><strong>揭示心智推断与执行断层：注入真值信念可令 Qwen3.5-27B 从 55.0% 升至 75.0%，GPT-6.1 Sol 达 100%</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2610.34759 Table 1</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_BeliefToAction.pdf" target="_blank">📄 本地 PDF (6.39M)</a></div>
+                </td>
               </tr>
           </tbody>
         </table>
@@ -445,7 +497,7 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         </div>
         <div class="sec-pills">
           <span class="pill blue">📚 引用量 176</span>
-          <span class="pill purple">176 引用 · 2025–2026 最火室内人机基准（6 篇刷榜）</span>
+          <span class="pill purple">176 引用 · 2025–2026 最火室内人机基准（8 篇刷榜）</span>
         </div>
       </div>
       
@@ -533,15 +585,41 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
               </tr><tr>
                 <td>
                   <div class="m-name">Evaluation of Habitat Robotics using LLMs</div>
-                  <div class="m-meta">IEEE HPEC 2025 (2引) · <span class="m-stat">本次新下载归档</span></div>
+                  <div class="m-meta">IEEE HPEC 2025 (2引) · <span class="m-stat">已归档</span></div>
                 </td>
                 <td><span class="badge b-cond">LLM 规划评测与对比分析</span></td>
                 <td><code>多款商用/推理 LLM</code></td>
                 <td>Habitat / PARTNR 评测管线横评不同 LLM 推理耗时与完成率权衡</td>
-                <td><strong>给出不同规模 LLM 在 Habitat 人机协作中的成功率—延迟帕累托曲线与失效分类</strong></td>
+                <td><strong>给出不同规模 LLM 在 Habitat 人机协作中的成功率—延迟帕累托曲线（o3-mini 达 77% SR / 92% PC）</strong></td>
                 <td>
-                  <div class="src-ref">arXiv:2507.06157 §IV</div>
+                  <div class="src-ref">arXiv:2507.06157 Table II</div>
                   <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_EvalHabitatLLM.pdf" target="_blank">📄 本地 PDF (0.34M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">FRAME (Edge Fact-Grounded Arbitration)</div>
+                  <div class="m-meta">arXiv 2026.12 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-cond">半中心化事实仲裁 + 异构大小模型协同</span></td>
+                <td><code>Qwen3-VL-4B / GPT-5.5</code></td>
+                <td>PARTNR 标准评测 + 异构双脑配对实验（Table I &amp; III）</td>
+                <td><strong>Qwen3-VL-4B SR 从 26.79% 升至 44.64%（GCR 48.02% → 63.15%）；异构 Qwen3-4B+GPT-5.5 达 55.36% SR / 76.81% PC</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2612.22655 Table I &amp; III</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_FRAME.pdf" target="_blank">📄 本地 PDF (3.69M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">ROTE (Modeling Others' Minds as Code)</div>
+                  <div class="m-meta">ICLR 2026 (11引) · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">代码程序合成 + 概率伙伴心智推断</span></td>
+                <td><code>DeepSeek-Coder-16B / Llama-3.1-8B</code></td>
+                <td>PARTNR LLM Agent 轨迹单步伙伴动作预测协议（Table 3）</td>
+                <td><strong>PARTNR 预测准确率达 0.537（DeepSeek-Coder-16B）与 0.510（Llama-3.1-8B），较 NLLM 提升 +34–42pp、碾压 AutoToM (0.05)</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2510.01272 Table 3</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_ROTE_MindsAsCode.pdf" target="_blank">📄 本地 PDF (2.03M)</a></div>
                 </td>
               </tr>
           </tbody>
@@ -614,10 +692,36 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
                 <td><span class="badge b-ok">分层多四足 MARL（非 LLM）</span></td>
                 <td><code>OpenRL + 冻结 Go1 步态底盘</code></td>
                 <td>11 类 Go1 任务（赶羊 / 推箱 / 跷跷板 / 开门 / 足球 / 拔河 / 摔跤）</td>
-                <td><strong>JRPO 与 MAT 在强耦合合作推箱与多狗赶羊中显著优于独立 PPO；目前 21 篇引用以相关工作提及为主，外部刷榜仍在早期</strong></td>
+                <td><strong>MAT 在 Level-2 赶羊最佳，Level-3 推箱与足球原论文均未解；1,000 并行环境达 22k–27k FPS</strong></td>
                 <td>
-                  <div class="src-ref">arXiv:2403.16015 Table II</div>
+                  <div class="src-ref">arXiv:2403.16015 Fig. 3 &amp; Table II</div>
                   <div class="link-stack"><a class="mini-link vis" href="Datasets/IROS24-MQE/Visualization/MQE.html">🔎 可视化页</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">IWoL (Unifying Agent Interaction and World Info)</div>
+                  <div class="m-meta">arXiv 2025.09 (3引) · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">交互-世界联合隐表征（支持零通信/显式通信双模）</span></td>
+                <td><code>MARL Representation Learning</code></td>
+                <td>MQE 三大高难任务实测：Go1Gate / Go1Sheep Hard / Go1Seesaw（4 seeds）</td>
+                <td><strong>首张 MQE 外部数值 SOTA 榜：Ex-IWoL 在 Go1Gate 达 99.3% SR；零通信 Im-IWoL 在 Go1Sheep Hard 达 48.2%（MAT 仅 16.8%），Avg Rew 2515.9 较 MAT +139%</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2509.25550 Table 1</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2025_IWoL_UnifyingAgentWorld.pdf" target="_blank">📄 本地 PDF (6.31M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">Skills2Strategy (Online World-Model + MPC Teacher)</div>
+                  <div class="m-meta">arXiv 2026.11 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">在线技能世界模型 + MPC 教师蒸馏去中心化策略</span></td>
+                <td><code>Model-Based MARL + 预训练移动/带球/射门技能</code></td>
+                <td>MQE Level-3 难题多四足机器人足球自博弈（10 seeds，40M 联合步）</td>
+                <td><strong>攻克多狗足球协同：对阵 MAPPO 胜率 59.47%、对阵离散 MAPPO 胜率 93.72%，40M 步全赛胜率达 80.0%</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2611.39423 Tables 1–2</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_Skills2Strategy_QuadrupedSoccer.pdf" target="_blank">📄 本地 PDF (38.87M)</a></div>
                 </td>
               </tr>
           </tbody>
@@ -735,7 +839,7 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
             <tr>
                 <td>
                   <div class="m-name">Scaling Teams or Scaling Time? (LLMA-Mem)</div>
-                  <div class="m-meta">arXiv 2026 (17引) · <span class="m-stat">本次新下载归档</span></div>
+                  <div class="m-meta">arXiv 2026 (17引) · <span class="m-stat">已归档</span></div>
                 </td>
                 <td><span class="badge b-ok">角色私有终身记忆多脑</span></td>
                 <td><code>多款 LLM 底座</code></td>
@@ -744,6 +848,19 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
                 <td>
                   <div class="src-ref">arXiv:2604.03295 Table 1–3</div>
                   <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_ScalingTeamsOrTime.pdf" target="_blank">📄 本地 PDF (3.44M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">RoMem (Role-Owned Memory with Collaboration Traces)</div>
+                  <div class="m-meta">arXiv 2026.12 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">角色私有原始记忆池 + SegmentGraph 协作轨迹图</span></td>
+                <td><code>DeepSeek / Qwen3.8 / GPT-5.6</code></td>
+                <td>MARBLE / MultiAgentBench 四域（Coding/Research/Database/Bargaining）+ G-Memory</td>
+                <td><strong>11 项总均分达 67.94（超最强基线 DECENTMEM 62.25 达 +5.69 分），Coding TS 62.00 / Database TS 74.00 / Bargaining CS 93.68 全面刷新</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2612.17124 Table 1</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_RoMem.pdf" target="_blank">📄 本地 PDF (3.96M)</a></div>
                 </td>
               </tr><tr>
                 <td>
@@ -761,15 +878,54 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
               </tr><tr>
                 <td>
                   <div class="m-name">CoLMIN &amp; LangCoop</div>
-                  <div class="m-meta">TMM 2026 / arXiv 2025 · <span class="m-stat">已在 main.html</span></div>
+                  <div class="m-meta">TMM 2026 / CVPR 2025 · <span class="m-stat">已在 main.html</span></div>
                 </td>
                 <td><span class="badge b-cond">CARLA 多车协商 / 异构双 VLM</span></td>
                 <td><code>GPT-4o-mini / Gemini / Qwen-VL</code></td>
                 <td>基于 CoLMDriver-InterDrive 46 条高危交互路线闭环扩展评测（2–8 车）</td>
-                <td><strong>CoLMIN 引入逐车 4 策略提案 + 反思器；LangCoop 验证跨模型异构双 VLM 协同驾驶（源码详查见各自独立页）</strong></td>
+                <td><strong>CoLMIN 无/有背景车 DS 达 90.12 / 78.93（SR 0.81 / 0.67）；LangCoop 验证跨模型异构双 VLM 协同驾驶</strong></td>
                 <td>
-                  <div class="src-ref">IEEE TMM 2026 / arXiv 2025</div>
+                  <div class="src-ref">IEEE TMM 2026 / arXiv:2504.13406</div>
                   <div class="link-stack"><a class="mini-link vis" href="Datasets/TMM26-CoLMIN/Visualization/CoLMIN.html">🔎 可视化页</a><a class="mini-link pdf" href="刷榜方法论文库/2026_CoLMIN.pdf" target="_blank">📄 本地 PDF (13.75M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">When2Go (Route-Time Conflict Maps)</div>
+                  <div class="m-meta">arXiv 2026.11 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">V2V 意图共享 + 路径-时间冲突图 + 路权顺序门</span></td>
+                <td><code>LiDAR 端到端单模型跨三榜</code></td>
+                <td>同时评测 InterDrive（无车+有车 46 路）与 MDrive（225 场景三子集）</td>
+                <td><strong>双榜破纪录：InterDrive 无车 DS 97.79 (SR 0.89) / 有车 DS 90.70 (SR 0.75) 远超 CoLMIN；成为 MDrive 首篇外部 SOTA（DS 88.16 / 95.0% 无碰撞）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2611.13494 Table 1 &amp; 4</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_When2Go_RouteTimeConflictMaps.pdf" target="_blank">📄 本地 PDF (8.47M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CoDriveD2T (Decision-to-Trajectory Grounding)</div>
+                  <div class="m-meta">arXiv 2026.12 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-ok">动力学感知 LLM 协商 LCDM + 边界对齐 OBA + 轨迹精修 STR</span></td>
+                <td><code>LLM 共识 + 运动学轨迹细化</code></td>
+                <td>InterDrive 46 路无背景车与有背景车闭环双榜</td>
+                <td><strong>刷新 LLM 协商 SOTA：无车 DS 91.87 (SR 0.84, LC 75.99)、有车 DS 79.34 (SR 0.76, LM 100%)，单路耗时 27.56s 优于 CoLMDriver</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2612.09397 Table 1–2 &amp; 5</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_CoDriveD2T.pdf" target="_blank">📄 本地 PDF (6.27M)</a></div>
+                </td>
+              </tr><tr>
+                <td>
+                  <div class="m-name">CoSafe (Cooperative Runtime Safety Assurance)</div>
+                  <div class="m-meta">arXiv 2026.11 · <span class="m-stat">ARIS 二轮新下载</span></div>
+                </td>
+                <td><span class="badge b-cond">RSU 场景级多车运行期安全监测与轨迹接管层</span></td>
+                <td><code>ADS 无关插件（适配 7 类 ADS）</code></td>
+                <td>InterDrive 46 路混合交通（对接 TCP / CoDriving / CoLMDriver / UniAD / VAD 等）</td>
+                <td><strong>平均提升 DS +70.03%、安全违规暴降 87.80%（TCP-CoSafe DS 92.42 / SR 82.61%；CoLMDriver-CoSafe DS 91.16 / Coll 18→6）</strong></td>
+                <td>
+                  <div class="src-ref">arXiv:2611.06204 Table I–II</div>
+                  <div class="link-stack"><a class="mini-link pdf" href="刷榜方法论文库/2026_CoSafe.pdf" target="_blank">📄 本地 PDF (1.46M)</a></div>
                 </td>
               </tr>
           </tbody>
@@ -783,7 +939,7 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
   <section class="card-section" id="sec-pdfs">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">本地刷榜方法论文库（共 24 份 PDF）</h2>
+        <h2 class="sec-title">本地刷榜方法论文库（共 35 份 PDF）</h2>
         <p class="sec-desc">以下 PDF 已统一下载/归档至本地 <code>F:\study\大三\具身智能论文\多脑数据集与可视化\刷榜方法论文库\</code> 供离线精读；遵循团队仓库 README 规范，PDF 原文保留在本地、不提交至 GitHub 远端。</p>
       </div>
     </div>
@@ -817,6 +973,11 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         <div class="pdf-item">
           <a href="刷榜方法论文库/2025_EvalHabitatLLM.pdf" target="_blank">📄 2025_EvalHabitatLLM.pdf</a>
           <span class="pdf-size">0.34 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2025_IWoL_UnifyingAgentWorld.pdf" target="_blank">📄 2025_IWoL_UnifyingAgentWorld.pdf</a>
+          <span class="pdf-size">6.31 MB</span>
         </div>
       
         <div class="pdf-item">
@@ -865,8 +1026,28 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         </div>
       
         <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_BeliefAct_GroundedInImagination.pdf" target="_blank">📄 2026_BeliefAct_GroundedInImagination.pdf</a>
+          <span class="pdf-size">4.15 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_BeliefToAction.pdf" target="_blank">📄 2026_BeliefToAction.pdf</a>
+          <span class="pdf-size">6.39 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_CoDriveD2T.pdf" target="_blank">📄 2026_CoDriveD2T.pdf</a>
+          <span class="pdf-size">6.27 MB</span>
+        </div>
+      
+        <div class="pdf-item">
           <a href="刷榜方法论文库/2026_CoLMIN.pdf" target="_blank">📄 2026_CoLMIN.pdf</a>
           <span class="pdf-size">13.75 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_CoSafe.pdf" target="_blank">📄 2026_CoSafe.pdf</a>
+          <span class="pdf-size">1.46 MB</span>
         </div>
       
         <div class="pdf-item">
@@ -890,6 +1071,11 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         </div>
       
         <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_FRAME.pdf" target="_blank">📄 2026_FRAME.pdf</a>
+          <span class="pdf-size">3.69 MB</span>
+        </div>
+      
+        <div class="pdf-item">
           <a href="刷榜方法论文库/2026_LLawCo.pdf" target="_blank">📄 2026_LLawCo.pdf</a>
           <span class="pdf-size">1.2 MB</span>
         </div>
@@ -905,8 +1091,33 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
         </div>
       
         <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_QD-Plan.pdf" target="_blank">📄 2026_QD-Plan.pdf</a>
+          <span class="pdf-size">1.01 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_ROTE_MindsAsCode.pdf" target="_blank">📄 2026_ROTE_MindsAsCode.pdf</a>
+          <span class="pdf-size">2.03 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_RoMem.pdf" target="_blank">📄 2026_RoMem.pdf</a>
+          <span class="pdf-size">3.96 MB</span>
+        </div>
+      
+        <div class="pdf-item">
           <a href="刷榜方法论文库/2026_ScalingTeamsOrTime.pdf" target="_blank">📄 2026_ScalingTeamsOrTime.pdf</a>
           <span class="pdf-size">3.44 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_Skills2Strategy_QuadrupedSoccer.pdf" target="_blank">📄 2026_Skills2Strategy_QuadrupedSoccer.pdf</a>
+          <span class="pdf-size">38.87 MB</span>
+        </div>
+      
+        <div class="pdf-item">
+          <a href="刷榜方法论文库/2026_When2Go_RouteTimeConflictMaps.pdf" target="_blank">📄 2026_When2Go_RouteTimeConflictMaps.pdf</a>
+          <span class="pdf-size">8.47 MB</span>
         </div>
       
     </div>
@@ -914,7 +1125,7 @@ code { font-family: var(--mono); font-size: 12px; background: #f1f5f9; padding: 
 </main>
 
 <script>
-const BENCH_ROWS = [{"slug":"TDW-MAT-CWAH","name":"TDW-MAT & C-WAH","year":2024,"venue":"ICLR 2024","bench_l1":"室内多机物体操作类","hidden":false,"cites":556,"oaCites":556,"s2Cites":null,"arxivId":"2307.02485","html_rel":"Datasets/ICLR24-TDW-MAT-CWAH/Visualization/TDW-MAT-CWAH.html","sotaMethods":14,"scannedCiting":300,"anchor":"#grp-tdw-mat-cwah"},{"slug":"MultiAgentBench","name":"MultiAgentBench (Minecraft)","year":2025,"venue":"ACL 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":471,"oaCites":471,"s2Cites":null,"arxivId":"2503.01935","html_rel":"Datasets/ACL25-MultiAgentBench/Visualization/MultiAgentBench.html","sotaMethods":1,"scannedCiting":100,"anchor":"#grp-hidden-mc-driving"},{"slug":"PARTNR","name":"PARTNR","year":2025,"venue":"ICLR 2025","bench_l1":"室内多机物体操作类","hidden":false,"cites":176,"oaCites":176,"s2Cites":null,"arxivId":"2411.00081","html_rel":"Datasets/ICLR25-PARTNR/Visualization/PARTNR.html","sotaMethods":6,"scannedCiting":172,"anchor":"#grp-partnr"},{"slug":"OmniDrones","name":"OmniDrones","year":2024,"venue":"IEEE RA-L 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":118,"oaCites":118,"s2Cites":null,"arxivId":"2309.12825","html_rel":"Datasets/RAL24-OmniDrones/Visualization/OmniDrones.html","sotaMethods":2,"scannedCiting":113,"anchor":"#grp-physics-marl"},{"slug":"MineCollab","name":"MineCollab","year":2025,"venue":"NeurIPS 2025 Workshop","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":39,"oaCites":39,"s2Cites":null,"arxivId":"2504.17950","html_rel":"Datasets/arXiv25-MineCollab/Visualization/MineCollab.html","sotaMethods":2,"scannedCiting":38,"anchor":"#grp-hidden-mc-driving"},{"slug":"TeamCraft","name":"TeamCraft","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":35,"oaCites":35,"s2Cites":null,"arxivId":"2412.05255","html_rel":"Datasets/arXiv24-TeamCraft/Visualization/TeamCraft.html","sotaMethods":0,"scannedCiting":35,"anchor":"#grp-hidden-mc-driving"},{"slug":"MineLand","name":"MineLand","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":28,"oaCites":28,"s2Cites":null,"arxivId":"2403.19267","html_rel":"Datasets/arXiv24-MineLand/Visualization/MineLand.html","sotaMethods":1,"scannedCiting":27,"anchor":"#grp-hidden-mc-driving"},{"slug":"CHAIC","name":"CHAIC","year":2024,"venue":"NeurIPS 2024 D&B","bench_l1":"室内多机物体操作类","hidden":false,"cites":22,"oaCites":22,"s2Cites":null,"arxivId":"2411.01796","html_rel":"Datasets/NeurIPS24-CHAIC/Visualization/CHAIC.html","sotaMethods":0,"scannedCiting":21,"anchor":"#grp-emerging-2025-2026"},{"slug":"MQE","name":"MQE","year":2024,"venue":"IROS 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":21,"oaCites":21,"s2Cites":null,"arxivId":"2403.16015","html_rel":"Datasets/IROS24-MQE/Visualization/MQE.html","sotaMethods":1,"scannedCiting":20,"anchor":"#grp-physics-marl"},{"slug":"Ella","name":"Ella","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":14,"oaCites":14,"s2Cites":null,"arxivId":"2506.24019","html_rel":"Datasets/arXiv25-Ella/Visualization/Ella.html","sotaMethods":0,"scannedCiting":14,"anchor":"#grp-emerging-2025-2026"},{"slug":"EnactToM","name":"EnactToM","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":12,"oaCites":10,"s2Cites":12,"arxivId":"2605.09826","html_rel":"Datasets/arXiv26-EnactToM/Visualization/EnactToM.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"PillagerBench","name":"PillagerBench","year":2025,"venue":"IEEE CoG 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2509.06235","html_rel":"Datasets/CoG25-PillagerBench/Visualization/PillagerBench.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-hidden-mc-driving"},{"slug":"DeliveryBench","name":"DeliveryBench","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2512.19234","html_rel":"Datasets/arXiv25-DeliveryBench/Visualization/DeliveryBench.html","sotaMethods":1,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"MECoBench","name":"MECoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":6,"oaCites":6,"s2Cites":5,"arxivId":"2606.31966","html_rel":"Datasets/arXiv26-MECoBench/Visualization/MECoBench.html","sotaMethods":0,"scannedCiting":6,"anchor":"#grp-emerging-2025-2026"},{"slug":"AGOS-Bench","name":"AGOS-Bench","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2609.08402","html_rel":"Datasets/arXiv26-AGOS-Bench/Visualization/AGOS-Bench.html","sotaMethods":0,"scannedCiting":5,"anchor":"#grp-emerging-2025-2026"},{"slug":"CoLMDriver-InterDrive","name":"CoLMDriver (InterDrive)","year":2025,"venue":"ICCV 2025","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2410.17535","html_rel":"Datasets/ICCV25-CoLMDriver-InterDrive/Visualization/CoLMDriver-InterDrive.html","sotaMethods":2,"scannedCiting":5,"anchor":"#grp-hidden-mc-driving"},{"slug":"DroneCATS","name":"DroneCATS","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":4,"oaCites":4,"s2Cites":3,"arxivId":"2609.01404","html_rel":"Datasets/arXiv26-DroneCATS/Visualization/DroneCATS.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-emerging-2025-2026"},{"slug":"HARL-A","name":"HARL-A","year":2025,"venue":"arXiv 2025","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":4,"oaCites":4,"s2Cites":null,"arxivId":"2510.01264","html_rel":"Datasets/arXiv25-HARL-A/Visualization/HARL-A.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-physics-marl"},{"slug":"Lies-We-Can-See","name":"Lies-We-Can-See","year":2026,"venue":"arXiv 2026","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":3,"oaCites":3,"s2Cites":null,"arxivId":"2608.30428","html_rel":"Datasets/arXiv26-LiesWeCanSee/Visualization/Lies-We-Can-See.html","sotaMethods":0,"scannedCiting":3,"anchor":"#grp-hidden-mc-driving"},{"slug":"Sentinel","name":"Sentinel Challenge","year":2026,"venue":"ECCV 2026","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":2,"oaCites":2,"s2Cites":null,"arxivId":"2605.26239","html_rel":"Datasets/arXiv26-Sentinel/Visualization/Sentinel.html","sotaMethods":0,"scannedCiting":2,"anchor":"#grp-emerging-2025-2026"},{"slug":"VehicleArena","name":"VehicleArena","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":1,"oaCites":1,"s2Cites":null,"arxivId":"2609.35916","html_rel":"Datasets/arXiv26-VehicleArena/Visualization/VehicleArena.html","sotaMethods":0,"scannedCiting":1,"anchor":"#grp-hidden-mc-driving"},{"slug":"CoCoBench","name":"CoCoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":null,"s2Cites":null,"arxivId":"2608.28266","html_rel":"Datasets/arXiv26-CoCoBench/Visualization/CoCoBench.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"HM3D-M3","name":"HM3D-M3","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2610.20121","html_rel":"Datasets/arXiv26-HM3D-M3/Visualization/HM3D-M3.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"MDrive","name":"MDrive","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2506.03152","html_rel":"Datasets/arXiv26-MDrive/Visualization/MDrive.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-hidden-mc-driving"},{"slug":"COOK-E","name":"COOK-E","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2612.27404","html_rel":"Datasets/arXiv26-COOK-E/Visualization/COOK-E.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"}];
+const BENCH_ROWS = [{"slug":"TDW-MAT-CWAH","name":"TDW-MAT & C-WAH","year":2024,"venue":"ICLR 2024","bench_l1":"室内多机物体操作类","hidden":false,"cites":556,"oaCites":556,"s2Cites":null,"arxivId":"2307.02485","html_rel":"Datasets/ICLR24-TDW-MAT-CWAH/Visualization/TDW-MAT-CWAH.html","sotaMethods":18,"scannedCiting":300,"anchor":"#grp-tdw-mat-cwah"},{"slug":"MultiAgentBench","name":"MultiAgentBench (Minecraft)","year":2025,"venue":"ACL 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":471,"oaCites":471,"s2Cites":null,"arxivId":"2503.01935","html_rel":"Datasets/ACL25-MultiAgentBench/Visualization/MultiAgentBench.html","sotaMethods":2,"scannedCiting":100,"anchor":"#grp-hidden-mc-driving"},{"slug":"PARTNR","name":"PARTNR","year":2025,"venue":"ICLR 2025","bench_l1":"室内多机物体操作类","hidden":false,"cites":176,"oaCites":176,"s2Cites":null,"arxivId":"2411.00081","html_rel":"Datasets/ICLR25-PARTNR/Visualization/PARTNR.html","sotaMethods":8,"scannedCiting":172,"anchor":"#grp-partnr"},{"slug":"OmniDrones","name":"OmniDrones","year":2024,"venue":"IEEE RA-L 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":118,"oaCites":118,"s2Cites":null,"arxivId":"2309.12825","html_rel":"Datasets/RAL24-OmniDrones/Visualization/OmniDrones.html","sotaMethods":2,"scannedCiting":113,"anchor":"#grp-physics-marl"},{"slug":"MineCollab","name":"MineCollab","year":2025,"venue":"NeurIPS 2025 Workshop","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":39,"oaCites":39,"s2Cites":null,"arxivId":"2504.17950","html_rel":"Datasets/arXiv25-MineCollab/Visualization/MineCollab.html","sotaMethods":2,"scannedCiting":38,"anchor":"#grp-hidden-mc-driving"},{"slug":"TeamCraft","name":"TeamCraft","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":35,"oaCites":35,"s2Cites":null,"arxivId":"2412.05255","html_rel":"Datasets/arXiv24-TeamCraft/Visualization/TeamCraft.html","sotaMethods":0,"scannedCiting":35,"anchor":"#grp-hidden-mc-driving"},{"slug":"MineLand","name":"MineLand","year":2024,"venue":"arXiv 2024","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":28,"oaCites":28,"s2Cites":null,"arxivId":"2403.19267","html_rel":"Datasets/arXiv24-MineLand/Visualization/MineLand.html","sotaMethods":1,"scannedCiting":27,"anchor":"#grp-hidden-mc-driving"},{"slug":"CHAIC","name":"CHAIC","year":2024,"venue":"NeurIPS 2024 D&B","bench_l1":"室内多机物体操作类","hidden":false,"cites":22,"oaCites":22,"s2Cites":null,"arxivId":"2411.01796","html_rel":"Datasets/NeurIPS24-CHAIC/Visualization/CHAIC.html","sotaMethods":0,"scannedCiting":21,"anchor":"#grp-emerging-2025-2026"},{"slug":"MQE","name":"MQE","year":2024,"venue":"IROS 2024","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":21,"oaCites":21,"s2Cites":null,"arxivId":"2403.16015","html_rel":"Datasets/IROS24-MQE/Visualization/MQE.html","sotaMethods":3,"scannedCiting":20,"anchor":"#grp-physics-marl"},{"slug":"Ella","name":"Ella","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":14,"oaCites":14,"s2Cites":null,"arxivId":"2506.24019","html_rel":"Datasets/arXiv25-Ella/Visualization/Ella.html","sotaMethods":0,"scannedCiting":14,"anchor":"#grp-emerging-2025-2026"},{"slug":"EnactToM","name":"EnactToM","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":12,"oaCites":10,"s2Cites":12,"arxivId":"2605.09826","html_rel":"Datasets/arXiv26-EnactToM/Visualization/EnactToM.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"PillagerBench","name":"PillagerBench","year":2025,"venue":"IEEE CoG 2025","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2509.06235","html_rel":"Datasets/CoG25-PillagerBench/Visualization/PillagerBench.html","sotaMethods":0,"scannedCiting":10,"anchor":"#grp-hidden-mc-driving"},{"slug":"DeliveryBench","name":"DeliveryBench","year":2025,"venue":"arXiv 2025","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":10,"oaCites":10,"s2Cites":null,"arxivId":"2512.19234","html_rel":"Datasets/arXiv25-DeliveryBench/Visualization/DeliveryBench.html","sotaMethods":1,"scannedCiting":10,"anchor":"#grp-emerging-2025-2026"},{"slug":"MECoBench","name":"MECoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":6,"oaCites":6,"s2Cites":5,"arxivId":"2606.31966","html_rel":"Datasets/arXiv26-MECoBench/Visualization/MECoBench.html","sotaMethods":0,"scannedCiting":6,"anchor":"#grp-emerging-2025-2026"},{"slug":"AGOS-Bench","name":"AGOS-Bench","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2609.08402","html_rel":"Datasets/arXiv26-AGOS-Bench/Visualization/AGOS-Bench.html","sotaMethods":0,"scannedCiting":5,"anchor":"#grp-emerging-2025-2026"},{"slug":"CoLMDriver-InterDrive","name":"CoLMDriver (InterDrive)","year":2025,"venue":"ICCV 2025","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":5,"oaCites":5,"s2Cites":null,"arxivId":"2410.17535","html_rel":"Datasets/ICCV25-CoLMDriver-InterDrive/Visualization/CoLMDriver-InterDrive.html","sotaMethods":5,"scannedCiting":5,"anchor":"#grp-hidden-mc-driving"},{"slug":"DroneCATS","name":"DroneCATS","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":4,"oaCites":4,"s2Cites":3,"arxivId":"2609.01404","html_rel":"Datasets/arXiv26-DroneCATS/Visualization/DroneCATS.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-emerging-2025-2026"},{"slug":"HARL-A","name":"HARL-A","year":2025,"venue":"arXiv 2025","bench_l1":"多足/人形/无人机物理集群控制类","hidden":false,"cites":4,"oaCites":4,"s2Cites":null,"arxivId":"2510.01264","html_rel":"Datasets/arXiv25-HARL-A/Visualization/HARL-A.html","sotaMethods":0,"scannedCiting":4,"anchor":"#grp-physics-marl"},{"slug":"Lies-We-Can-See","name":"Lies-We-Can-See","year":2026,"venue":"arXiv 2026","bench_l1":"可编辑体素沙盒类（Minecraft）","hidden":true,"cites":3,"oaCites":3,"s2Cites":null,"arxivId":"2608.30428","html_rel":"Datasets/arXiv26-LiesWeCanSee/Visualization/Lies-We-Can-See.html","sotaMethods":0,"scannedCiting":3,"anchor":"#grp-hidden-mc-driving"},{"slug":"Sentinel","name":"Sentinel Challenge","year":2026,"venue":"ECCV 2026","bench_l1":"开放城市多机汇合与社交协作类","hidden":false,"cites":2,"oaCites":2,"s2Cites":null,"arxivId":"2605.26239","html_rel":"Datasets/arXiv26-Sentinel/Visualization/Sentinel.html","sotaMethods":0,"scannedCiting":2,"anchor":"#grp-emerging-2025-2026"},{"slug":"VehicleArena","name":"VehicleArena","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":1,"oaCites":1,"s2Cites":null,"arxivId":"2609.35916","html_rel":"Datasets/arXiv26-VehicleArena/Visualization/VehicleArena.html","sotaMethods":0,"scannedCiting":1,"anchor":"#grp-hidden-mc-driving"},{"slug":"CoCoBench","name":"CoCoBench","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":null,"s2Cites":null,"arxivId":"2608.28266","html_rel":"Datasets/arXiv26-CoCoBench/Visualization/CoCoBench.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"HM3D-M3","name":"HM3D-M3","year":2026,"venue":"arXiv 2026","bench_l1":"多机广域协同目标搜索类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2610.20121","html_rel":"Datasets/arXiv26-HM3D-M3/Visualization/HM3D-M3.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"},{"slug":"MDrive","name":"MDrive","year":2026,"venue":"arXiv 2026","bench_l1":"连续动力学多车闭环驾驶类","hidden":true,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2506.03152","html_rel":"Datasets/arXiv26-MDrive/Visualization/MDrive.html","sotaMethods":1,"scannedCiting":0,"anchor":"#grp-hidden-mc-driving"},{"slug":"COOK-E","name":"COOK-E","year":2026,"venue":"arXiv 2026","bench_l1":"室内多机物体操作类","hidden":false,"cites":0,"oaCites":0,"s2Cites":null,"arxivId":"2612.27404","html_rel":"Datasets/arXiv26-COOK-E/Visualization/COOK-E.html","sotaMethods":0,"scannedCiting":0,"anchor":"#grp-emerging-2025-2026"}];
 let currentFilter = 'all';
 
 function filterBench(mode, btn) {

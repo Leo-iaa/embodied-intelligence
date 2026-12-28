@@ -3254,7 +3254,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
             <svg class="mft-svg" id="mftSvg"></svg>
             <div class="mft-loop-tag" id="mftLoopTag">
               <strong>↻ 第 t→t+1 轮回流</strong>
-              <span id="mftLoopTxt">单机技能结束/报错回执 `Result` + 刷新后的局部 `WorldGraph` 物体清单 → 仅唤醒刚空闲的该机大脑</span>
+              <span id="mftLoopTxt">单机技能结束/报错回执 `Result` + 刷新后的局部 `WorldGraph（层次化世界场景图）` 物体清单 → 仅唤醒刚空闲的该机大脑</span>
             </div>
             <div class="mft-spine">
               
@@ -5418,12 +5418,12 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <div class="lb-meta-bar">
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：176（OpenAlex / S2 · 2026-12）</span>
-        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：6 篇</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：8 篇</span>
         <span class="lb-chip">📏 核心评测划分：Val 1,000 题 / Val-mini 369 题 / Test 1,000 题 (Habitat 3.0)</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0（Meta 人机协作三维仿真平台） 与 HSSD（合成住宅三维场景数据集） 的 10 万级室内人机协作基准（累计 176 引、已核实 6 篇外部刷榜与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct（推理与行动交替提示范式） 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
+    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0（Meta 人机协作三维仿真平台） 与 HSSD（合成住宅三维场景数据集） 的 10 万级室内人机协作基准（累计 176 引、已核实 8 篇外部刷榜（2026-12 ARIS 二轮新增 FRAME 端侧仲裁与 ROTE 代码化心智建模）与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct（推理与行动交替提示范式） 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · 标准 PARTNR 评测榜（官方基线 × 外部刷榜与实证方法）</div>
@@ -5466,6 +5466,12 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
 <tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · Silent (No Dialogue)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">70.6</td><td class="lb-td-num">75.5</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">冲突率 R_conf 0.941 · 0.00 turns/ep (对照基线)</td></tr>
 <tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · SC (Sync Costed)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">52.9</td><td class="lb-td-num">71.6</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">R_conf 0.015 (-92.6pp) · 3.76 turns/ep (幻觉致 ΔSR -17.7pp)</td></tr>
 <tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · ACF (Async Free)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">41.2</td><td class="lb-td-num">52.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">R_conf 0.224 · 13.35 turns/ep (ACF*: 39.2% / 41.0%)</td></tr>
+<tr class="lb-cat-row"><td colspan="7">外部方法 · 端侧小模型事实仲裁 FRAME (arXiv:2612.22655 Table I &amp; III)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Native PARTNR (GPT-5.5)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">FRAME (arXiv'26)</span></td><td class="lb-td-num">65.45</td><td class="lb-td-num">82.11</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Table I 闭源参照（GCR 映射至 PC 列）</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Native / ReAct (Qwen3-VL-4B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">FRAME (arXiv'26)</span></td><td class="lb-td-num">26.79</td><td class="lb-td-num">48.02</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">4B 端侧小模型原版基线</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">FRAME (Qwen3-VL-4B, Edge Arbitration)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">FRAME (arXiv'26)</span></td><td class="lb-td-num">44.64</td><td class="lb-td-num">63.15</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">4B 端侧小模型 SR +17.85pp / GCR +15.13pp</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">FRAME 异构 (GPT-5.5 Human + Qwen3-VL-4B Robot)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">FRAME (arXiv'26)</span></td><td class="lb-td-num">55.36</td><td class="lb-td-num">73.49</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Table III · 590.5s · 80.3K tok/task</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">FRAME 异构 (Qwen3-VL-4B Human + GPT-5.5 Robot)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">FRAME (arXiv'26)</span></td><td class="lb-td-num">55.36</td><td class="lb-td-num">76.81</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Table III · 433.5s (-26.6%) · 116.4K tok/task</td></tr>
 <tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 81</td><td class="lb-td-num">&gt; 92</td><td class="lb-td-num">&lt; 1347.43</td><td class="lb-td-num">&lt; 8</td><td class="lb-td-eff">去中心化局部观测下 SR &gt;82%、PC &gt;93%，Sim Steps &lt;2,800 逼近人类协作</td></tr>
         </tbody>
       </table>
@@ -5507,6 +5513,26 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </table>
     </div>
     <div class="lb-footnote">数据来源：ObserveSharePredict (arXiv:2610.16895) Table 1 &amp; Table 3（Decoupled PARTNR val_mini，原始数值即为百分制）与 LLawCo (ICML 2026, arXiv:2606.28182) Table 1（PARTNR-Dialog，原表 Succ./Comp. 为 [0,1] 小数，等价换算为 %）。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · 伙伴行为代码合成预测协议（ROTE / Modeling Others' Minds as Code, ICLR 2026 Table 3）</div>
+    <p class="lb-subtable-desc">在 PARTNR LLM Agent 轨迹数据上评估单步伙伴动作预测准确率（Single-Step Gameplay Prediction Accuracy ↑），将人类/队友常规行为建模为 LLM 合成的可执行代码程序 + 概率推断。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>DeepSeek-Coder-16B ↑</th><th>DeepSeek-V2-Lite-16B ↑</th><th>Llama-3.1-8B ↑</th><th class="lb-col-eff">Modeling Paradigm</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">PARTNR Partner Behavior Prediction (ROTE, ICLR'26 / arXiv:2510.01272 Table 3 · 11 引)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">AutoToM</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ROTE (ICLR'26)</span></td><td class="lb-td-num">0.000 ± 0.000</td><td class="lb-td-num">0.000 ± 0.000</td><td class="lb-td-num">0.050 ± 0.015</td><td class="lb-td-eff">显式文本心智理论基线</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">NLLM (Direct LLM Prediction)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ROTE (ICLR'26)</span></td><td class="lb-td-num">0.113 ± 0.018</td><td class="lb-td-num"><strong class="lb-best">0.333 ± 0.027</strong></td><td class="lb-td-num">0.170 ± 0.022</td><td class="lb-td-eff">直接自然语言预测基线</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ROTE (moderate)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ROTE (ICLR'26)</span></td><td class="lb-td-num"><u class="lb-second">0.472 ± 0.029</u></td><td class="lb-td-num"><u class="lb-second">0.026 ± 0.026</u></td><td class="lb-td-num">0.426 ± 0.051</td><td class="lb-td-eff">代码程序合成 + 概率推理（中度抽象）</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ROTE (severe)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ROTE (ICLR'26)</span></td><td class="lb-td-num">0.440 ± 0.029</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><strong class="lb-best">0.510 ± 0.072</strong></td><td class="lb-td-eff">Llama-3.1-8B 最优（较 NLLM +34pp）</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">ROTE (light)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ROTE (ICLR'26)</span></td><td class="lb-td-num"><strong class="lb-best">0.537 ± 0.029</strong></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><u class="lb-second">0.439 ± 0.066</u></td><td class="lb-td-eff">DeepSeek-Coder-16B 最优（较 NLLM +42.4pp）</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Closed-Loop Code-ToM Planner Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.537</td><td class="lb-td-num">&gt; 0.333</td><td class="lb-td-num">&gt; 0.510</td><td class="lb-td-eff">将代码化队友心智预测直接接入闭环 PARTNR 多脑规划</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">出处：Modeling Others' Minds as Code (ICLR 2026, arXiv:2510.01272) Table 3，开源代码 github.com/KJha02/mindsAsCode。</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->

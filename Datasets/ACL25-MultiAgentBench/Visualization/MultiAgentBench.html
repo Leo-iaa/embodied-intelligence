@@ -4955,7 +4955,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
     <div class="lb-meta-bar">
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：471（OpenAlex / S2 · 2026-12）</span>
-        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：1 篇</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：2 篇</span>
         <span class="lb-chip">📏 核心评测划分：MARBLE 6 Domains (Minecraft, Research, Database, Coding, Bargaining, WereWolf) + External LLMA-Mem (Coding / Research / Database, Team Size 1–7)</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
@@ -5044,6 +5044,27 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </table>
     </div>
     <div class="lb-footnote"><strong>Source</strong>: <code>Scaling Teams or Scaling Time?</code> (<code>arXiv:2604.03295</code>, 2026) Table 2. All 4 models exhibit non-monotonic returns and steep token inflation (5×–6.4×) when scaling team size from 1 to 7.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6D · External SOTA: Role-Owned Memory with Collaboration Traces (RoMem, arXiv:2612.17124 Table 1)</div>
+    <p class="lb-subtable-desc">在 MARBLE / MultiAgentBench 四大任务（Coding / Research / Database / Bargaining）上全面对比无记忆、共享记忆（MetaGPT / G-Memory）、角色视图（LEGOMem）、本地记忆（DECENTMEM）与角色私有协作轨迹图记忆 <code>RoMem</code>（Avg 为含 ALF/PDDL/FEVER 的 11 项无权重总均值）。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Coding</th><th colspan="2" class="lb-super-th">Research</th><th colspan="2" class="lb-super-th">Database</th><th colspan="1" class="lb-super-th">Bargaining</th><th colspan="1" class="lb-super-th">11-Metric</th><th rowspan="2" class="lb-col-eff">Memory Paradigm &amp; Barg. CS</th></tr><tr class="lb-metric-row"><th>TS ↑</th><th>CS ↑</th><th>TS ↑</th><th>CS ↑</th><th>TS ↑</th><th>CS ↑</th><th>TS ↑</th><th>Avg ↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Memory Paradigms on MARBLE / MultiAgentBench (RoMem, arXiv:2612.17124 Table 1)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">No Memory</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num">53.20</td><td class="lb-td-num">68.91</td><td class="lb-td-num">72.87</td><td class="lb-td-num">42.02</td><td class="lb-td-num">38.00</td><td class="lb-td-num">51.10</td><td class="lb-td-num">82.07</td><td class="lb-td-num">57.38</td><td class="lb-td-eff">无记忆基线 · Barg. CS 84.00</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MetaGPT (Shared)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num">53.65</td><td class="lb-td-num">60.72</td><td class="lb-td-num">75.20</td><td class="lb-td-num">43.25</td><td class="lb-td-num">44.00</td><td class="lb-td-num">45.57</td><td class="lb-td-num">84.13</td><td class="lb-td-num">56.88</td><td class="lb-td-eff">共享记忆池 · Barg. CS 78.30</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">G-Memory (Shared)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num">53.65</td><td class="lb-td-num">66.02</td><td class="lb-td-num">72.40</td><td class="lb-td-num"><u class="lb-second">44.88</u></td><td class="lb-td-num">50.00</td><td class="lb-td-num">44.20</td><td class="lb-td-num"><u class="lb-second">85.07</u></td><td class="lb-td-num">58.42</td><td class="lb-td-eff">共享图记忆 · Barg. CS 90.96</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LEGOMem (Role-view)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">55.45</u></td><td class="lb-td-num"><strong class="lb-best">77.00</strong></td><td class="lb-td-num">73.60</td><td class="lb-td-num">42.49</td><td class="lb-td-num">60.00</td><td class="lb-td-num"><u class="lb-second">54.90</u></td><td class="lb-td-num">83.87</td><td class="lb-td-num">59.94</td><td class="lb-td-eff">角色视图检索 · Barg. CS 79.20</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DECENTMEM (Local)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num">54.34</td><td class="lb-td-num"><u class="lb-second">75.45</u></td><td class="lb-td-num"><u class="lb-second">75.27</u></td><td class="lb-td-num">42.35</td><td class="lb-td-num"><u class="lb-second">70.00</u></td><td class="lb-td-num">46.50</td><td class="lb-td-num">84.13</td><td class="lb-td-num"><u class="lb-second">62.25</u></td><td class="lb-td-eff">纯本地私有记忆 · Barg. CS 92.13</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">RoMem (Role-Owned + SegmentGraph)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">RoMem (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">62.00</strong></td><td class="lb-td-num">68.92</td><td class="lb-td-num"><strong class="lb-best">76.67</strong></td><td class="lb-td-num"><strong class="lb-best">57.84</strong></td><td class="lb-td-num"><strong class="lb-best">74.00</strong></td><td class="lb-td-num"><strong class="lb-best">56.40</strong></td><td class="lb-td-num"><strong class="lb-best">85.14</strong></td><td class="lb-td-num"><strong class="lb-best">67.94</strong></td><td class="lb-td-eff">角色私有池+协作轨迹图 · Barg. CS 93.68 (+5.69 Avg)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Role-Owned Embodied Memory Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 62.00</td><td class="lb-td-num">&gt; 77.00</td><td class="lb-td-num">&gt; 76.67</td><td class="lb-td-num">&gt; 57.84</td><td class="lb-td-num">&gt; 74.00</td><td class="lb-td-num">&gt; 56.40</td><td class="lb-td-num">&gt; 85.14</td><td class="lb-td-num">&gt; 67.94</td><td class="lb-td-eff">扩展至 Minecraft 具身长程建造并保持低 Token 开销</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">出处：RoMem: Role-Owned Memory with Collaboration Traces for Multi-Agent Systems (arXiv:2612.17124) Table 1。</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->
