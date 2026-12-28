@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MineLand">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('MineLand_overview.png', 'MineLand — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/cocacola-lab/MineLand" target="_blank">GitHub ↗</a></div>
 </header>
@@ -4916,6 +5050,94 @@ survival_0.2_days_with_1_diamond_sword_and_1_shield:
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../CoG25-PillagerBench/Visualization/PillagerBench.html">下一个：PillagerBench →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：28（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：1 篇</span>
+        <span class="lb-chip">📏 核心评测划分：MineLand 6,053 Tasks (Alex Action / Vision / Multitask Ablations &amp; 1–128 Agent System Scalability) + MindForge Reference</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单汇集官方平台论文 <strong>MineLand</strong>（<code>arXiv:2403.19267</code> Table 2, 4, 6, 9–13, 16）的系统评测数据：包括官方代理框架 <strong>Alex</strong> 在受限视觉/物理需求下的动作底座对比（Table 16）、视觉与多任务中断机制消融（Table 6 &amp; Table 10）以及 1–128 智能体仿真系统开销对比（Table 9）；同时单列外部 Minecraft 多脑心智理论方法 <strong>MindForge</strong>（NeurIPS 2025，<code>arXiv:2411.12977</code> Table 4, 7, 8）在多轮通信与视角采择任务上的完成率曲线作为跨协议参照（非 MineLand Alex 套件直跑，故严格分表）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Official MineLand Alex Agent Benchmarks: Action Backbones, Vision &amp; Multitasking (Table 6, 10, 16)</div>
+    <p class="lb-subtable-desc">官方 <strong>Alex</strong> 智能体三大定量评测：动作组件 VLM/LLM 代码迭代效率（Table 16，3 次试验内完成迭代数↓及成功次数）、视觉观测消融（Table 10，任务成功率↑与完成耗时↓）以及多任务中断响应（Table 6，受伤/聊天事件响应次数）。跨子实验未汇报项标为 <code>—</code>。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Harvest Wool (Table 16, 3 Trials)</th><th colspan="2" class="lb-super-th">Vision Ablation (Table 10)</th><th colspan="2" class="lb-super-th">Multitasking (Table 6)</th><th rowspan="2" class="lb-col-eff">Evaluation Protocol Notes</th></tr><tr class="lb-metric-row"><th>w/ Shears (Iters)↓</th><th>w/ Sword (Iters)↓</th><th>Task SR (%)↑</th><th>Avg Time (s)↓</th><th>Hurt (/10)↑</th><th>Chat (/10)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Action Component Backbone Comparison (Table 16, Max 15 Code Iterations)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Alex (gpt-4-vision-preview)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">4 ± 2 (3/3)</strong></td><td class="lb-td-num"><u class="lb-second">7 ± 3 (3/3)</u></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Only backbone achieving 3/3 on both wool harvest tasks</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Alex (gpt-4-1106-preview)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">4 (1/3)</strong></td><td class="lb-td-num"><strong class="lb-best">6 ± 3 (3/3)</strong></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Text-only GPT-4 drops to 1/3 on shears task</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Alex (gpt-3.5-turbo-1106)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Fails all trials within 15 code iterations</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Vision &amp; Multitasking Component Ablations (Table 6 &amp; Table 10)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Alex (Full: MineLand w/ Vision &amp; Multitasking)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><strong class="lb-best">80</strong></td><td class="lb-td-num"><strong class="lb-best">46.38</strong></td><td class="lb-td-num"><strong class="lb-best">8/10</strong></td><td class="lb-td-num"><strong class="lb-best">2/10</strong></td><td class="lb-td-eff">Vision doubles SR (80% vs 40%) and cuts time by 43%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Alex (MineLand w/o Vision)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><u class="lb-second">40</u></td><td class="lb-td-num"><u class="lb-second">81.50</u></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Unfinished tasks excluded from Avg Time</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Alex w/o Multitasking (w/o mt)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><u class="lb-second">0/10</u></td><td class="lb-td-num"><u class="lb-second">0/10</u></td><td class="lb-td-eff">Zero reaction to sudden hurt or chat interrupts</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&lt; 4 (3/3)</td><td class="lb-td-num">&lt; 6 (3/3)</td><td class="lb-td-num">&gt; 80</td><td class="lb-td-num">&lt; 46.38</td><td class="lb-td-num">&gt; 8/10</td><td class="lb-td-num">&gt; 2/10</td><td class="lb-td-eff">多机并行视觉感知与实时事件中断协同显著提升长程生存与社交任务得分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MineLand</code> (<code>arXiv:2403.19267</code>, 2024) Tables 4, 6, 10–13, 16. Additional Alex case-study scores: Construction (Table 4, 1–5 scale) — Monument VLM <code>4/3/3</code> vs Human <code>3</code>, Stone Stele VLM <code>1/1/1</code> vs Human <code>1</code>; Stage Performance (Tables 11–13) — Make Friends (3 agents) Keypoint <code>0.98</code> / Approp. <code>0.67</code> / Human <code>3</code>, Exchange Items (2 agents) <code>0.99</code> / <code>0.59</code> / <code>4</code>, Cook Food (1 agent) <code>1.00</code> / <code>1.00</code> / <code>5</code>.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Simulator Scalability Benchmark vs. Prior Minecraft Platforms (Table 2 &amp; Table 9)</div>
+    <p class="lb-subtable-desc">单机多智能体吞吐与资源开销横评：展示 MineLand（含视觉与无头模式，1–128 机）对比 Malmo / MineDojo / MarLÖ / MineRL v1.0 的平均 CPU、峰值 CPU 及平均内存占用。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Avg CPU (%)↓</th><th>Max CPU (%)↓</th><th>Avg Mem (GB)↓</th><th class="lb-col-eff">Mode &amp; Concurrency Scale</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">MineLand Simulator (Vision &amp; Headless Modes, Table 9)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">MineLand* (Headless, 128 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">4.00</td><td class="lb-td-num">26.95</td><td class="lb-td-num">9.04</td><td class="lb-td-eff">Optimized engine · Highest scale (128 concurrent agents)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineLand* (Headless, 64 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">2.87</td><td class="lb-td-num"><strong class="lb-best">18.84</strong></td><td class="lb-td-num">6.30</td><td class="lb-td-eff">Optimized engine · Lowest Max CPU at 64 agents</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineLand (Headless, 8 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">1.88</strong></td><td class="lb-td-num">26.83</td><td class="lb-td-num"><strong class="lb-best">2.94</strong></td><td class="lb-td-eff">4.2× lower Avg CPU &amp; 6.3× lower Mem than Malmo (8A)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineLand (Vision 3/500ms, 8 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num"><u class="lb-second">2.81</u></td><td class="lb-td-num">33.08</td><td class="lb-td-num">7.07</td><td class="lb-td-eff">Vision (6, 250ms) at 8A: 4.85% Avg CPU / 7.87 GB</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineLand* (Vision 3/500ms, 32 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">5.64</td><td class="lb-td-num">40.15</td><td class="lb-td-num">19.65</td><td class="lb-td-eff">32 visual agents on single PC</td></tr>
+<tr class="lb-cat-row"><td colspan="6">Prior Minecraft Simulators (Default Mode, Table 9)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Malmo (Default, 8 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">7.90</td><td class="lb-td-num">115.66</td><td class="lb-td-num">18.63</td><td class="lb-td-eff">4 Agents: 2.81% Avg CPU / 11.43 GB</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineDojo (Default, 1 Agent)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">5.88</td><td class="lb-td-num"><u class="lb-second">25.15</u></td><td class="lb-td-num">3.90</td><td class="lb-td-eff">Single-agent only</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MarLÖ (Default, 2 Agents)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">5.34</td><td class="lb-td-num">43.82</td><td class="lb-td-num">5.57</td><td class="lb-td-eff">1 Agent: 3.81% Avg CPU / 3.70 GB</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MineRL v1.0 (Default, 1 Agent)</td><td class="lb-td-source"><span class="lb-src-pill">MineLand (arXiv'24)</span></td><td class="lb-td-num">6.46</td><td class="lb-td-num">78.05</td><td class="lb-td-num"><u class="lb-second">3.80</u></td><td class="lb-td-eff">Single-agent only</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&lt; 4.00</td><td class="lb-td-num">&lt; 26.95</td><td class="lb-td-num">&lt; 9.04</td><td class="lb-td-eff">在 8–64 机视觉/无头规模下实现高吞吐去中心化多脑推理与社会协作评估</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MineLand</code> (<code>arXiv:2403.19267</code>) Table 2 &amp; Table 9. <code>MineLand*</code> denotes the optimized engine variant supporting up to 128 headless agents or 32 visual agents on a single PC.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · External Related Minecraft Multi-Agent Protocol: MindForge Multi-Round ToM Collaboration (NeurIPS 2025, Table 4, 7, 8)</div>
+    <p class="lb-subtable-desc">外部跨协议参照：<strong>MindForge</strong>（<code>arXiv:2411.12977</code>）在自定义 Mineflayer/Voyager 多轮对话协作任务上汇报第 0–3 轮通信后的任务完成率（SR, %），量化结构化心智理论（Structured ToM）与视角采择（Perspective-Taking）的增益。⚠️ 非 MineLand 官方 Alex 任务划分，仅作跨基准参考。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">Task Completion Rate Across Comm. Rounds (%)</th><th rowspan="2" class="lb-col-eff">Backbone &amp; ToM Setting</th></tr><tr class="lb-metric-row"><th>Round 0↑</th><th>Round 1↑</th><th>Round 2↑</th><th>Round 3↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Structured ToM Ablation: Mine Iron &amp; Craft Pickaxe (Table 4 &amp; Table 8)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge — Mine Iron (Instructive)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><strong class="lb-best">41</strong></td><td class="lb-td-num"><strong class="lb-best">50</strong></td><td class="lb-td-num"><u class="lb-second">54</u></td><td class="lb-td-num"><u class="lb-second">62</u></td><td class="lb-td-eff">Llama 3.1-70B (weak) + GPT-4 (strong); +21 pp over R0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge w/o Structured ToM — Mine Iron</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><strong class="lb-best">41</strong></td><td class="lb-td-num"><strong class="lb-best">50</strong></td><td class="lb-td-num"><u class="lb-second">54</u></td><td class="lb-td-num">58</td><td class="lb-td-eff">Unstructured ToM (Think Twice style) lags -4 pp at R3</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge — Craft a Pickaxe (Instructive)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">20</td><td class="lb-td-num">33</td><td class="lb-td-num">41</td><td class="lb-td-num">45</td><td class="lb-td-eff">Llama 3.1-70B + GPT-4; +25 pp over R0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge w/o Structured ToM — Craft a Pickaxe</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">20</td><td class="lb-td-num">29</td><td class="lb-td-num">33</td><td class="lb-td-num">41</td><td class="lb-td-eff">Consistently trails Structured ToM at R1–R3</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge — Craft a Pickaxe (Collaborative)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">20</td><td class="lb-td-num">25</td><td class="lb-td-num">33</td><td class="lb-td-num">33</td><td class="lb-td-eff">Symmetric Llama 3.1-70B × 2 collaboration</td></tr>
+<tr class="lb-cat-row"><td colspan="7">Perspective-Taking Ablation: Collect Dirt (Table 7, 24 Trials)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">MindForge w/ Perspective-Taking (Collect Dirt)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><u class="lb-second">29</u></td><td class="lb-td-num"><u class="lb-second">42</u></td><td class="lb-td-num"><strong class="lb-best">61</strong></td><td class="lb-td-num"><strong class="lb-best">67</strong></td><td class="lb-td-eff">Peak Round-3 SR (67%); +13 pp over w/o perspective-taking</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge w/o Perspective-Taking (Collect Dirt)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><u class="lb-second">29</u></td><td class="lb-td-num">37</td><td class="lb-td-num">50</td><td class="lb-td-num">54</td><td class="lb-td-eff">24 individual trials ablation baseline</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 41</td><td class="lb-td-num">&gt; 50</td><td class="lb-td-num">&gt; 61</td><td class="lb-td-num">&gt; 67</td><td class="lb-td-eff">无线程串扰的结构化双脑世界模型提升多轮协作收敛率</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MindForge</code> (<code>arXiv:2411.12977</code>, NeurIPS 2025) Tables 4, 7, 8. Separate Mineflayer/Voyager collaborative Minecraft protocol (not directly evaluated on MineLand's Alex benchmark suite).</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

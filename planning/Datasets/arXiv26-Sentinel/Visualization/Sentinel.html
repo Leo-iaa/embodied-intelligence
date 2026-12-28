@@ -2911,6 +2911,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2925,6 +3058,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=Sentinel">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('Sentinel_overview.png', 'Sentinel Challenge — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/UMass-Embodied-AGI/Sentinel" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/Virtual-Community-AI/assets" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -4928,6 +5062,93 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：2（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：14 Urban Scenes × 6 Runs · 5 Agents × 10 Stationary/Patrolling Sentinels</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单数据全部严格摘录自官方论文 Sentinel Challenge / CoSaR (arXiv:2605.26239, ECCV 2026) 原文 Table 1（标准 5 智能体 × 10 静止/巡逻哨兵设定下 14 场景 × 6 次运行的真实视觉感知与 Oracle 感知主结果）以及 Table 2（跨 3–5 智能体与 5–20 哨兵规模的可扩展性评测）。论文 Table 4 亦对比了 GPT-4o（67.85% SR）与开源 Qwen3-VL-30B（60.71% SR）底座，Table 10 汇报单次运行平均消耗 1.34M–3.75M Token。截至 2026-12-28 尚无独立外部方法论文刷榜。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Main Benchmark · Standard Perception (5 Agents × 10 Sentinels, Table 1 Top)</div>
+    <p class="lb-subtable-desc">Average over 14 urban scenes and 6 runs under realistic onboard perception (no Oracle). Both 10 Stationary Sentinels and 10 Patrolling Sentinels regimes are reported.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">10 Stationary Sentinels</th><th colspan="4" class="lb-super-th">10 Patrolling Sentinels</th><th rowspan="2" class="lb-col-eff">Avg Distance (Stat. / Patrol.)</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>Caught (%)↓</th><th>Detect↓</th><th>Time (s)↓</th><th>SR (%)↑</th><th>Caught (%)↓</th><th>Detect↓</th><th>Time (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Rule-Based &amp; Tree-Search Baselines</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Oracle Centered</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">7.14</td><td class="lb-td-num">51.43</td><td class="lb-td-num">1.80</td><td class="lb-td-num">1429.86</td><td class="lb-td-num">14.29</td><td class="lb-td-num">28.57</td><td class="lb-td-num">1.50</td><td class="lb-td-num">1367.07</td><td class="lb-td-eff">1800.07m / 1401.93m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Oracle Centered w/ DZ</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">11.90</td><td class="lb-td-num">39.29</td><td class="lb-td-num">1.86</td><td class="lb-td-num">1401.40</td><td class="lb-td-num"><u class="lb-second">29.76</u></td><td class="lb-td-num">22.14</td><td class="lb-td-num">1.66</td><td class="lb-td-num"><strong class="lb-best">1228.89</strong></td><td class="lb-td-eff">1598.50m / 1381.91m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MCTS</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">10.71</td><td class="lb-td-num">47.38</td><td class="lb-td-num">2.21</td><td class="lb-td-num">1371.26</td><td class="lb-td-num">15.48</td><td class="lb-td-num">40.48</td><td class="lb-td-num">2.02</td><td class="lb-td-num">1338.67</td><td class="lb-td-eff">2206.20m / 2226.39m</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Multi-Agent RL &amp; LLM Baselines</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MAT (Multi-Agent Transformer)</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">35.71</td><td class="lb-td-num"><u class="lb-second">1.13</u></td><td class="lb-td-num">1500.00</td><td class="lb-td-num">7.14</td><td class="lb-td-num"><u class="lb-second">20.24</u></td><td class="lb-td-num"><strong class="lb-best">0.78</strong></td><td class="lb-td-num">1447.17</td><td class="lb-td-eff">1453.82m / 1269.10m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoELA</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">16.67</td><td class="lb-td-num"><u class="lb-second">25.24</u></td><td class="lb-td-num"><strong class="lb-best">1.08</strong></td><td class="lb-td-num">1340.77</td><td class="lb-td-num">26.19</td><td class="lb-td-num"><strong class="lb-best">17.62</strong></td><td class="lb-td-num"><u class="lb-second">0.94</u></td><td class="lb-td-num">1304.94</td><td class="lb-td-eff">1522.53m / 1436.53m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">RoCo</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><u class="lb-second">26.19</u></td><td class="lb-td-num">26.90</td><td class="lb-td-num"><u class="lb-second">1.13</u></td><td class="lb-td-num"><u class="lb-second">1255.81</u></td><td class="lb-td-num"><u class="lb-second">29.76</u></td><td class="lb-td-num">28.57</td><td class="lb-td-num">1.73</td><td class="lb-td-num">1306.00</td><td class="lb-td-eff">1333.27m / 1480.76m</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Specialized Multi-Agent Framework (Official SOTA)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoSaR (Official)</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><strong class="lb-best">32.14</strong></td><td class="lb-td-num"><strong class="lb-best">21.43</strong></td><td class="lb-td-num">1.27</td><td class="lb-td-num"><strong class="lb-best">1194.45</strong></td><td class="lb-td-num"><strong class="lb-best">32.14</strong></td><td class="lb-td-num">27.62</td><td class="lb-td-num">2.22</td><td class="lb-td-num"><u class="lb-second">1246.86</u></td><td class="lb-td-eff">1552.45m / 1577.99m · 2.92M tok/run</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 32.14</td><td class="lb-td-num">&lt; 21.43</td><td class="lb-td-num">&lt; 1.08</td><td class="lb-td-num">&lt; 1194.45</td><td class="lb-td-num">&gt; 32.14</td><td class="lb-td-num">&lt; 17.62</td><td class="lb-td-num">&lt; 0.78</td><td class="lb-td-num">&lt; 1228.89</td><td class="lb-td-eff">SR &gt; 40% under patrolling sentinels while cutting detection rate &lt; 1.0 &amp; tokens &lt; 2M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: Sentinel Challenge / CoSaR (arXiv:2605.26239, ECCV 2026) Table 1 (Sentinel Challenge section) &amp; Table 10 (token cost). Averaged over 14 scenes × 6 runs. Detect = average detection events; Time = episode duration (max 1500s); Dist = travel distance in meters.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Oracle Perception Upper Bound (5 Agents × 10 Sentinels, Table 1 Bottom)</div>
+    <p class="lb-subtable-desc">Same 14-scene × 6-run protocol with Oracle Perception enabled (Oracle Centered excluded in paper as it does not utilize Oracle perception).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">10 Stationary Sentinels (Oracle)</th><th colspan="4" class="lb-super-th">10 Patrolling Sentinels (Oracle)</th><th rowspan="2" class="lb-col-eff">Avg Distance (Stat. / Patrol.)</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>Caught (%)↓</th><th>Detect↓</th><th>Time (s)↓</th><th>SR (%)↑</th><th>Caught (%)↓</th><th>Detect↓</th><th>Time (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Rule-Based &amp; Tree-Search Baselines (Oracle Perception)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Oracle Centered w/ DZ</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">28.57</td><td class="lb-td-num">24.29</td><td class="lb-td-num">2.09</td><td class="lb-td-num">1237.50</td><td class="lb-td-num">35.71</td><td class="lb-td-num">19.76</td><td class="lb-td-num">0.95</td><td class="lb-td-num"><strong class="lb-best">1230.06</strong></td><td class="lb-td-eff">1459.10m / 1393.05m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MCTS</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">33.33</td><td class="lb-td-num">22.38</td><td class="lb-td-num">2.55</td><td class="lb-td-num">1196.80</td><td class="lb-td-num">19.05</td><td class="lb-td-num">31.43</td><td class="lb-td-num">2.26</td><td class="lb-td-num">1309.76</td><td class="lb-td-eff">2147.75m / 2393.93m</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Multi-Agent RL &amp; LLM Baselines (Oracle Perception)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MAT (Multi-Agent Transformer)</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">7.14</td><td class="lb-td-num">19.76</td><td class="lb-td-num"><u class="lb-second">1.00</u></td><td class="lb-td-num">1455.43</td><td class="lb-td-num">0.00</td><td class="lb-td-num"><u class="lb-second">11.43</u></td><td class="lb-td-num"><strong class="lb-best">0.49</strong></td><td class="lb-td-num">1500.00</td><td class="lb-td-eff">1815.91m / 1315.29m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoELA</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">34.52</td><td class="lb-td-num"><u class="lb-second">9.52</u></td><td class="lb-td-num">1.24</td><td class="lb-td-num">1188.02</td><td class="lb-td-num"><u class="lb-second">36.90</u></td><td class="lb-td-num"><strong class="lb-best">10.95</strong></td><td class="lb-td-num"><u class="lb-second">0.66</u></td><td class="lb-td-num">1248.24</td><td class="lb-td-eff">1237.82m / 1350.23m</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">RoCo</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><u class="lb-second">46.43</u></td><td class="lb-td-num">15.00</td><td class="lb-td-num">1.44</td><td class="lb-td-num"><u class="lb-second">1106.30</u></td><td class="lb-td-num"><strong class="lb-best">38.10</strong></td><td class="lb-td-num">17.14</td><td class="lb-td-num">1.41</td><td class="lb-td-num">1268.10</td><td class="lb-td-eff">1332.00m / 1472.20m</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Specialized Multi-Agent Framework (Oracle SOTA)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoSaR + Oracle Perception</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><strong class="lb-best">53.57</strong></td><td class="lb-td-num"><strong class="lb-best">9.05</strong></td><td class="lb-td-num"><strong class="lb-best">0.97</strong></td><td class="lb-td-num"><strong class="lb-best">1080.46</strong></td><td class="lb-td-num"><strong class="lb-best">38.10</strong></td><td class="lb-td-num">20.95</td><td class="lb-td-num">1.72</td><td class="lb-td-num"><u class="lb-second">1247.62</u></td><td class="lb-td-eff">1387.31m / 1708.91m</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 53.57</td><td class="lb-td-num">&lt; 9.05</td><td class="lb-td-num">&lt; 0.97</td><td class="lb-td-num">&lt; 1080.46</td><td class="lb-td-num">&gt; 38.1</td><td class="lb-td-num">&lt; 10.95</td><td class="lb-td-num">&lt; 0.49</td><td class="lb-td-num">&lt; 1230.06</td><td class="lb-td-eff">Outperform CoSaR on dynamic patrolling evasion (SR &gt; 45%, Caught &lt; 10%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: Sentinel Challenge / CoSaR (arXiv:2605.26239, ECCV 2026) Table 1 (Sentinel Challenge w/ Oracle Perception section). Under 5 agents × 5 stationary sentinels (Table 4), CoSaR achieves 67.85% SR with gpt-4o vs 60.71% SR with open-source Qwen3-VL-30B.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Scalability Across Agent &amp; Sentinel Density (Official Table 2)</div>
+    <p class="lb-subtable-desc">Success Rate (%) and Caught Rate (%) across four team/sentinel configurations (3A-10S, 5A-5S, 5A-10S, 5A-20S) averaged over 14 scenes × 2 runs.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">3 Agents · 10 Sent.</th><th colspan="2" class="lb-super-th">5 Agents · 5 Sent.</th><th colspan="2" class="lb-super-th">5 Agents · 10 Sent.</th><th colspan="2" class="lb-super-th">5 Agents · 20 Sent.</th><th rowspan="2" class="lb-col-eff">Notes / Cost</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>Caught (%)↓</th><th>SR (%)↑</th><th>Caught (%)↓</th><th>SR (%)↑</th><th>Caught (%)↓</th><th>SR (%)↑</th><th>Caught (%)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Rule-Based &amp; Search Baselines</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Oracle Center</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">21.43</td><td class="lb-td-num">40.48</td><td class="lb-td-num">7.14</td><td class="lb-td-num">51.43</td><td class="lb-td-num">7.14</td><td class="lb-td-num">51.43</td><td class="lb-td-num">7.14</td><td class="lb-td-num">57.14</td><td class="lb-td-eff">Non-LLM geometric baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Oracle Center w/ DZ</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">21.43</td><td class="lb-td-num">40.48</td><td class="lb-td-num">14.29</td><td class="lb-td-num">32.86</td><td class="lb-td-num">7.14</td><td class="lb-td-num">38.46</td><td class="lb-td-num">7.17</td><td class="lb-td-num">44.62</td><td class="lb-td-eff">Danger-zone heuristic</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MCTS</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">25.00</td><td class="lb-td-num">33.33</td><td class="lb-td-num">17.86</td><td class="lb-td-num">40.00</td><td class="lb-td-num">7.14</td><td class="lb-td-num">50.71</td><td class="lb-td-num">7.14</td><td class="lb-td-num">40.77</td><td class="lb-td-eff">Monte Carlo Tree Search</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Multi-Agent LLM Frameworks</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">RoCo</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num">28.57</td><td class="lb-td-num"><u class="lb-second">27.38</u></td><td class="lb-td-num"><u class="lb-second">35.71</u></td><td class="lb-td-num">25.71</td><td class="lb-td-num"><u class="lb-second">28.57</u></td><td class="lb-td-num"><u class="lb-second">24.29</u></td><td class="lb-td-num"><u class="lb-second">17.86</u></td><td class="lb-td-num"><u class="lb-second">36.43</u></td><td class="lb-td-eff">Multi-round LLM negotiation</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoELA</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><u class="lb-second">39.29</u></td><td class="lb-td-num"><strong class="lb-best">26.19</strong></td><td class="lb-td-num">21.43</td><td class="lb-td-num"><u class="lb-second">22.14</u></td><td class="lb-td-num">21.43</td><td class="lb-td-num"><strong class="lb-best">21.43</strong></td><td class="lb-td-num">7.14</td><td class="lb-td-num">43.08</td><td class="lb-td-eff">Decentralized memory + comms</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoSaR (Official)</td><td class="lb-td-source"><span class="lb-src-pill">Sentinel (ECCV'26)</span></td><td class="lb-td-num"><strong class="lb-best">42.86</strong></td><td class="lb-td-num"><u class="lb-second">27.38</u></td><td class="lb-td-num"><strong class="lb-best">39.29</strong></td><td class="lb-td-num"><strong class="lb-best">20.00</strong></td><td class="lb-td-num"><strong class="lb-best">35.71</strong></td><td class="lb-td-num"><u class="lb-second">24.29</u></td><td class="lb-td-num"><strong class="lb-best">21.43</strong></td><td class="lb-td-num"><strong class="lb-best">32.14</strong></td><td class="lb-td-eff">1.34M–3.75M tok/run (Table 10)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 42.86</td><td class="lb-td-num">&lt; 26.19</td><td class="lb-td-num">&gt; 39.29</td><td class="lb-td-num">&lt; 20</td><td class="lb-td-num">&gt; 35.71</td><td class="lb-td-num">&lt; 21.43</td><td class="lb-td-num">&gt; 21.43</td><td class="lb-td-num">&lt; 32.14</td><td class="lb-td-eff">Maintain SR &gt; 30% at 5A-20S high sentinel density with sub-linear token growth</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: Sentinel Challenge / CoSaR (arXiv:2605.26239, ECCV 2026) Table 2 (14 scenes × 2 runs). Full breakdowns for 3A-10S, 5A-5S, and 5A-20S under both stationary and patrolling regimes appear in Tables 5–7.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

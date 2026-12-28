@@ -3146,6 +3146,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -3160,6 +3293,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">3. 多脑流程树</a>
     <a href="#assets-repro">4. 本地资产</a>
     <a href="#real-records">5. 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext">
     <a class="ext-pill gh" href="https://github.com/SimWorld-AI/DeliveryBench" target="_blank" rel="noopener">GitHub 源码</a>
@@ -5579,6 +5713,125 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
       </div>
     </div>
   </section>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：10（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：1 篇</span>
+        <span class="lb-chip">📏 核心评测划分：Small/Medium/Large Cities · Single &amp; 8-Agent Multi-Agent Regimes</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单整合自官方基准论文 DeliveryBench (arXiv:2512.19234, 2025) 原文 Table 2（跨小/中/大三类城市规模的单机小时净收益与收支分解）、Table 3（高层规划/资源管理/物理环境适应细粒度评测）、Table 4（单机 1×1、全竞争 8×1 及三类多机协作 4×2 / 2×4 / 1×8 架构净收益对比）及 Table 5（上下文工程 ACE/DC 与微调实验），并完整纳入首篇外部刷榜论文 AgentSpec (arXiv:2606.14674, 2026) 原文 Table 6–13 的模块化推理/记忆/反思脚手架实测结果（其中 GPT-5 + ReAct + OpenClaw 达 $55.19/h，刷新已知 AI 最高小时净收益）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Single-Agent Global Profit &amp; Fine-Grained Capabilities (Official Tables 2 &amp; 3)</div>
+    <p class="lb-subtable-desc">Average hourly net profit P̄ ($/h) across Small, Medium, and Large cities (Table 2), paired with fine-grained planning, resource, and physical/environmental scores (Table 3).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">Hourly Net Profit P̄ ($/h, Table 2)</th><th colspan="5" class="lb-super-th">Fine-Grained Behavior (Table 3)</th><th rowspan="2" class="lb-col-eff">Order / Active / Prevention</th></tr><tr class="lb-metric-row"><th>Small ($/h)↑</th><th>Medium ($/h)↑</th><th>Large ($/h)↑</th><th>OnTime↑</th><th>TimeEff↑</th><th>Interrupts↓</th><th>Violations↓</th><th>CustRate↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Closed-Source Models (Zero-Shot)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude-3.7-Sonnet</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><strong class="lb-best">31.3</strong></td><td class="lb-td-num"><strong class="lb-best">31.2</strong></td><td class="lb-td-num"><strong class="lb-best">25.8</strong></td><td class="lb-td-num"><strong class="lb-best">0.44</strong></td><td class="lb-td-num"><u class="lb-second">0.91</u></td><td class="lb-td-num"><strong class="lb-best">1.04</strong></td><td class="lb-td-num"><strong class="lb-best">0.62</strong></td><td class="lb-td-num"><strong class="lb-best">4.02</strong></td><td class="lb-td-eff">Order 3.51 · Active 0.59 · Prev 0.79</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-2.5-Flash</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><u class="lb-second">30.4</u></td><td class="lb-td-num"><u class="lb-second">29.0</u></td><td class="lb-td-num"><u class="lb-second">23.9</u></td><td class="lb-td-num">0.27</td><td class="lb-td-num"><strong class="lb-best">0.98</strong></td><td class="lb-td-num">1.42</td><td class="lb-td-num">0.75</td><td class="lb-td-num">3.86</td><td class="lb-td-eff">Order 3.31 · Active 0.54 · Prev 0.62</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">27.4</td><td class="lb-td-num">26.5</td><td class="lb-td-num">20.4</td><td class="lb-td-num">0.34</td><td class="lb-td-num">0.89</td><td class="lb-td-num">1.17</td><td class="lb-td-num">0.72</td><td class="lb-td-num"><u class="lb-second">3.96</u></td><td class="lb-td-eff">Order 3.38 · Active 0.56 · Prev 0.75</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">10.4</td><td class="lb-td-num">13.9</td><td class="lb-td-num">11.9</td><td class="lb-td-num"><u class="lb-second">0.38</u></td><td class="lb-td-num">0.54</td><td class="lb-td-num">1.61</td><td class="lb-td-num">0.69</td><td class="lb-td-num">3.94</td><td class="lb-td-eff">Order 3.36 · Active 0.58 · Prev 0.66</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Open-Source VLM Baselines (Zero-Shot)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen2.5-VL-32B-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">9.8</td><td class="lb-td-num">4.4</td><td class="lb-td-num">-0.1</td><td class="lb-td-num">0.16</td><td class="lb-td-num">0.48</td><td class="lb-td-num"><u class="lb-second">1.05</u></td><td class="lb-td-num"><u class="lb-second">0.65</u></td><td class="lb-td-num">3.48</td><td class="lb-td-eff">Order 3.43 · Active 0.47 · Prev 0.74</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen2.5-VL-72B-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">5.4</td><td class="lb-td-num">6.3</td><td class="lb-td-num">-2.7</td><td class="lb-td-num">0.17</td><td class="lb-td-num">0.40</td><td class="lb-td-num">1.50</td><td class="lb-td-num">0.70</td><td class="lb-td-num">3.73</td><td class="lb-td-eff">Order 3.12 · Active 0.53 · Prev 0.53</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaMA-3.2-90B-Vision-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">6.0</td><td class="lb-td-num">2.5</td><td class="lb-td-num">-0.9</td><td class="lb-td-num">0.04</td><td class="lb-td-num">0.54</td><td class="lb-td-num">1.66</td><td class="lb-td-num">0.69</td><td class="lb-td-num">3.45</td><td class="lb-td-eff">Order 3.31 · Active 0.53 · Prev 0.59</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Human Upper Bound</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Human Courier</td><td class="lb-td-source"><span class="lb-src-pill is-human">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">63.6</td><td class="lb-td-num">51.5</td><td class="lb-td-num">55.4</td><td class="lb-td-num">0.51</td><td class="lb-td-num">2.90</td><td class="lb-td-num">0.91</td><td class="lb-td-num">0.61</td><td class="lb-td-num">4.06</td><td class="lb-td-eff">Order 3.09 · Active 0.94 · Prev 0.91</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 31.3</td><td class="lb-td-num">&gt; 31.2</td><td class="lb-td-num">&gt; 25.8</td><td class="lb-td-num">&gt; 0.44</td><td class="lb-td-num">&gt; 0.98</td><td class="lb-td-num">&lt; 1.04</td><td class="lb-td-num">&lt; 0.62</td><td class="lb-td-num">&gt; 4.02</td><td class="lb-td-eff">Parallel multi-order batching (TimeEff &gt; 1.2) &amp; proactive stamina/battery control</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: DeliveryBench (arXiv:2512.19234) Tables 2 &amp; 3. Net profit P̄ = E_base + E_rating - C in US$/h (negative values denote net loss). Human row is excluded from AI SOTA ranking. Remaining Table 3 metrics: StaminaUse ↓ (best AI: Qwen2.5-VL-32B 0.98) and FoodRate ↑ (best AI: Qwen2.5-VL-72B 4.10; Human 4.29).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Multi-Agent Competitive &amp; Cooperative Regimes (Official Table 4)</div>
+    <p class="lb-subtable-desc">Per-agent hourly net profit P̄ ($/h) across five 8-agent organizational structures: single-agent (1×1), fully competitive (8×1), and cooperative teams (4×2, 2×4, 1×8).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="1" class="lb-super-th">Single</th><th colspan="1" class="lb-super-th">Competitive</th><th colspan="3" class="lb-super-th">Cooperative Teams (Teams × Agents)</th><th rowspan="2" class="lb-col-eff">Best Multi-Agent Regime</th></tr><tr class="lb-metric-row"><th>1×1 ($/h)↑</th><th>8×1 ($/h)↑</th><th>4×2 ($/h)↑</th><th>2×4 ($/h)↑</th><th>1×8 ($/h)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">Closed-Source Models</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Gemini-2.5-Flash</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><u class="lb-second">28.4</u></td><td class="lb-td-num"><strong class="lb-best">21.2</strong></td><td class="lb-td-num"><strong class="lb-best">24.3</strong></td><td class="lb-td-num"><strong class="lb-best">12.6</strong></td><td class="lb-td-num"><u class="lb-second">15.1</u></td><td class="lb-td-eff">Best multi-agent profit: 4×2 ($24.3/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-3.7-Sonnet</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><strong class="lb-best">31.7</strong></td><td class="lb-td-num">14.2</td><td class="lb-td-num"><u class="lb-second">22.6</u></td><td class="lb-td-num"><u class="lb-second">10.4</u></td><td class="lb-td-num">9.6</td><td class="lb-td-eff">Best 1×1 ($31.7/h) · Best MA: 4×2 ($22.6/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">27.3</td><td class="lb-td-num"><u class="lb-second">20.5</u></td><td class="lb-td-num">19.5</td><td class="lb-td-num">8.7</td><td class="lb-td-num"><strong class="lb-best">16.5</strong></td><td class="lb-td-eff">Best 1×8 ($16.5/h) · Best MA: 8×1 ($20.5/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">16.9</td><td class="lb-td-num">5.3</td><td class="lb-td-num">5.5</td><td class="lb-td-num">5.0</td><td class="lb-td-num">6.9</td><td class="lb-td-eff">Best MA: 1×8 ($6.9/h)</td></tr>
+<tr class="lb-cat-row"><td colspan="8">Open-Source Models</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen2.5-VL-72B-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">10.1</td><td class="lb-td-num">4.5</td><td class="lb-td-num">7.0</td><td class="lb-td-num">8.7</td><td class="lb-td-num">5.8</td><td class="lb-td-eff">Best MA: 2×4 ($8.7/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen2.5-VL-32B-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">6.0</td><td class="lb-td-num">3.0</td><td class="lb-td-num">4.6</td><td class="lb-td-num">3.4</td><td class="lb-td-num">1.4</td><td class="lb-td-eff">Best MA: 4×2 ($4.6/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaMA-3.2-90B-Vision-Ins</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">1.4</td><td class="lb-td-num">1.4</td><td class="lb-td-num">2.0</td><td class="lb-td-num">1.3</td><td class="lb-td-num">1.5</td><td class="lb-td-eff">Best MA: 4×2 ($2.0/h)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 31.7</td><td class="lb-td-num">&gt; 21.2</td><td class="lb-td-num">&gt; 24.3</td><td class="lb-td-num">&gt; 12.6</td><td class="lb-td-num">&gt; 16.5</td><td class="lb-td-eff">Positive scaling in 4×2 / 2×4 / 1×8 via spatial order partitioning &amp; zero-collision dispatch</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: DeliveryBench (arXiv:2512.19234) Table 4. All current baselines degrade sharply under large cooperative teams (2×4 and 1×8) due to coordination overhead and order contention.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Context Engineering &amp; Supervised Fine-Tuning (Official Table 5)</div>
+    <p class="lb-subtable-desc">Impact of explicit planning, Agentic Context Engine (ACE), Dynamic Cheatsheet (DC), and trajectory SFT on hourly net profit P̄, gross earnings E, and expenses C ($/h).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Net Profit P̄ ($/h)↑</th><th>Earnings E ($/h)↑</th><th>Expenses C ($/h)↓</th><th class="lb-col-eff">Adaptation Strategy</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">Closed-Source Models + Context Engineering</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude-3.7-Sonnet (with Plan + DC)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><strong class="lb-best">44.5</strong></td><td class="lb-td-num"><strong class="lb-best">57.1</strong></td><td class="lb-td-num">12.6</td><td class="lb-td-eff">Dynamic Cheatsheet (+12.8 $/h over Plan)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-3.7-Sonnet (with Plan + ACE)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num"><u class="lb-second">40.5</u></td><td class="lb-td-num"><u class="lb-second">56.3</u></td><td class="lb-td-num">15.8</td><td class="lb-td-eff">Agentic Context Engine (+8.8 $/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-3.7-Sonnet (with Plan)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">31.7</td><td class="lb-td-num">51.6</td><td class="lb-td-num">19.9</td><td class="lb-td-eff">Default planning baseline (w/o Plan: $19.2)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 (with Plan + DC)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">36.2</td><td class="lb-td-num">47.3</td><td class="lb-td-num"><u class="lb-second">11.2</u></td><td class="lb-td-eff">Dynamic Cheatsheet (+8.9 $/h over Plan)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 (with Plan + ACE)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">33.2</td><td class="lb-td-num">46.1</td><td class="lb-td-num">12.9</td><td class="lb-td-eff">Agentic Context Engine (+5.9 $/h)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 (with Plan)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">27.3</td><td class="lb-td-num">38.8</td><td class="lb-td-num">11.5</td><td class="lb-td-eff">Default planning baseline (w/o Plan: $8.6)</td></tr>
+<tr class="lb-cat-row"><td colspan="6">Open-Source Models + Context Engineering / SFT</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen2.5-VL-72B (with Plan + DC)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">3.2</td><td class="lb-td-num">16.6</td><td class="lb-td-num">13.4</td><td class="lb-td-eff">Dynamic Cheatsheet (Plan baseline: $2.3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaVA-OneVision-8B (annotated-ft)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">3.2</td><td class="lb-td-num">12.7</td><td class="lb-td-num"><strong class="lb-best">9.5</strong></td><td class="lb-td-eff">Annotated trajectory SFT (+10.4 $/h over orig)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaVA-OneVision-8B (original)</td><td class="lb-td-source"><span class="lb-src-pill">DeliveryBench (arXiv'25)</span></td><td class="lb-td-num">-7.2</td><td class="lb-td-num">4.4</td><td class="lb-td-num">11.6</td><td class="lb-td-eff">Zero-shot 8B baseline (raw-action-ft: -$7.8)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 44.5</td><td class="lb-td-num">&gt; 57.1</td><td class="lb-td-num">&lt; 9.5</td><td class="lb-td-eff">Exceed $44.5/h while keeping operating expenses C &lt; $10/h</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: DeliveryBench (arXiv:2512.19234) Table 5. Corresponding fine-grained metrics appear in Table 10 of the paper.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6D · External SOTA · Modular Agent Scaffolds (AgentSpec, Tables 6–13)</div>
+    <p class="lb-subtable-desc">Independent external evaluation by AgentSpec (arXiv:2606.14674) systematically combining Reasoning (ReAct/CoT/Plan&amp;Solve/MAD), Memory (Base/ChatDB/DC/MemoryBank/OpenClaw), and Reflection (Self-Refine/Reflexion) modules on DeliveryBench.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Hourly Profit ($/h)↑</th><th>Input Tok/Step↓</th><th>Output Tok/Step↓</th><th>Think Time (s)↓</th><th>API Cost ($)↓</th><th class="lb-col-eff">Steps &amp; Scaffold Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">External SOTA · Closed-Source Backbones (AgentSpec Tables 6, 7, 10)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">GPT-5 · ReAct + OpenClaw</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">55.19</strong></td><td class="lb-td-num"><u class="lb-second">16016.61</u></td><td class="lb-td-num">3347.32</td><td class="lb-td-num">10487.72</td><td class="lb-td-num">16.05</td><td class="lb-td-eff">300 steps · Procedural skill memory (Table 6 SOTA)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 · ReAct + DC</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">53.17</u></td><td class="lb-td-num">21554.04</td><td class="lb-td-num">5524.59</td><td class="lb-td-num">17349.89</td><td class="lb-td-num">13.15</td><td class="lb-td-eff">160 steps · Dynamic Cheatsheet (Table 6)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 · ReAct + MemoryBank</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">44.47</td><td class="lb-td-num"><strong class="lb-best">12778.68</strong></td><td class="lb-td-num">2035.78</td><td class="lb-td-num">20008.85</td><td class="lb-td-num">22.05</td><td class="lb-td-eff">607 steps · Long-term memory lookup (Table 6)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 · Plan&amp;Solve + Base</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">41.29</td><td class="lb-td-num">38140.68</td><td class="lb-td-num">2249.70</td><td class="lb-td-num">11676.04</td><td class="lb-td-num">16.42</td><td class="lb-td-eff">234 steps · High-level plan first (Table 6)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5 · Base (None + Base)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">21.54</td><td class="lb-td-num">41840.49</td><td class="lb-td-num">2016.56</td><td class="lb-td-num">9140.89</td><td class="lb-td-num">13.33</td><td class="lb-td-eff">184 steps · Unscaffolded GPT-5 baseline (Table 6)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3-Flash · ReAct + Base + Reflexion</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">32.93</td><td class="lb-td-num">51040.20</td><td class="lb-td-num"><strong class="lb-best">137.45</strong></td><td class="lb-td-num"><u class="lb-second">1139.87</u></td><td class="lb-td-num">4.46</td><td class="lb-td-eff">172 steps · Best Gemini-3-Flash (Table 7; Base 13.73)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5-mini · MAD + Base</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">23.98</td><td class="lb-td-num">86828.71</td><td class="lb-td-num">8970.89</td><td class="lb-td-num">22950.70</td><td class="lb-td-num">7.46</td><td class="lb-td-eff">188 steps · Best GPT-5-mini (Table 10; Base 7.13)</td></tr>
+<tr class="lb-cat-row"><td colspan="8">External SOTA · Open-Source Backbones (AgentSpec Tables 8, 9, 11, 13)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-27B · CoT + MemoryBank</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">41.71</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Best open-weight profit (Table 13; profit-only sweep)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-397B (Think) · ReAct + DC</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">36.83</td><td class="lb-td-num">31378.00</td><td class="lb-td-num">4596.04</td><td class="lb-td-num">14664.56</td><td class="lb-td-num">4.02</td><td class="lb-td-eff">175 steps · Best 397B Thinking (Table 8; Base 13.83)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B · MAD + MemoryBank + Reflexion</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">31.04</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Best 9B scaffold (Table 13; profit-only sweep)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-397B (Non-Think) · ReAct + Reflexion</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">27.88</td><td class="lb-td-num">45527.11</td><td class="lb-td-num"><u class="lb-second">210.46</u></td><td class="lb-td-num"><strong class="lb-best">1118.7</strong></td><td class="lb-td-num"><u class="lb-second">2.30</u></td><td class="lb-td-eff">126 steps · Best 397B Non-Think (Table 11; Base 8.27)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B (Think) · MAD + Base</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AgentSpec (arXiv'26)</span></td><td class="lb-td-num">23.98</td><td class="lb-td-num">209013.17</td><td class="lb-td-num">37683.06</td><td class="lb-td-num">29573.14</td><td class="lb-td-num"><strong class="lb-best">0.77</strong></td><td class="lb-td-eff">48 steps · Low-cost 9B multi-agent debate (Table 9)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 55.19</td><td class="lb-td-num">&lt; 12778.68</td><td class="lb-td-num">&lt; 137.45</td><td class="lb-td-num">&lt; 1118.7</td><td class="lb-td-num">&lt; 0.77</td><td class="lb-td-eff">Surpass $55.19/h at &lt; $5 API cost &amp; &lt; 12k input tokens/step</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: AgentSpec (arXiv:2606.14674) Tables 6–13. Separate protocol from DeliveryBench official Tables 2–5 due to standardized AgentSpec harness and API cost instrumentation. Table 13 reports Mean Hourly Profit only (— indicates token/cost not reported in Table 13). AgentSpec Table 1 also evaluates RL-trained smaller backbones: SUPO + ReAct + DC achieves 8.27 vs GRPO 5.02 and Non-RL -2.89.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div id="lightboxModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.86);z-index:9999;align-items:center;justify-content:center;padding:24px;" onclick="this.style.display='none'">

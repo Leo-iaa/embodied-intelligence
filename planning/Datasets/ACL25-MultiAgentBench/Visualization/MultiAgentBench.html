@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MultiAgentBench">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/MultiAgentBench_MARBLE.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('MultiAgentBench_overview.png', 'MultiAgentBench (Minecraft) — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/ulab-uiuc/MARBLE" target="_blank">GitHub ↗</a></div>
 </header>
@@ -4811,6 +4945,108 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：471（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：1 篇</span>
+        <span class="lb-chip">📏 核心评测划分：MARBLE 6 Domains (Minecraft, Research, Database, Coding, Bargaining, WereWolf) + External LLMA-Mem (Coding / Research / Database, Team Size 1–7)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单综合整理自官方论文 <strong>MultiAgentBench (MARBLE)</strong>（ACL 2025，<code>arXiv:2503.01935</code> Table 1）以及外部高引刷榜论文 <strong>Scaling Teams or Scaling Time? (LLMA-Mem)</strong>（<code>arXiv:2604.03295</code> Table 1–2）。官方榜单以跨 6 类场景的 <strong>Task Score (TS, %)</strong> 与 <strong>Coordination Score (CS, 原始 0–5 分乘以 20 映射至百分制)</strong> 为核心指标，揭示在具身 Minecraft 场景中各基座模型完成率普遍偏低（仅 <code>gpt-4o-mini</code> 达 33.60%）；外部刷榜工作 <code>LLMA-Mem</code> 进一步在 Coding / Research / Database 三大场景引入 <strong>Average of AS (AAS)</strong> 与角色私有终身记忆机制，系统对比了无记忆、MARBLE、A-Mem 与 LLMA-Mem 在 4 款前沿底座及 1–7 机团队规模下的性能与 Token 成本权衡。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Official MultiAgentBench (MARBLE) Cross-Domain Leaderboard (ACL 2025, Table 1)</div>
+    <p class="lb-subtable-desc">官方跨领域评测：展示具身 <strong>Minecraft</strong> 及三大核心协作场景（Research / Database / Coding）的 Task Score (<code>TS</code>, %) 与 Coordination Score (<code>CS</code>, 百分制 = 原始 5 分制 × 20)；同表 Bargaining 与 WereWolf 原始分数附注于右侧栏。所有数值逐字核对自 <code>arXiv:2503.01935</code> Table 1。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Minecraft (Embodied)</th><th colspan="2" class="lb-super-th">Research</th><th colspan="2" class="lb-super-th">Database</th><th colspan="2" class="lb-super-th">Coding</th><th rowspan="2" class="lb-col-eff">Bargaining &amp; WereWolf (TS / CS)</th></tr><tr class="lb-metric-row"><th>TS (%)↑</th><th>CS↑</th><th>TS (%)↑</th><th>CS↑</th><th>TS (%)↑</th><th>CS↑</th><th>TS (%)↑</th><th>CS↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Closed-Source Models (Official MARBLE Baselines)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">gpt-4o-mini</td><td class="lb-td-source"><span class="lb-src-pill">MultiAgentBench (ACL'25)</span></td><td class="lb-td-num"><strong class="lb-best">33.60</strong></td><td class="lb-td-num">61.50</td><td class="lb-td-num"><strong class="lb-best">84.13</strong></td><td class="lb-td-num">52.00</td><td class="lb-td-num"><u class="lb-second">45.00</u></td><td class="lb-td-num"><u class="lb-second">43.22</u></td><td class="lb-td-num"><strong class="lb-best">65.10</strong></td><td class="lb-td-num">66.30</td><td class="lb-td-eff">Barg. 74.47 / 74.20 · WW 14.06 / 60.10</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">gpt-3.5-turbo</td><td class="lb-td-source"><span class="lb-src-pill">MultiAgentBench (ACL'25)</span></td><td class="lb-td-num">5.05</td><td class="lb-td-num">63.60</td><td class="lb-td-num">70.20</td><td class="lb-td-num"><u class="lb-second">55.90</u></td><td class="lb-td-num"><u class="lb-second">45.00</u></td><td class="lb-td-num"><strong class="lb-best">60.89</strong></td><td class="lb-td-num">55.50</td><td class="lb-td-num"><strong class="lb-best">76.20</strong></td><td class="lb-td-eff">Barg. 71.67 / 72.00 · WW 15.69 / 75.90</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Open-Weight Models (Official MARBLE Baselines)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Meta-Llama-3.3-70B</td><td class="lb-td-source"><span class="lb-src-pill">MultiAgentBench (ACL'25)</span></td><td class="lb-td-num"><u class="lb-second">9.15</u></td><td class="lb-td-num"><u class="lb-second">69.00</u></td><td class="lb-td-num">80.00</td><td class="lb-td-num"><strong class="lb-best">72.00</strong></td><td class="lb-td-num">28.50</td><td class="lb-td-num">40.00</td><td class="lb-td-num">56.60</td><td class="lb-td-num"><u class="lb-second">74.40</u></td><td class="lb-td-eff">Barg. 73.15 / 69.56 · WW 36.33 / 76.30</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Meta-Llama-3.1-70B</td><td class="lb-td-source"><span class="lb-src-pill">MultiAgentBench (ACL'25)</span></td><td class="lb-td-num">0.21</td><td class="lb-td-num"><strong class="lb-best">75.00</strong></td><td class="lb-td-num">80.80</td><td class="lb-td-num">49.50</td><td class="lb-td-num"><strong class="lb-best">53.00</strong></td><td class="lb-td-num">37.70</td><td class="lb-td-num"><u class="lb-second">62.10</u></td><td class="lb-td-num">67.18</td><td class="lb-td-eff">Barg. 72.13 / 71.46 · WW 19.82 / 60.60</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Meta-Llama-3.1-8B</td><td class="lb-td-source"><span class="lb-src-pill">MultiAgentBench (ACL'25)</span></td><td class="lb-td-num">6.12</td><td class="lb-td-num">54.40</td><td class="lb-td-num"><u class="lb-second">80.87</u></td><td class="lb-td-num">52.40</td><td class="lb-td-num">34.00</td><td class="lb-td-num">40.00</td><td class="lb-td-num">59.90</td><td class="lb-td-num">67.24</td><td class="lb-td-eff">Barg. 72.81 / 73.36 · WW 12.64 / 60.00</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 33.6</td><td class="lb-td-num">&gt; 75</td><td class="lb-td-num">&gt; 84.13</td><td class="lb-td-num">&gt; 72</td><td class="lb-td-num">&gt; 53</td><td class="lb-td-num">&gt; 60.89</td><td class="lb-td-num">&gt; 65.1</td><td class="lb-td-num">&gt; 76.2</td><td class="lb-td-eff">显著突破 Minecraft 具身 TS (&gt; 33.60%) 并保持高协作分数</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MultiAgentBench</code> (<code>arXiv:2503.01935</code>, ACL 2025) Table 1. CS scores are multiplied by 20 (0–100 scale). <code>gpt-4o-mini</code> achieves highest TS in 4/6 domains including Minecraft (<code>33.60%</code>), while <code>Meta-Llama-3.3-70B</code> leads WereWolf (<code>TS 36.33%</code>, <code>CS 76.30</code>).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · External SOTA: Lifelong Memory Multi-Agent Evaluation (LLMA-Mem, arXiv:2604.03295 Table 1)</div>
+    <p class="lb-subtable-desc">外部施引刷榜论文 <strong>Scaling Teams or Scaling Time?</strong> 在 MultiAgentBench 三大非体素协作环境（Coding / Research / Database）上的 4 底座 × 4 记忆机制完整对比，汇报 <code>TS</code> 与 <code>AAS</code>（综合指标）；同表三域 <code>CS</code> 原始值逐字列于右侧栏。注：该论文未评测 Minecraft 场景，与 Table 6A 协议分列。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Coding</th><th colspan="2" class="lb-super-th">Research</th><th colspan="2" class="lb-super-th">Database</th><th rowspan="2" class="lb-col-eff">CS (Code / Res / DB)</th></tr><tr class="lb-metric-row"><th>TS↑</th><th>AAS↑</th><th>TS↑</th><th>AAS↑</th><th>TS↑</th><th>AAS↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Backbone: Claude-Sonnet-4.5 (Closed-Source)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 + W.o. Memory</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">64.43</u></td><td class="lb-td-num">53.42</td><td class="lb-td-num">75.12</td><td class="lb-td-num">76.94</td><td class="lb-td-num">69.39</td><td class="lb-td-num"><u class="lb-second">77.35</u></td><td class="lb-td-eff">42.29 / 78.97 / 88.03</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 + MARBLE</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">63.05</td><td class="lb-td-num"><u class="lb-second">53.99</u></td><td class="lb-td-num">75.17</td><td class="lb-td-num"><strong class="lb-best">78.37</strong></td><td class="lb-td-num">69.70</td><td class="lb-td-num">75.70</td><td class="lb-td-eff">44.71 / 81.84 / 82.96</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 + A-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">61.57</td><td class="lb-td-num">53.76</td><td class="lb-td-num">75.69</td><td class="lb-td-num"><u class="lb-second">77.79</u></td><td class="lb-td-num">69.70</td><td class="lb-td-num">75.13</td><td class="lb-td-eff">46.41 / 82.47 / 82.31</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude-Sonnet-4.5 + LLMA-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">65.00</strong></td><td class="lb-td-num"><strong class="lb-best">54.02</strong></td><td class="lb-td-num"><strong class="lb-best">77.62</strong></td><td class="lb-td-num">77.77</td><td class="lb-td-num">70.00</td><td class="lb-td-num"><strong class="lb-best">78.52</strong></td><td class="lb-td-eff">44.75 / 74.11 / 88.27 (ΔAAS +0.60/+0.83/+1.17)</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Backbone: DeepSeek-v3.2 (Open-Weight)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-v3.2 + W.o. Memory</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">58.69</td><td class="lb-td-num">52.26</td><td class="lb-td-num">75.53</td><td class="lb-td-num">65.94</td><td class="lb-td-num">71.00</td><td class="lb-td-num">75.55</td><td class="lb-td-eff">43.47 / 58.46 / 82.40</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-v3.2 + MARBLE</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">56.93</td><td class="lb-td-num">50.86</td><td class="lb-td-num"><u class="lb-second">76.30</u></td><td class="lb-td-num">68.43</td><td class="lb-td-num">70.00</td><td class="lb-td-num">72.62</td><td class="lb-td-eff">40.97 / 58.21 / 75.60</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-v3.2 + A-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">49.74</td><td class="lb-td-num">46.72</td><td class="lb-td-num">72.40</td><td class="lb-td-num">64.27</td><td class="lb-td-num">68.69</td><td class="lb-td-num">70.51</td><td class="lb-td-eff">37.95 / 55.64 / 73.48</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-v3.2 + LLMA-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">59.72</td><td class="lb-td-num">53.46</td><td class="lb-td-num">75.10</td><td class="lb-td-num">71.86</td><td class="lb-td-num">71.00</td><td class="lb-td-num">76.20</td><td class="lb-td-eff">46.37 / 65.63 / 81.07 (ΔAAS +1.20/+5.92/+0.65)</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Backbone: Qwen3-next-80B (Open-Weight)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B + W.o. Memory</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">58.98</td><td class="lb-td-num">52.85</td><td class="lb-td-num">57.22</td><td class="lb-td-num">50.13</td><td class="lb-td-num">69.00</td><td class="lb-td-num">67.61</td><td class="lb-td-eff">45.20 / 45.52 / 72.32</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B + MARBLE</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">57.03</td><td class="lb-td-num">52.17</td><td class="lb-td-num">61.62</td><td class="lb-td-num">55.11</td><td class="lb-td-num">67.00</td><td class="lb-td-num">64.38</td><td class="lb-td-eff">46.63 / 42.66 / 68.53</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B + A-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">57.23</td><td class="lb-td-num">52.90</td><td class="lb-td-num">69.10</td><td class="lb-td-num">57.67</td><td class="lb-td-num"><u class="lb-second">71.59</u></td><td class="lb-td-num">71.38</td><td class="lb-td-eff">48.09 / 48.39 / 70.39</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B + LLMA-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">60.65</td><td class="lb-td-num">53.12</td><td class="lb-td-num">67.89</td><td class="lb-td-num">49.54</td><td class="lb-td-num">70.41</td><td class="lb-td-num">69.98</td><td class="lb-td-eff">44.86 / 43.62 / 68.55 (ΔAAS +0.27 / -0.59 / +2.37)</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Backbone: Qwen3-32B-Instruct (Open-Weight)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct + W.o. Memory</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">49.24</td><td class="lb-td-num">48.01</td><td class="lb-td-num">71.56</td><td class="lb-td-num">72.06</td><td class="lb-td-num">71.00</td><td class="lb-td-num">67.87</td><td class="lb-td-eff">44.23 / 72.63 / 66.07</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct + MARBLE</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">48.82</td><td class="lb-td-num">46.76</td><td class="lb-td-num">72.38</td><td class="lb-td-num">70.36</td><td class="lb-td-num"><strong class="lb-best">71.72</strong></td><td class="lb-td-num">69.68</td><td class="lb-td-eff">44.40 / 68.62 / 69.15</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct + A-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">47.05</td><td class="lb-td-num">47.66</td><td class="lb-td-num">73.33</td><td class="lb-td-num">70.82</td><td class="lb-td-num">71.43</td><td class="lb-td-num">71.20</td><td class="lb-td-eff">46.79 / 68.61 / 73.23</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct + LLMA-Mem</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">49.68</td><td class="lb-td-num">49.43</td><td class="lb-td-num">73.17</td><td class="lb-td-num">73.50</td><td class="lb-td-num">70.41</td><td class="lb-td-num">71.06</td><td class="lb-td-eff">46.69 / 73.08 / 76.18 (ΔAAS +1.42/+1.44/+3.19)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 65</td><td class="lb-td-num">&gt; 54.02</td><td class="lb-td-num">&gt; 77.62</td><td class="lb-td-num">&gt; 78.37</td><td class="lb-td-num">&gt; 71.72</td><td class="lb-td-num">&gt; 78.52</td><td class="lb-td-eff">角色私有记忆 + 低冗余跨脑协作超越 LLMA-Mem</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Scaling Teams or Scaling Time?</code> (<code>arXiv:2604.03295</code>, 2026) Table 1. Local memory topology with consolidation interval <code>N=5</code> outperforms Shared (<code>46.79/45.96/48.62</code>) and Hybrid (<code>46.52/40.32/46.92</code>) on Qwen3-32B-Instruct Coding (Table 3).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · External SOTA: Team Size Scaling &amp; Token Efficiency (arXiv:2604.03295 Table 2)</div>
+    <p class="lb-subtable-desc">团队规模扩展效应（1 / 3 / 5 / 7 智能体）：展示平均任务分 <code>Avg TS</code>、平均协作分 <code>Avg CS</code>、综合分 <code>AAS</code> 及单任务平均 Token 消耗 <code>Avg Tokens</code>（原表千分位整数去除逗号以便数值排序）。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Avg TS↑</th><th>Avg CS↑</th><th>AAS↑</th><th>Avg Tokens↓</th><th class="lb-col-eff">Scaling Behavior Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Claude-Sonnet-4.5 (Team Size 1 → 7)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 (Team = 1)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">77.08</td><td class="lb-td-num">49.58</td><td class="lb-td-num">57.78</td><td class="lb-td-num">53549</td><td class="lb-td-eff">Single-agent baseline (1.0× tokens)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 (Team = 3)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">76.89</td><td class="lb-td-num">48.78</td><td class="lb-td-num">58.96</td><td class="lb-td-num">139948</td><td class="lb-td-eff">2.6× token cost vs Team=1</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude-Sonnet-4.5 (Team = 5)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">77.33</u></td><td class="lb-td-num"><strong class="lb-best">58.00</strong></td><td class="lb-td-num"><strong class="lb-best">62.57</strong></td><td class="lb-td-num">279563</td><td class="lb-td-eff">Peak Avg CS (58.00) &amp; AAS (62.57)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude-Sonnet-4.5 (Team = 7)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">78.22</strong></td><td class="lb-td-num">53.11</td><td class="lb-td-num"><u class="lb-second">62.21</u></td><td class="lb-td-num">344323</td><td class="lb-td-eff">Peak Avg TS (78.22), 6.4× token cost</td></tr>
+<tr class="lb-cat-row"><td colspan="7">DeepSeek-V3.2 (Team Size 1 → 7)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (Team = 1)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">72.08</td><td class="lb-td-num">48.13</td><td class="lb-td-num">49.01</td><td class="lb-td-num"><strong class="lb-best">41205</strong></td><td class="lb-td-eff">Lowest token baseline across all models</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (Team = 3)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">72.44</td><td class="lb-td-num">52.00</td><td class="lb-td-num">54.48</td><td class="lb-td-num">116409</td><td class="lb-td-eff">Steady CS (+3.87) &amp; AAS (+5.47) gain</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (Team = 5)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">73.75</td><td class="lb-td-num">50.83</td><td class="lb-td-num">57.76</td><td class="lb-td-num">167755</td><td class="lb-td-eff">Peak Avg TS for DeepSeek-V3.2</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (Team = 7)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">73.33</td><td class="lb-td-num">53.65</td><td class="lb-td-num">58.79</td><td class="lb-td-num">274360</td><td class="lb-td-eff">Peak CS &amp; AAS for DeepSeek-V3.2</td></tr>
+<tr class="lb-cat-row"><td colspan="7">Qwen3-next-80B &amp; Qwen3-32B-Instruct (Team Size 1 → 7)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B (Team = 1)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">60.95</td><td class="lb-td-num">40.71</td><td class="lb-td-num">35.59</td><td class="lb-td-num"><u class="lb-second">44251</u></td><td class="lb-td-eff">Team=3 dips to 57.95 / 35.13 / 34.47 (127,120 tok)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-next-80B (Team = 7)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">75.71</td><td class="lb-td-num">41.43</td><td class="lb-td-num">55.05</td><td class="lb-td-num">275234</td><td class="lb-td-eff">Team=5 achieves 63.33 / 38.75 / 43.27 (192,425 tok)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct (Team = 1)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">72.31</td><td class="lb-td-num">47.44</td><td class="lb-td-num">53.22</td><td class="lb-td-num">45247</td><td class="lb-td-eff">Team=3 peaks TS 72.86 / AAS 59.21 (107,808 tok)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-Instruct (Team = 7)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLMA-Mem (arXiv'26)</span></td><td class="lb-td-num">71.67</td><td class="lb-td-num"><u class="lb-second">54.79</u></td><td class="lb-td-num">60.98</td><td class="lb-td-num">228069</td><td class="lb-td-eff">Team=5 peaks CS 56.96 / AAS 58.45 (216,170 tok)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 78.22</td><td class="lb-td-num">&gt; 58.00</td><td class="lb-td-num">&gt; 62.57</td><td class="lb-td-num">&lt; 140000</td><td class="lb-td-eff">以更少通信 Token 实现超越 5–7 机团队的 TS/CS/AAS 帕累托前沿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Scaling Teams or Scaling Time?</code> (<code>arXiv:2604.03295</code>, 2026) Table 2. All 4 models exhibit non-monotonic returns and steep token inflation (5×–6.4×) when scaling team size from 1 to 7.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

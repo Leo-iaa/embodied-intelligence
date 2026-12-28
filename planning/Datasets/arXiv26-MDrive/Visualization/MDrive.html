@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MDrive">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/MDrive.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('MDrive_overview.png', 'MDrive — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/ucla-mobility/MDrive" target="_blank">GitHub ↗</a></div>
 </header>
@@ -6846,6 +6980,65 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：0（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：225 Closed-Loop Scenarios (InterDrive 46 + Interaction 112 + V2XPnP Real2Sim 67, CARLA 0.9.12)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">MDrive（UCLA, arXiv:2605.10904, May 2026）是面向端到端多车协同闭环驾驶的大规模 CARLA 0.9.12 基准（共 225 个多车场景，系统性拆解“感知共享 Perception Sharing”与“决策协商 Decision Negotiation”在无背景车 <code>MDrive-InterDrive</code> 46 题、NHTSA 交互长尾 <code>MDrive-Interaction</code> 112 题与真实日志 <code>MDrive-V2XPnP</code> Real2Sim 67 题上的真实增益；最新预印本实时统计 0 引，外部刷榜完全空缺）。下表全部数值严格逐字摘录自官方原论文：<strong>Table 6A</strong> 汇总 Table 3 主榜 7 款代表性单车与多车端到端模型在三大子桶与全集平均上的 Driving Score（DS ↑）与 Success Rate（SR % ↑）；<strong>Table 6B</strong> 汇总附录 Tables S4 &amp; S5 在 21 个匹配 <code>MDrive-V2XPnP</code> 场景上的真机可部署性扰动评测（300 ms 系统通信+推理延迟 vs 0.6 m / 0.6° 相对位姿误差），揭示多车协作在时空失配下的脆弱性。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · MDrive Closed-Loop Benchmark Across Three Scenario Buckets (Official Table 3)</div>
+    <p class="lb-subtable-desc">Evaluated in CARLA 0.9.12 at 20 Hz across 225 multi-agent scenarios: MDrive-InterDrive (46, no bg. actors), MDrive-Interaction (112, 11 NHTSA/long-tail categories), and MDrive-V2XPnP (67, Real2Sim dense traffic, avg 83.88 bg. actors). Reports Driving Score (DS ↑) and Success Rate (SR % ↑).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">MDrive-InterDrive (46)</th><th colspan="2" class="lb-super-th">MDrive-Interaction (112)</th><th colspan="2" class="lb-super-th">MDrive-V2XPnP (67)</th><th colspan="2" class="lb-super-th">Overall Avg (225)</th><th rowspan="2" class="lb-col-eff">Cooperation Mode (Perc. / Nego.)</th></tr><tr class="lb-metric-row"><th>DS↑</th><th>SR (%)↑</th><th>DS↑</th><th>SR (%)↑</th><th>DS↑</th><th>SR (%)↑</th><th>DS↑</th><th>SR (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Single-Agent End-to-End Driving Models (MDrive, arXiv'26 Table 3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TCP [71]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">83.55</td><td class="lb-td-num">67.80</td><td class="lb-td-num"><u class="lb-second">75.80</u></td><td class="lb-td-num"><u class="lb-second">55.25</u></td><td class="lb-td-num">71.02</td><td class="lb-td-num">58.70</td><td class="lb-td-num">76.79</td><td class="lb-td-num">60.58</td><td class="lb-td-eff">Perc. Sharing × · Negotiation × (Best single-agent)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LMDrive [72]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">56.74</td><td class="lb-td-num">27.10</td><td class="lb-td-num">57.45</td><td class="lb-td-num">29.08</td><td class="lb-td-num">71.56</td><td class="lb-td-num">69.57</td><td class="lb-td-num">61.92</td><td class="lb-td-num">41.92</td><td class="lb-td-eff">Perc. Sharing × · Negotiation × (LLM E2E)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">UniAD [69]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">57.48</td><td class="lb-td-num">26.40</td><td class="lb-td-num">53.08</td><td class="lb-td-num">31.10</td><td class="lb-td-num">72.55</td><td class="lb-td-num">68.48</td><td class="lb-td-num">61.04</td><td class="lb-td-num">41.99</td><td class="lb-td-eff">Perc. Sharing × · Negotiation ×</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">VAD [70]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">57.49</td><td class="lb-td-num">23.30</td><td class="lb-td-num">48.83</td><td class="lb-td-num">27.14</td><td class="lb-td-num">67.20</td><td class="lb-td-num">66.30</td><td class="lb-td-num">57.84</td><td class="lb-td-num">38.91</td><td class="lb-td-eff">Perc. Sharing × · Negotiation ×</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Multi-Agent Cooperative Driving Models (MDrive, arXiv'26 Table 3)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoDriving [30]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">83.99</u></td><td class="lb-td-num">66.10</td><td class="lb-td-num"><strong class="lb-best">79.06</strong></td><td class="lb-td-num"><strong class="lb-best">70.53</strong></td><td class="lb-td-num"><strong class="lb-best">84.97</strong></td><td class="lb-td-num"><strong class="lb-best">82.84</strong></td><td class="lb-td-num"><strong class="lb-best">82.67</strong></td><td class="lb-td-num"><strong class="lb-best">73.16</strong></td><td class="lb-td-eff">Perc. Sharing ✓ · Negotiation × (Overall SOTA)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver [20]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">85.29</strong></td><td class="lb-td-num"><strong class="lb-best">76.85</strong></td><td class="lb-td-num">67.91</td><td class="lb-td-num">51.93</td><td class="lb-td-num"><u class="lb-second">78.27</u></td><td class="lb-td-num"><u class="lb-second">75.37</u></td><td class="lb-td-num"><u class="lb-second">77.16</u></td><td class="lb-td-num"><u class="lb-second">68.05</u></td><td class="lb-td-eff">Perc. Sharing ✓ · LLM Negotiation ✓ (#1 on InterDrive)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver* (Rule-based) [20]</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">83.77</td><td class="lb-td-num"><u class="lb-second">75.10</u></td><td class="lb-td-num">66.70</td><td class="lb-td-num">53.65</td><td class="lb-td-num">77.89</td><td class="lb-td-num">73.13</td><td class="lb-td-num">76.12</td><td class="lb-td-num">67.29</td><td class="lb-td-eff">Perc. Sharing ✓ · Rule-based Negotiation ✓</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 85.29</td><td class="lb-td-num">&gt; 76.85</td><td class="lb-td-num">&gt; 79.06</td><td class="lb-td-num">&gt; 70.53</td><td class="lb-td-num">&gt; 84.97</td><td class="lb-td-num">&gt; 82.84</td><td class="lb-td-num">&gt; 82.67</td><td class="lb-td-num">&gt; 73.16</td><td class="lb-td-eff">Unify Perc. Sharing + Context-Aware Negotiation without dense-traffic distraction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：MDrive (Coscoy et al., UCLA, arXiv:2605.10904, May 2026) Table 3。关键发现：在无背景车的 <code>MDrive-InterDrive</code> 中 LLM 协商（CoLMDriver 85.29 DS / 76.85% SR）领先全场；但在含复杂背景交通的 <code>MDrive-Interaction</code> 与 <code>MDrive-V2XPnP</code> 中，LLM 协商易受背景干扰而退化，反被纯感知共享基线 <code>CoDriving</code>（总均 82.67 DS / 73.16% SR）大幅反超。另据 Fig. 7(a) 人工接管对比（代表性路口死锁场景）：Human 达 100 DS / 100% SR，而 CoLMDriver 为 87 DS / 79% SR。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Real-World Deployability Under System Latency &amp; Pose Error (Official Tables S4 &amp; S5)</div>
+    <p class="lb-subtable-desc">Evaluated on 21 matched MDrive-V2XPnP scenarios comparing clean baseline against (1) System Latency: 6-tick (300 ms at 20 Hz) V2X delay + real-time wall-clock inference delay; and (2) Pose Error: zero-mean Gaussian relative pose noise (σ = 0.6 m position, σ = 0.6° rotation).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Clean Baseline (21 Scenes)</th><th colspan="2" class="lb-super-th">System Latency (300 ms + Infer.)</th><th colspan="2" class="lb-super-th">Pose Error (σ=0.6m, 0.6°)</th><th rowspan="2" class="lb-col-eff">ΔDS Sensitivity &amp; IS Stability</th></tr><tr class="lb-metric-row"><th>DS↑</th><th>SR (%)↑</th><th>DS↑</th><th>SR (%)↑</th><th>DS↑</th><th>SR (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Multi-Agent Cooperative Systems Under Perturbations (MDrive Tables S4 &amp; S5)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoDriving</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">92.85</strong></td><td class="lb-td-num"><strong class="lb-best">88.10</strong></td><td class="lb-td-num"><strong class="lb-best">84.59</strong></td><td class="lb-td-num"><strong class="lb-best">83.33</strong></td><td class="lb-td-num"><strong class="lb-best">92.55</strong></td><td class="lb-td-num"><strong class="lb-best">88.10</strong></td><td class="lb-td-eff">Latency ΔDS -8.26 · Pose ΔDS -0.30 (Pose-robust, RC 97.10→86.62/96.28)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">79.43</u></td><td class="lb-td-num"><u class="lb-second">71.43</u></td><td class="lb-td-num"><u class="lb-second">78.76</u></td><td class="lb-td-num"><u class="lb-second">69.05</u></td><td class="lb-td-num"><u class="lb-second">75.70</u></td><td class="lb-td-num"><u class="lb-second">57.14</u></td><td class="lb-td-eff">Latency ΔDS -0.67 · Pose ΔDS -3.73 (Pose ΔSR -14.29 pp)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver* (Rule-based)</td><td class="lb-td-source"><span class="lb-src-pill">MDrive (arXiv'26)</span></td><td class="lb-td-num">78.79</td><td class="lb-td-num"><u class="lb-second">71.43</u></td><td class="lb-td-num">72.84</td><td class="lb-td-num">64.29</td><td class="lb-td-num">70.63</td><td class="lb-td-num"><u class="lb-second">57.14</u></td><td class="lb-td-eff">Latency ΔDS -5.96 · Pose ΔDS -8.16 (Brittle to both timing &amp; geometry)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Uncertainty-Aware V2X Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 92.85</td><td class="lb-td-num">&gt; 88.1</td><td class="lb-td-num">&gt; 84.59</td><td class="lb-td-num">&gt; 83.33</td><td class="lb-td-num">&gt; 92.55</td><td class="lb-td-num">&gt; 88.1</td><td class="lb-td-eff">Preserve DS &gt; 90 &amp; SR &gt; 85 simultaneously under 300ms latency &amp; 0.6m pose noise</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：MDrive (arXiv:2605.10904) Appendix E.1 Table S4（系统时延）与 Table S5（相对位姿噪声），均在相同 21 个 MDrive-V2XPnP 场景上评估。三者的 Infraction Score（IS）在 Clean / Latency / Pose Err. 下分别为 CoDriving 0.942 / 0.912 / 0.942、CoLMDriver 0.935 / 0.936 / 0.935、CoLMDriver* 0.931 / 0.943 / 0.934。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

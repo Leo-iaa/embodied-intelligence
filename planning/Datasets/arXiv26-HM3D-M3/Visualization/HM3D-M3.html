@@ -2911,6 +2911,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2925,6 +3058,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=HM3D-M3">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('HM3D-M3_overview.png', 'HM3D-M3 — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/NJU-R-L-Group-Embodied-Lab/hm3d-m3-code" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/skyhyding/HM3D-M3" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -4773,6 +4907,71 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../arXiv26-Huddle/Visualization/Huddle.html">下一个：Huddle →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：0（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：HM3D-M³ Validation Split (1,000 Episodes · Multi-Agent · Unordered Multi-Goal · ON/TN/IIN)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单全部数据均严格提取自 HM3D-M³ 官方论文（arXiv:2610.20121，2026 年 10 月发布）原文 TABLE II 与 TABLE III，在 1,000 局 HM3D 多房间开放词表三模态（ObjectNav ON / TextNav TN / InstanceImageNav IIN）无序多目标导航验证集上，完整对比 4 类经典多机导航基线（VLFM、EGO-Swarm、Co-NavGPT2、DM³-Nav）与官方提出的 HiGA（学习型目标分配）及 LaViRA-M³（共享目标板 + 进度分析），并附核心协同机制消融表。截至 2026-12-28 OpenAlex 实时检索，HM3D-M³ 引用量为 0，外部独立刷榜方法数为 0。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Main Multi-Agent Multi-Modal Navigation Results (TABLE II)</div>
+    <p class="lb-subtable-desc">Evaluation on the HM3D-M³ validation split (1,000 episodes). SR = goal-level success rate (%), SPL = makespan-normalized SPL (%), ON / TN / IIN = per-modality found rates (%).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Overall Performance (%)</th><th colspan="3" class="lb-super-th">Per-Modality Found Rate (%)</th><th rowspan="2" class="lb-col-eff">Coordination Mechanism</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>SPL (%)↑</th><th>ON (%)↑</th><th>TN (%)↑</th><th>IIN (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">Prior Multi-Agent Navigation Baselines (Evaluated on HM3D-M³)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">VLFM</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">16.1</td><td class="lb-td-num"><u class="lb-second">11.8</u></td><td class="lb-td-num">24.5</td><td class="lb-td-num">17.7</td><td class="lb-td-num">5.9</td><td class="lb-td-eff">Independent agents on a shared map</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">EGO-Swarm</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">23.7</td><td class="lb-td-num">10.7</td><td class="lb-td-num">35.5</td><td class="lb-td-num">28.0</td><td class="lb-td-num">7.5</td><td class="lb-td-eff">Geometric dispersion</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Co-NavGPT2</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">24.5</td><td class="lb-td-num">9.4</td><td class="lb-td-num">37.3</td><td class="lb-td-num">28.8</td><td class="lb-td-num">7.6</td><td class="lb-td-eff">Centralized VLM frontier allocation</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DM³-Nav</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">26.6</td><td class="lb-td-num">9.9</td><td class="lb-td-num">35.9</td><td class="lb-td-num">30.4</td><td class="lb-td-num">14.2</td><td class="lb-td-eff">Decentralized intent broadcasting</td></tr>
+<tr class="lb-cat-row"><td colspan="8">HM3D-M³ Official Proposed Frameworks</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HiGA (Official Proposed)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">37.9</u></td><td class="lb-td-num">7.1</td><td class="lb-td-num"><strong class="lb-best">53.0</strong></td><td class="lb-td-num"><u class="lb-second">40.2</u></td><td class="lb-td-num"><u class="lb-second">18.8</u></td><td class="lb-td-eff">Learned goal assignment (best ON, low SPL)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">LaViRA-M³ (Official SOTA)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">41.0</strong></td><td class="lb-td-num"><strong class="lb-best">20.3</strong></td><td class="lb-td-num"><u class="lb-second">38.6</u></td><td class="lb-td-num"><strong class="lb-best">40.9</strong></td><td class="lb-td-num"><strong class="lb-best">41.4</strong></td><td class="lb-td-eff">Shared goal board and progress analysis</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 41.0</td><td class="lb-td-num">&gt; 20.3</td><td class="lb-td-num">&gt; 53.0</td><td class="lb-td-num">&gt; 40.9</td><td class="lb-td-num">&gt; 41.4</td><td class="lb-td-eff">Unify HiGA-level ON recall (53.0%+) with LaViRA-M³ IIN precision &amp; high SPL (&gt;25%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: HM3D-M³ (arXiv:2610.20121) TABLE II (1,000 validation episodes). Prior methods (VLFM, EGO-Swarm, Co-NavGPT2, DM³-Nav) were adapted and evaluated by the HM3D-M³ authors under the unified multi-modal protocol. External citing SOTA count: 0 (0 OpenAlex citations as of 2026-12-28).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Assignment Strategy &amp; Coordination Channel Ablations (TABLE III)</div>
+    <p class="lb-subtable-desc">Component ablations on HM3D-M³ val split quantifying HiGA goal-assignment learning (random / rule / BC / DAgger) and LaViRA-M³ shared goal board (SG) &amp; shared progress (SP) channels.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Overall Performance (%)</th><th colspan="3" class="lb-super-th">Per-Modality Found Rate (%)</th><th rowspan="2" class="lb-col-eff">Ablation Component Note</th></tr><tr class="lb-metric-row"><th>SR (%)↑</th><th>SPL (%)↑</th><th>ON (%)↑</th><th>TN (%)↑</th><th>IIN (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">HiGA · Goal Assignment Strategy (Fixed Navigation Policy)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HiGA (random assignment)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">16.8</td><td class="lb-td-num">2.7</td><td class="lb-td-num">22.7</td><td class="lb-td-num">17.3</td><td class="lb-td-num">8.3</td><td class="lb-td-eff">Random goal allocation baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HiGA (rule-based assignment)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">21.6</td><td class="lb-td-num">4.3</td><td class="lb-td-num">29.5</td><td class="lb-td-num">19.7</td><td class="lb-td-num">11.3</td><td class="lb-td-eff">Heuristic assignment baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HiGA-BC</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">34.1</td><td class="lb-td-num">6.0</td><td class="lb-td-num"><u class="lb-second">44.7</u></td><td class="lb-td-num"><strong class="lb-best">41.7</strong></td><td class="lb-td-num">14.3</td><td class="lb-td-eff">Behavior cloning (highest TN 41.7%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HiGA-DAgger</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">37.9</u></td><td class="lb-td-num">7.1</td><td class="lb-td-num"><strong class="lb-best">53.0</strong></td><td class="lb-td-num">40.2</td><td class="lb-td-num">18.8</td><td class="lb-td-eff">Interactive DAgger assignment (full HiGA)</td></tr>
+<tr class="lb-cat-row"><td colspan="8">LaViRA-M³ · Coordination Channel &amp; Camera Ablations</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">LaViRA-M³ (Full)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">41.0</strong></td><td class="lb-td-num">20.3</td><td class="lb-td-num">38.6</td><td class="lb-td-num"><u class="lb-second">40.9</u></td><td class="lb-td-num"><strong class="lb-best">41.4</strong></td><td class="lb-td-eff">Full Shared Goal board (SG) + Shared Progress (SP)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LaViRA-M³ (w/o SP)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">37.3</td><td class="lb-td-num">17.2</td><td class="lb-td-num">35.6</td><td class="lb-td-num">36.2</td><td class="lb-td-num"><u class="lb-second">39.8</u></td><td class="lb-td-eff">Removing Shared Progress drops SR &amp; SPL</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LaViRA-M³ (w/o SG)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">33.2</td><td class="lb-td-num"><u class="lb-second">21.6</u></td><td class="lb-td-num">38.6</td><td class="lb-td-num">26.8</td><td class="lb-td-num">33.8</td><td class="lb-td-eff">Removing Shared Goal board hurts TN/IIN sharply</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LaViRA-M³ (w/ HiGA camera)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">29.6</td><td class="lb-td-num"><strong class="lb-best">23.0</strong></td><td class="lb-td-num">32.6</td><td class="lb-td-num">27.6</td><td class="lb-td-num">27.8</td><td class="lb-td-eff">Highest SPL (23.0%) but -11.4% SR drop</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LaViRA-M³ (w/o SG + SP)</td><td class="lb-td-source"><span class="lb-src-pill">HM3D-M³ (arXiv'26)</span></td><td class="lb-td-num">29.3</td><td class="lb-td-num">18.8</td><td class="lb-td-num">30.3</td><td class="lb-td-num">26.0</td><td class="lb-td-num">30.1</td><td class="lb-td-eff">No coordination channels (-11.7% SR vs Full)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 41.0</td><td class="lb-td-num">&gt; 23.0</td><td class="lb-td-num">&gt; 53.0</td><td class="lb-td-num">&gt; 41.7</td><td class="lb-td-num">&gt; 41.4</td><td class="lb-td-eff">Decentralized cross-modal memory sync eliminating redundant multi-room search</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: HM3D-M³ (arXiv:2610.20121) TABLE III. SG = Shared Goal board, SP = Shared Progress analysis. Demonstrates that removing both coordination channels (w/o SG + SP) degrades SR by 11.7 percentage points (41.0% → 29.3%).</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

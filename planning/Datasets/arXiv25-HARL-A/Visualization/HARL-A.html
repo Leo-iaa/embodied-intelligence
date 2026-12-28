@@ -3146,6 +3146,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -3160,6 +3293,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">3. 多脑流程树</a>
     <a href="#assets-repro">4. 本地资产</a>
     <a href="#real-records">5. 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext">
     <a class="ext-pill gh" href="https://github.com/DIRECTLab/IsaacLab-HARL" target="_blank" rel="noopener">GitHub 源码</a>
@@ -6115,6 +6249,60 @@ class MinitankAdversarialEnvCfg(DirectMARLEnvCfg):
       </div>
     </div>
   </section>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：4（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：3 Adversarial Suites (Sumo / Soccer / 3D Galaga, 1,000 Eval Envs, 10^10 Steps)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code> 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO / QTRAN 等多算法刷榜提供标准起点。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Official HARL-A Adversarial Training Regimes &amp; Convergence Findings (arXiv:2510.01264v2, Fig. 6 &amp; Sec. V)</div>
+    <p class="lb-subtable-desc">Evaluated on NVIDIA RTX PRO 6000 Blackwell GPUs up to 10^10 training steps; each checkpoint is evaluated across 1,000 parallel environments against the fixed initial baseline policy. Because the paper reports win-rate curves only (Fig. 6) without a numerical table, cells strictly document verbatim findings.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>3D Galaga (MiniTank)</th><th>Sumo (Hetero 2v2)</th><th>Soccer (Hetero 1v1)</th><th>Critic Design</th><th class="lb-col-eff">Training Regime &amp; Emergent Findings (Sec. V)</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Official HAPPO Adversarial &amp; Baseline Regimes (HARL-A, arXiv:2510.01264v2 Fig. 6)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">HAPPO-Adv (Adversarial / Leapfrog)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">Converged (Fast, Fig. 6)</td><td class="lb-td-num">Converged + Roles (Fig. 6–7)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Team-Isolated Critics</td><td class="lb-td-eff">10^10 steps · Emergent leg-targeting (rover) &amp; limb-dragging (quadruped)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HAPPO (Fixed-Opponent Baseline)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Converged (Fig. 6)</td><td class="lb-td-num">Team-Isolated Critics</td><td class="lb-td-eff">10^10 steps · Exploits static baseline policy (no co-evolution)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HAPPO (Shared-Critic Ablation)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">Starting Ckpt Only (Tab. II)</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num">Shared Critic (Collapses)</td><td class="lb-td-eff">Sec. III-B: V(s_t) → 0 in zero-sum rewards; HF ablation checkpoint provided</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Algorithm / Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">Exact Win % + Cross-Play</td><td class="lb-td-num">Exact Win % + Elo</td><td class="lb-td-num">Exact Win % + Elo</td><td class="lb-td-num">Beyond HAPPO (e.g. HATRPO / VGN)</td><td class="lb-td-eff">Establish first multi-algorithm numerical leaderboard &amp; cross-play exploitability matrix</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：HARL-A (Peterson et al., arXiv:2510.01264v2) Section III-B、Section V-A/B/C、Section VIII 与 Fig. 6–8。原文明确说明目前仅内置 HAPPO 一种算法且仅以 Fig. 6 曲线汇报相对固定初始策略的胜率，未给出数值表格；GPU 吞吐量方面（Fig. 8 &amp; Sec. V-C），4 机异构 Sumo 在约 5,000 并行环境达到吞吐饱和，单机 Stage 1 可扩展至 10,000+ 环境。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Official HARL-A Benchmark Suite &amp; Hugging Face Pretrained Policy Coverage (arXiv:2510.01264v2, Table II)</div>
+    <p class="lb-subtable-desc">Verbatim summary of the 16 open-source IsaacLab environments and Hugging Face checkpoints grouped by benchmark category (Starting = initialization policy available; Trained = fully trained policy available).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Envs (Tab. II)</th><th>Starting Ckpt</th><th>Trained Ckpt</th><th>Morphologies</th><th class="lb-col-eff">Key Environment IDs (Verbatim Table II)</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Official Benchmark Task Categories (HARL-A, arXiv:2510.01264v2 Table II)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Sumo (Contact-Rich Pushing)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">4 / 7 YES</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Sumo-Stage2-Hetero-v0 (YES/YES), Hetero-By-Team, Same-Critic variants</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Soccer (Ball-Skill Competition)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">7</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">5 / 7 YES</td><td class="lb-td-num">Anymal C + Leatherback</td><td class="lb-td-eff">Leatherback-Stage1/2, AnymalC Stage0/1/2, AnymalC-VS-Leatherback</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">3D Galaga (Pursuit &amp; Interception)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">MiniTank + Quadrotor Drone</td><td class="lb-td-eff">Minitank-Adversarial-Direct-v0 (YES/YES, 0.02-rad laser cone)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Multi-Agent Locomotion (Base)</td><td class="lb-td-source"><span class="lb-src-pill">HARL-A (arXiv'25/26)</span></td><td class="lb-td-num">1</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">1 / 1 YES</td><td class="lb-td-num">Multi-Agent Anymal C</td><td class="lb-td-eff">Isaac-Multi-Agent-Flat-AnymalC-Direct-v0 (YES/YES)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：HARL-A (arXiv:2510.01264v2) Table II（共 16 项环境，其中 11 项提供完全训练好的 Trained 权重，12 项提供课程起始 Starting 权重，托管于 Hugging Face）。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div id="lightboxModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.86);z-index:9999;align-items:center;justify-content:center;padding:24px;" onclick="this.style.display='none'">

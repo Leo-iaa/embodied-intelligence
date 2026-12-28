@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MECoBench">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('MECoBench_overview.png', 'MECoBench — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/q-i-n-g/MECoBench" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/q-i-n-g/MECoBench" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -4810,6 +4944,111 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../arXiv26-ObserveSharePredict/Visualization/ObserveSharePredict.html">下一个：ObserveSharePredict →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：6（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：192 3D Multimodal Tasks (VirtualHome · Parallel &amp; Sequential · 1–5 Agents)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单全部数据均严格提取自 MECoBench 官方论文（arXiv:2606.31966，2026 年 6 月发布）原文 Table 8、Table 12 与 Table 14，涵盖 15 款前沿闭源与开源多模态大模型（MLLMs）在 VirtualHome 3D 室内多房间环境中的 2-Agent 并行/串行协作表现、四类通信协议（Broadcast / Discuss / Leader / No Comm）对比以及无位置先验（Without Location Prior）探索瓶颈测试。截至 2026-12-28 OpenAlex 实时引文检索，MECoBench 当前累计引用量为 6 篇，已核实外部独立刷榜方法数为 0，当前榜单由官方 15 模型系统评测构成初始 SOTA 基准线。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Main 2-Agent Multimodal Collaboration Results (Normal Setting, Broadcast)</div>
+    <p class="lb-subtable-desc">Default 2-agent broadcast setting across Parallel (independent) and Sequential (interdependent cross-room handover) tasks (MECoBench Table 8). Scores reported in [0, 1] scale.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">Parallel Task (2-Agent)</th><th colspan="3" class="lb-super-th">Sequential Task (2-Agent)</th><th colspan="2" class="lb-super-th">2-Agent Average</th><th rowspan="2" class="lb-col-eff">1-Agent Parallel Ref. (SR / CR / AUC)</th></tr><tr class="lb-metric-row"><th>SR↑</th><th>CR↑</th><th>AUC↑</th><th>SR↑</th><th>CR↑</th><th>AUC↑</th><th>Avg. SR↑</th><th>Avg. CR↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Closed-Source MLLMs (Zero-Shot · 2-Agent Broadcast)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">GPT-5.4</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.896</td><td class="lb-td-num">0.969</td><td class="lb-td-num">0.731</td><td class="lb-td-num"><u class="lb-second">0.771</u></td><td class="lb-td-num"><strong class="lb-best">0.914</strong></td><td class="lb-td-num"><strong class="lb-best">0.655</strong></td><td class="lb-td-num"><strong class="lb-best">0.834</strong></td><td class="lb-td-num"><strong class="lb-best">0.942</strong></td><td class="lb-td-eff">1-Ag Par: 0.854 / 0.960 / 0.788</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5-mini (gpt-5.4-mini)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">0.917</u></td><td class="lb-td-num"><u class="lb-second">0.982</u></td><td class="lb-td-num"><strong class="lb-best">0.776</strong></td><td class="lb-td-num">0.719</td><td class="lb-td-num">0.901</td><td class="lb-td-num"><u class="lb-second">0.624</u></td><td class="lb-td-num">0.818</td><td class="lb-td-num"><strong class="lb-best">0.942</strong></td><td class="lb-td-eff">1-Ag Par: 0.906 / 0.974 / 0.793</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-Pro</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.771</td><td class="lb-td-num">0.937</td><td class="lb-td-num">0.606</td><td class="lb-td-num">0.573</td><td class="lb-td-num">0.824</td><td class="lb-td-num">0.472</td><td class="lb-td-num">0.672</td><td class="lb-td-num">0.881</td><td class="lb-td-eff">1-Ag Par: 0.802 / 0.927 / 0.645</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Open-Source MLLMs (Zero-Shot · 2-Agent Broadcast)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.833</td><td class="lb-td-num">0.945</td><td class="lb-td-num">0.688</td><td class="lb-td-num"><strong class="lb-best">0.823</strong></td><td class="lb-td-num"><u class="lb-second">0.904</u></td><td class="lb-td-num">0.620</td><td class="lb-td-num"><u class="lb-second">0.828</u></td><td class="lb-td-num"><u class="lb-second">0.925</u></td><td class="lb-td-eff">1-Ag Par: 0.833 / 0.921 / 0.703</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-27B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">0.938</strong></td><td class="lb-td-num">0.969</td><td class="lb-td-num">0.726</td><td class="lb-td-num">0.698</td><td class="lb-td-num">0.872</td><td class="lb-td-num">0.587</td><td class="lb-td-num">0.818</td><td class="lb-td-num">0.921</td><td class="lb-td-eff">1-Ag Par: 0.844 / 0.950 / 0.760</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">0.938</strong></td><td class="lb-td-num"><strong class="lb-best">0.985</strong></td><td class="lb-td-num"><u class="lb-second">0.764</u></td><td class="lb-td-num">0.615</td><td class="lb-td-num">0.844</td><td class="lb-td-num">0.558</td><td class="lb-td-num">0.777</td><td class="lb-td-num">0.915</td><td class="lb-td-eff">1-Ag Par: 0.854 / 0.924 / 0.721</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-26B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.812</td><td class="lb-td-num">0.944</td><td class="lb-td-num">0.644</td><td class="lb-td-num">0.688</td><td class="lb-td-num">0.839</td><td class="lb-td-num">0.556</td><td class="lb-td-num">0.750</td><td class="lb-td-num">0.892</td><td class="lb-td-eff">1-Ag Par: 0.760 / 0.867 / 0.636</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.802</td><td class="lb-td-num">0.934</td><td class="lb-td-num">0.694</td><td class="lb-td-num">0.365</td><td class="lb-td-num">0.620</td><td class="lb-td-num">0.393</td><td class="lb-td-num">0.584</td><td class="lb-td-num">0.777</td><td class="lb-td-eff">1-Ag Par: 0.583 / 0.753 / 0.542</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-235B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.667</td><td class="lb-td-num">0.896</td><td class="lb-td-num">0.649</td><td class="lb-td-num">0.354</td><td class="lb-td-num">0.675</td><td class="lb-td-num">0.451</td><td class="lb-td-num">0.511</td><td class="lb-td-num">0.786</td><td class="lb-td-eff">1-Ag Par: 0.656 / 0.855 / 0.648</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">InternVL-3.5-241B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.719</td><td class="lb-td-num">0.914</td><td class="lb-td-num">0.594</td><td class="lb-td-num">0.031</td><td class="lb-td-num">0.267</td><td class="lb-td-num">0.180</td><td class="lb-td-num">0.375</td><td class="lb-td-num">0.591</td><td class="lb-td-eff">1-Ag Par: 0.833 / 0.946 / 0.728</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">InternVL-3.5-38B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.594</td><td class="lb-td-num">0.830</td><td class="lb-td-num">0.553</td><td class="lb-td-num">0.135</td><td class="lb-td-num">0.429</td><td class="lb-td-num">0.280</td><td class="lb-td-num">0.365</td><td class="lb-td-num">0.630</td><td class="lb-td-eff">1-Ag Par: 0.677 / 0.875 / 0.659</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GLM-4.6V</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.719</td><td class="lb-td-num">0.895</td><td class="lb-td-num">0.600</td><td class="lb-td-num">0.010</td><td class="lb-td-num">0.283</td><td class="lb-td-num">0.188</td><td class="lb-td-num">0.365</td><td class="lb-td-num">0.589</td><td class="lb-td-eff">1-Ag Par: 0.594 / 0.825 / 0.501</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.458</td><td class="lb-td-num">0.770</td><td class="lb-td-num">0.535</td><td class="lb-td-num">0.073</td><td class="lb-td-num">0.332</td><td class="lb-td-num">0.208</td><td class="lb-td-num">0.266</td><td class="lb-td-num">0.551</td><td class="lb-td-eff">1-Ag Par: 0.354 / 0.620 / 0.419</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-4 Scout</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.250</td><td class="lb-td-num">0.543</td><td class="lb-td-num">0.380</td><td class="lb-td-num">0.042</td><td class="lb-td-num">0.225</td><td class="lb-td-num">0.163</td><td class="lb-td-num">0.146</td><td class="lb-td-num">0.384</td><td class="lb-td-eff">1-Ag Par: 0.250 / 0.467 / 0.345</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GLM-4.6V-Flash</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.125</td><td class="lb-td-num">0.456</td><td class="lb-td-num">0.316</td><td class="lb-td-num">0.000</td><td class="lb-td-num">0.090</td><td class="lb-td-num">0.060</td><td class="lb-td-num">0.063</td><td class="lb-td-num">0.273</td><td class="lb-td-eff">1-Ag Par: 0.094 / 0.351 / 0.271</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.938</td><td class="lb-td-num">&gt; 0.985</td><td class="lb-td-num">&gt; 0.776</td><td class="lb-td-num">&gt; 0.823</td><td class="lb-td-num">&gt; 0.914</td><td class="lb-td-num">&gt; 0.655</td><td class="lb-td-num">&gt; 0.834</td><td class="lb-td-num">&gt; 0.942</td><td class="lb-td-eff">Eliminate grab conflicts (22.9% freq.) &amp; false completion propagation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 8 &amp; Table 6. SR = Success Rate, CR = Completion Rate, AUC = progress-over-steps area under curve (all in [0, 1]). 1-Agent sequential tasks are N/A (cross-room handover requires 2 agents). External citing SOTA count: 0 (6 OpenAlex citations as of 2026-12-28).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Communication Protocol Comparison (Broadcast / Discuss / Leader / No Comm)</div>
+    <p class="lb-subtable-desc">Impact of explicit coordination topology on task success, token cost, conflict action rate (CAR), and handover failure rate (HFR) (MECoBench Table 12).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">Parallel Task</th><th colspan="4" class="lb-super-th">Sequential Task</th><th rowspan="2" class="lb-col-eff">Par. DOL / Seq. Spatial Err</th></tr><tr class="lb-metric-row"><th>SR↑</th><th>CR↑</th><th>Tokens↓</th><th>CAR↓</th><th>SR↑</th><th>CR↑</th><th>Tokens↓</th><th>HFR↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Closed-Source MLLM (GPT-5.4)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5.4 (Broadcast)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">0.900</strong></td><td class="lb-td-num"><u class="lb-second">0.961</u></td><td class="lb-td-num">4331.9</td><td class="lb-td-num">0.015</td><td class="lb-td-num">0.767</td><td class="lb-td-num">0.904</td><td class="lb-td-num">7328.1</td><td class="lb-td-num">0.228</td><td class="lb-td-eff">DOL: 0.773 | Spat.Err: 0.017</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5.4 (Discuss)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.767</td><td class="lb-td-num">0.932</td><td class="lb-td-num">6266.6</td><td class="lb-td-num"><strong class="lb-best">0.001</strong></td><td class="lb-td-num">0.767</td><td class="lb-td-num">0.911</td><td class="lb-td-num">7619.3</td><td class="lb-td-num"><u class="lb-second">0.177</u></td><td class="lb-td-eff">DOL: 0.717 | Spat.Err: 0.021</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5.4 (Leader)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.784</td><td class="lb-td-num">0.934</td><td class="lb-td-num">6558.6</td><td class="lb-td-num">0.009</td><td class="lb-td-num">0.767</td><td class="lb-td-num">0.870</td><td class="lb-td-num">8085.5</td><td class="lb-td-num">0.223</td><td class="lb-td-eff">DOL: 0.883 | Spat.Err: 0.023</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Open-Source MLLMs (Gemma4-31B / Qwen3-VL)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Gemma4-31B (Leader)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">0.865</u></td><td class="lb-td-num"><strong class="lb-best">0.964</strong></td><td class="lb-td-num">6863.0</td><td class="lb-td-num"><u class="lb-second">0.003</u></td><td class="lb-td-num"><strong class="lb-best">0.854</strong></td><td class="lb-td-num"><strong class="lb-best">0.963</strong></td><td class="lb-td-num">8723.5</td><td class="lb-td-num"><strong class="lb-best">0.138</strong></td><td class="lb-td-eff">DOL: 0.840 | Spat.Err: 0.016</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B (Broadcast)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.833</td><td class="lb-td-num">0.945</td><td class="lb-td-num">5381.8</td><td class="lb-td-num">0.019</td><td class="lb-td-num"><u class="lb-second">0.823</u></td><td class="lb-td-num">0.904</td><td class="lb-td-num">8042.4</td><td class="lb-td-num">0.322</td><td class="lb-td-eff">DOL: 0.794 | Spat.Err: 0.038</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B (Discuss)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.802</td><td class="lb-td-num">0.855</td><td class="lb-td-num">6852.5</td><td class="lb-td-num"><strong class="lb-best">0.001</strong></td><td class="lb-td-num">0.812</td><td class="lb-td-num"><u class="lb-second">0.922</u></td><td class="lb-td-num">8978.3</td><td class="lb-td-num">0.224</td><td class="lb-td-eff">DOL: 0.731 | Spat.Err: 0.025</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B (No Comm)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.719</td><td class="lb-td-num">0.863</td><td class="lb-td-num">3577.4</td><td class="lb-td-num">0.023</td><td class="lb-td-num">0.177</td><td class="lb-td-num">0.464</td><td class="lb-td-num">4539.7</td><td class="lb-td-num">0.486</td><td class="lb-td-eff">DOL: 0.706 | Spat.Err: 0.297</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL (Leader)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.833</td><td class="lb-td-num">0.938</td><td class="lb-td-num">5964.7</td><td class="lb-td-num">0.012</td><td class="lb-td-num">0.396</td><td class="lb-td-num">0.622</td><td class="lb-td-num">7516.5</td><td class="lb-td-num">0.378</td><td class="lb-td-eff">DOL: 0.855 | Spat.Err: 0.046</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL (Broadcast)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.802</td><td class="lb-td-num">0.934</td><td class="lb-td-num">4682.0</td><td class="lb-td-num">0.020</td><td class="lb-td-num">0.365</td><td class="lb-td-num">0.620</td><td class="lb-td-num">6749.4</td><td class="lb-td-num">0.294</td><td class="lb-td-eff">DOL: 0.802 | Spat.Err: 0.166</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL (Discuss)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.808</td><td class="lb-td-num">0.929</td><td class="lb-td-num">6351.7</td><td class="lb-td-num"><u class="lb-second">0.003</u></td><td class="lb-td-num">0.333</td><td class="lb-td-num">0.583</td><td class="lb-td-num">8324.3</td><td class="lb-td-num">0.304</td><td class="lb-td-eff">DOL: 0.818 | Spat.Err: 0.100</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL (No Comm)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.583</td><td class="lb-td-num">0.802</td><td class="lb-td-num"><strong class="lb-best">3017.7</strong></td><td class="lb-td-num">0.028</td><td class="lb-td-num">0.073</td><td class="lb-td-num">0.325</td><td class="lb-td-num"><u class="lb-second">3559.0</u></td><td class="lb-td-num">0.733</td><td class="lb-td-eff">DOL: 0.629 | Spat.Err: 0.451</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL (Leader)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.490</td><td class="lb-td-num">0.785</td><td class="lb-td-num">5701.5</td><td class="lb-td-num">0.005</td><td class="lb-td-num">0.052</td><td class="lb-td-num">0.332</td><td class="lb-td-num">7161.4</td><td class="lb-td-num">0.658</td><td class="lb-td-eff">DOL: 0.642 | Spat.Err: 0.223</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL (Broadcast)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.458</td><td class="lb-td-num">0.770</td><td class="lb-td-num">4585.4</td><td class="lb-td-num">0.010</td><td class="lb-td-num">0.073</td><td class="lb-td-num">0.332</td><td class="lb-td-num">6788.2</td><td class="lb-td-num">0.662</td><td class="lb-td-eff">DOL: 0.676 | Spat.Err: 0.312</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL (Discuss)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.458</td><td class="lb-td-num">0.783</td><td class="lb-td-num">7206.1</td><td class="lb-td-num">0.011</td><td class="lb-td-num">0.021</td><td class="lb-td-num">0.283</td><td class="lb-td-num">8934.5</td><td class="lb-td-num">0.601</td><td class="lb-td-eff">DOL: 0.702 | Spat.Err: 0.319</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL (No Comm)</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.274</td><td class="lb-td-num">0.552</td><td class="lb-td-num"><u class="lb-second">3310.1</u></td><td class="lb-td-num">0.017</td><td class="lb-td-num">0.042</td><td class="lb-td-num">0.182</td><td class="lb-td-num"><strong class="lb-best">3475.1</strong></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">DOL: 0.357 | Spat.Err: 0.613</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.900</td><td class="lb-td-num">&gt; 0.964</td><td class="lb-td-num">&lt; 4331.9</td><td class="lb-td-num">0.000</td><td class="lb-td-num">&gt; 0.854</td><td class="lb-td-num">&gt; 0.963</td><td class="lb-td-num">&lt; 6749.4</td><td class="lb-td-num">&lt; 0.138</td><td class="lb-td-eff">Achieve Leader-level Seq. SR/HFR at Broadcast-level Token budget</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 12. DOL = Division of Labor, CAR = Conflict Action Rate, HFR = Handover Failure Rate, Spatial Err = out-of-region move frequency. '—' for Qwen3-8B-VL (No Comm) HFR indicates NA (no handover attempt made). Note: GPT-5.4 No Comm is not reported in Table 12.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Hard Diagnostic: Parallel Tasks Without Location Prior (1-Agent vs. 2-Agent)</div>
+    <p class="lb-subtable-desc">Removing prior object-location hints exposes severe active visual search and spatial-memory bottlenecks across all MLLMs (MECoBench Table 14).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">1-Agent (No Loc. Prior)</th><th colspan="3" class="lb-super-th">2-Agent (No Loc. Prior)</th><th rowspan="2" class="lb-col-eff">Key Bottleneck Observation</th></tr><tr class="lb-metric-row"><th>SR↑</th><th>CR↑</th><th>AUC↑</th><th>SR↑</th><th>CR↑</th><th>AUC↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Closed-Source MLLM</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">GPT-5-mini</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">0.323</strong></td><td class="lb-td-num"><strong class="lb-best">0.630</strong></td><td class="lb-td-num"><strong class="lb-best">0.436</strong></td><td class="lb-td-num"><strong class="lb-best">0.344</strong></td><td class="lb-td-num"><strong class="lb-best">0.691</strong></td><td class="lb-td-num"><strong class="lb-best">0.436</strong></td><td class="lb-td-eff">Drops from 0.917 SR (Full Prior) to 0.344</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Open-Source MLLMs</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">0.292</u></td><td class="lb-td-num"><u class="lb-second">0.582</u></td><td class="lb-td-num"><u class="lb-second">0.389</u></td><td class="lb-td-num"><u class="lb-second">0.292</u></td><td class="lb-td-num"><u class="lb-second">0.649</u></td><td class="lb-td-num"><u class="lb-second">0.435</u></td><td class="lb-td-eff">Zero 2-Ag SR gain (+0.00% in Table 3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-235B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.115</td><td class="lb-td-num">0.389</td><td class="lb-td-num">0.264</td><td class="lb-td-num">0.271</td><td class="lb-td-num">0.581</td><td class="lb-td-num">0.332</td><td class="lb-td-eff">Strong 2-Ag exploration recovery vs 1-Ag</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-32B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.219</td><td class="lb-td-num">0.520</td><td class="lb-td-num">0.344</td><td class="lb-td-num">0.260</td><td class="lb-td-num">0.591</td><td class="lb-td-num">0.365</td><td class="lb-td-eff">3-Ag Broadcast peaks at 0.292 SR (Table 15)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.240</td><td class="lb-td-num">0.561</td><td class="lb-td-num">0.358</td><td class="lb-td-num">0.229</td><td class="lb-td-num">0.589</td><td class="lb-td-num">0.347</td><td class="lb-td-eff">2-Ag SR slightly below 1-Ag (0.240 → 0.229)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">InternVL-3.5-38B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.010</td><td class="lb-td-num">0.146</td><td class="lb-td-num">0.087</td><td class="lb-td-num">0.073</td><td class="lb-td-num">0.253</td><td class="lb-td-num">0.144</td><td class="lb-td-eff">Near-collapse without location priors</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">InternVL-3.5-241B</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.021</td><td class="lb-td-num">0.201</td><td class="lb-td-num">0.113</td><td class="lb-td-num">0.062</td><td class="lb-td-num">0.217</td><td class="lb-td-num">0.114</td><td class="lb-td-eff">Scale alone does not solve unguided search</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-8B-VL</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.031</td><td class="lb-td-num">0.162</td><td class="lb-td-num">0.103</td><td class="lb-td-num">0.021</td><td class="lb-td-num">0.199</td><td class="lb-td-num">0.101</td><td class="lb-td-eff">3-Ag Broadcast reaches 0.094 SR (Table 15)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-4 Scout</td><td class="lb-td-source"><span class="lb-src-pill">MECoBench (arXiv'26)</span></td><td class="lb-td-num">0.021</td><td class="lb-td-num">0.089</td><td class="lb-td-num">0.058</td><td class="lb-td-num">0.000</td><td class="lb-td-num">0.107</td><td class="lb-td-num">0.056</td><td class="lb-td-eff">Complete failure on 2-Ag unguided search</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.323</td><td class="lb-td-num">&gt; 0.630</td><td class="lb-td-num">&gt; 0.436</td><td class="lb-td-num">&gt; 0.344</td><td class="lb-td-num">&gt; 0.691</td><td class="lb-td-num">&gt; 0.436</td><td class="lb-td-eff">Decentralized semantic frontier map + active negative-search sharing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 14 (with cross-references to Table 3 &amp; Table 15). Without prior object locations, even the strongest closed-source MLLM achieves only 0.344 SR, highlighting a primary target for multi-brain active exploration.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

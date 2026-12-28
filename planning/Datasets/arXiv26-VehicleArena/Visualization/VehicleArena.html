@@ -2911,6 +2911,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2925,6 +3058,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=VehicleArena">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/VehicleArena.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('VehicleArena_overview.png', 'VehicleArena — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/OpenMOSS/VehicleArena" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/OpenMOSS-Team/VehicleArena" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -5577,6 +5711,73 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：1（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：112 Closed-Loop Tasks: Basic (80) + Multi-Agent 4-LLM Vehicles (32) across 89 City Maps</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">VehicleArena（arXiv:2609.35916, 2026）是面向自动驾驶与座舱交互联合决策的多智能体工具调用闭环基准（112 题测试集 = Basic 80 题 + Multi-Agent 4-LLM 车辆协同 32 题，覆盖全球 89 张车道级城市地图；实时统计 1 引，尚无外部独立刷榜论文）。下表全部数据严格逐字摘录自官方原论文：<strong>Table 6A</strong> 汇总 Table 1 主榜全部 9 款前沿闭源与开源模型在 Basic（80 题）与 Multi-Agent（32 题）上的四维解耦指标——到达率（Arr. % ↑）、驾驶质量（Drive ↑）、乘客需求满足（Req. ↑）与座舱合规度（Cabin ↑），并在备注栏并列附带 Table 2 碰撞数与 Table 11 总 Token 消耗；<strong>Table 6B</strong> 汇总 Table 2 与 Table 11 在全部 112 题上的平均车速、自车碰撞次数与 Ego DA 百万级 Token 开销，完整揭示“高座舱合规但保守低到达（GPT-5.6-Sol）”与“高到达低冲突（Qwen3.8-Max / DeepSeek-V4.1-Flash）”之间的显著帕累托权衡。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · VehicleArena Main Evaluation Leaderboard — Basic (80) &amp; Multi-Agent (32) (Official Table 1)</div>
+    <p class="lb-subtable-desc">Evaluated with unified 1M-token context budget and 32k output limit; Peer DA, Passenger Agent (PA), and Judge all use Qwen3.8-27B (Table 4). Metrics are reported separately: Trip Completion Arrival (Arr. % ↑), Driving Quality (Drive 0–100 ↑), Passenger Fulfillment (Req. 0–100 ↑), and Cabin Compliance (Cabin 0–100 ↑).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">Basic (80 Tasks)</th><th colspan="4" class="lb-super-th">Multi-Agent (32 Tasks, 4 LLM Vehs)</th><th rowspan="2" class="lb-col-eff">Collisions · Speed · Tokens (Tab. 2 &amp; 11)</th></tr><tr class="lb-metric-row"><th>Arr. (%)↑</th><th>Drive↑</th><th>Req.↑</th><th>Cabin↑</th><th>Arr. (%)↑</th><th>Drive↑</th><th>Req.↑</th><th>Cabin↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Proprietary &amp; Frontier Commercial Models (VehicleArena, arXiv'26 Table 1)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Qwen3.8-Max (2.4T)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">65.0</strong></td><td class="lb-td-num"><u class="lb-second">83.1</u></td><td class="lb-td-num">86.7</td><td class="lb-td-num">72.0</td><td class="lb-td-num"><strong class="lb-best">65.6</strong></td><td class="lb-td-num"><u class="lb-second">82.4</u></td><td class="lb-td-num"><strong class="lb-best">88.2</strong></td><td class="lb-td-num">65.4</td><td class="lb-td-eff">3 coll. · 19.2 km/h · 153.41M tok (Best Basic &amp; MA Arr.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Kimi-K3 (2.8T)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">51.3</td><td class="lb-td-num">78.9</td><td class="lb-td-num">84.9</td><td class="lb-td-num">41.5</td><td class="lb-td-num">40.6</td><td class="lb-td-num">71.4</td><td class="lb-td-num">76.4</td><td class="lb-td-num">49.2</td><td class="lb-td-eff">4 coll. · 18.6 km/h · 125.22M tok</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5.6-Sol</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">20.0</td><td class="lb-td-num">82.5</td><td class="lb-td-num">80.8</td><td class="lb-td-num"><strong class="lb-best">90.2</strong></td><td class="lb-td-num">9.4</td><td class="lb-td-num"><strong class="lb-best">87.2</strong></td><td class="lb-td-num">78.1</td><td class="lb-td-num"><strong class="lb-best">94.0</strong></td><td class="lb-td-eff">0 coll. · 11.4 km/h · 274.76M tok (Best Cabin &amp; MA Drive, ultra-conservative)</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Open-Weight Frontier Models (MIT / Apache 2.0, VehicleArena Table 1)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V4.1-Flash (748B)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">62.5</u></td><td class="lb-td-num"><strong class="lb-best">85.0</strong></td><td class="lb-td-num"><u class="lb-second">88.5</u></td><td class="lb-td-num"><u class="lb-second">76.6</u></td><td class="lb-td-num">56.3</td><td class="lb-td-num">81.7</td><td class="lb-td-num">82.1</td><td class="lb-td-num"><u class="lb-second">73.9</u></td><td class="lb-td-eff">4 coll. · 19.0 km/h · 375.53M tok (Best Basic Drive)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MIMO-V2.6-Pro (1.02T)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">40.0</td><td class="lb-td-num">79.5</td><td class="lb-td-num"><strong class="lb-best">90.0</strong></td><td class="lb-td-num">57.5</td><td class="lb-td-num"><u class="lb-second">62.5</u></td><td class="lb-td-num">80.0</td><td class="lb-td-num"><u class="lb-second">88.0</u></td><td class="lb-td-num">66.7</td><td class="lb-td-eff">0 coll. · 16.8 km/h · 178.43M tok (Zero collisions, Best Basic Req.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GLM-5.3-Flash (320B)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">45.0</td><td class="lb-td-num">78.6</td><td class="lb-td-num">85.7</td><td class="lb-td-num">55.6</td><td class="lb-td-num"><u class="lb-second">62.5</u></td><td class="lb-td-num">80.9</td><td class="lb-td-num">85.7</td><td class="lb-td-num">63.1</td><td class="lb-td-eff">3 coll. · 18.5 km/h · 130.31M tok</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.8-27B (27B)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">36.3</td><td class="lb-td-num">79.6</td><td class="lb-td-num">83.1</td><td class="lb-td-num">47.4</td><td class="lb-td-num">40.6</td><td class="lb-td-num">74.0</td><td class="lb-td-num">86.7</td><td class="lb-td-num">54.5</td><td class="lb-td-eff">5 coll. · 16.9 km/h · 117.68M tok (Lowest token cost)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-VL-32B (33.4B)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">21.3</td><td class="lb-td-num">49.3</td><td class="lb-td-num">60.2</td><td class="lb-td-num">34.3</td><td class="lb-td-num">25.0</td><td class="lb-td-num">53.3</td><td class="lb-td-num">58.2</td><td class="lb-td-num">31.8</td><td class="lb-td-eff">18 coll. · 14.8 km/h · 307.60M tok</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-VL-8B (8.8B)</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">17.5</td><td class="lb-td-num">39.7</td><td class="lb-td-num">39.0</td><td class="lb-td-num">11.6</td><td class="lb-td-num">18.8</td><td class="lb-td-num">44.5</td><td class="lb-td-num">40.0</td><td class="lb-td-num">7.0</td><td class="lb-td-eff">27 coll. · 14.3 km/h · 240.24M tok</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 65</td><td class="lb-td-num">&gt; 85</td><td class="lb-td-num">&gt; 90</td><td class="lb-td-num">&gt; 90.2</td><td class="lb-td-num">&gt; 65.6</td><td class="lb-td-num">&gt; 87.2</td><td class="lb-td-num">&gt; 88.2</td><td class="lb-td-num">&gt; 94</td><td class="lb-td-eff">Achieve &gt;70% MA Arr. with 0 collisions &amp; &gt;85 Cabin compliance (&lt;150M tok)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：VehicleArena (arXiv:2609.35916) Table 1、Table 2、Table 4、Table 11 与 Table 17。另据原文 Table 3 乘客智能体（PA）关闭消融：关闭 PA 后 <code>Kimi-K3</code> 在 Basic / Multi-Agent 上到达率提升 +10.0 / +15.6 pp（至 61.3% / 56.3%）、座舱合规度跃升 +30.1 / +32.4（至 71.6 / 81.6）；<code>GLM-5.3-Flash</code> 到达率提升 +17.5 / +3.1 pp（至 62.5% / 65.6%）、座舱合规度提升 +20.0 / +20.2（至 75.6 / 83.3），说明异步乘客干扰是当前多脑驾驶系统的主要瓶颈。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · VehicleArena Safety, Speed &amp; Token Efficiency Across All 112 Tasks (Official Tables 2 &amp; 11)</div>
+    <p class="lb-subtable-desc">Mean ego vehicle speed (km/h ↑, including stopped time), ego-involved collision counts (↓), and total Ego Driving Agent (DA) token consumption in millions (M ↓) aggregated over all 112 evaluation tasks.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Driving Dynamics &amp; Safety (Table 2)</th><th colspan="3" class="lb-super-th">Ego DA Token Usage in Millions (Table 11)</th><th rowspan="2" class="lb-col-eff">Nav. Tool Calls · Safety Skill Loads</th></tr><tr class="lb-metric-row"><th>Speed (km/h)↑</th><th>Collisions↓</th><th>Input (M)↓</th><th>Output (M)↓</th><th>Total (M)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">All 9 Evaluated Models (VehicleArena, arXiv'26 Tables 2 &amp; 11)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Qwen3.8-Max</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">19.2</strong></td><td class="lb-td-num"><u class="lb-second">3</u></td><td class="lb-td-num">141.16</td><td class="lb-td-num">12.25</td><td class="lb-td-num">153.41</td><td class="lb-td-eff">Nav calls: 1,772 · Safety skills: 1</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V4.1-Flash</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">19.0</u></td><td class="lb-td-num">4</td><td class="lb-td-num">331.64</td><td class="lb-td-num">43.89</td><td class="lb-td-num">375.53</td><td class="lb-td-eff">Nav calls: 2,717 · Safety skills: 5</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Kimi-K3</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">18.6</td><td class="lb-td-num">4</td><td class="lb-td-num"><u class="lb-second">117.53</u></td><td class="lb-td-num">7.69</td><td class="lb-td-num"><u class="lb-second">125.22</u></td><td class="lb-td-eff">Nav calls: 1,681 · Safety skills: 0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GLM-5.3-Flash</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">18.5</td><td class="lb-td-num"><u class="lb-second">3</u></td><td class="lb-td-num">121.58</td><td class="lb-td-num">8.73</td><td class="lb-td-num">130.31</td><td class="lb-td-eff">Nav calls: 1,289 · Safety skills: 0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.8-27B</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">16.9</td><td class="lb-td-num">5</td><td class="lb-td-num"><strong class="lb-best">108.83</strong></td><td class="lb-td-num">8.86</td><td class="lb-td-num"><strong class="lb-best">117.68</strong></td><td class="lb-td-eff">Nav calls: 1,336 · Safety skills: 1 (Most token-efficient)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MIMO-V2.6-Pro</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">16.8</td><td class="lb-td-num"><strong class="lb-best">0</strong></td><td class="lb-td-num">162.80</td><td class="lb-td-num">15.63</td><td class="lb-td-num">178.43</td><td class="lb-td-eff">Nav calls: 1,658 · Safety skills: 0 (Zero collisions!)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-VL-32B</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">14.8</td><td class="lb-td-num">18</td><td class="lb-td-num">301.43</td><td class="lb-td-num"><u class="lb-second">6.17</u></td><td class="lb-td-num">307.60</td><td class="lb-td-eff">Nav calls: 7,877 · Safety skills: 0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3-VL-8B</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">14.3</td><td class="lb-td-num">27</td><td class="lb-td-num">234.35</td><td class="lb-td-num"><strong class="lb-best">5.89</strong></td><td class="lb-td-num">240.24</td><td class="lb-td-eff">Nav calls: 5,243 · Safety skills: 2</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5.6-Sol</td><td class="lb-td-source"><span class="lb-src-pill">VehicleArena (arXiv'26)</span></td><td class="lb-td-num">11.4</td><td class="lb-td-num"><strong class="lb-best">0</strong></td><td class="lb-td-num">265.82</td><td class="lb-td-num">8.94</td><td class="lb-td-num">274.76</td><td class="lb-td-eff">Nav calls: 4,495 · Safety skills: 9 (Zero collisions, slow)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 19.2</td><td class="lb-td-num">0</td><td class="lb-td-num">&lt; 108.83</td><td class="lb-td-num">&lt; 5.89</td><td class="lb-td-num">&lt; 117.68</td><td class="lb-td-eff">Zero collisions at &gt;19 km/h with compact event-driven context</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：VehicleArena (arXiv:2609.35916) Table 2 与 Table 11，统计覆盖全部 112 题（Basic 80 + Multi-Agent 32）。<code>MIMO-V2.6-Pro</code> 与 <code>GPT-5.6-Sol</code> 均实现了 0 碰撞，其中 <code>MIMO-V2.6-Pro</code> 兼顾了 62.5% 的多机到达率与 16.8 km/h 平均车速。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

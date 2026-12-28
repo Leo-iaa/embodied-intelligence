@@ -3146,6 +3146,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -3160,6 +3293,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">3. 多脑流程树</a>
     <a href="#assets-repro">4. 本地资产</a>
     <a href="#real-records">5. 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext">
     <a class="ext-pill gh" href="https://github.com/ziyanx02/multiagent-quadruped-environment" target="_blank" rel="noopener">GitHub 源码</a>
@@ -5241,6 +5375,62 @@ class Go1SeesawCfg(Go1Cfg):
       </div>
     </div>
   </section>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：21（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：1 篇</span>
+        <span class="lb-chip">📏 核心评测划分：6 Collaborative Unitree Go1 Tasks (500 Envs × 40M Steps × 5 Seeds)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">MQE（清华大学 &amp; 第四范式 &amp; 智谱 AI, IROS 2024, arXiv:2403.16015）是基于 Isaac Gym 与 Unitree Go1 预训练冻结步态底盘（Walk-These-Ways）的多四足机器人分层协作/对抗基准（累计 21 引；外部引用多以相关工作提及或衍生四足搬运任务为主，标准 6 项协作任务的外部数值刷榜仍处于早期空缺状态）。<strong>重要出处说明</strong>：官方原论文在 6 项协作任务（<code>Narrow Gate</code> / <code>Climb on Seesaw</code> / <code>Sheep Dog Easy</code> / <code>Sheep Dog Hard</code> / <code>Push Box</code> / <code>Football 2 vs 1</code>）上评测了 OpenRL 实现的 <code>MAT</code>、<code>JRPO</code> 与 <code>MAPPO</code>（对比分层控制 vs 从零端到端关节控制），结果以学习曲线形式展示在 <strong>Fig. 3</strong>（未附数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. V-C 与 Fig. 3 忠实记录各算法的定性收敛态与层级难度诊断（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 在 RTX 3090 上开启预训练步态网络后的并行仿真吞吐量（FPS ↑）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Official MQE Collaborative Multi-Quadruped MARL Suite (arXiv:2403.16015, Fig. 3 &amp; Sec. V-C)</div>
+    <p class="lb-subtable-desc">Evaluated in OpenRL on 2 Unitree Go1 quadrupeds across 6 collaborative tasks (500 parallel envs, 40M env steps, 5 random seeds). Original paper presents learning curves only (Fig. 3) without a numerical score table; cells strictly reflect verbatim qualitative verdicts from Sec. V-C &amp; Fig. 3.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Level 1: Spatial Coord.</th><th colspan="2" class="lb-super-th">Level 2: Env. / NPC Awareness</th><th colspan="2" class="lb-super-th">Level 3: Loco-Manip. Skills</th><th rowspan="2" class="lb-col-eff">Control Hierarchy / Key Finding</th></tr><tr class="lb-metric-row"><th>Narrow Gate</th><th>Seesaw</th><th>Sheep (Easy)</th><th>Sheep (Hard)</th><th>Push Box</th><th>Football (2v1)</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Hierarchical RL — High-Level [vx, vy, vyaw] + Pre-trained Walk-These-Ways (Fig. 3A)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">MAT (Hierarchical, OpenRL)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Best (Solved)</td><td class="lb-td-num">Best (Solved)</td><td class="lb-td-num">Unsolved</td><td class="lb-td-num">Unsolved</td><td class="lb-td-eff">Notable advantage on Sheep Dog Easy &amp; Hard (Sec. V-C)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">JRPO (Hierarchical, OpenRL)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Partial</td><td class="lb-td-num">Unsolved</td><td class="lb-td-num">Unsolved</td><td class="lb-td-num">Unsolved</td><td class="lb-td-eff">Joint action ratio; trails MAT on dynamic NPC herding</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MAPPO (Hierarchical, OpenRL)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Partial</td><td class="lb-td-num">Unsolved</td><td class="lb-td-num">Unsolved</td><td class="lb-td-num">Unsolved</td><td class="lb-td-eff">Solves Level-1 tasks; struggles on 9-sheep &amp; loco-manipulation</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Learning From Scratch — Direct 12-DoF Joint Position Targets (Fig. 3B)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MAT (From Scratch)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-eff">End-to-end joint RL fails across all 6 tasks (Sec. V-C)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">JRPO (From Scratch)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-eff">End-to-end joint RL fails across all 6 tasks (Sec. V-C)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MAPPO (From Scratch)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-num">Failed</td><td class="lb-td-eff">End-to-end joint RL fails across all 6 tasks (Sec. V-C)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solved</td><td class="lb-td-num">Solve (Open!)</td><td class="lb-td-num">Solve (Open!)</td><td class="lb-td-eff">Break Level-3 Push Box &amp; Football (2v1) with specialized loco-manip. skills + report exact numerical table</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：MQE (Xiong et al., IROS 2024, arXiv:2403.16015) Section V-B/C 与 Fig. 3。原论文未提供各任务最终平均步回报的数值表，此处严守零编造原则仅记录原文定性收敛结论。原文特别指出 Level 3（<code>Push Box</code> 与 <code>Football 2 vs 1</code>）因冻结行走策略缺乏专门的顶推/带球步态而全部失败，是目前最具突破价值的开放难题。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Official MQE GPU Simulation Performance in FPS (arXiv:2403.16015, Table II)</div>
+    <p class="lb-subtable-desc">Throughput in Frames Per Second (FPS ↑) measured on NVIDIA RTX 3090 (CUDA 11.4, Isaac Gym Preview 4) with the pre-trained 4-layer + 3-layer MLP locomotion policy running concurrently.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Narrow Gate* (2 Agents)↑</th><th>Climb on Seesaw* (2A+1Obj)↑</th><th>Sheep Dog Easy* (2A+1NPC)↑</th><th class="lb-col-eff">Hardware / Policy Setup</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">Parallel Environment Scaling (MQE, IROS'24 Table II)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MQE (500 Envs)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num"><u class="lb-second">18307 ± 154</u></td><td class="lb-td-num"><u class="lb-second">14083 ± 63</u></td><td class="lb-td-num"><u class="lb-second">16164 ± 68</u></td><td class="lb-td-eff">RTX 3090 · Training setting (500 envs × 40M steps)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">MQE (1,000 Envs)</td><td class="lb-td-source"><span class="lb-src-pill">MQE (IROS'24)</span></td><td class="lb-td-num"><strong class="lb-best">27720 ± 80</strong></td><td class="lb-td-num"><strong class="lb-best">22856 ± 80</strong></td><td class="lb-td-num"><strong class="lb-best">25129 ± 82</strong></td><td class="lb-td-eff">RTX 3090 · Peak &gt;2.7×10^4 FPS with pre-trained locomotion</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：MQE (arXiv:2403.16015) Table II，原样抄录均值 ± 标准差（FPS）。* 表示含预训练底层行走策略在线前向推理。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div id="lightboxModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.86);z-index:9999;align-items:center;justify-content:center;padding:24px;" onclick="this.style.display='none'">

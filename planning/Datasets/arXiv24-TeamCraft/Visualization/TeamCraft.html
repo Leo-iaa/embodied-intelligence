@@ -2911,6 +2911,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2925,6 +3058,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=TeamCraft">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('TeamCraft_overview.png', 'TeamCraft — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/teamcraft-bench/teamcraft" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/teamcraft/teamcraft_data" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -4891,6 +5025,89 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../arXiv25-MineCollab/Visualization/MineCollab.html">下一个：MineCollab →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：35（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：4 Task Categories (Building / Clearing / Farming / Smelting): 200 Test + 750 Generalization Episodes (2–4 Agents)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单整理自官方论文 <strong>TeamCraft</strong>（<code>arXiv:2412.05255</code> Table 6–10）。TeamCraft 在 Minecraft 中构建了 55,000+ 多模态示教轨迹，系统评测多智能体 VLA 在中心化（Cen）与去中心化（Dec）控制、零样本闭源大模型（<code>GPT-4o</code>）及特权网格世界状态（<code>TeamCraft-7B-GridWorld</code>）下的任务成功率、子目标完成率、跨场景/跨人数泛化以及动作冗余率。当前尚无独立外部刷榜论文，核心研究缺口集中在去中心化多脑的动作冲突（冗余率高达 0.14–0.15 vs 中心化 0.01）与跨人数泛化崩塌。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · In-Distribution Test Success &amp; Subgoal Rates (100% Data, Table 6–8)</div>
+    <p class="lb-subtable-desc">四大协作任务（Building / Clearing / Farming / Smelting，每类 50 题测试集）的任务成功率 <code>SR</code> 与子目标完成率 <code>Subgoal</code>（0–1 口径）。<code>TeamCraft-7B-GridWorld</code> 使用特权符号网格状态（非视觉 RGB），设为独立参照不参与视觉 VLA 排名。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Building (Test)</th><th colspan="2" class="lb-super-th">Clearing (Test)</th><th colspan="2" class="lb-super-th">Farming (Test)</th><th colspan="2" class="lb-super-th">Smelting (Test)</th><th rowspan="2" class="lb-col-eff">Control &amp; Input Modality</th></tr><tr class="lb-metric-row"><th>SR↑</th><th>Subgoal↑</th><th>SR↑</th><th>Subgoal↑</th><th>SR↑</th><th>Subgoal↑</th><th>SR↑</th><th>Subgoal↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Centralized Visual VLA &amp; Zero-Shot VLM (Table 8)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">TeamCraft-VLA-13B-Cen (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">0.48</strong></td><td class="lb-td-num"><u class="lb-second">0.79</u></td><td class="lb-td-num"><strong class="lb-best">0.64</strong></td><td class="lb-td-num"><strong class="lb-best">0.94</strong></td><td class="lb-td-num"><strong class="lb-best">0.46</strong></td><td class="lb-td-num"><strong class="lb-best">0.73</strong></td><td class="lb-td-num"><strong class="lb-best">0.32</strong></td><td class="lb-td-num"><strong class="lb-best">0.59</strong></td><td class="lb-td-eff">Visual RGB · Centralized (Official Visual SOTA)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Cen (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><u class="lb-second">0.42</u></td><td class="lb-td-num"><strong class="lb-best">0.81</strong></td><td class="lb-td-num"><strong class="lb-best">0.64</strong></td><td class="lb-td-num"><u class="lb-second">0.91</u></td><td class="lb-td-num"><u class="lb-second">0.36</u></td><td class="lb-td-num"><u class="lb-second">0.64</u></td><td class="lb-td-num"><u class="lb-second">0.24</u></td><td class="lb-td-num">0.28</td><td class="lb-td-eff">Visual RGB · Centralized (Table 6 Farming Subgoal: 0.63)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o (Zero-Shot, Cen)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.07</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.03</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.02</td><td class="lb-td-eff">Visual RGB · Zero-Shot without TeamCraft SFT</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Decentralized Visual VLA (Table 6 &amp; Table 7, 100% Data)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Dec (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.38</td><td class="lb-td-num"><u class="lb-second">0.20</u></td><td class="lb-td-num">0.68</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.09</td><td class="lb-td-num">0.16</td><td class="lb-td-num"><u class="lb-second">0.29</u></td><td class="lb-td-eff">Visual RGB · Decentralized (severe multi-agent drop)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-13B-Dec (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.31</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.60</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.33</td><td class="lb-td-num">0.10</td><td class="lb-td-num">0.19</td><td class="lb-td-eff">Visual RGB · Decentralized (13B struggles on Clearing)</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Privileged Symbolic State Upper Reference (Non-Visual, Table 8)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-7B-GridWorld (Oracle State, Cen)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.42</td><td class="lb-td-num">0.88</td><td class="lb-td-num">1.00</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.78</td><td class="lb-td-num">0.86</td><td class="lb-td-num">0.24</td><td class="lb-td-num">0.51</td><td class="lb-td-eff">Privileged GridWorld state (excluded from visual rank)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.48</td><td class="lb-td-num">&gt; 0.81</td><td class="lb-td-num">&gt; 0.64</td><td class="lb-td-num">&gt; 0.94</td><td class="lb-td-num">&gt; 0.46</td><td class="lb-td-num">&gt; 0.73</td><td class="lb-td-num">&gt; 0.32</td><td class="lb-td-num">&gt; 0.59</td><td class="lb-td-eff">去中心化视觉多脑弥合与中心化 VLA 13B 的全任务差距</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>TeamCraft</code> (<code>arXiv:2412.05255</code>, 2024) Tables 6–8. Centralized values follow Table 8 (<code>TeamCraft-VLA-7B</code> Farming Test Subgoal is <code>0.64</code> in Table 8 vs <code>0.63</code> in Table 6). <code>TeamCraft-7B-GridWorld</code> uses privileged symbolic gridworld states and is excluded from visual ranking.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Generalization to Novel Scenes &amp; Novel Agent Counts (SR, 100% Data, Table 6–8)</div>
+    <p class="lb-subtable-desc">泛化能力拆解：比较各模型在未见场景（<code>Scene</code>）与未见智能体数量（<code>Agents</code>，扩展至 4 机）上的任务成功率 <code>SR</code>（0–1 口径）。跨人数泛化仍是所有视觉模型的共性短板。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Building</th><th colspan="2" class="lb-super-th">Clearing</th><th colspan="2" class="lb-super-th">Farming</th><th colspan="2" class="lb-super-th">Smelting</th><th rowspan="2" class="lb-col-eff">Other OOD Generalization (SR)</th></tr><tr class="lb-metric-row"><th>Scene SR↑</th><th>Agents SR↑</th><th>Scene SR↑</th><th>Agents SR↑</th><th>Scene SR↑</th><th>Agents SR↑</th><th>Scene SR↑</th><th>Agents SR↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="11">Centralized Visual VLA &amp; Zero-Shot VLM</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">TeamCraft-VLA-13B-Cen (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">0.48</strong></td><td class="lb-td-num"><strong class="lb-best">0.04</strong></td><td class="lb-td-num"><u class="lb-second">0.48</u></td><td class="lb-td-num"><u class="lb-second">0.16</u></td><td class="lb-td-num"><strong class="lb-best">0.44</strong></td><td class="lb-td-num"><u class="lb-second">0.36</u></td><td class="lb-td-num"><strong class="lb-best">0.24</strong></td><td class="lb-td-num"><u class="lb-second">0.04</u></td><td class="lb-td-eff">Clearing Shape 0.78 / Mat. 0.56; Farming Crop 0.00</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Cen (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><u class="lb-second">0.40</u></td><td class="lb-td-num"><u class="lb-second">0.02</u></td><td class="lb-td-num"><strong class="lb-best">0.58</strong></td><td class="lb-td-num"><strong class="lb-best">0.36</strong></td><td class="lb-td-num"><u class="lb-second">0.38</u></td><td class="lb-td-num"><strong class="lb-best">0.38</strong></td><td class="lb-td-num"><u class="lb-second">0.18</u></td><td class="lb-td-num"><strong class="lb-best">0.06</strong></td><td class="lb-td-eff">Stronger Clearing Agents (0.36) &amp; Farming Agents (0.38)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o (Zero-Shot, Cen)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-eff">Only non-zero OOD: Smelting Goal 0.08</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Decentralized Visual VLA</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Dec (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.10</td><td class="lb-td-num">0.12</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.04</td><td class="lb-td-num">0.12</td><td class="lb-td-num">0.02</td><td class="lb-td-eff">Clearing Shape 0.16 / Mat. 0.16; Smelting Furnace 0.06</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-13B-Dec (100%)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.08</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.10</td><td class="lb-td-num">0.02</td><td class="lb-td-num">0.08</td><td class="lb-td-num">0.00</td><td class="lb-td-eff">Farming Scene 0.10; Smelting Furnace 0.04</td></tr>
+<tr class="lb-cat-row"><td colspan="11">Privileged Symbolic State Upper Reference (Non-Visual)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-7B-GridWorld (Oracle State, Cen)</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.48</td><td class="lb-td-num">0.12</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.84</td><td class="lb-td-num">0.90</td><td class="lb-td-num">0.40</td><td class="lb-td-num">0.36</td><td class="lb-td-num">0.00</td><td class="lb-td-eff">Building Shape 0.50; Clearing Shape/Mat. 1.00</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.48</td><td class="lb-td-num">&gt; 0.04</td><td class="lb-td-num">&gt; 0.58</td><td class="lb-td-num">&gt; 0.36</td><td class="lb-td-num">&gt; 0.44</td><td class="lb-td-num">&gt; 0.38</td><td class="lb-td-num">&gt; 0.24</td><td class="lb-td-num">&gt; 0.06</td><td class="lb-td-eff">突破未见人数（Novel Agents）与未见农作物/目标零样本泛化瓶颈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>TeamCraft</code> (<code>arXiv:2412.05255</code>) Tables 6–8. All trained models score <code>0.00</code> on Farming novel <code>Crop</code> and Smelting novel <code>Goal</code> (<code>GPT-4o</code> scores <code>0.08</code> on Smelting Goal).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Coordination Redundancy &amp; Action Sequence Efficiency (Table 9–10)</div>
+    <p class="lb-subtable-desc">多智能体协作效率诊断：中心化 vs 去中心化 VLA 在动作冗余率（<code>Redundancy Rate ↓</code>）与动作序列长度（<code>Action Seq. Length ↓</code>）上的量化差距（逐字引自 Table 9 与 Table 10）。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">Redundancy Rate (Table 9)</th><th colspan="3" class="lb-super-th">Action Sequence Length (Table 10)</th><th rowspan="2" class="lb-col-eff">Goal &amp; Scene Breakdown</th></tr><tr class="lb-metric-row"><th>Test↓</th><th>Agents↓</th><th>Avg↓</th><th>Test↓</th><th>Agents↓</th><th>Avg↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Centralized vs. Decentralized TeamCraft-VLA</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">TeamCraft-VLA-13B-Cen</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><strong class="lb-best">6.25</strong></td><td class="lb-td-num"><u class="lb-second">6.47</u></td><td class="lb-td-num"><u class="lb-second">6.65</u></td><td class="lb-td-eff">Redund. Goal 0.00 / Scene 0.01 · Len Goal 7.44 / Scene 6.46</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Cen</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><strong class="lb-best">0.01</strong></td><td class="lb-td-num"><u class="lb-second">6.62</u></td><td class="lb-td-num"><strong class="lb-best">6.35</strong></td><td class="lb-td-num"><strong class="lb-best">6.63</strong></td><td class="lb-td-eff">Redund. Goal 0.02 / Scene 0.01 · Len Goal 7.63 / Scene 5.93</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-13B-Dec</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num"><u class="lb-second">0.11</u></td><td class="lb-td-num"><u class="lb-second">0.22</u></td><td class="lb-td-num"><u class="lb-second">0.14</u></td><td class="lb-td-num">8.62</td><td class="lb-td-num">6.71</td><td class="lb-td-num">8.04</td><td class="lb-td-eff">Redund. Goal 0.11 / Scene 0.12 · Len Goal 8.46 / Scene 8.41</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TeamCraft-VLA-7B-Dec</td><td class="lb-td-source"><span class="lb-src-pill">TeamCraft (arXiv'24)</span></td><td class="lb-td-num">0.13</td><td class="lb-td-num">0.24</td><td class="lb-td-num">0.15</td><td class="lb-td-num">8.42</td><td class="lb-td-num">7.38</td><td class="lb-td-num">8.1</td><td class="lb-td-eff">Redund. Goal 0.12 / Scene 0.13 · Len Goal 8.53 / Scene 8.06</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&lt; 0.05</td><td class="lb-td-num">&lt; 0.05</td><td class="lb-td-num">&lt; 0.05</td><td class="lb-td-num">&lt; 6.25</td><td class="lb-td-num">&lt; 6.35</td><td class="lb-td-num">&lt; 6.63</td><td class="lb-td-eff">去中心化架构将动作冗余率压降至接近中心化水平 (&lt; 0.05)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>TeamCraft</code> (<code>arXiv:2412.05255</code>) Tables 9–10. Decentralized VLA incurs 14×–15× higher average redundancy (<code>0.14–0.15</code> vs <code>0.01</code>), spiking to <code>0.22–0.24</code> under Novel Agents.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

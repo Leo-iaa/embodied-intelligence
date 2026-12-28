@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=MineCollab">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('MineCollab_overview.png', 'MineCollab — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/mindcraft-bots/mindcraft" target="_blank">GitHub ↗</a></div>
 </header>
@@ -5477,6 +5611,90 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../ACL24-VillagerBench/Visualization/VillagerBench.html">下一个：VillagerBench →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：39（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：2 篇</span>
+        <span class="lb-chip">📏 核心评测划分：MineCollab Full Test Suite (Crafting 100 / Cooking 90 / Construction 30, 2–5 Agents) + Difficulty Subsets</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单汇集官方基准论文 <strong>MineCollab (Mindcraft)</strong>（NeurIPS 2025 Workshop，<code>arXiv:2504.17950</code> Table 3–7）在 2–5 机长程协作（Crafting / Cooking / Construction）上的完整闭源、开源零样本及轨迹微调基线；同时单列外部 Minecraft 多脑协作方法 <strong>MindForge</strong>（NeurIPS 2025，<code>arXiv:2411.12977</code> Table 3）于 Voyager/Mineflayer 科技树协作协议下的原始对比结果作为跨协议参照（因测试划分不同，严格分表呈现而不与 MineCollab 官方 220 题混比）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Official MineCollab Full Task Suite (NeurIPS 2025 Workshop, Table 3)</div>
+    <p class="lb-subtable-desc">完整测试集（Crafting 100 题、Cooking 90 题、Construction 30 题；每题 2–5 智能体部分可观测多轮自然语言协作）。成功率按原表 0–1 小数口径逐字呈现，零换算。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Crafting SR (0–1)↑</th><th>Cooking SR (0–1)↑</th><th>Construction SR (0–1)↑</th><th class="lb-col-eff">Model Paradigm &amp; Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">Closed-Source Models (Zero-Shot)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">claude-3.5-sonnet</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num"><strong class="lb-best">0.47</strong></td><td class="lb-td-num"><strong class="lb-best">0.64</strong></td><td class="lb-td-num"><strong class="lb-best">0.36</strong></td><td class="lb-td-eff">Official SOTA across all 3 collaborative suites</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">gpt-4o</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">0.17</td><td class="lb-td-num"><u class="lb-second">0.40</u></td><td class="lb-td-num"><u class="lb-second">0.31</u></td><td class="lb-td-eff">Strong Construction (0.31), lags on Crafting (0.17)</td></tr>
+<tr class="lb-cat-row"><td colspan="6">Open-Weight Models (Zero-Shot &amp; SFT)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">llama3.3-70b-instruct</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">0.16</td><td class="lb-td-num">0.36</td><td class="lb-td-num">0.19</td><td class="lb-td-eff">Zero-shot 70B baseline &amp; trajectory collector</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">llama3-8b-sft (MineCollab Trajectories)</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num"><u class="lb-second">0.28</u></td><td class="lb-td-num">0.18</td><td class="lb-td-num">0.20</td><td class="lb-td-eff">Filtered SFT boosts 8B over 70B on Crafting/Const.</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">llama3-8b-instruct</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">0.00</td><td class="lb-td-num">0.01</td><td class="lb-td-num">0.00</td><td class="lb-td-eff">Zero-shot 8B collapses without fine-tuning</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 0.47</td><td class="lb-td-num">&gt; 0.64</td><td class="lb-td-num">&gt; 0.36</td><td class="lb-td-eff">多脑信念追踪与蓝图分工突破 Crafting/Cooking/Construction 三项全榜</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MineCollab / Mindcraft</code> (<code>arXiv:2504.17950</code>, NeurIPS 2025 Workshop) Table 2–3. Test set sizes: Crafting <code>n=100</code> (avg traj. len 19.2), Cooking <code>n=90</code> (29.7), Construction <code>n=30</code> (111.5).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Fine-Grained Difficulty &amp; Information-Asymmetry Subsets (Table 4–6)</div>
+    <p class="lb-subtable-desc">细粒度子集评测（百分制 SR %）：涵盖 Crafting 合成深度（<code>n=25</code> 含 Depth 2）、Cooking 配方信息遮挡（双机均被屏蔽配方 Both Blocked）与 Construction 材质复杂度（Level 2）。未在原表报告项以 <code>—</code> 标出。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Crafting Subset (Table 4)</th><th colspan="2" class="lb-super-th">Cooking Subset (Table 5)</th><th colspan="2" class="lb-super-th">Construction Subset (Table 6)</th><th rowspan="2" class="lb-col-eff">Key Breakdown Notes</th></tr><tr class="lb-metric-row"><th>Overall (%)↑</th><th>Depth 2 (%)↑</th><th>Overall (%)↑</th><th>Both Blocked (%)↑</th><th>Overall (%)↑</th><th>Mat. L2 (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Closed-Source Models</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude 3.5</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num"><strong class="lb-best">80.00</strong></td><td class="lb-td-num"><strong class="lb-best">83.33</strong></td><td class="lb-td-num"><strong class="lb-best">80.00</strong></td><td class="lb-td-num"><u class="lb-second">66.67</u></td><td class="lb-td-num"><strong class="lb-best">36.18</strong></td><td class="lb-td-num"><strong class="lb-best">37.78</strong></td><td class="lb-td-eff">Full Plan 85.71% / No Blocked 91.67% / Rooms L2 38.67%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">32.00</td><td class="lb-td-num">16.67</td><td class="lb-td-num"><u class="lb-second">63.33</u></td><td class="lb-td-num"><strong class="lb-best">83.33</strong></td><td class="lb-td-num"><u class="lb-second">30.83</u></td><td class="lb-td-num"><u class="lb-second">26.97</u></td><td class="lb-td-eff">Highest Both-Blocked Cooking (83.33%); Rooms L2 27.23%</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Open-Weight Models</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaMA3-70B</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">36.00</td><td class="lb-td-num"><u class="lb-second">33.34</u></td><td class="lb-td-num">46.67</td><td class="lb-td-num">33.33</td><td class="lb-td-num">18.99</td><td class="lb-td-num">14.30</td><td class="lb-td-eff">Ablation (T7): No Mem 12% / No Few-Shot 12% / No Comm 0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaMA3-8B-SFT</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num"><u class="lb-second">44.00</u></td><td class="lb-td-num">33.33</td><td class="lb-td-num">23.33</td><td class="lb-td-num">0.00</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Crafting Depth 1 reaches 66.67%; Partial Plan 45.45%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLaMA3-8B</td><td class="lb-td-source"><span class="lb-src-pill">MineCollab (NeurIPS-W'25)</span></td><td class="lb-td-num">0.0</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">0.0% across all Crafting depths &amp; plan types</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 80</td><td class="lb-td-num">&gt; 83.33</td><td class="lb-td-num">&gt; 80</td><td class="lb-td-num">&gt; 83.33</td><td class="lb-td-num">&gt; 36.18</td><td class="lb-td-num">&gt; 37.78</td><td class="lb-td-eff">克服 Depth-2 长链合成与信息屏蔽下的通信失效</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MineCollab</code> (<code>arXiv:2504.17950</code>) Tables 4–7. Prompting ablation on LLaMA3-70B Crafting (Table 7): Full Prompts <code>36.00%</code>, No memory <code>12.00%</code>, No few-shot <code>12.00%</code>, No communication <code>0.00%</code>.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · External Related Minecraft Protocol: MindForge Tech-Tree Collaboration (NeurIPS 2025, arXiv:2411.12977 Table 3)</div>
+    <p class="lb-subtable-desc">外部跨协议参照：<strong>MindForge</strong> 在 Voyager/Mineflayer 科技树里程碑（Wooden / Stone / Iron Tool）上汇报达到里程碑所需平均提示迭代轮数（越低越高效）及 3 次试验成功数 <code>(k/3)</code>。⚠️ 该协议非 MineCollab 220 题测试集，切勿与 Table 6A 直接混比。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Wooden Tool (Iters)↓</th><th>Stone Tool (Iters)↓</th><th>Iron Tool (Iters)↓</th><th class="lb-col-eff">Collaboration Setup &amp; Model</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">Closed-Source Single-Agent Reference (GPT-4)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Voyager (GPT-4)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">6 ± 2 (3/3)</td><td class="lb-td-num">11 ± 2 (3/3)</td><td class="lb-td-num">21 ± 7 (3/3)</td><td class="lb-td-eff">Closed-source GPT-4 single-agent upper reference</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">AutoGPT (GPT-4)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">92 ± 72 (3/3)</td><td class="lb-td-num">92 ± 72 (3/3)</td><td class="lb-td-num">135 ± 103 (3/3)</td><td class="lb-td-eff">Closed-source GPT-4 baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct / Reflexion (GPT-4)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-eff">0/3 solved across all 3 milestones</td></tr>
+<tr class="lb-cat-row"><td colspan="6">Open-Weight Baselines &amp; MindForge Multi-Agent Collaboration</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">MindForge (Mixed-Expertise Collab, Llama 3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">62 ± 14 (3/3)</td><td class="lb-td-num"><strong class="lb-best">79 ± 25 (3/3)</strong></td><td class="lb-td-num"><strong class="lb-best">120 ± 30 (2/3)</strong></td><td class="lb-td-eff">Only open-weight method reaching Iron Tool (2/3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge (w/o Collab, Llama 3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><u class="lb-second">50 ± 17 (3/3)</u></td><td class="lb-td-num"><u class="lb-second">113 ± 24 (2/3)</u></td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-eff">Reaches Stone Tool (2/3), fails Iron Tool</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge (Mixed-Expertise Collab, Mixtral 8x7B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">51 ± 20 (3/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-eff">Collab w/ Llama 3.1-70B: 65 ± 12 (3/3) Wooden</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MindForge (Mixed-Expertise Collab, Llama 3.1-8B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num">100 ± 30 (3/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-eff">Improves 1/3 → 3/3 Wooden Tool vs w/o collab (120 ± 0)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Voyager (Open-Weight, Llama 3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">MindForge (NeurIPS'25)</span></td><td class="lb-td-num"><strong class="lb-best">19 ± 9 (3/3)</strong></td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-num">N/A (0/3)</td><td class="lb-td-eff">Mixtral 8x7B &amp; Llama 3.1-8B both N/A (0/3) on all</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&lt; 19 (3/3)</td><td class="lb-td-num">&lt; 79 (3/3)</td><td class="lb-td-num">&lt; 120 (3/3)</td><td class="lb-td-eff">开源多脑在铁制工具阶段实现 3/3 稳定收敛且显著压缩迭代轮数</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>MindForge</code> (<code>arXiv:2411.12977</code>, NeurIPS 2025) Table 3. Closed-source GPT-4 single-agent rows are marked <code>excludeRank</code> so bold/underline highlights open-weight multi-agent SOTA. Separate Mineflayer/Voyager protocol from Table 6A.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

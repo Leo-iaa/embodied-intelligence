@@ -2911,6 +2911,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2925,6 +3058,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=PARTNR">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('PARTNR_overview.png', 'PARTNR — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/facebookresearch/partnr-planner" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/ai-habitat/partnr_episodes" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -5274,6 +5408,108 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../ICLR25-COMBO/Visualization/COMBO.html">下一个：COMBO →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：176（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：6 篇</span>
+        <span class="lb-chip">📏 核心评测划分：Val 1,000 题 / Val-mini 369 题 / Test 1,000 题 (Habitat 3.0)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0 与 HSSD 的 10 万级室内人机协作基准（累计 176 引、已核实 6 篇外部刷榜与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · 标准 PARTNR 评测榜（官方基线 × 外部刷榜与实证方法）</div>
+    <p class="lb-subtable-desc">统一将 Success Rate 与 Percent Complete 换算为百分制 (%)；按人类上界、官方 Val 1,000 题基线、外部多模型横评、单机可学习记忆（EPM）与对话世界模型对齐分区隔离对照。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Success Rate (%) ↑</th><th>Percent Complete (%) ↑</th><th>Sim Steps ↓</th><th>Planning Cycles ↓</th><th class="lb-col-eff">Controllability · Obs. / Protocol Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">人类团队与 Oracle 专家上界 (PARTNR, ICLR'25 Table 2–3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Multi-user (2 Humans)</td><td class="lb-td-source"><span class="lb-src-pill is-human">PARTNR (ICLR'25)</span></td><td class="lb-td-num">93.0</td><td class="lb-td-num">96.0</td><td class="lb-td-num">2369.55</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Val 1,000 · Task Offloading 0.59 · EE 0.15 (Test SR 85%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Single-user (1 Human)</td><td class="lb-td-source"><span class="lb-src-pill is-human">PARTNR (ICLR'25)</span></td><td class="lb-td-num">93.0</td><td class="lb-td-num">96.0</td><td class="lb-td-num">3046.99</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Val 1,000 · EE 0.09 (Test SR 89%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Human + Finetuned LLM (HITL)</td><td class="lb-td-source"><span class="lb-src-pill is-human">PARTNR (ICLR'25)</span></td><td class="lb-td-num">92.0</td><td class="lb-td-num">96.0</td><td class="lb-td-num">3443.33</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Val 1,000 · Offloading 0.26 (Human+ReAct: 91% / 4267.71 steps)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Heuristic-Expert (Oracle Eval)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">84.0</td><td class="lb-td-num">94.0</td><td class="lb-td-num">1260.88</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Centralized · Oracle · Full · 可访问真值评测函数 (Test SR 69%)</td></tr>
+<tr class="lb-cat-row"><td colspan="7">官方规划基线 · Validation 1,000 题 (PARTNR, ICLR'25 Table 2 &amp; 10)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Llama-3.1-70B, Central · Full)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">74.0</td><td class="lb-td-num">88.0</td><td class="lb-td-num"><strong class="lb-best">1347.43</strong></td><td class="lb-td-num">17.49</td><td class="lb-td-eff">Centralized · Oracle Skills · Full Obs (Test SR 67%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Llama-3.1-70B, Central · Partial)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">74.0</td><td class="lb-td-num">85.0</td><td class="lb-td-num">2298.13</td><td class="lb-td-num">20.73</td><td class="lb-td-eff">Centralized · Oracle Skills · Partial Obs (Test SR 56%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Llama-3.1-70B, Decent. · Full)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">74.0</td><td class="lb-td-num">86.0</td><td class="lb-td-num">1915.63</td><td class="lb-td-num">14.20</td><td class="lb-td-eff">Decentralized · Oracle Skills · Full Obs (Table 10)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Llama-3.1-70B, Decent. · Partial)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">73.0</td><td class="lb-td-num">86.0</td><td class="lb-td-num">3295.20</td><td class="lb-td-num">15.24</td><td class="lb-td-eff">Decentralized · Oracle Skills · 官方去中心化主基线 (Test SR 63%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct + RAG (Llama-3.1-70B, Decent.)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">71.0</td><td class="lb-td-num">84.0</td><td class="lb-td-num">3467.47</td><td class="lb-td-num">14.75</td><td class="lb-td-eff">Decentralized · Oracle Skills · Partial Obs (Test SR 62%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Finetuned (Llama-3.1-8B, Decent.)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">70.0</td><td class="lb-td-num">84.0</td><td class="lb-td-num">3228.96</td><td class="lb-td-num">12.85</td><td class="lb-td-eff">Decentralized · Oracle Skills · Partial Obs (Test SR 51%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct-8B (Llama-3.1-8B, Decent.)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">64.0</td><td class="lb-td-num">80.0</td><td class="lb-td-num">3699.45</td><td class="lb-td-num">23.15</td><td class="lb-td-eff">Decentralized · Oracle Skills · Partial Obs (Test SR 51%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Decent. · Learned Skills)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">57.0</td><td class="lb-td-num">76.0</td><td class="lb-td-num">6494.88</td><td class="lb-td-num">22.72</td><td class="lb-td-eff">Decentralized · Learned Skills · Partial Obs (Test SR 50%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Decent. · ConceptGraph)</td><td class="lb-td-source"><span class="lb-src-pill">PARTNR (ICLR'25)</span></td><td class="lb-td-num">30.0</td><td class="lb-td-num">56.0</td><td class="lb-td-num">12490.80</td><td class="lb-td-num">23.84</td><td class="lb-td-eff">Decentralized · Learned Skills + ConceptGraph 感知 (Table 2)</td></tr>
+<tr class="lb-cat-row"><td colspan="7">外部多底座 LLM 规划横评 (EvalHabitatLLM, IEEE HPEC'25 Table II)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">o3-mini (Centralized · Full)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num"><strong class="lb-best">81.0</strong></td><td class="lb-td-num"><u class="lb-second">89.0</u></td><td class="lb-td-num">2347</td><td class="lb-td-num">16</td><td class="lb-td-eff">闭源推理模型 · Centralized Full (全局视野最高 SR)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">o3-mini (Decentralized · Full)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num"><u class="lb-second">78.0</u></td><td class="lb-td-num"><u class="lb-second">89.0</u></td><td class="lb-td-num">1952</td><td class="lb-td-num"><strong class="lb-best">8</strong></td><td class="lb-td-eff">闭源推理模型 · Decentralized Full · 最少规划轮次</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">o3-mini (Decentralized · Partial)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">77.0</td><td class="lb-td-num"><strong class="lb-best">92.0</strong></td><td class="lb-td-num">4977</td><td class="lb-td-num"><u class="lb-second">9</u></td><td class="lb-td-eff">闭源推理模型 · 去中心化局部观测最强 SR &amp; PC</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o (Decentralized · Full)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">77.0</td><td class="lb-td-num">88.0</td><td class="lb-td-num"><u class="lb-second">1831</u></td><td class="lb-td-num"><u class="lb-second">9</u></td><td class="lb-td-eff">闭源多模态底座 · Decentralized Full</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o (Decentralized · Partial)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">73.0</td><td class="lb-td-num">86.0</td><td class="lb-td-num">5375</td><td class="lb-td-num">11</td><td class="lb-td-eff">闭源多模态底座 · Decentralized Partial (Central Partial 72%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3.0-70B (Decentralized · Partial)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">71.0</td><td class="lb-td-num">82.0</td><td class="lb-td-num">4001</td><td class="lb-td-num">16.85</td><td class="lb-td-eff">开源 70B · Decentralized Partial (Central Partial 75%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-Llama-70B (Decent. · Partial)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">65.0</td><td class="lb-td-num">82.0</td><td class="lb-td-num">4293</td><td class="lb-td-num">15</td><td class="lb-td-eff">蒸馏推理 70B · Decentralized Partial (Decent. Full 71%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3-8B (Decentralized · Partial)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25)</span></td><td class="lb-td-num">41.0</td><td class="lb-td-num">66.0</td><td class="lb-td-num">3400</td><td class="lb-td-num">16.55</td><td class="lb-td-eff">开源 8B · Decentralized Partial</td></tr>
+<tr class="lb-cat-row"><td colspan="7">外部方法 · 可学习具身记忆 EPM (⚠ 单机版 PARTNR Val 1,000 · ICLR'26 Table 3)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DynaMem (Learned Perc.)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EPM (ICLR'26)</span></td><td class="lb-td-num">3.0</td><td class="lb-td-num">11.0</td><td class="lb-td-num">5090</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">单机 · 开放词表体素记忆 (GT Perc. SR 17%, 7611 steps)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">PP (Llama-3.3-70B + EPM, Learned)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EPM (ICLR'26)</span></td><td class="lb-td-num">46.0</td><td class="lb-td-num">65.0</td><td class="lb-td-num">1850</td><td class="lb-td-num">19.7</td><td class="lb-td-eff">单机 · 零样本规划 + 学习的 EPM (GT Perc. SR 51%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">PP + DDAFT (Llama-3.3-70B + EPM, Learned)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EPM (ICLR'26)</span></td><td class="lb-td-num">58.0</td><td class="lb-td-num">74.0</td><td class="lb-td-num">2200</td><td class="lb-td-num">23.2</td><td class="lb-td-eff">单机 · 动态难度感知 RL 微调 (GT Perc. SR 66%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HD + DDAFT (Llama-3.1-8B + EPM, Learned)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EPM (ICLR'26)</span></td><td class="lb-td-num">58.0</td><td class="lb-td-num">74.0</td><td class="lb-td-num">2250</td><td class="lb-td-num">23.6</td><td class="lb-td-eff">单机 · 人类示范+DDAFT (+55% vs DynaMem, +12% vs PP · 3.5x 加速)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">HD + DDAFT (Llama-3.1-8B + EPM, GT Perc.)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">EPM (ICLR'26)</span></td><td class="lb-td-num">68.0</td><td class="lb-td-num">80.0</td><td class="lb-td-num">2550</td><td class="lb-td-num">22.7</td><td class="lb-td-eff">单机 · GT 感知 + 人类示范 + DDAFT · Extraneous 0.15</td></tr>
+<tr class="lb-cat-row"><td colspan="7">外部实证 · 对话世界模型对齐 (AlignWorldModelsDialogue, SIGDIAL'26 Table 2 · N=80)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · Silent (No Dialogue)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">70.6</td><td class="lb-td-num">75.5</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">冲突率 R_conf 0.941 · 0.00 turns/ep (对照基线)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · SC (Sync Costed)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">52.9</td><td class="lb-td-num">71.6</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">R_conf 0.015 (-92.6pp) · 3.76 turns/ep (幻觉致 ΔSR -17.7pp)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Sonnet · ACF (Async Free)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26)</span></td><td class="lb-td-num">41.2</td><td class="lb-td-num">52.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">R_conf 0.224 · 13.35 turns/ep (ACF*: 39.2% / 41.0%)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 81</td><td class="lb-td-num">&gt; 92</td><td class="lb-td-num">&lt; 1347.43</td><td class="lb-td-num">&lt; 8</td><td class="lb-td-eff">去中心化局部观测下 SR &gt;82%、PC &gt;93%，Sim Steps &lt;2,800 逼近人类协作</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">数据来源：PARTNR (ICLR'25) Table 2–3 &amp; 10–11、EvalHabitatLLM (IEEE HPEC'25) Table II、EPM (ICLR'26) Table 3（明确评测于单机版 PARTNR Val 1,000，已单区分列）与 AlignWorldModelsDialogue (SIGDIAL'26) Table 2–3（N=80 配对评测，同时在 Haiku ΔSR=-36.8pp、Mistral-L ΔSR=-5.0pp 上复现对话冲突下降但成功率受幻觉拖累的现象）。原表 [0,1] 比例统一换算为百分制 (%)。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · 解耦与对话扩展协议榜（Decoupled PARTNR × PARTNR-Dialog）</div>
+    <p class="lb-subtable-desc">两类高价值扩展协议：上区为严格双边解耦局部观测 2×2×2 析因（OAS 同室状态 × KE 知识交换 × OANA 预测队友动作，val_mini）；下区为多轮对话协作协议 PARTNR-Dialog（4 款开源底座）。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Success Rate (%) ↑</th><th>Percent Complete (%) ↑</th><th>Sim Steps ↓</th><th>Extra Effort EE (%) ↓</th><th class="lb-col-eff">Config · Cycles / Replan / Talk Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Decoupled PARTNR · 严格双边解耦 2×2×2 析因 (ObserveSharePredict, arXiv'26 Table 1 &amp; 3 · val_mini)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (✗ OAS · ✗ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">82.3</td><td class="lb-td-num"><u class="lb-second">91.0</u></td><td class="lb-td-num">3857</td><td class="lb-td-num">38.2</td><td class="lb-td-eff">解耦基线 · Cycles R/H 13.3 / 13.3 · OA Mention 39.1%/43.6%</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">DeepSeek-V3.2 (✓ OAS · ✗ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">83.6</strong></td><td class="lb-td-num"><strong class="lb-best">91.5</strong></td><td class="lb-td-num">3112</td><td class="lb-td-num">28.1</td><td class="lb-td-eff">仅同室观察队友状态 · 全场最高 SR &amp; PC · Cycles 12.6 / 11.5</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (✓ OAS · ✓ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">82.4</u></td><td class="lb-td-num">90.5</td><td class="lb-td-num">2794</td><td class="lb-td-num">27.5</td><td class="lb-td-eff">同室观测+知识交换 · 解耦榜最少步数 · Cycles 12.2 / 11.0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (✓ OAS · ✗ KE · ✓ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">78.4</td><td class="lb-td-num">88.8</td><td class="lb-td-num">3927</td><td class="lb-td-num"><strong class="lb-best">26.7</strong></td><td class="lb-td-eff">开启 OANA 预测 · 最低多余劳动 EE 26.7% · OA Mention 100%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">DeepSeek-V3.2 (✓ OAS · ✓ KE · ✓ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">80.0</td><td class="lb-td-num">89.4</td><td class="lb-td-num">3551</td><td class="lb-td-num"><u class="lb-second">27.0</u></td><td class="lb-td-eff">三要素全开 · Cycles 14.0 / 11.4 · Action Succ 93.9%/91.3%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-Flash-Lite (✗ OAS · ✗ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">80.4</td><td class="lb-td-num">89.8</td><td class="lb-td-num">4118</td><td class="lb-td-num">44.3</td><td class="lb-td-eff">基线 · Cycles R/H 10.2 / 11.1</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-Flash-Lite (✓ OAS · ✗ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">81.2</td><td class="lb-td-num">89.8</td><td class="lb-td-num">3193</td><td class="lb-td-num">33.0</td><td class="lb-td-eff">同模型最高 SR · Cycles 8.3 / 8.9</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-Flash-Lite (✓ OAS · ✓ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">81.1</td><td class="lb-td-num">90.3</td><td class="lb-td-num">2911</td><td class="lb-td-num">33.3</td><td class="lb-td-eff">同模型最优综合效率 · Cycles 8.0 / 8.5 · Offload 56.4%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3.1-70B 4-bit (✗ OAS · ✗ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">76.0</td><td class="lb-td-num">86.9</td><td class="lb-td-num">3056</td><td class="lb-td-num">39.4</td><td class="lb-td-eff">开源 70B 基线 · Cycles 15.7 / 15.1</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3.1-70B 4-bit (✓ OAS · ✓ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">77.5</td><td class="lb-td-num">87.6</td><td class="lb-td-num">3095</td><td class="lb-td-num">36.5</td><td class="lb-td-eff">开源 70B 最优 SR/PC/EE (✓✓✓ 步数最低 2849, SR 72.8%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3.1-8B (✓ OAS · ✓ KE · ✗ OANA)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26)</span></td><td class="lb-td-num">62.3</td><td class="lb-td-num">76.8</td><td class="lb-td-num">3781</td><td class="lb-td-num">58.5</td><td class="lb-td-eff">开源 8B 最优 (vs ✗✗✗ SR 60.9% / PC 77.1% / EE 62.3%)</td></tr>
+<tr class="lb-cat-row"><td colspan="7">PARTNR-Dialog · 多轮对话协作协议 (LLawCo, ICML'26 Table 1)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (LLaMA-3.1-70B, Silent)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">73.0</td><td class="lb-td-num">86.0</td><td class="lb-td-num">3295.2</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 15.2 · Talk 0.0 (无对话基线)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">RoCo (LLaMA-3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">66.0</td><td class="lb-td-num">81.0</td><td class="lb-td-num"><u class="lb-second">2407.8</u></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 19.8 · Talk 3.0 (CoELA: 65% / 80% / 2572.0)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CommPARTNR (LLaMA-3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">70.0</td><td class="lb-td-num">85.0</td><td class="lb-td-num">3157.5</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 16.9 · Talk 1.6</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">LLawCo (LLaMA-3.1-70B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">75.0</td><td class="lb-td-num">87.0</td><td class="lb-td-num">2526.5</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">5 条协作法则 SFT · Replan 16.1 · Talk 1.9 (PARTNR-Dialog 榜首)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">ReAct (Qwen-3-14B, Silent)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">64.0</td><td class="lb-td-num">80.0</td><td class="lb-td-num">2563.1</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 15.4 · Talk 0.0</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CommPARTNR (Qwen-3-14B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">70.0</td><td class="lb-td-num">81.0</td><td class="lb-td-num">3518.5</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 21.0 · Talk 1.2 (RoCo: 69%, CoELA: 62%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLawCo (Qwen-3-14B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">74.0</td><td class="lb-td-num">84.0</td><td class="lb-td-num"><strong class="lb-best">2131.8</strong></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 15.1 · Talk 1.6 (全场最少步数与重规划，+10pp vs ReAct)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLawCo (Gemma-3-12B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">61.0</td><td class="lb-td-num">79.0</td><td class="lb-td-num">2741.6</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 16.0 · Talk 0.9 (vs ReAct 59%, CommPARTNR 60%, CoELA 42%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LLawCo (LLaMA-3.1-8B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LLawCo (ICML'26)</span></td><td class="lb-td-num">57.0</td><td class="lb-td-num">74.0</td><td class="lb-td-num">3456.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Replan 23.0 · Talk 1.9 (vs CoELA 51%, CommPARTNR 49%, ReAct 62%)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 83.6</td><td class="lb-td-num">&gt; 91.5</td><td class="lb-td-num">&lt; 2131.8</td><td class="lb-td-num">&lt; 26.7</td><td class="lb-td-eff">严格解耦下同时达成 SR &gt;85%、EE &lt;25%，并在对话协议下避免幻觉退化</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">数据来源：ObserveSharePredict (arXiv:2610.16895) Table 1 &amp; Table 3（Decoupled PARTNR val_mini，原始数值即为百分制）与 LLawCo (ICML 2026, arXiv:2606.28182) Table 1（PARTNR-Dialog，原表 Succ./Comp. 为 [0,1] 小数，等价换算为 %）。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

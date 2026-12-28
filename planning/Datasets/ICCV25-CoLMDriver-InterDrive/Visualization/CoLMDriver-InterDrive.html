@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=CoLMDriver-InterDrive">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/CoLMDriver_InterDrive.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('CoLMDriver-InterDrive_overview.png', 'CoLMDriver (InterDrive) — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/cxliu0314/CoLMDriver" target="_blank">GitHub ↗</a></div>
 </header>
@@ -5466,6 +5600,98 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：5（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：2 篇</span>
+        <span class="lb-chip">📏 核心评测划分：InterDrive 46 Routes (10 Scenario Types, 2–8 CAVs, CARLA Town05/06/07) &amp; 2-CAV LangCoop Routes</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">CoLMDriver &amp; InterDrive（上海交通大学 &amp; 上海 AI Lab, ICCV 2025, arXiv:2503.08683）是面向 V2V 语言协商协同驾驶的 CARLA 闭环基准（46 条高冲突交互路线，覆盖路口交叉 IC、汇入 LM 与变道 LC 三大类 10 种场景，2–8 车并行；实时统计 5 引，已核实 2 篇外部刷榜/扩展方法论文）。下表严格按评测协议拆分为三张学术三线表：<strong>Table 6A</strong> 汇总标准 InterDrive（无背景交通参与者）官方主榜（CoLMDriver Table 1）与外部 SOTA 方法 <code>CoLMIN</code>（IEEE TMM 2026, Table I &amp; V，同协议完全对齐，总 DS 达 90.12、高难变道 LC 场景 DS 暴涨 +7.99 至 67.20）；<strong>Table 6B</strong> 汇总带背景交通参与者（50 车 + 50 行人 + 50 骑行者）困难协议榜（CoLMDriver Supp. Table 5 × CoLMIN Table II）；<strong>Table 6C</strong> 独立呈现外部语言协作驾驶方法 <code>LangCoop</code>（CVPR 2025 / arXiv:2504.13406, Tables 4–5）在双车 CARLA 协议下的通信策略消融与多款 LVLM 底座对比。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Standard InterDrive Closed-Loop Benchmark — Without Traffic Participants (CoLMDriver Table 1 × CoLMIN Table I)</div>
+    <p class="lb-subtable-desc">Evaluated on CARLA 0.9.10.1 (V2Xverse) at 5 Hz across 46 interactive multi-vehicle routes (2–8 CAVs): Intersection Crossing (IC), Lane Merging (LM), and Lane Changing (LC). Metrics: Driving Score (DS ↑), Route Completion (RC % ↑), Infraction Score (IS ↑, 0–1), and Success Rate (SR ↑, 0–1).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">InterDrive-Total (46 Routes)</th><th colspan="3" class="lb-super-th">Category Driving Score (DS)</th><th rowspan="2" class="lb-col-eff">LC SR · Architecture / Infer. Time</th></tr><tr class="lb-metric-row"><th>DS↑</th><th>RC (%)↑</th><th>IS↑</th><th>SR↑</th><th>IC DS↑</th><th>LM DS↑</th><th>LC DS↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="10">Single-Vehicle End-to-End &amp; VLM Baselines (CoLMDriver Table 1 / CoLMIN Table I)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">VAD [4]</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">25.37</td><td class="lb-td-num">75.00</td><td class="lb-td-num">0.33</td><td class="lb-td-num">0.02</td><td class="lb-td-num">15.49</td><td class="lb-td-num">37.24</td><td class="lb-td-num">17.93</td><td class="lb-td-eff">LC SR 0.00 · Vectorized single-agent E2E</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">UniAD [3]</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">35.17</td><td class="lb-td-num">88.30</td><td class="lb-td-num">0.38</td><td class="lb-td-num">0.11</td><td class="lb-td-num">37.24</td><td class="lb-td-num">42.50</td><td class="lb-td-num">12.19</td><td class="lb-td-eff">LC SR 0.00 · Planning-oriented single-agent E2E</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LMDrive [27]</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">48.83</td><td class="lb-td-num">58.02</td><td class="lb-td-num">0.85</td><td class="lb-td-num">0.20</td><td class="lb-td-num">44.72</td><td class="lb-td-num">60.88</td><td class="lb-td-num">27.96</td><td class="lb-td-eff">LC SR 0.00 · Single-agent MLLM (frequent dual-yielding stall)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TCP [34]</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">73.68</td><td class="lb-td-num">90.54</td><td class="lb-td-num">0.82</td><td class="lb-td-num">0.50</td><td class="lb-td-num">77.64</td><td class="lb-td-num">82.18</td><td class="lb-td-num">43.52</td><td class="lb-td-eff">LC SR 0.00 · Trajectory-guided single-agent E2E</td></tr>
+<tr class="lb-cat-row"><td colspan="10">Multi-Vehicle Cooperative Baselines (CoLMDriver Table 1)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoDriving [8]</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">74.13</td><td class="lb-td-num"><strong class="lb-best">96.31</strong></td><td class="lb-td-num">0.76</td><td class="lb-td-num">0.57</td><td class="lb-td-num">66.32</td><td class="lb-td-num">96.18</td><td class="lb-td-num">36.57</td><td class="lb-td-eff">LC SR 0.00 · Cooperative perception &amp; planning</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Rule-based Negotiation</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">78.38</td><td class="lb-td-num">91.85</td><td class="lb-td-num">0.80</td><td class="lb-td-num">0.72</td><td class="lb-td-num">80.06</td><td class="lb-td-num">94.44</td><td class="lb-td-num">34.43</td><td class="lb-td-eff">LC SR 0.25 · Hand-crafted traffic norm rules</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver (InternVL2-4B + Qwen2.5-3B)</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num"><u class="lb-second">88.53</u></td><td class="lb-td-num">94.05</td><td class="lb-td-num"><u class="lb-second">0.90</u></td><td class="lb-td-num"><u class="lb-second">0.80</u></td><td class="lb-td-num"><u class="lb-second">82.07</u></td><td class="lb-td-num"><u class="lb-second">98.27</u></td><td class="lb-td-num"><u class="lb-second">59.21</u></td><td class="lb-td-eff">LC SR 0.50 · Avg Nego. Infer. 31.74s (CoLMIN Tab. V)</td></tr>
+<tr class="lb-cat-row"><td colspan="10">External Citing SOTA Method (CoLMIN, IEEE TMM'26 Table I &amp; V)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoLMIN (LMin 3B + ESRM + LDRM 7B)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">CoLMIN (TMM'26)</span></td><td class="lb-td-num"><strong class="lb-best">90.12</strong></td><td class="lb-td-num"><u class="lb-second">94.36</u></td><td class="lb-td-num"><strong class="lb-best">0.92</strong></td><td class="lb-td-num"><strong class="lb-best">0.81</strong></td><td class="lb-td-num"><strong class="lb-best">90.71</strong></td><td class="lb-td-num"><strong class="lb-best">98.75</strong></td><td class="lb-td-num"><strong class="lb-best">67.20</strong></td><td class="lb-td-eff">LC SR 0.63 · Avg Infer. 29.67s · Conv. Rate 86.25% (Tab. VIII)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 90.12</td><td class="lb-td-num">&gt; 96.31</td><td class="lb-td-num">&gt; 0.92</td><td class="lb-td-num">&gt; 0.81</td><td class="lb-td-num">&gt; 90.71</td><td class="lb-td-num">&gt; 98.75</td><td class="lb-td-num">&gt; 67.2</td><td class="lb-td-eff">Break LC DS &gt; 70 &amp; Total SR &gt; 0.85 with lower negotiation latency (&lt; 25s)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：CoLMDriver (Liu et al., ICCV 2025, arXiv:2503.08683) Table 1 与 CoLMIN (Huang et al., IEEE TMM 2026, arXiv:2609.04807) Table I、Table V 及 Table VIII。两者采用完全一致的 V2Xverse/InterDrive 46 路线评测协议且全部基线数值精确一致。CoLMIN Table IV 骨干消融表明仅将 CoLMDriver 升级为 Qwen2.5-7B 在 LC 场景反而略降（59.21 → 59.15），而引入多决策路径与深度反思后 3B-LDRM 达 66.00、7B-LDRM 达 67.20。另据 CoLMDriver Table 3，在公开 Town05 Short / Long 上 CoLMDriver 取得 96.14 / 81.49 DS（优于 ReasonNet 95.71 / 73.22 与 InterFuser 94.95 / 68.31）。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · InterDrive With Background Traffic Participants (CoLMDriver Supp. Table 5 × CoLMIN Table II)</div>
+    <p class="lb-subtable-desc">Same 46 InterDrive routes populated with 50 background vehicles, 50 pedestrians, and 50 cyclists to stress-test multi-vehicle cooperation under dense urban disturbance.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">InterDrive-Total (+Traffic)</th><th colspan="3" class="lb-super-th">Category Driving Score (DS)</th><th rowspan="2" class="lb-col-eff">IC SR · LC SR / Notes</th></tr><tr class="lb-metric-row"><th>DS↑</th><th>RC (%)↑</th><th>IS↑</th><th>SR↑</th><th>IC DS↑</th><th>LM DS↑</th><th>LC DS↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="10">Single-Vehicle Baselines With Traffic Participants (CoLMDriver Table 5 / CoLMIN Table II)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">VAD</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">25.18</td><td class="lb-td-num">75.66</td><td class="lb-td-num">0.31</td><td class="lb-td-num">0.02</td><td class="lb-td-num">22.13</td><td class="lb-td-num">35.10</td><td class="lb-td-num">7.24</td><td class="lb-td-eff">IC SR 0.00 · LC SR 0.00</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">UniAD</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">37.13</td><td class="lb-td-num">88.71</td><td class="lb-td-num">0.41</td><td class="lb-td-num">0.11</td><td class="lb-td-num">37.45</td><td class="lb-td-num">48.29</td><td class="lb-td-num">8.48</td><td class="lb-td-eff">IC SR 0.06 · LC SR 0.00</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LMDrive</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">49.95</td><td class="lb-td-num">61.61</td><td class="lb-td-num"><strong class="lb-best">0.84</strong></td><td class="lb-td-num">0.13</td><td class="lb-td-num">47.65</td><td class="lb-td-num">54.12</td><td class="lb-td-num">44.69</td><td class="lb-td-eff">IC SR 0.00 · LC SR 0.25</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TCP</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">74.18</td><td class="lb-td-num">91.21</td><td class="lb-td-num"><u class="lb-second">0.82</u></td><td class="lb-td-num">0.48</td><td class="lb-td-num"><strong class="lb-best">76.26</strong></td><td class="lb-td-num">86.59</td><td class="lb-td-num">38.50</td><td class="lb-td-eff">IC SR 0.44 · LC SR 0.13 (highest IC DS under traffic)</td></tr>
+<tr class="lb-cat-row"><td colspan="10">Cooperative &amp; External SOTA Methods With Traffic Participants</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoDriving</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">64.50</td><td class="lb-td-num"><strong class="lb-best">93.58</strong></td><td class="lb-td-num">0.67</td><td class="lb-td-num">0.47</td><td class="lb-td-num">54.64</td><td class="lb-td-num">88.07</td><td class="lb-td-num">27.78</td><td class="lb-td-eff">IC SR 0.33 · LC SR 0.13</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Rule-based Negotiation</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num">69.71</td><td class="lb-td-num">87.35</td><td class="lb-td-num">0.75</td><td class="lb-td-num">0.57</td><td class="lb-td-num">66.05</td><td class="lb-td-num">90.72</td><td class="lb-td-num">25.44</td><td class="lb-td-eff">IC SR 0.50 · LC SR 0.13 (CoLMDriver Supp. Table 5)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">CoLMDriver</td><td class="lb-td-source"><span class="lb-src-pill">CoLMDriver (ICCV'25)</span></td><td class="lb-td-num"><u class="lb-second">77.09</u></td><td class="lb-td-num">92.02</td><td class="lb-td-num">0.80</td><td class="lb-td-num"><u class="lb-second">0.63</u></td><td class="lb-td-num">63.06</td><td class="lb-td-num"><u class="lb-second">94.00</u></td><td class="lb-td-num"><u class="lb-second">66.38</u></td><td class="lb-td-eff">IC SR 0.44 · LC SR 0.50 · -11.44 DS drop vs clean</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">CoLMIN (LMin + ESRM + LDRM)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">CoLMIN (TMM'26)</span></td><td class="lb-td-num"><strong class="lb-best">78.93</strong></td><td class="lb-td-num"><u class="lb-second">92.79</u></td><td class="lb-td-num">0.80</td><td class="lb-td-num"><strong class="lb-best">0.67</strong></td><td class="lb-td-num"><u class="lb-second">66.47</u></td><td class="lb-td-num"><strong class="lb-best">94.11</strong></td><td class="lb-td-num"><strong class="lb-best">67.45</strong></td><td class="lb-td-eff">IC SR 0.53 · LC SR 0.63 · Best overall under traffic</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 78.93</td><td class="lb-td-num">&gt; 93.58</td><td class="lb-td-num">&gt; 0.84</td><td class="lb-td-num">&gt; 0.67</td><td class="lb-td-num">&gt; 76.26</td><td class="lb-td-num">&gt; 94.11</td><td class="lb-td-num">&gt; 67.45</td><td class="lb-td-eff">Eliminate IC degradation under dense background traffic (DS &gt; 82, SR &gt; 0.72)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：CoLMDriver (ICCV 2025) Supplementary Material Table 5 与 CoLMIN (IEEE TMM 2026) Table II。背景交通参与者（各 50 辆车、行人、骑行者）显著拉低了所有协作方法的路口交叉（IC）表现，CoLMIN 凭借深度反思在总 DS（78.93）与总 SR（0.67）保持领先。</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · External 2-Vehicle Language Cooperative Driving Protocol — LangCoop (CVPR'25 / arXiv:2504.13406, Tables 4–5)</div>
+    <p class="lb-subtable-desc">Separate 2-vehicle CARLA cooperative driving evaluation protocol reporting per-vehicle Driving Score (DS ↑), Route Completion (RC % ↑), and Task Completion Time (TC s ↓), plus transmission bandwidth (TB KB) in Notes. Not directly comparable to 46-route InterDrive scores.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Vehicle 1</th><th colspan="2" class="lb-super-th">Vehicle 2</th><th colspan="1" class="lb-super-th">Time</th><th rowspan="2" class="lb-col-eff">Bandwidth (TB) / Backbone Notes</th></tr><tr class="lb-metric-row"><th>DS↑</th><th>RC (%)↑</th><th>DS↑</th><th>RC (%)↑</th><th>TC (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">Communication Strategy Ablation (GPT-4o-mini, LangCoop Table 4)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Non-collab (GPT-4o-mini)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">13.5</td><td class="lb-td-num">33.1</td><td class="lb-td-num">11.35</td><td class="lb-td-num">29.44</td><td class="lb-td-num">200.1</td><td class="lb-td-eff">TB: 0 KB · No V2V communication</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Image (JPEG, GPT-4o-mini)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">15.3</td><td class="lb-td-num">38.9</td><td class="lb-td-num">31.3</td><td class="lb-td-num">60.7</td><td class="lb-td-num"><u class="lb-second">65.8</u></td><td class="lb-td-eff">TB: 43.1 KB · Raw image sharing</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">LangPack (GPT-4o-mini)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num"><u class="lb-second">35.1</u></td><td class="lb-td-num"><u class="lb-second">71.6</u></td><td class="lb-td-num">42.8</td><td class="lb-td-num">80.1</td><td class="lb-td-num">114.6</td><td class="lb-td-eff">TB: 1.8 KB · Compact natural language packaging (&lt;2 KB)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Image + LangPack (GPT-4o-mini)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">33.1</td><td class="lb-td-num"><strong class="lb-best">74.9</strong></td><td class="lb-td-num"><u class="lb-second">48.8</u></td><td class="lb-td-num">90.3</td><td class="lb-td-num">124.6</td><td class="lb-td-eff">TB: 44.9 KB · Combined multimodal + language sharing</td></tr>
+<tr class="lb-cat-row"><td colspan="8">LVLM Backbone Comparison (Image + LangPack, LangCoop Table 5)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Claude-3.7 (Image+LangPack)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">32.0</td><td class="lb-td-num">67.0</td><td class="lb-td-num"><strong class="lb-best">72.1</strong></td><td class="lb-td-num"><strong class="lb-best">94.1</strong></td><td class="lb-td-num">88.5</td><td class="lb-td-eff">Highest V2 DS (72.1) &amp; RC (94.1%) among tested LVLMs</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4o (Image+LangPack)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num"><strong class="lb-best">41.3</strong></td><td class="lb-td-num">70.0</td><td class="lb-td-num">47.7</td><td class="lb-td-num"><u class="lb-second">91.0</u></td><td class="lb-td-num">79.0</td><td class="lb-td-eff">Highest V1 DS (41.3) among tested LVLMs</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-2.0 (Image+LangPack)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">12.1</td><td class="lb-td-num">33.7</td><td class="lb-td-num">25.6</td><td class="lb-td-num">58.0</td><td class="lb-td-num"><strong class="lb-best">46.5</strong></td><td class="lb-td-eff">Fastest completion time (46.5s) but lower DS</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen-2.5 (Image+LangPack)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">15.5</td><td class="lb-td-num">32.2</td><td class="lb-td-num">19.4</td><td class="lb-td-num">28.8</td><td class="lb-td-num">70.7</td><td class="lb-td-eff">Open-source LVLM baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Llama-3.2 (Image+LangPack)</td><td class="lb-td-source"><span class="lb-src-pill is-ext">LangCoop (CVPR'25)</span></td><td class="lb-td-num">11.6</td><td class="lb-td-num">31.1</td><td class="lb-td-num">19.0</td><td class="lb-td-num">42.2</td><td class="lb-td-num">102.5</td><td class="lb-td-eff">Open-source LVLM baseline</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Heterogeneous V2V Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 41.3</td><td class="lb-td-num">&gt; 74.9</td><td class="lb-td-num">&gt; 72.1</td><td class="lb-td-num">&gt; 94.1</td><td class="lb-td-num">&lt; 46.5</td><td class="lb-td-eff">Keep V2V bandwidth &lt; 2 KB while matching or exceeding Claude-3.7 / GPT-4o</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>出处</strong>：LangCoop (Gao et al., CVPR 2025 / arXiv:2504.13406) Table 4 与 Table 5。另据同文 Table 7 跨模型异构双车协作实验：<code>GPT-4o-mini + Gemini-2.0</code> 开启 Image+LangPack 后双车 DS 由非协作的 18.2 / 12.6 跃升至 59.1 / 45.3（TC 167.3s → 126.8s）。</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

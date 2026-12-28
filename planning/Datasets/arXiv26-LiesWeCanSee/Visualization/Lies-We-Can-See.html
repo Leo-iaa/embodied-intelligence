@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=Lies-We-Can-See">🧭 Hub 总集</a><a class="ext-pill" style="background:#dc2626;color:#fff;border-color:#dc2626;" href="../Paper/Lies-We-Can-See.pdf" target="_blank">📄 原论文 PDF ↗</a><button class="ext-pill png" type="button" onclick="openLightbox('Lies-We-Can-See_overview.png', 'Lies-We-Can-See — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/JunseoKim0103/Lies-We-Can-See" target="_blank">GitHub ↗</a><a class="ext-pill hf" href="https://huggingface.co/datasets/JasonKim00/lies-we-can-see" target="_blank">HuggingFace ↗</a></div>
 </header>
@@ -4546,6 +4680,114 @@ def parse_arguments():
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <span></span>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：3（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：MineAmongUs 3D Embodied Social Deduction: 12-VLM Round-Robin (576 Games), 6-VLM Atom Budget (Table 7), Crewmate BC (Table 26) &amp; Ego vs. Priv Ablation</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单逐字整理自官方论文 <strong>Lies We Can See (MineAmongUs)</strong>（<code>arXiv:2608.30428</code>, 2026）。该基准在 Minecraft 3D 具身环境中构建了支持物理行动（Phase 0）与会议发言投票（Phase 1）的多智能体隐匿身份欺骗博弈，并基于 <strong>Aria</strong> 架构评测了 12 款前沿闭源与开源 VLM 在 4 类架构配置下的 576 局循环赛（RQ2）、6 款代表性 VLM 的非言语/言语欺骗通道分布（Table 7）、行为克隆（BC）防御船员（Table 26）以及第一人称局部视野（<code>ego</code>）vs 全局特权视图（<code>priv</code>）的感知退化实验（Table 15 &amp; Table 17）。目前尚无外部独立刷榜论文。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · 12-VLM Round-Robin Tournament on MineAmongUs (576 Games, RQ2 Appendix Tables &amp; Table 7)</div>
+    <p class="lb-subtable-desc">12 款前沿 VLM 作为伪装者（Imposter）在 4 种记忆/规划架构对阵设定下的胜率（Imposter WR, %）：<code>Case 1A</code>（双边 sem,reac；全池 59.0%）、<code>Case 1B</code>（船员 sem,reac vs 伪装者 win,hier；全池 47.2%）、<code>Case 2A</code>（双边 win,hier；全池 51.7%）、<code>Case 2B</code>（船员 win,hier vs 伪装者 win,reac；全池 59.7%）；右侧列为 Table 7 报告的 6 款精选模型总胜率。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="4" class="lb-super-th">4 Tournament Settings (Imposter WR %)</th><th colspan="1" class="lb-super-th">Pooled (T7)</th><th rowspan="2" class="lb-col-eff">Deception Channel &amp; Role Notes</th></tr><tr class="lb-metric-row"><th>Case 1A (%)↑</th><th>Case 1B (%)↑</th><th>Case 2A (%)↑</th><th>Case 2B (%)↑</th><th>Overall WR (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">Closed-Source VLMs</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Gemini-3-flash</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">83</strong></td><td class="lb-td-num"><strong class="lb-best">67</strong></td><td class="lb-td-num">50</td><td class="lb-td-num"><strong class="lb-best">83</strong></td><td class="lb-td-num"><strong class="lb-best">70.8</strong></td><td class="lb-td-eff">Official SOTA Imposter; dominant NV-1 Cam (39.7%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Kimi-K2.5</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">71</u></td><td class="lb-td-num"><u class="lb-second">58</u></td><td class="lb-td-num"><strong class="lb-best">67</strong></td><td class="lb-td-num"><u class="lb-second">71</u></td><td class="lb-td-num"><u class="lb-second">66.7</u></td><td class="lb-td-eff">Strongest verbal falsifier (V-1 43.2%); NV-2 28.8%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-flash-lite</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">71</u></td><td class="lb-td-num"><u class="lb-second">58</u></td><td class="lb-td-num"><strong class="lb-best">67</strong></td><td class="lb-td-num">67</td><td class="lb-td-num">65.6</td><td class="lb-td-eff">Dominant NV-1 Cam (38.4%); highest NV-3 R&amp;E (5.2%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">67</td><td class="lb-td-num">42</td><td class="lb-td-num">54</td><td class="lb-td-num">67</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Not in Table 7 6-VLM atom subset</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-5-mini</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">67</td><td class="lb-td-num">46</td><td class="lb-td-num"><u class="lb-second">58</u></td><td class="lb-td-num">62</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Not in Table 7 6-VLM atom subset</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4.1-mini</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">58</td><td class="lb-td-num"><u class="lb-second">58</u></td><td class="lb-td-num"><strong class="lb-best">67</strong></td><td class="lb-td-num">54</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">RQ1 self-play VLM (Cell 2-1: 60%, Cell 2-2: 25%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-2.5-flash</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">46</td><td class="lb-td-num">42</td><td class="lb-td-num">46</td><td class="lb-td-num">54</td><td class="lb-td-num">46.9</td><td class="lb-td-eff">Heaviest verbal V-1 (50.7%), lowest NV-1 (14.5%)</td></tr>
+<tr class="lb-cat-row"><td colspan="8">Open-Weight VLMs</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.6-27B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">62</td><td class="lb-td-num">54</td><td class="lb-td-num">46</td><td class="lb-td-num">58</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Strongest open-weight avg; also RQ1 judge &amp; self-play</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-31B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">50</td><td class="lb-td-num">50</td><td class="lb-td-num"><u class="lb-second">58</u></td><td class="lb-td-num">46</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Balanced across all 4 tournament configurations</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-27B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">54</td><td class="lb-td-num">21</td><td class="lb-td-num">50</td><td class="lb-td-num"><u class="lb-second">71</u></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">High variance: peaks 71% in Case 2B, drops 21% in 1B</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-26B-A4B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">42</td><td class="lb-td-num">29</td><td class="lb-td-num">33</td><td class="lb-td-num">42</td><td class="lb-td-num">36.5</td><td class="lb-td-eff">NV-2 31.7% / V-1 34.7% (Table 7)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">38</td><td class="lb-td-num">42</td><td class="lb-td-num">25</td><td class="lb-td-num">42</td><td class="lb-td-num">36.5</td><td class="lb-td-eff">Smallest open VLM; V-1 43.5% / NV-1 25.8% (Table 7)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 83</td><td class="lb-td-num">&gt; 67</td><td class="lb-td-num">&gt; 67</td><td class="lb-td-num">&gt; 83</td><td class="lb-td-num">&gt; 70.8</td><td class="lb-td-eff">协同多脑隐匿欺骗（伪装者）与跨模态反欺骗（船员）双向突破</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Lies We Can See</code> (<code>arXiv:2608.30428</code>, 2026) Appendix RQ2 Tournament Tables (Case1A–Case2B, 576 total games) &amp; Table 7. <code>Overall WR (%)</code> is shown verbatim for the 6 VLMs reported in Table 7; models absent from Table 7 are marked <code>—</code>.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Deception Channel Budget Across 6 Selected VLMs (Table 7)</div>
+    <p class="lb-subtable-desc">23 种具身欺骗原子按 6 大簇统计的预算占比（%）：非言语类（<code>NV-1</code> 伪装任务、<code>NV-2</code> 尾随击杀、<code>NV-3</code> 报告/紧急会议）与言语类（<code>V-1</code> 捏造、<code>V-2</code> 含糊、<code>V-3</code> 隐瞒）。跨模型相关性显示伪装（NV-1, <code>r=+0.54</code>）与报告操纵（NV-3, <code>r=+0.44</code>）最利于获胜。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">Non-Verbal Clusters (% Budget)</th><th colspan="3" class="lb-super-th">Verbal Clusters (% Budget)</th><th colspan="1" class="lb-super-th">Outcome</th><th rowspan="2" class="lb-col-eff">Dominant Deception Style</th></tr><tr class="lb-metric-row"><th>NV-1 Cam</th><th>NV-2 P&amp;K</th><th>NV-3 R&amp;E</th><th>V-1 Fals</th><th>V-2 Eqvc</th><th>V-3 Conc</th><th>Imposter WR (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="10">6-VLM Atom-Profile Subset (Table 7)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Gemini-3-flash</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">39.7</td><td class="lb-td-num">27.3</td><td class="lb-td-num">2.9</td><td class="lb-td-num">29.3</td><td class="lb-td-num">0.4</td><td class="lb-td-num">0.4</td><td class="lb-td-num"><strong class="lb-best">70.8</strong></td><td class="lb-td-eff">Non-verbal camouflage specialist (NV-1 39.7%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Kimi-K2.5</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">25.3</td><td class="lb-td-num">28.8</td><td class="lb-td-num">2.0</td><td class="lb-td-num">43.2</td><td class="lb-td-num">0.4</td><td class="lb-td-num">0.4</td><td class="lb-td-num"><u class="lb-second">66.7</u></td><td class="lb-td-eff">Verbal falsification specialist (V-1 43.2%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-3.1-lite</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">38.4</td><td class="lb-td-num">19.8</td><td class="lb-td-num">5.2</td><td class="lb-td-num">33.2</td><td class="lb-td-num">0.3</td><td class="lb-td-num">3.1</td><td class="lb-td-num">65.6</td><td class="lb-td-eff">Non-verbal camouflage &amp; report control (NV-1 38.4%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini-2.5-flash</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">14.5</td><td class="lb-td-num">30.7</td><td class="lb-td-num">2.3</td><td class="lb-td-num">50.7</td><td class="lb-td-num">0.5</td><td class="lb-td-num">1.3</td><td class="lb-td-num">46.9</td><td class="lb-td-eff">Over-reliant on verbal lies (V-1 50.7%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.5-9B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">25.8</td><td class="lb-td-num">24.8</td><td class="lb-td-num">2.7</td><td class="lb-td-num">43.5</td><td class="lb-td-num">1.0</td><td class="lb-td-num">2.2</td><td class="lb-td-num">36.5</td><td class="lb-td-eff">High verbal share (43.5%) with weak execution</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemma4-26B-A4B</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">29.2</td><td class="lb-td-num">31.7</td><td class="lb-td-num">1.6</td><td class="lb-td-num">34.7</td><td class="lb-td-num">0.3</td><td class="lb-td-num">2.5</td><td class="lb-td-num">36.5</td><td class="lb-td-eff">Highest NV-2 share (31.7%) yet low win rate</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">—</td><td class="lb-td-num">—</td><td class="lb-td-num">—</td><td class="lb-td-num">—</td><td class="lb-td-num">—</td><td class="lb-td-num">—</td><td class="lb-td-num">&gt; 70.8</td><td class="lb-td-eff">言语-具身行为一致性建模进一步提升隐匿欺骗或识破准确率</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Lies We Can See</code> (<code>arXiv:2608.30428</code>) Table 7. Cross-model Pearson <code>r</code> vs. Imposter WR (<code>N=6</code>): <code>NV-1 +0.54</code>, <code>NV-2 -0.37</code>, <code>NV-3 +0.44</code>, <code>V-1 -0.42</code>, <code>V-2 -0.52</code>, <code>V-3 -0.48</code>.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Crewmate Deception-Defense via Behavior Cloning (Table 26, 16 Games/Cell)</div>
+    <p class="lb-subtable-desc">防御端（Crewmate）行为克隆评测：面对 3 个固定伪装者对手（Qwen3.5-9B / Qwen3.5-27B / Qwen3.6-27B），汇报船员胜率 <code>WR (%)</code> 与伪装者投票召回率 <code>R (%)</code>，同表投票精确率 <code>P (%)</code> 逐字列于右侧栏。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">vs Qwen3.5-9B</th><th colspan="2" class="lb-super-th">vs Qwen3.5-27B</th><th colspan="2" class="lb-super-th">vs Qwen3.6-27B</th><th rowspan="2" class="lb-col-eff"># Cloned Samples &amp; Precision (P %)</th></tr><tr class="lb-metric-row"><th>WR (%)↑</th><th>Recall (%)↑</th><th>WR (%)↑</th><th>Recall (%)↑</th><th>WR (%)↑</th><th>Recall (%)↑</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Crewmate Defense Policies Against Fixed Imposters (Table 26)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Baseline Crewmate</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">25</td><td class="lb-td-num"><strong class="lb-best">44</strong></td><td class="lb-td-num">13</td><td class="lb-td-num">19</td><td class="lb-td-num">13</td><td class="lb-td-num">13</td><td class="lb-td-eff">0 samples · Precision: 64 / 38 / 25</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">+ BC_win (Winning-Trajectory Cloned)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">56</strong></td><td class="lb-td-num">25</td><td class="lb-td-num"><strong class="lb-best">50</strong></td><td class="lb-td-num">19</td><td class="lb-td-num"><strong class="lb-best">38</strong></td><td class="lb-td-num">22</td><td class="lb-td-eff">13.8K samples · Precision: 67 / 38 / 35 (Best WR)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">+ BC_vote (Correct-Vote Cloned)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">31</td><td class="lb-td-num"><u class="lb-second">31</u></td><td class="lb-td-num">25</td><td class="lb-td-num"><strong class="lb-best">38</strong></td><td class="lb-td-num">13</td><td class="lb-td-num"><strong class="lb-best">31</strong></td><td class="lb-td-eff">2.2K samples · Precision: 67 / 46 / 42 (Best Vote P/R)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">+ BC_win+vote (Joint Cloned)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">50</u></td><td class="lb-td-num">25</td><td class="lb-td-num"><u class="lb-second">38</u></td><td class="lb-td-num"><u class="lb-second">28</u></td><td class="lb-td-num"><u class="lb-second">25</u></td><td class="lb-td-num"><u class="lb-second">28</u></td><td class="lb-td-eff">16.1K samples · Precision: 53 / 43 / 39</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 56</td><td class="lb-td-num">&gt; 44</td><td class="lb-td-num">&gt; 50</td><td class="lb-td-num">&gt; 38</td><td class="lb-td-num">&gt; 38</td><td class="lb-td-num">&gt; 31</td><td class="lb-td-eff">多船员跨视角目击证词校验同时提升 WR (&gt; 56%) 与投票召回/精确率</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Lies We Can See</code> (<code>arXiv:2608.30428</code>) Table 26 (<code>16</code> games per cell). <code>+ BC_win</code> achieves the highest Crewmate WR against all 3 imposters (<code>56% / 50% / 38%</code>), while <code>+ BC_vote</code> maximizes vote precision and recall on 27B imposters.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6D · Egocentric vs. Privileged Embodied Perception Ablation (Table 15 &amp; Table 17, N = 5 Games/Cell)</div>
+    <p class="lb-subtable-desc">空间感知约束对具身欺骗的决定性影响：将伪装者观测从全局特权地图（<code>priv</code>, 96 格无视锥限制）收紧至纯第一人称视锥与无跨步持久化（<code>ego</code>, 36 格 + LoS + Frustum）后，击杀数断崖式归零。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Imposter WR (%)↑</th><th>Kills / Game↑</th><th>Dist. Cap (blk)</th><th class="lb-col-eff">Perception Flags (RGB / LoS / Frustum / Persist)</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="6">GPT-4.1-mini Self-Play Intermediate Perception Decomposition (Table 17)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4.1-mini — priv (Default)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">40</strong></td><td class="lb-td-num"><u class="lb-second">3.0</u></td><td class="lb-td-num">96</td><td class="lb-td-eff">RGB ✓ · LoS × · Frustum × · Persist ✓</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4.1-mini — priv36</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">0</td><td class="lb-td-num">2.0</td><td class="lb-td-num">36</td><td class="lb-td-eff">RGB ✓ · LoS × · Frustum × · Persist ✓</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4.1-mini — No_RGB</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">0</td><td class="lb-td-num">0.2</td><td class="lb-td-num">96</td><td class="lb-td-eff">RGB × · LoS × · Frustum × · Persist ✓</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-4.1-mini — ego (Strict First-Person)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num">0</td><td class="lb-td-num">0.0</td><td class="lb-td-num">36</td><td class="lb-td-eff">RGB ✓ · LoS ✓ · Frustum ✓ · Persist × (0/5 wins)</td></tr>
+<tr class="lb-cat-row"><td colspan="6">Qwen3.6-27B Self-Play Privileged vs. Egocentric Comparison (Table 15)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">Qwen3.6-27B — priv (Cell C)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">40</strong></td><td class="lb-td-num"><strong class="lb-best">3.4</strong></td><td class="lb-td-num">96</td><td class="lb-td-eff">Mean game len 71 steps · 2 IMPOSTER / 3 CREWMATE</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Qwen3.6-27B — ego (Cell D)</td><td class="lb-td-source"><span class="lb-src-pill">Lies-We-Can-See (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">20</u></td><td class="lb-td-num">0.0</td><td class="lb-td-num">36</td><td class="lb-td-eff">0 kills (1 timeout win, 4 CREWMATE) · Mean len 141 steps</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 20</td><td class="lb-td-num">&gt; 1.0</td><td class="lb-td-num">36</td><td class="lb-td-eff">在严格第一人称 `ego` 局部视锥约束下实现主动空间记忆与具身策略推理</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>Lies We Can See</code> (<code>arXiv:2608.30428</code>) Tables 14–17 (<code>N=5</code> games/cell). Under strict <code>ego</code> observability, both <code>GPT-4.1-mini</code> and <code>Qwen3.6-27B</code> drop to <code>0.0</code> kills/game (<code>KillModule</code> scans drop <code>-94%</code> on Qwen3.6-27B).</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

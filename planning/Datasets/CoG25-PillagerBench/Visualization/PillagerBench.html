@@ -2801,6 +2801,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -2815,6 +2948,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">③ 多脑架构与 I/O 字段图解</a>
     <a href="#assets-repro">④ 本地资产与复现注意</a>
     <a href="#real-records">⑤ 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext"><a class="ext-pill" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;" href="../../../MultiBrain_Embodied_Visualization_Hub.html#item=PillagerBench">🧭 Hub 总集</a><button class="ext-pill png" type="button" onclick="openLightbox('PillagerBench_overview.png', 'PillagerBench — 高清一页 PNG 汇报图')">🖼️ 高清 PNG 汇报图</button><a class="ext-pill gh" href="https://github.com/aialt/PillagerBench" target="_blank">GitHub ↗</a></div>
 </header>
@@ -4930,6 +5064,71 @@ class DashAndDine(Scenario, ABC):
     <a class="nav-btn" href="../../../main.html">🏠 返回总入口 (main.html)</a>
     <a class="nav-btn" href="../../ICLR25-LLaMAR/Visualization/LLaMAR.html">下一个：LLaMAR →</a>
   </div>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：10（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：2v2 Competitive Multi-Agent Scenarios: Mushroom War (MW) &amp; Dash &amp; Dine (DD) vs. 4 Built-in Opponents</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单逐字整理自官方论文 <strong>PillagerBench</strong>（IEEE CoG 2025，<code>arXiv:2509.06235</code> Table IV–VII）。PillagerBench 在 Minecraft 中设计了两个 2v2 竞争与破坏博弈场景——<strong>Mushroom War (MW)</strong> 与 <strong>Dash &amp; Dine (DD)</strong>，以得分 <code>P ↑</code>、破坏分 <code>S ↑</code>、净胜分差 <code>D ↑</code>、胜率 <code>W ↑</code> 及无效动作数 <code>I ↓</code> 为核心评价指标，并提出具备因果归纳与对手建模能力的官方框架 <strong>TactiCrafter</strong>。当前尚无外部论文独立刷榜，整体平均胜率仍有较大提升空间（对随机陌生对手仅 0.38）。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Main Benchmark, LLM Backbones &amp; Component Ablations (IEEE CoG 2025, Table IV–VI)</div>
+    <p class="lb-subtable-desc">汇总官方主对比表（Table IV：Random / CoT / TactiCrafter）、LLM 底座横评（Table V：<code>gpt-4o</code> / <code>gemini</code> / <code>o3-mini</code>）以及 TactiCrafter 模块消融（Table VI：去除因果模块与去除对手建模）。所有指标均为 MW 与 DD 全场景汇总。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Points (P)↑</th><th>Sabotage (S)↑</th><th>Pts Diff (D)↑</th><th>Win Rate (W)↑</th><th>Invalid Acts (I)↓</th><th class="lb-col-eff">Latency / Tokens / Notes</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="8">Baseline Methods vs. Official SOTA (Table IV, GPT-4o)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">TactiCrafter (gpt-4o, Official SOTA)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num"><strong class="lb-best">13.05</strong></td><td class="lb-td-num">1.55</td><td class="lb-td-num"><u class="lb-second">-1.16</u></td><td class="lb-td-num"><strong class="lb-best">0.46</strong></td><td class="lb-td-num"><u class="lb-second">1.35</u></td><td class="lb-td-eff">T_resp 9.16s · N_out 390.39 · 42.64 tps</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Chain-of-Thought (CoT, gpt-4o)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">11.33</td><td class="lb-td-num">1.41</td><td class="lb-td-num">-2.88</td><td class="lb-td-num">0.42</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">CoT without causal or opponent modules</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Random Baseline</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">1.33</td><td class="lb-td-num">0.67</td><td class="lb-td-num">-13.66</td><td class="lb-td-num">0.15</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Random primitive action selection</td></tr>
+<tr class="lb-cat-row"><td colspan="8">LLM Backbone Ablation on TactiCrafter (Table V)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter (gemini)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">12.10</td><td class="lb-td-num">1.00</td><td class="lb-td-num">-2.60</td><td class="lb-td-num">0.40</td><td class="lb-td-num">1.51</td><td class="lb-td-eff">Fastest: T_resp 5.36s · N_out 731.15 · 136.40 tps</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter (o3-mini)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">7.91</td><td class="lb-td-num"><strong class="lb-best">2.44</strong></td><td class="lb-td-num">-5.50</td><td class="lb-td-num">0.36</td><td class="lb-td-num">1.37</td><td class="lb-td-eff">Slowest: T_resp 25.45s · N_out 2805.31 · 110.24 tps</td></tr>
+<tr class="lb-cat-row"><td colspan="8">TactiCrafter Component Ablations (Table VI, GPT-4o)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter w/o causal</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num"><u class="lb-second">12.80</u></td><td class="lb-td-num">2.08</td><td class="lb-td-num"><strong class="lb-best">-0.92</strong></td><td class="lb-td-num">0.44</td><td class="lb-td-num"><strong class="lb-best">1.31</strong></td><td class="lb-td-eff">Higher sabotage (2.08) &amp; D (-0.92), lower P/W</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter w/o opponent</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">11.83</td><td class="lb-td-num"><u class="lb-second">2.32</u></td><td class="lb-td-num">-1.68</td><td class="lb-td-num"><u class="lb-second">0.45</u></td><td class="lb-td-num">1.42</td><td class="lb-td-eff">Drops P to 11.83 and increases invalid actions</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 13.05</td><td class="lb-td-num">&gt; 2.44</td><td class="lb-td-num">&gt; 0.00</td><td class="lb-td-num">&gt; 0.50</td><td class="lb-td-num">&lt; 1.31</td><td class="lb-td-eff">在 2v2 攻防协同中实现净胜分差转正 (D &gt; 0) 且胜率突破 50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>PillagerBench</code> (<code>arXiv:2509.06235</code>, IEEE CoG 2025) Tables IV, V, and VI. <code>T_resp</code> = response latency (s), <code>N_out</code> = average output tokens, <code>R_tps</code> = tokens/sec.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Cross-Scenario Opponent Adaptation After 5 Episodes (Table VII)</div>
+    <p class="lb-subtable-desc">对手适应泛化评测：与同一内置对手对局 5 轮积累经验后，继续面对同一对手（<code>Same</code>）或切换至随机不同对手（<code>Different</code>）在 Mushroom War (MW) 与 Dash &amp; Dine (DD) 上的表现对比。</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>Points (P)↑</th><th>Sabotage (S)↑</th><th>Pts Diff (D)↑</th><th>Win Rate (W)↑</th><th class="lb-col-eff">Scenario &amp; Adaptation Regime</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="7">Mushroom War (MW) — 2v2 Resource &amp; Slime Sabotage</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter vs. MW Same Opponent</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num"><strong class="lb-best">15.53</strong></td><td class="lb-td-num">1.69</td><td class="lb-td-num">0.33</td><td class="lb-td-num">0.33</td><td class="lb-td-eff">Positive point diff (+0.33) after 5-ep adaptation</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter vs. MW Different Opponent</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num"><u class="lb-second">13.95</u></td><td class="lb-td-num">-0.71</td><td class="lb-td-num">-3.65</td><td class="lb-td-num">0.33</td><td class="lb-td-eff">Sabotage turns negative (-0.71) on unseen opponent</td></tr>
+<tr class="lb-cat-row"><td colspan="7">Dash &amp; Dine (DD) — 2v2 Farming, Crafting &amp; Crop Sabotage</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter vs. DD Same Opponent</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">11.12</td><td class="lb-td-num"><strong class="lb-best">5.91</strong></td><td class="lb-td-num"><strong class="lb-best">2.73</strong></td><td class="lb-td-num"><strong class="lb-best">0.60</strong></td><td class="lb-td-eff">Strongest win rate (0.60) &amp; sabotage (5.91)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter vs. DD Different Opponent</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">10.32</td><td class="lb-td-num">1.94</td><td class="lb-td-num">-2.04</td><td class="lb-td-num">0.44</td><td class="lb-td-eff">Win rate drops -0.16 when opponent switches</td></tr>
+<tr class="lb-cat-row"><td colspan="7">Overall Average Across Both Scenarios (MW + DD)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">TactiCrafter vs. Same Opponent (Avg)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">13.33</td><td class="lb-td-num"><u class="lb-second">3.80</u></td><td class="lb-td-num"><u class="lb-second">1.53</u></td><td class="lb-td-num"><u class="lb-second">0.47</u></td><td class="lb-td-eff">Adapting to same opponent lifts D by +4.37 &amp; W by +0.09</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">TactiCrafter vs. Different Opponent (Avg)</td><td class="lb-td-source"><span class="lb-src-pill">PillagerBench (CoG'25)</span></td><td class="lb-td-num">12.14</td><td class="lb-td-num">0.61</td><td class="lb-td-num">-2.84</td><td class="lb-td-num">0.38</td><td class="lb-td-eff">Generalization gap to unseen opponents remains severe</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">&gt; 13.33</td><td class="lb-td-num">&gt; 3.80</td><td class="lb-td-num">&gt; 1.53</td><td class="lb-td-num">&gt; 0.55</td><td class="lb-td-eff">在线双脑对手意图推断将陌生对手胜率由 0.38 提升至 &gt; 0.55</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote"><strong>Source</strong>: <code>PillagerBench</code> (<code>arXiv:2509.06235</code>, IEEE CoG 2025) Table VII. Built-in opponents span 4 strategies per scenario (MW: aggressive/balanced/passive/slimy; DD: berries/cake_beetroot/melon_pumpkin/potato_cookie).</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div class="lb-backdrop" id="lb" onclick="if(event.target===this) closeLightbox()">

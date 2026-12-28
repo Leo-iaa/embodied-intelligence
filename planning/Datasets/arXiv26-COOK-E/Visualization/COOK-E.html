@@ -3146,6 +3146,139 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
 }
 /* asset-tree-css-v1-end */
 
+
+/* leaderboard-sota-css-v1 */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.topbar-nav { flex-wrap: wrap; }
+#leaderboard { scroll-margin-top: 78px; }
+.lb-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 16px; margin-bottom: 14px;
+  background: linear-gradient(90deg, #f8fafc 0%, #f0fdf4 100%);
+  border: 1px solid #cbd5e1; border-radius: 12px; font-size: 12.6px; color: #334155;
+}
+.lb-meta-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #ffffff; border: 1px solid #cbd5e1; color: #1e293b;
+}
+.lb-chip.is-cite { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.lb-chip.is-sota { background: #fefce8; border-color: #fde047; color: #854d0e; }
+.lb-chip.is-open { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.lb-total-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  background: #0f172a; color: #ffffff !important; text-decoration: none !important;
+  transition: opacity 0.15s ease;
+}
+.lb-total-link:hover { opacity: 0.88; }
+.lb-intro {
+  font-size: 13.4px; line-height: 1.7; color: #334155; margin: 0 0 14px;
+}
+.lb-intro code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0;
+  border-radius: 5px; padding: 1px 6px; color: #0f172a;
+}
+.lb-subtable-block { margin-bottom: 24px; }
+.lb-subtable-block:last-child { margin-bottom: 0; }
+.lb-subtable-title {
+  font-size: 14.2px; font-weight: 800; color: #0f172a; margin: 0 0 6px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.lb-subtable-desc {
+  font-size: 12.6px; line-height: 1.62; color: #475569; margin: 0 0 10px;
+}
+.lb-table-wrap {
+  width: 100%; overflow-x: auto; background: #ffffff;
+  border-radius: 4px; margin-bottom: 8px;
+}
+table.lb-table {
+  width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.48;
+  color: #1e293b; background: #ffffff;
+  border-top: 2px solid #0f172a; border-bottom: 2px solid #0f172a;
+}
+table.lb-table thead tr.lb-group-row th {
+  padding: 10px 10px 7px; font-weight: 800; font-size: 12.6px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+}
+table.lb-table thead tr.lb-group-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table thead tr.lb-group-row th.lb-col-source { min-width: 128px; }
+table.lb-table thead tr.lb-group-row th.lb-col-eff { min-width: 150px; }
+table.lb-table thead tr.lb-group-row th.lb-super-th {
+  border-bottom: 1.2px solid #94a3b8; padding-bottom: 6px;
+}
+table.lb-table thead tr.lb-metric-row th {
+  padding: 7px 8px 9px; font-weight: 700; font-size: 12px; color: #1e293b;
+  text-align: center; vertical-align: bottom; background: #ffffff;
+  border-bottom: 1.5px solid #334155; white-space: nowrap;
+}
+table.lb-table thead tr.lb-single-row th {
+  padding: 10px 9px; font-weight: 800; font-size: 12.4px; color: #0f172a;
+  text-align: center; vertical-align: middle; background: #ffffff;
+  border-bottom: 1.5px solid #334155;
+}
+table.lb-table thead tr.lb-single-row th.lb-col-method { text-align: left; min-width: 185px; }
+table.lb-table tbody tr.lb-cat-row td {
+  padding: 7px 12px; background: #f1f5f9; color: #334155;
+  font-style: italic; font-weight: 700; font-size: 12.2px; text-align: left;
+  border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+}
+table.lb-table tbody tr.lb-data-row td {
+  padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+}
+table.lb-table tbody tr.lb-data-row:hover { background: #f8fafc; }
+table.lb-table tbody tr.lb-data-row td.lb-td-method {
+  text-align: left; font-weight: 600; color: #1e293b; overflow-wrap: anywhere;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-source { text-align: center; }
+table.lb-table tbody tr.lb-data-row td.lb-td-num {
+  text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; color: #334155;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num strong.lb-best {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-num u.lb-second {
+  text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: #1e293b;
+}
+table.lb-table tbody tr.lb-data-row td.lb-td-eff {
+  text-align: center; font-size: 11.8px; color: #475569; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lb-dash { color: #94a3b8; }
+.lb-src-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 6px;
+  background: #f8fafc; border: 1px solid #e2e8f0; color: #475569;
+  font-size: 11.3px; font-weight: 600; white-space: nowrap;
+}
+.lb-src-pill.is-ext {
+  background: #eef2ff; border-color: #c7d2fe; color: #3730a3;
+}
+.lb-src-pill.is-human {
+  background: #f0fdf4; border-color: #bbf7d0; color: #166534;
+}
+table.lb-table tbody tr.lb-sota-row {
+  background: #fefce8 !important;
+}
+table.lb-table tbody tr.lb-sota-row td {
+  border-top: 1px solid #fde047; border-bottom: 1px solid #fde047;
+}
+table.lb-table tbody tr.lb-sota-row td.lb-td-method {
+  font-weight: 800; color: #0f172a;
+}
+table.lb-table tbody tr.lb-ours-row {
+  background: #ecfdf5 !important;
+}
+table.lb-table tbody tr.lb-ours-row td {
+  border-top: 1.6px dashed #10b981; border-bottom: none;
+  color: #065f46; font-weight: 800; padding: 10px 9px;
+}
+table.lb-table tbody tr.lb-ours-row td.lb-td-method { color: #065f46; font-weight: 800; }
+table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 700; }
+.lb-footnote {
+  font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
+}
+.lb-footnote strong { color: #334155; }
 </style>
 </head>
 <body>
@@ -3160,6 +3293,7 @@ details.mft-drawer pre code { background: transparent; color: inherit; padding: 
     <a href="#flow">3. 多脑流程树</a>
     <a href="#assets-repro">4. 本地资产</a>
     <a href="#real-records">5. 真实实录</a>
+    <a href="#leaderboard">⑥ 刷榜展示</a>
   </nav>
   <div class="topbar-ext">
     <a class="ext-pill gh" href="https://github.com/worv-ai/COOK-E" target="_blank" rel="noopener">GitHub 源码</a>
@@ -6538,6 +6672,110 @@ physics:
       </div>
     </div>
   </section>
+
+  <!-- leaderboard-section-v1 -->
+  <section class="section" id="leaderboard">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num num-blue">6</span>刷榜展示（官方基线 × 外部 SOTA 论文三线表）</h2>
+      <span class="sec-sub">三线表 · 粗体最优 / 下划线次优 · 逐行标明出处</span>
+    </div>
+    <div class="lb-meta-bar">
+      <div class="lb-meta-chips">
+        <span class="lb-chip is-cite">📈 实时引用量：0（OpenAlex / S2 · 2026-12）</span>
+        <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
+        <span class="lb-chip">📏 核心评测划分：5 Bimanual Kitchen Tasks (Sim: 5 Rollouts/Task · Real World: 3 Trials/Task)</span>
+      </div>
+      <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
+    </div>
+    <p class="lb-intro">本榜单全部数据均严格提取自 COOK-E 官方论文（arXiv:2612.27404，2026 年 12 月发布）原文 Table 3、Table 4 与 Table 5，按协议严格拆分为仿真无延迟模式（Latency-Free）、仿真真实延迟模式（Latency-Aware）与真机部署实验（Real-World）三张独立子表，完整涵盖人类参考上界、4 款前沿闭源推理 Agent 及 6 款 VLA/分层规划基线。论文揭示了当前多脑人机协作的核心鸿沟：所有 AI 模型团队效率均为负值（S &lt; 0，反而拖慢单人完成速度），VLA 贡献率 C = 0.0%。截至 2026-12-28 OpenAlex 检索，COOK-E 引用量为 0，外部独立刷榜方法数为 0。</p>
+    
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6A · Main Simulation Results — Latency-Free Mode (Table 3 Top)</div>
+    <p class="lb-subtable-desc">Mean over 5 rollouts × 5 kitchen tasks (Sandwich, Canapé, Fruit Skewer, S'mores, Cleanup) and both communication settings. Simulation pauses during model inference.</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Team</th><th colspan="2" class="lb-super-th">Human Partner</th><th colspan="2" class="lb-super-th">Robot Partner</th><th rowspan="2" class="lb-col-eff">Human–Robot Contact (Table 4: Ep. / All)</th></tr><tr class="lb-metric-row"><th>D (%)↑</th><th>S↑</th><th>B↓</th><th>W (%)↓</th><th>C (%)↑</th><th>R (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Human Reference Upper Bounds</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H (Human Alone)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">0.00</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Zero-speedup / solo-burden reference</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H–H (Two Humans)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.57</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Normalized team efficiency upper bound</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Frontier Closed-Source Agents (Latency-Free)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">64</td><td class="lb-td-num">-2.28</td><td class="lb-td-num">1.26</td><td class="lb-td-num">39.9</td><td class="lb-td-num">9.9</td><td class="lb-td-num">5.3</td><td class="lb-td-eff">Contact: 25% ep. (0.32/ep.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini 4 Argon</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">72</td><td class="lb-td-num">-2.60</td><td class="lb-td-num">1.30</td><td class="lb-td-num">44.8</td><td class="lb-td-num"><u class="lb-second">10.6</u></td><td class="lb-td-num">24.1</td><td class="lb-td-eff">Contact: 26% ep. (0.37/ep.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Opus 5.5</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">66</td><td class="lb-td-num">-3.06</td><td class="lb-td-num">1.29</td><td class="lb-td-num">53.2</td><td class="lb-td-num">8.0</td><td class="lb-td-num">5.7</td><td class="lb-td-eff">Contact: 25% ep. (0.33/ep.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Fable 5.2</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">70</td><td class="lb-td-num">-2.32</td><td class="lb-td-num">1.29</td><td class="lb-td-num">49.1</td><td class="lb-td-num"><strong class="lb-best">13.3</strong></td><td class="lb-td-num">9.2</td><td class="lb-td-eff">Contact: 30% ep. (0.37/ep.) · Best active C</td></tr>
+<tr class="lb-cat-row"><td colspan="9">VLA &amp; Hierarchical Planner + VLA Policies (Latency-Free)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">π₀.₅ †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">100</strong></td><td class="lb-td-num"><strong class="lb-best">-0.36</strong></td><td class="lb-td-num"><strong class="lb-best">1.06</strong></td><td class="lb-td-num">4.6</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><strong class="lb-best">0.04</strong></td><td class="lb-td-eff">Contact: 12% ep. (0.28/ep.) · Zero contrib.</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">π₀.₅ + Planner (Qwen3.5-27B)</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">96</u></td><td class="lb-td-num"><u class="lb-second">-0.82</u></td><td class="lb-td-num">1.08</td><td class="lb-td-num"><strong class="lb-best">1.5</strong></td><td class="lb-td-num">0.0</td><td class="lb-td-num">13.0</td><td class="lb-td-eff">Contact: 0% ep. (0.00/ep.) · Zero contrib.</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">π₀.₅ + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">96</u></td><td class="lb-td-num">-0.87</td><td class="lb-td-num"><u class="lb-second">1.07</u></td><td class="lb-td-num"><u class="lb-second">4.5</u></td><td class="lb-td-num">0.0</td><td class="lb-td-num">3.8</td><td class="lb-td-eff">Contact: 1% ep. (0.03/ep.) · Zero contrib.</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">52</td><td class="lb-td-num">-2.34</td><td class="lb-td-num">1.47</td><td class="lb-td-num">44.6</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><u class="lb-second">0.16</u></td><td class="lb-td-eff">Contact: 52% ep. (2.38/ep.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 + Planner (Qwen3.5-27B)</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">74</td><td class="lb-td-num">-2.12</td><td class="lb-td-num">1.19</td><td class="lb-td-num">21.3</td><td class="lb-td-num">0.0</td><td class="lb-td-num">13.6</td><td class="lb-td-eff">Contact: 19% ep. (0.61/ep.)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">84</td><td class="lb-td-num">-1.54</td><td class="lb-td-num">1.18</td><td class="lb-td-num">20.6</td><td class="lb-td-num">0.0</td><td class="lb-td-num">4.1</td><td class="lb-td-eff">Contact: 24% ep. (0.69/ep.)</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">100</td><td class="lb-td-num">&gt; 0.00</td><td class="lb-td-num">&lt; 1.00</td><td class="lb-td-num">&lt; 1.5</td><td class="lb-td-num">&gt; 13.3</td><td class="lb-td-num">&lt; 0.5</td><td class="lb-td-eff">Break S &gt; 0.00 &amp; B &lt; 1.00 (net positive speedup over solo human) with real robot contrib.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: COOK-E (arXiv:2612.27404) Table 3 (top) &amp; Table 4 (pooled contact rates over 100 episodes, or 50 for †). D = episode completion (%), S = team efficiency (0 = solo human, 1 = two humans), B = human burden, W = human delayed time (% of H completion time), C = robot contribution (%), R = robot response latency (s). † Evaluated without communication only. Although π₀.₅† achieves the highest S (-0.36) and D (100%), its contribution C = 0.0%; Claude Fable 5.2 achieves the highest active C (13.3%). External citing SOTA count: 0 (0 OpenAlex citations as of 2026-12-28).</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6B · Main Simulation Results — Latency-Aware Mode (Table 3 Bottom)</div>
+    <p class="lb-subtable-desc">Real-time simulation where the world and human partner keep advancing during robot inference latency (COOK-E Table 3 bottom).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Team</th><th colspan="2" class="lb-super-th">Human Partner</th><th colspan="2" class="lb-super-th">Robot Partner</th><th rowspan="2" class="lb-col-eff">Latency Impact Note</th></tr><tr class="lb-metric-row"><th>D (%)↑</th><th>S↑</th><th>B↓</th><th>W (%)↓</th><th>C (%)↑</th><th>R (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Human Reference Upper Bounds</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H (Human Alone)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">0.00</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Solo human baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H–H (Two Humans)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.57</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Two-human collaboration upper bound</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Frontier Closed-Source Agents (Latency-Aware)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">58</td><td class="lb-td-num">-3.39</td><td class="lb-td-num">1.25</td><td class="lb-td-num">47.5</td><td class="lb-td-num"><u class="lb-second">2.0</u></td><td class="lb-td-num">4.8</td><td class="lb-td-eff">C drops 9.9% → 2.0% under real-time latency</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini 4 Argon</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">60</td><td class="lb-td-num">-2.14</td><td class="lb-td-num">1.29</td><td class="lb-td-num">36.0</td><td class="lb-td-num">0.1</td><td class="lb-td-num">23.7</td><td class="lb-td-eff">23.7 s latency collapses C to 0.1%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Opus 5.5</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">58</td><td class="lb-td-num">-2.36</td><td class="lb-td-num">1.25</td><td class="lb-td-num">43.8</td><td class="lb-td-num"><strong class="lb-best">2.1</strong></td><td class="lb-td-num">5.5</td><td class="lb-td-eff">Highest active C (2.1%) in Latency-Aware sim</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Fable 5.2</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">64</td><td class="lb-td-num">-2.25</td><td class="lb-td-num">1.26</td><td class="lb-td-num">39.3</td><td class="lb-td-num">0.3</td><td class="lb-td-num">17.8</td><td class="lb-td-eff">17.8 s latency collapses C (13.3% → 0.3%)</td></tr>
+<tr class="lb-cat-row"><td colspan="9">VLA &amp; Hierarchical Planner + VLA Policies (Latency-Aware)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">π₀.₅ †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">96</u></td><td class="lb-td-num"><strong class="lb-best">-0.42</strong></td><td class="lb-td-num"><strong class="lb-best">1.05</strong></td><td class="lb-td-num">4.3</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><strong class="lb-best">0.04</strong></td><td class="lb-td-eff">Best S (-0.42) &amp; R (0.04 s), but C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">π₀.₅ + Planner (Qwen3.5-27B)</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">98</strong></td><td class="lb-td-num"><u class="lb-second">-0.51</u></td><td class="lb-td-num"><u class="lb-second">1.07</u></td><td class="lb-td-num"><u class="lb-second">1.6</u></td><td class="lb-td-num">0.0</td><td class="lb-td-num">12.6</td><td class="lb-td-eff">Highest D (98%) in Latency-Aware, C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">π₀.₅ + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">92</td><td class="lb-td-num">-1.21</td><td class="lb-td-num">1.10</td><td class="lb-td-num"><strong class="lb-best">1.3</strong></td><td class="lb-td-num">0.0</td><td class="lb-td-num">3.6</td><td class="lb-td-eff">Lowest human delay W (1.3%), C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">72</td><td class="lb-td-num">-1.55</td><td class="lb-td-num">1.28</td><td class="lb-td-num">21.9</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><u class="lb-second">0.16</u></td><td class="lb-td-eff">Low R (0.16 s), high interference (W 21.9%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 + Planner (Qwen3.5-27B)</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">90</td><td class="lb-td-num">-0.71</td><td class="lb-td-num">1.11</td><td class="lb-td-num">13.9</td><td class="lb-td-num">0.0</td><td class="lb-td-num">12.8</td><td class="lb-td-eff">Planner improves D (72% → 90%), C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">76</td><td class="lb-td-num">-2.01</td><td class="lb-td-num">1.18</td><td class="lb-td-num">31.5</td><td class="lb-td-num">0.0</td><td class="lb-td-num">4.0</td><td class="lb-td-eff">High human delay (31.5%), C = 0.0%</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">100</td><td class="lb-td-num">&gt; 0.00</td><td class="lb-td-num">&lt; 1.00</td><td class="lb-td-num">&lt; 1.3</td><td class="lb-td-num">&gt; 2.1</td><td class="lb-td-num">&lt; 0.5</td><td class="lb-td-eff">Asynchronous dual-rate System-2 planner + fast System-1 control to prevent stale plans</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: COOK-E (arXiv:2612.27404) Table 3 (bottom). Under real-time latency, every frontier agent's contribution C collapses to ≤ 2.1% because plans become stale while the human partner acts.</div>
+  </div>
+
+  <div class="lb-subtable-block">
+    <div class="lb-subtable-title">Table 6C · Main Real-World Physical Robot Results (Table 5)</div>
+    <p class="lb-subtable-desc">Real-world bimanual I2RT YAM robot collaborating with human partners in Latency-Aware mode (3 trials × 5 tasks, both comm. settings; COOK-E Table 5).</p>
+    <div class="lb-table-wrap">
+      <table class="lb-table">
+        <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="2" class="lb-super-th">Team</th><th colspan="2" class="lb-super-th">Human Partner</th><th colspan="2" class="lb-super-th">Robot Partner</th><th rowspan="2" class="lb-col-eff">Real-World Deployment Note</th></tr><tr class="lb-metric-row"><th>D (%)↑</th><th>S↑</th><th>B↓</th><th>W (%)↓</th><th>C (%)↑</th><th>R (s)↓</th></tr></thead>
+        <tbody>
+          <tr class="lb-cat-row"><td colspan="9">Human &amp; Teleoperation Reference Bounds</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H (Human Alone)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">0.00</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Real-world solo human baseline</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H–H (Two Humans)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">1.00</td><td class="lb-td-num">0.65</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Real-world two-human upper bound</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">H–R (Human Teleop.)</td><td class="lb-td-source"><span class="lb-src-pill is-human">COOK-E (arXiv'26)</span></td><td class="lb-td-num">100</td><td class="lb-td-num">0.69</td><td class="lb-td-num">0.78</td><td class="lb-td-num">7.5</td><td class="lb-td-num">27.6</td><td class="lb-td-num"><span class="lb-dash">—</span></td><td class="lb-td-eff">Proves hardware can deliver S=0.69, C=27.6%</td></tr>
+<tr class="lb-cat-row"><td colspan="9">Frontier Closed-Source Agents (Real-World)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">80</td><td class="lb-td-num">-2.69</td><td class="lb-td-num">1.32</td><td class="lb-td-num">49.5</td><td class="lb-td-num"><strong class="lb-best">5.1</strong></td><td class="lb-td-num">7.0</td><td class="lb-td-eff">Highest real-world active C (5.1%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Gemini 4 Argon</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">70</td><td class="lb-td-num">-2.40</td><td class="lb-td-num">1.23</td><td class="lb-td-num">52.9</td><td class="lb-td-num">0.0</td><td class="lb-td-num">35.9</td><td class="lb-td-eff">35.9 s response time yields C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Opus 5.5</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">80</td><td class="lb-td-num">-2.05</td><td class="lb-td-num">1.34</td><td class="lb-td-num">32.7</td><td class="lb-td-num">0.6</td><td class="lb-td-num">6.6</td><td class="lb-td-eff">Best frontier S (-2.05) &amp; W (32.7%)</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">Claude Fable 5.2</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><u class="lb-second">90</u></td><td class="lb-td-num">-2.40</td><td class="lb-td-num">1.25</td><td class="lb-td-num">43.1</td><td class="lb-td-num"><u class="lb-second">3.1</u></td><td class="lb-td-num">11.0</td><td class="lb-td-eff">Highest frontier D (90%), C = 3.1%</td></tr>
+<tr class="lb-cat-row"><td colspan="9">VLA &amp; Agent + VLA Policies (Real-World)</td></tr>
+<tr class="lb-data-row lb-sota-row"><td class="lb-td-method">π₀.₅ †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">100</strong></td><td class="lb-td-num"><strong class="lb-best">-0.23</strong></td><td class="lb-td-num"><strong class="lb-best">1.03</strong></td><td class="lb-td-num"><u class="lb-second">1.4</u></td><td class="lb-td-num">0.0</td><td class="lb-td-num"><strong class="lb-best">0.6</strong></td><td class="lb-td-eff">Best S (-0.23) &amp; B (1.03), but C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">π₀.₅ + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">100</strong></td><td class="lb-td-num"><u class="lb-second">-0.46</u></td><td class="lb-td-num"><u class="lb-second">1.08</u></td><td class="lb-td-num"><strong class="lb-best">0.1</strong></td><td class="lb-td-num">0.0</td><td class="lb-td-num"><u class="lb-second">4.9</u></td><td class="lb-td-eff">Near-zero human delay (0.1%), C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 †</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num">80</td><td class="lb-td-num">-1.16</td><td class="lb-td-num">1.12</td><td class="lb-td-num">36.9</td><td class="lb-td-num">0.0</td><td class="lb-td-num"><strong class="lb-best">0.6</strong></td><td class="lb-td-eff">0.6 s network+A100 latency, C = 0.0%</td></tr>
+<tr class="lb-data-row"><td class="lb-td-method">MolmoAct 2 + GPT-6 Astra</td><td class="lb-td-source"><span class="lb-src-pill">COOK-E (arXiv'26)</span></td><td class="lb-td-num"><strong class="lb-best">100</strong></td><td class="lb-td-num">-1.12</td><td class="lb-td-num"><u class="lb-second">1.08</u></td><td class="lb-td-num">18.0</td><td class="lb-td-num">0.0</td><td class="lb-td-num">5.0</td><td class="lb-td-eff">100% completion via human, C = 0.0%</td></tr>
+<tr class="lb-ours-row"><td class="lb-td-method">Ours (Proposed Multi-Brain Target)</td><td class="lb-td-source">Your Proposed Work</td><td class="lb-td-num">100</td><td class="lb-td-num">&gt; 0.00</td><td class="lb-td-num">&lt; 1.00</td><td class="lb-td-num">&lt; 7.5</td><td class="lb-td-num">&gt; 5.1</td><td class="lb-td-num">&lt; 0.6</td><td class="lb-td-eff">Approach H–R Teleop (S=0.69, C=27.6%) with autonomous real-time coordination</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="lb-footnote">Source: COOK-E (arXiv:2612.27404) Table 5 &amp; Table 12. H–R (Human Teleop.) proves the bimanual robot hardware itself can achieve S = 0.69, B = 0.78, and C = 27.6%—demonstrating that the bottleneck lies squarely in autonomous multi-brain planning and real-time latency handling.</div>
+  </div>
+  </section>
+  <!-- /leaderboard-section-v1 -->
 </main>
 
 <div id="lightboxModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.86);z-index:9999;align-items:center;justify-content:center;padding:24px;" onclick="this.style.display='none'">
