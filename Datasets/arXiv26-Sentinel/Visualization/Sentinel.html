@@ -3044,7 +3044,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5147,6 +5157,10 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
     <p class="lb-intro">本榜单数据全部严格摘录自官方论文 Sentinel Challenge / CoSaR (arXiv:2605.26239, ECCV 2026) 原文 Table 1（标准 5 智能体 × 10 静止/巡逻哨兵设定下 14 场景 × 6 次运行的真实视觉感知与 Oracle 感知主结果）以及 Table 2（跨 3–5 智能体与 5–20 哨兵规模的可扩展性评测）。论文 Table 4 亦对比了 GPT-4o（67.85% SR）与开源 Qwen3-VL-30B（60.71% SR）底座，Table 10 汇报单次运行平均消耗 1.34M–3.75M Token。截至 2026-12-28 尚无独立外部方法论文刷榜。</p>
     
   <div class="lb-subtable-block">
@@ -5174,7 +5188,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   </div>
 
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6B · Oracle Perception（上帝视角真值感知） Upper Bound (5 Agents × 10 Sentinels, Table 1 Bottom)</div>
+    <div class="lb-subtable-title">Table 6B · Oracle Perception Upper Bound (5 Agents × 10 Sentinels, Table 1 Bottom)</div>
     <p class="lb-subtable-desc">Same 14-scene × 6-run protocol with Oracle Perception enabled (Oracle Centered excluded in paper as it does not utilize Oracle perception).</p>
     <div class="lb-table-wrap">
       <table class="lb-table">

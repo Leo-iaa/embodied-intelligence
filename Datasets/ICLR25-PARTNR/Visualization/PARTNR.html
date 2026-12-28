@@ -3044,7 +3044,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5493,7 +5503,12 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0（Meta 人机协作三维仿真平台） 与 HSSD（合成住宅三维场景数据集） 的 10 万级室内人机协作基准（累计 176 引、已核实 8 篇外部刷榜（2026-12 ARIS 二轮新增 FRAME 端侧仲裁与 ROTE 代码化心智建模）与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct（推理与行动交替提示范式） 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
+    <div class="lb-sources-bar">
+        <span class="lb-sources-lbl">📚 本榜已融合论文来源（Source Papers）：</span>
+        <span class="lb-src-pill">PARTNR (ICLR'25) · 原基准</span>
+        <span class="lb-src-pill is-ext">EvalHabitatLLM (HPEC'25) · 外部刷榜</span><span class="lb-src-pill is-ext">EPM (ICLR'26) · 外部刷榜</span><span class="lb-src-pill is-ext">AlignWM-Dialog (SIGDIAL'26) · 外部刷榜</span><span class="lb-src-pill is-ext">FRAME (arXiv'26) · 外部刷榜</span><span class="lb-src-pill is-ext">ObserveSharePredict (arXiv'26) · 外部刷榜</span><span class="lb-src-pill is-ext">LLawCo (ICML'26) · 外部刷榜</span><span class="lb-src-pill is-ext">ROTE (ICLR'26) · 外部刷榜</span>
+      </div>
+    <p class="lb-intro">PARTNR（Meta AI, ICLR 2025, arXiv:2411.00081）是基于 Habitat 3.0 与 HSSD 的 10 万级室内人机协作基准（累计 176 引、已核实 8 篇外部刷榜（2026-12 ARIS 二轮新增 FRAME 端侧仲裁与 ROTE 代码化心智建模）与实证研究）。下表严格按评测协议拆分为两张学术三线表：Table 6A 汇总标准 PARTNR 评测榜，包含官方人类与 Heuristic 上界（Table 2–3）、官方集中式/去中心化 ReAct 及微调/技能/ConceptGraph 基线（Table 2 &amp; 10）、外部闭源与开源推理大模型横评（EvalHabitatLLM, IEEE HPEC'25 Table II）、单机版可学习具身记忆规划（EPM + DDAFT, ICLR'26 Table 3）以及自然语言世界模型对齐实证（AlignWorldModelsDialogue, SIGDIAL'26 Table 2）；Table 6B 单列两项重要协议扩展：严格双边解耦局部观测下的 2×2×2 信息要素析因榜（ObserveSharePredict, arXiv'26 Table 1 &amp; 3, val_mini）与多轮对话协作协议 PARTNR-Dialog 刷榜（LLawCo, ICML'26 Table 1）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · 标准 PARTNR 评测榜（官方基线 × 外部刷榜与实证方法）</div>

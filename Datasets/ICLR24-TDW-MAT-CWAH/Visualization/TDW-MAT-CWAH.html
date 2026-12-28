@@ -2934,7 +2934,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -4931,11 +4941,16 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">TDW-MAT &amp; C-WAH（CoELA, ICLR 2024, arXiv:2307.02485）是多智能体具身规划领域最具代表性的长期刷榜基准（累计 556 引、已核实 18 篇外部刷榜/扩展方法（2026-12 ARIS 二轮新增 FRAME、BeliefAct、QD-Plan、BeliefToAction））。下表严格按评测协议拆分为 6 张三线子表，避免跨设定混比：Table 6A 汇总 TDW-MAT 标准 2 机搬运（24 题、3000 帧预算）在 w/o Oracle 与 w/ Oracle Perception（上帝视角真值感知） 下的 Food/Stuff/Avg 搬运率，来源涵盖 CoELA Table 1、CaPo (ICLR'25) Table 1、CoTS (CVPR'25) Table 1、LIET (arXiv'25) Table 2、REVECA (AAAI'25) Table 2、CoBel-World (arXiv'25) Table 1、ELHPlan (IROS'26) Table I、PCE (ICLR'26) Table 2、LLawCo (ICML'26) Table 2 与 AgenticCache (MLSys'26) Table 2–3；Table 6B 汇总 C-WAH 标准 2 机通信家务（10 题、250 步上限）在 Symbolic/Visual 双观测下的平均完成步数与移动距离，来源涵盖 CoELA Table 2、CaPo Table 2、CoTS Table 2、LIET Table 1、CoBel-World Table 2、REVECA Table 1、ELHPlan Table II 与 PCE Table 1；Table 6C–6F 分别单列四类协议扩展变体：HiddenCoop（隐藏强双人协作约束变体） 隐藏强协作搬运（DPGP, arXiv'26 Table 1）、N≥3 团队规模与组织结构演化（Organized-LLM-Agents, IEEE TCSS'25 App. Table 1–2；LIET Table 4；CoBel-World Table 4；PCE Table 13）、C-WAH-MultiPlayer 多性格伙伴协作（CollabBench, ICML'26 Table 1）以及 ThreeDWorld（高保真物理三维仿真平台） 零通信视觉世界模型协作（COMBO, ICLR'25 Table 1）。</p>
+    <div class="lb-sources-bar">
+        <span class="lb-sources-lbl">📚 本榜已融合论文来源（Source Papers）：</span>
+        <span class="lb-src-pill">CoELA (ICLR'24) · 原基准</span>
+        <span class="lb-src-pill is-ext">CaPo (ICLR'25) · 外部刷榜</span><span class="lb-src-pill is-ext">CoTS (CVPR'25) · 外部刷榜</span><span class="lb-src-pill is-ext">LIET (arXiv'25) · 外部刷榜</span><span class="lb-src-pill is-ext">REVECA (AAAI'25) · 外部刷榜</span><span class="lb-src-pill is-ext">CoBel-World (arXiv'25) · 外部刷榜</span><span class="lb-src-pill is-ext">ELHPlan (IROS'26) · 外部刷榜</span><span class="lb-src-pill is-ext">PCE (ICLR'26) · 外部刷榜</span><span class="lb-src-pill is-ext">LLawCo (ICML'26) · 外部刷榜</span><span class="lb-src-pill is-ext">AgenticCache (MLSys'26) · 外部刷榜</span><span class="lb-src-pill is-ext">FRAME (arXiv'26) · 外部刷榜</span><span class="lb-src-pill is-ext">BeliefAct (arXiv'26) · 外部刷榜</span><span class="lb-src-pill is-ext">DPGP (arXiv'26) · 外部刷榜</span><span class="lb-src-pill is-ext">Organized-LLM (TCSS'25) · 外部刷榜</span><span class="lb-src-pill is-ext">CollabBench (ICML'26) · 外部刷榜</span><span class="lb-src-pill is-ext">COMBO (ICLR'25) · 外部刷榜</span><span class="lb-src-pill is-ext">QD-Plan (ACM MM'26) · 外部刷榜</span><span class="lb-src-pill is-ext">BeliefToAction (arXiv'26) · 外部刷榜</span>
+      </div>
+    <p class="lb-intro">TDW-MAT &amp; C-WAH（CoELA, ICLR 2024, arXiv:2307.02485）是多智能体具身规划领域最具代表性的长期刷榜基准（累计 556 引、已核实 18 篇外部刷榜/扩展方法（2026-12 ARIS 二轮新增 FRAME、BeliefAct、QD-Plan、BeliefToAction））。下表严格按评测协议拆分为 6 张三线子表，避免跨设定混比：Table 6A 汇总 TDW-MAT 标准 2 机搬运（24 题、3000 帧预算）在 w/o Oracle 与 w/ Oracle Perception 下的 Food/Stuff/Avg 搬运率，来源涵盖 CoELA Table 1、CaPo (ICLR'25) Table 1、CoTS (CVPR'25) Table 1、LIET (arXiv'25) Table 2、REVECA (AAAI'25) Table 2、CoBel-World (arXiv'25) Table 1、ELHPlan (IROS'26) Table I、PCE (ICLR'26) Table 2、LLawCo (ICML'26) Table 2 与 AgenticCache (MLSys'26) Table 2–3；Table 6B 汇总 C-WAH 标准 2 机通信家务（10 题、250 步上限）在 Symbolic/Visual 双观测下的平均完成步数与移动距离，来源涵盖 CoELA Table 2、CaPo Table 2、CoTS Table 2、LIET Table 1、CoBel-World Table 2、REVECA Table 1、ELHPlan Table II 与 PCE Table 1；Table 6C–6F 分别单列四类协议扩展变体：HiddenCoop 隐藏强协作搬运（DPGP, arXiv'26 Table 1）、N≥3 团队规模与组织结构演化（Organized-LLM-Agents, IEEE TCSS'25 App. Table 1–2；LIET Table 4；CoBel-World Table 4；PCE Table 13）、C-WAH-MultiPlayer 多性格伙伴协作（CollabBench, ICML'26 Table 1）以及 ThreeDWorld 零通信视觉世界模型协作（COMBO, ICLR'25 Table 1）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · TDW-MAT 标准 2 机搬运榜（24 题 · 3000 帧预算 · Transport Rate % ↑）</div>
-    <p class="lb-subtable-desc">所有数值统一换算为百分制 Transport Rate (%)；左右两组分别对应 RGB-D（彩色图与深度图） 实测感知（w/o Oracle）与真值分割/API 状态观测（w/ Oracle）。</p>
+    <p class="lb-subtable-desc">所有数值统一换算为百分制 Transport Rate (%)；左右两组分别对应 RGB-D 实测感知（w/o Oracle）与真值分割/API 状态观测（w/ Oracle）。</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-group-row"><th rowspan="2" class="lb-col-method">Method / Model</th><th rowspan="2" class="lb-col-source">Source Paper</th><th colspan="3" class="lb-super-th">w/o Oracle Perception (RGB-D)</th><th colspan="3" class="lb-super-th">w/ Oracle Perception (GT / API)</th><th rowspan="2" class="lb-col-eff">Base Model · Efficiency / Comm.</th></tr><tr class="lb-metric-row"><th>Food (%) ↑</th><th>Stuff (%) ↑</th><th>Avg (%) ↑</th><th>Food (%) ↑</th><th>Stuff (%) ↑</th><th>Avg (%) ↑</th></tr></thead>
@@ -4980,7 +4995,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote">数据核验注：① 原表以 [0,1] 小数报告的 CoELA (Table 1)、REVECA (Table 2) 与 LLawCo (Table 2) 均等价换算为百分制 (%) 以便同量纲对照；② CoTS 高层 MCTS（蒙特卡洛树搜索） 仅在 Alice 端全局运行，严格去中心化双脑中 PCE (GPT-4o-mini, 87.50%)、LIET (GPT-4o, 87.1%) 与 CoBel-World (GPT-4o, 85.14%, Low/High-cap 均值) 表现最强；③ AgenticCache (Table 2) 报告 CoELA@TDW-MAT 在 GPT-5 下的温启动任务成功率（冷启动标准集 Table 3 达 93.3% / 2.63h）。切勿跨不同底座模型直接比较裸分。</div>
+    <div class="lb-footnote">数据核验注：① 原表以 [0,1] 小数报告的 CoELA (Table 1)、REVECA (Table 2) 与 LLawCo (Table 2) 均等价换算为百分制 (%) 以便同量纲对照；② CoTS 高层 MCTS 仅在 Alice 端全局运行，严格去中心化双脑中 PCE (GPT-4o-mini, 87.50%)、LIET (GPT-4o, 87.1%) 与 CoBel-World (GPT-4o, 85.14%, Low/High-cap 均值) 表现最强；③ AgenticCache (Table 2) 报告 CoELA@TDW-MAT 在 GPT-5 下的温启动任务成功率（冷启动标准集 Table 3 达 93.3% / 2.63h）。切勿跨不同底座模型直接比较裸分。</div>
   </div>
 
   <div class="lb-subtable-block">

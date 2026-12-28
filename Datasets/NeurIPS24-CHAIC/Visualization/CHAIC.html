@@ -3279,7 +3279,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -6545,6 +6555,10 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
     <p class="lb-intro">本榜单全部数据均严格提取自 CHAIC 官方论文（NeurIPS 2024 Datasets &amp; Benchmarks，arXiv:2411.01796）原文 Table 2、Table 4 与 Table 5，完整覆盖 6 类室内受限辅助场景（No Constraint、High Target、High Container、High Goalplace、Low Target、Obstacle）与 2 类室外场景（Shopping 含紧急突发事件、Furniture 协同搬运）。截至 2026-12-28 OpenAlex 全量 22 篇施引文献核查，绝大多数引用属于相关工作综述提及，尚无独立外部多脑方法在 CHAIC 闭环环境刷新 SOTA（外部刷榜方法数为 0），当前榜单以官方规则/VLM/LLM/RL/Oracle 基线为起点。</p>
     
   <div class="lb-subtable-block">

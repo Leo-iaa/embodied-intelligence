@@ -3279,7 +3279,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5733,10 +5743,14 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：12（OpenAlex / S2 · 2026-12）</span>
         <span class="lb-chip is-open">🆕 外部独立刷榜空缺（官方初榜待突破）</span>
-        <span class="lb-chip">📏 核心评测划分：300 Multi-Agent ToM（心智理论，揣摩队友意图） Tasks (Matched Standard &amp; Hard Subsets · n=3 Runs)</span>
+        <span class="lb-chip">📏 核心评测划分：300 Multi-Agent ToM Tasks (Matched Standard &amp; Hard Subsets · n=3 Runs)</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
     <p class="lb-intro">本榜单全部数据均严格提取自 EnactToM 官方论文（arXiv:2605.09826，2026 年 5 月发布）原文 Table 2，在匹配的 Standard 与 Hard 子集上分别汇报 7 款前沿闭源与开源大模型的总体功能任务成功率（Functional Task Success）与字面心智理论探针成功率（Literal ToM Probe Success，包含 Avg、Pass@3、Pass^3），并单列合作（Coop）与混合动机（Mixed）分域剖析表。榜单揭示了严峻的“认知—行动割裂”现象：在 Hard 子集上所有模型的严格一致性指标 Functional Pass^3 均为 0.0%。截至 2026-12-28 OpenAlex 实时检索，EnactToM 引用量为 12 篇，已核实外部 Habitat 3D 闭环刷榜方法数为 0。</p>
     
   <div class="lb-subtable-block">

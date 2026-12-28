@@ -3279,7 +3279,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -6334,7 +6344,11 @@ class MinitankAdversarialEnvCfg(DirectMARLEnvCfg):
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code>（异构智能体近端策略优化） 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO（多智能体近端策略优化） / QTRAN 等多算法刷榜提供标准起点。</p>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
+    <p class="lb-intro">HARL-A（Utah State University &amp; US DEVCOM ARL, arXiv:2510.01264v2, 2025/2026）是基于 NVIDIA IsaacLab 与 HARL 的跨形态异构多智能体对抗强化学习基准框架（累计 4 引，外部独立方法刷榜目前完全空缺）。<strong>重要出处说明</strong>：官方原论文仅集成 <code>HAPPO</code> 作为唯一内置训练算法（见 Sec. VIII Limitations），并将 <code>3D Galaga</code>（MiniTank vs Drone）、<code>Sumo</code>（Anymal C vs Leatherback）与 <code>Soccer</code>（Anymal C vs Leatherback）三类对抗任务的胜率结果以训练曲线形式展示在 <strong>Fig. 6</strong>（1,000 并行环境对比固定初始基线策略，训练至 $10^{10}$ 步，未提供数值表）。<strong>Table 6A</strong> 严格依据原文 Sec. III、Sec. V 与 Fig. 6 汇总官方基线机制与收敛态（零目测造数）；<strong>Table 6B</strong> 逐字摘录官方 <strong>Table II</strong> 公开发布的 16 个环境课程与 Hugging Face 预训练策略覆盖矩阵，为后续引入 HATRPO / MAPPO / QTRAN 等多算法刷榜提供标准起点。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Official HARL-A Adversarial Training Regimes &amp; Convergence Findings (arXiv:2510.01264v2, Fig. 6 &amp; Sec. V)</div>

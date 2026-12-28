@@ -993,6 +993,78 @@ mark.hl {
 .t-act-btn.blue:hover { background: #1d4ed8; }
 .t-act-btn.green { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
 .t-act-btn.green:hover { background: #d1fae5; }
+/* main-lb-card-css-v1 */
+.t-lb-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  margin-bottom: 7px;
+  border-radius: 7px;
+  text-decoration: none !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+.t-lb-strip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.t-lb-strip.has-ext {
+  background: linear-gradient(90deg, #fffbeb 0%, #fefce8 100%);
+  border: 1px solid #fde68a;
+  border-left: 3px solid #d97706;
+}
+.t-lb-strip.orig-only {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #64748b;
+}
+.t-lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.6px;
+  line-height: 1.3;
+}
+.t-lb-badge {
+  font-weight: 800;
+  white-space: nowrap;
+}
+.t-lb-strip.has-ext .t-lb-badge { color: #b45309; }
+.t-lb-strip.orig-only .t-lb-badge { color: #334155; }
+.t-lb-meta {
+  font-family: var(--mono);
+  font-size: 9.8px;
+  color: #64748b;
+  white-space: nowrap;
+}
+.t-lb-sota {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-act-btn.amber {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+.t-act-btn.amber:hover {
+  background: #fef3c7;
+}
+.t-item-plat {
+  max-width: 140px;
+}
+.t-plain-lbl.sota {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+/* /main-lb-card-css-v1 */
 
 /* Deep-Dive Expandable Detail Child Cards (Level 3 / Leaf Details) */
 .t-detail {
@@ -1851,13 +1923,346 @@ const BENCH_PLAIN_MAP = {
   }
 };
 
+/* main-lb-map-v1 */
+const BENCH_LB_MAP = {
+  "AGOS-Bench": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 23,
+    "sota": "最强 AGOS-Agent 57.0% SR (OSR 74.3%)",
+    "extSources": [],
+    "origSources": [
+      "AGOS-Bench (arXiv'26)"
+    ]
+  },
+  "CHAIC": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 15,
+    "sota": "最强 GPT-4+BM 0.65 TR (EI +0.17)",
+    "extSources": [],
+    "origSources": [
+      "CHAIC (NeurIPS'24)"
+    ]
+  },
+  "COOK-E": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 35,
+    "sota": "最强 π₀.₅ 100% 完成 (效率 S=-0.36)",
+    "extSources": [],
+    "origSources": [
+      "COOK-E (arXiv'26)"
+    ]
+  },
+  "CoCoBench": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 22,
+    "sota": "最强 GPT-5.6-sol 84.8% SR (CS 0.90)",
+    "extSources": [],
+    "origSources": [
+      "CoCoBench (arXiv'26)"
+    ]
+  },
+  "CoLMDriver-InterDrive": {
+    "ext": 5,
+    "tables": 3,
+    "rows": 53,
+    "sota": "When2Go 97.79 DS · CoDriveD2T 91.87 · CoSafe",
+    "extSources": [
+      "When2Go (arXiv'26)",
+      "CoLMIN (TMM'26)",
+      "CoDriveD2T (arXiv'26)",
+      "CoSafe (arXiv'26)",
+      "LangCoop (CVPR'25)"
+    ],
+    "origSources": [
+      "CoLMDriver (ICCV'25)",
+      "When2Go (arXiv'26)"
+    ]
+  },
+  "DeliveryBench": {
+    "ext": 1,
+    "tables": 4,
+    "rows": 42,
+    "sota": "AgentSpec GPT-5 $55.19/h · Claude-4.5 $43.39/h",
+    "extSources": [
+      "AgentSpec (arXiv'26)"
+    ],
+    "origSources": [
+      "DeliveryBench (arXiv'25)"
+    ]
+  },
+  "DroneCATS": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 20,
+    "sota": "最强 Gemini-3.7-Flash 87.5% Approach / 67.5% Search",
+    "extSources": [],
+    "origSources": [
+      "DroneCATS (arXiv'26)"
+    ]
+  },
+  "Ella": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 8,
+    "sota": "最强 Ella+Oracle 57.8% Avg",
+    "extSources": [],
+    "origSources": [
+      "Ella (arXiv'25)"
+    ]
+  },
+  "EnactToM": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 21,
+    "sota": "最强 Gemini-Flash 42.5% Avg (Pass@3 70%)",
+    "extSources": [],
+    "origSources": [
+      "EnactToM (arXiv'26)"
+    ]
+  },
+  "HARL-A": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 7,
+    "sota": "HAPPO-Adv 跨形态收敛 (足球/相扑/3D 弹幕)",
+    "extSources": [],
+    "origSources": [
+      "HARL-A (arXiv'25/26)"
+    ]
+  },
+  "HM3D-M3": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 15,
+    "sota": "最强 LaViRA-M³ 41.0% SR (SPL 20.3%)",
+    "extSources": [],
+    "origSources": [
+      "HM3D-M³ (arXiv'26)"
+    ]
+  },
+  "Lies-We-Can-See": {
+    "ext": 0,
+    "tables": 4,
+    "rows": 28,
+    "sota": "最强 Gemini-3-flash 83% 胜率 (12-VLM 联赛)",
+    "extSources": [],
+    "origSources": [
+      "Lies-We-Can-See (arXiv'26)"
+    ]
+  },
+  "MDrive": {
+    "ext": 1,
+    "tables": 2,
+    "rows": 23,
+    "sota": "When2Go 88.16 DS (95.0% 无碰撞 · 225 题)",
+    "extSources": [
+      "When2Go (arXiv'26)"
+    ],
+    "origSources": [
+      "MDrive (arXiv'26)",
+      "When2Go (arXiv'26)"
+    ]
+  },
+  "MECoBench": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 39,
+    "sota": "最强 GPT-5.4 89.6% SR (CR 96.9%)",
+    "extSources": [],
+    "origSources": [
+      "MECoBench (arXiv'26)"
+    ]
+  },
+  "MQE": {
+    "ext": 3,
+    "tables": 4,
+    "rows": 18,
+    "sota": "Im-IWoL 96.4% Gate / +139% · Skills2Strategy",
+    "extSources": [
+      "IWoL (arXiv'25)",
+      "Skills2Strategy (arXiv'26)"
+    ],
+    "origSources": [
+      "MQE (IROS'24)"
+    ]
+  },
+  "MineCollab": {
+    "ext": 2,
+    "tables": 3,
+    "rows": 18,
+    "sota": "Claude-3.5 0.64 Cook · MindForge 外部对照",
+    "extSources": [
+      "MindForge (NeurIPS'25)"
+    ],
+    "origSources": [
+      "MineCollab (NeurIPS-W'25)"
+    ]
+  },
+  "MineLand": {
+    "ext": 1,
+    "tables": 3,
+    "rows": 22,
+    "sota": "Alex (GPT-4V) 3/3 · MindForge 外部对照",
+    "extSources": [
+      "MindForge (NeurIPS'25)"
+    ],
+    "origSources": [
+      "MineLand (arXiv'24)"
+    ]
+  },
+  "MultiAgentBench": {
+    "ext": 2,
+    "tables": 4,
+    "rows": 45,
+    "sota": "RoMem 74% DB / 67.94 Avg · LLMA-Mem",
+    "extSources": [
+      "RoMem (arXiv'26)",
+      "LLMA-Mem (arXiv'26)"
+    ],
+    "origSources": [
+      "MultiAgentBench (ACL'25)"
+    ]
+  },
+  "OmniDrones": {
+    "ext": 2,
+    "tables": 3,
+    "rows": 13,
+    "sota": "HAPPO 4 任务收敛 · QuadrotorSim2Real",
+    "extSources": [
+      "QuadrotorSim2Real (RA-L'25)"
+    ],
+    "origSources": [
+      "OmniDrones (RA-L'24)"
+    ]
+  },
+  "PARTNR": {
+    "ext": 8,
+    "tables": 3,
+    "rows": 59,
+    "sota": "o3-mini 77% SR · FRAME / LLawCo / EPM / ROTE",
+    "extSources": [
+      "EvalHabitatLLM (HPEC'25)",
+      "EPM (ICLR'26)",
+      "AlignWM-Dialog (SIGDIAL'26)",
+      "FRAME (arXiv'26)",
+      "ObserveSharePredict (arXiv'26)",
+      "LLawCo (ICML'26)",
+      "ROTE (ICLR'26)"
+    ],
+    "origSources": [
+      "PARTNR (ICLR'25)"
+    ]
+  },
+  "PillagerBench": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 13,
+    "sota": "最强 TactiCrafter 13.05 分 (Win 46%)",
+    "extSources": [],
+    "origSources": [
+      "PillagerBench (CoG'25)"
+    ]
+  },
+  "Sentinel": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 19,
+    "sota": "最强 CoSaR 32.14% SR (Caught 21.4%)",
+    "extSources": [],
+    "origSources": [
+      "Sentinel (ECCV'26)"
+    ]
+  },
+  "TDW-MAT-CWAH": {
+    "ext": 18,
+    "tables": 7,
+    "rows": 101,
+    "sota": "FRAME 97% TR · BeliefAct 39.2 步 · CoTS/PCE",
+    "extSources": [
+      "CaPo (ICLR'25)",
+      "CoTS (CVPR'25)",
+      "LIET (arXiv'25)",
+      "REVECA (AAAI'25)",
+      "CoBel-World (arXiv'25)",
+      "ELHPlan (IROS'26)",
+      "PCE (ICLR'26)",
+      "LLawCo (ICML'26)",
+      "AgenticCache (MLSys'26)",
+      "FRAME (arXiv'26)",
+      "BeliefAct (arXiv'26)",
+      "DPGP (arXiv'26)",
+      "Organized-LLM (TCSS'25)",
+      "CollabBench (ICML'26)",
+      "COMBO (ICLR'25)",
+      "QD-Plan (ACM MM'26)",
+      "BeliefToAction (arXiv'26)"
+    ],
+    "origSources": [
+      "CoELA (ICLR'24)"
+    ]
+  },
+  "TeamCraft": {
+    "ext": 0,
+    "tables": 3,
+    "rows": 16,
+    "sota": "最强 TeamCraft-VLA-13B 0.48–0.64 SR",
+    "extSources": [],
+    "origSources": [
+      "TeamCraft (arXiv'24)"
+    ]
+  },
+  "VehicleArena": {
+    "ext": 0,
+    "tables": 2,
+    "rows": 18,
+    "sota": "最强 Qwen3.8-Max 65.0% 到达 / 83.1 驾控",
+    "extSources": [],
+    "origSources": [
+      "VehicleArena (arXiv'26)"
+    ]
+  }
+};
+
+function renderLbStripHtml(x, q) {
+  if (x.paper_role !== "benchmark") return "";
+  const lb = BENCH_LB_MAP[x.slug];
+  if (!lb) return "";
+  const hasExt = lb.ext > 0;
+  const cls = hasExt ? "has-ext" : "orig-only";
+  const badge = hasExt ? `🏆 ${lb.ext} 篇外部刷榜` : "📊 官方基线榜（0 外部）";
+  const tip = hasExt
+    ? `点击直达第 6 节三线刷榜表 · 收录外部论文：${lb.extSources.join("、")}`
+    : "点击直达第 6 节三线刷榜表 · 截至 2026-12 仅原基准官方基线";
+  return `
+    <a class="t-lb-strip ${cls}" href="${esc(x.html_rel)}#leaderboard" title="${esc(tip)}" onclick="event.stopPropagation()">
+      <div class="t-lb-top">
+        <span class="t-lb-badge">${badge}</span>
+        <span class="t-lb-meta">${lb.tables} 表 · ${lb.rows} 行 ↗</span>
+      </div>
+      <div class="t-lb-sota">${hiText(lb.sota, q)}</div>
+    </a>`;
+}
+/* /main-lb-map-v1 */
+
 function renderPlainExplainHtml(slug, q) {
   const p = BENCH_PLAIN_MAP[slug];
   if (!p) return "";
+  const lb = BENCH_LB_MAP[slug];
+  const lbRow = lb ? (() => {
+    const srcText = lb.ext > 0
+      ? `已融合 ${lb.ext} 篇外部刷榜（${lb.extSources.slice(0, 6).join(" / ")}${lb.extSources.length > 6 ? " 等" : ""}）；现行 SOTA：${lb.sota}`
+      : `截至 2026-12 暂未有第三方可比刷榜，完整收录原论文 ${lb.tables} 张三线表共 ${lb.rows} 行官方基线；${lb.sota}`;
+    return `<div class="t-plain-row"><span class="t-plain-lbl sota">🏆 刷榜进展</span><span>${hiText(srcText, q)}</span></div>`;
+  })() : "";
   return `
     <div class="t-item-plain">
       <div class="t-plain-row"><span class="t-plain-lbl what">📌 在干什么</span><span>${hiText(p.what, q)}</span></div>
       <div class="t-plain-row"><span class="t-plain-lbl how">🤝 怎么配合</span><span>${hiText(p.how, q)}</span></div>
+      ${lbRow}
     </div>`;
 }
 
@@ -1935,8 +2340,10 @@ function getSectionItems() {
 
 function itemSearchBlob(x) {
   const pl = BENCH_PLAIN_MAP[x.slug];
+  const lb = BENCH_LB_MAP[x.slug];
   return [
     pl ? (pl.what + " " + pl.how + " " + pl.win) : "",
+    lb ? (lb.sota + " " + (lb.extSources || []).join(" ")) : "",
     x.name, x.slug, x.folder, x.full_title, x.venue_short, x.platform, x.one_liner,
     x.bench_l1, x.bench_l2, x.method_l1, x.input_modality_cat, x.sync_comm_cat, x.output_format_cat,
     x.dataset_type_badge, x.dataset_mode, x.dataset_storage, (x.dataset_schema || []).join(" "),
@@ -1991,7 +2398,7 @@ function makeItemNode(x, catStyle) {
     color: catStyle.color,
     soft: catStyle.soft,
     border: catStyle.border,
-    searchText: [x.name, x.folder, x.venue_short, x.platform, x.one_liner, x.dataset_type_badge, x.input_modality_cat, BENCH_PLAIN_MAP[x.slug] ? (BENCH_PLAIN_MAP[x.slug].what + " " + BENCH_PLAIN_MAP[x.slug].how + " " + BENCH_PLAIN_MAP[x.slug].win) : ""].join(" ").toLowerCase(),
+    searchText: [x.name, x.folder, x.venue_short, x.platform, x.one_liner, x.dataset_type_badge, x.input_modality_cat, BENCH_PLAIN_MAP[x.slug] ? (BENCH_PLAIN_MAP[x.slug].what + " " + BENCH_PLAIN_MAP[x.slug].how + " " + BENCH_PLAIN_MAP[x.slug].win) : "", BENCH_LB_MAP[x.slug] ? (BENCH_LB_MAP[x.slug].sota + " " + (BENCH_LB_MAP[x.slug].extSources || []).join(" ")) : ""].join(" ").toLowerCase(),
     children: detailChildren
   };
 }
@@ -2303,11 +2710,13 @@ function renderNodeCardHtml(node, q) {
           <span class="chip ${modChipClass(x.input_modality_cat)}">${modShortLabel(x.input_modality_cat)}</span>
           ${auditChipHtml(x.slug)}
         </div>
+        ${renderLbStripHtml(x, q)}
         ${bodyHtml}
         <div class="t-item-foot">
-          <span class="t-item-plat" title="${esc(x.platform)}">${hiText(x.platform_group, q)} · ${x.agents_summary ? esc(x.agents_summary.slice(0, 18)) : (x.code_files + " 代码文件")}</span>
+          <span class="t-item-plat" title="${esc(x.platform)}">${hiText(x.platform_group, q)} · ${x.agents_summary ? esc(x.agents_summary.slice(0, 14)) : (x.code_files + " 代码")}</span>
           <div class="t-item-actions" onclick="event.stopPropagation()">
             <button class="t-act-btn green" onclick="openLightbox('${esc(x.png_rel)}', '${esc(x.name)} — 一页高清 PNG 汇报图')">PNG</button>
+            ${x.paper_role === "benchmark" ? `<a class="t-act-btn amber" href="${esc(x.html_rel)}#leaderboard" title="直达第 6 节三线刷榜表">刷榜</a>` : ""}
             <a class="t-act-btn blue" href="${esc(x.html_rel)}">交互图解 →</a>
           </div>
         </div>
@@ -2595,6 +3004,7 @@ function renderCardView() {
                   </div>
                   <h3>${hiText(x.name, state.q)}</h3>
                   <div class="card-sub">${esc(x.platform)} · ${modShortLabel(x.input_modality_cat)}</div>
+                  ${renderLbStripHtml(x, state.q)}
                   ${BENCH_PLAIN_MAP[x.slug]
                     ? `<div style="--cat-color:${meta.color};">${renderPlainExplainHtml(x.slug, state.q)}</div>`
                     : `${auditBannerHtml(x.slug)}${ITEM_WHY_MAP[x.slug] ? `<div class="t-item-why" style="--cat-color:${meta.color};">${hiText(ITEM_WHY_MAP[x.slug], state.q)}</div>` : ""}<p class="card-one">${hiText(x.one_liner, state.q)}</p>`}
@@ -2613,6 +3023,7 @@ function renderCardView() {
                   <div style="display:flex;gap:6px;">
                     <button class="t-act-btn" onclick="jumpToTreeNode('${esc(x.slug)}')">🌳 树中定位</button>
                     <button class="t-act-btn green" onclick="openLightbox('${esc(x.png_rel)}', '${esc(x.name)} — PNG')">PNG</button>
+                    ${x.paper_role === "benchmark" ? `<a class="t-act-btn amber" href="${esc(x.html_rel)}#leaderboard">刷榜</a>` : ""}
                     <a class="t-act-btn blue" href="${esc(x.html_rel)}">交互图解 →</a>
                   </div>
                 </div>

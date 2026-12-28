@@ -2934,7 +2934,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5949,7 +5959,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单数据全部严格摘录自官方论文 DroneCATS (arXiv:2609.01404, 2026) 原文 Table 1（AirSim 双地图 160 次闭环单机评测，覆盖 Approach / Search / Track / Search+Track 四类动态任务及 OSR / NE / 推理延迟）与 Table 2（4 机集群多脑协同主榜：对比单一智能体直控 4 机 Multi-drone 与分层指挥官+4 个 Gemini Robotics-ER 2 子脑 Commander+sub-agents 在 Easy/Medium/Hard 三档共 30 题上的成功率与增益 Δ），并在备注栏附带 Table 13 跨仿真器 Isaac Sim（NVIDIA 光追机器人仿真平台） 迁移均值。截至 2026-12-28 尚无独立外部刷榜论文。</p>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
+    <p class="lb-intro">本榜单数据全部严格摘录自官方论文 DroneCATS (arXiv:2609.01404, 2026) 原文 Table 1（AirSim 双地图 160 次闭环单机评测，覆盖 Approach / Search / Track / Search+Track 四类动态任务及 OSR / NE / 推理延迟）与 Table 2（4 机集群多脑协同主榜：对比单一智能体直控 4 机 Multi-drone 与分层指挥官+4 个 Gemini Robotics-ER 2 子脑 Commander+sub-agents 在 Easy/Medium/Hard 三档共 30 题上的成功率与增益 Δ），并在备注栏附带 Table 13 跨仿真器 Isaac Sim 迁移均值。截至 2026-12-28 尚无独立外部刷榜论文。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Single-Drone Closed-Loop Benchmark in AirSim (Official Table 1)</div>

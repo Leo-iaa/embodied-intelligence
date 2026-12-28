@@ -3044,7 +3044,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5074,6 +5084,10 @@ seentest450,Town05/lite_hard_00101,Town05,hard,seentest450/dataset/Town05/lite_h
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
     <p class="lb-intro">本榜单数据全部严格摘录自官方论文 AGOS-Bench (arXiv:2609.08402, 2026) 原文 Table 2（留出未见城镇 Town03 的 Unseen-Test300 主榜，涵盖端侧开源 MLLM、云端闭源 API 模型、已适配空地协同系统及后训练 AGOS-Agent + SFT）、Table 3（UAV/UGV 混合与规则控制配置消融）与 Table 4（Qwen3.5-4B 联合微调与角色拆分微调在 Unseen-Test300 / Seen-Test450 上的对比）。截至 2026-12-28 的 OpenAlex 引文核查（5 引）尚无独立外部刷榜方法。</p>
     
   <div class="lb-subtable-block">
@@ -5111,7 +5125,7 @@ seentest450,Town05/lite_hard_00101,Town05,hard,seentest450/dataset/Town05/lite_h
 
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6B · Hybrid UAV/UGV Control &amp; Post-Training Ablations on Unseen-Test300 (Tables 3 &amp; 4)</div>
-    <p class="lb-subtable-desc">All configurations evaluated on Unseen-Test300 (n=300) using Qwen3.5-4B. H = MLLM（多模态大语言模型） + AGOS framework; R = similarity-threshold rule policy; — = UAV（无人机） absent.</p>
+    <p class="lb-subtable-desc">All configurations evaluated on Unseen-Test300 (n=300) using Qwen3.5-4B. H = MLLM + AGOS framework; R = similarity-threshold rule policy; — = UAV absent.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
         <thead><tr class="lb-single-row"><th class="lb-col-method">Method / Model</th><th class="lb-col-source">Source Paper</th><th>SR (%)↑</th><th>OSR (%)↑</th><th>SPL (%)↑</th><th>NE (m)↓</th><th>DS↓</th><th>DSR↑</th><th class="lb-col-eff">UAV / UGV Role Config</th></tr></thead>

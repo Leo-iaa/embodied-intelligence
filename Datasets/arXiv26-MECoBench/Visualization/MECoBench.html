@@ -2934,7 +2934,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5029,7 +5039,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">本榜单全部数据均严格提取自 MECoBench 官方论文（arXiv:2606.31966，2026 年 6 月发布）原文 Table 8、Table 12 与 Table 14，涵盖 15 款前沿闭源与开源多模态大模型（MLLMs）在 VirtualHome（虚拟家庭多机家务仿真器） 3D 室内多房间环境中的 2-Agent 并行/串行协作表现、四类通信协议（Broadcast / Discuss / Leader / No Comm）对比以及无位置先验（Without Location Prior）探索瓶颈测试。截至 2026-12-28 OpenAlex 实时引文检索，MECoBench 当前累计引用量为 6 篇，已核实外部独立刷榜方法数为 0，当前榜单由官方 15 模型系统评测构成初始 SOTA 基准线。</p>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
+    <p class="lb-intro">本榜单全部数据均严格提取自 MECoBench 官方论文（arXiv:2606.31966，2026 年 6 月发布）原文 Table 8、Table 12 与 Table 14，涵盖 15 款前沿闭源与开源多模态大模型（MLLMs）在 VirtualHome 3D 室内多房间环境中的 2-Agent 并行/串行协作表现、四类通信协议（Broadcast / Discuss / Leader / No Comm）对比以及无位置先验（Without Location Prior）探索瓶颈测试。截至 2026-12-28 OpenAlex 实时引文检索，MECoBench 当前累计引用量为 6 篇，已核实外部独立刷榜方法数为 0，当前榜单由官方 15 模型系统评测构成初始 SOTA 基准线。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Main 2-Agent Multimodal Collaboration Results (Normal Setting, Broadcast)</div>
@@ -5115,7 +5129,7 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
         </tbody>
       </table>
     </div>
-    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 14 (with cross-references to Table 3 &amp; Table 15). Without prior object locations, even the strongest closed-source MLLM（多模态大语言模型） achieves only 0.344 SR, highlighting a primary target for multi-brain active exploration.</div>
+    <div class="lb-footnote">Source: MECoBench (arXiv:2606.31966) Table 14 (with cross-references to Table 3 &amp; Table 15). Without prior object locations, even the strongest closed-source MLLM achieves only 0.344 SR, highlighting a primary target for multi-brain active exploration.</div>
   </div>
   </section>
   <!-- /leaderboard-section-v1 -->

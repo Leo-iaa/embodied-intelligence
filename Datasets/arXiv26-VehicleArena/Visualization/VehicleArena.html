@@ -3044,7 +3044,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5796,6 +5806,10 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar is-empty-ext">
+        <span class="lb-sources-lbl">🔍 外部刷榜核验（截至 2026-12）：</span>
+        <span>经 arXiv 与 OpenAlex 全网检索，该基准目前尚未发现第三方公开可比刷榜分数，下表完整收录原基准论文全部官方基线跑分（严守零编造）；已有多篇外部刷榜论文同表对照的代表基准包括 TDW-MAT/C-WAH（18 篇）、PARTNR（8 篇）、InterDrive（5 篇）、MQE（3 篇）、MultiAgentBench（2 篇）、MDrive / DeliveryBench 等。</span>
+      </div>
     <p class="lb-intro">VehicleArena（arXiv:2609.35916, 2026）是面向自动驾驶与座舱交互联合决策的多智能体工具调用闭环基准（112 题测试集 = Basic 80 题 + Multi-Agent 4-LLM 车辆协同 32 题，覆盖全球 89 张车道级城市地图；实时统计 1 引，尚无外部独立刷榜论文）。下表全部数据严格逐字摘录自官方原论文：<strong>Table 6A</strong> 汇总 Table 1 主榜全部 9 款前沿闭源与开源模型在 Basic（80 题）与 Multi-Agent（32 题）上的四维解耦指标——到达率（Arr. % ↑）、驾驶质量（Drive ↑）、乘客需求满足（Req. ↑）与座舱合规度（Cabin ↑），并在备注栏并列附带 Table 2 碰撞数与 Table 11 总 Token 消耗；<strong>Table 6B</strong> 汇总 Table 2 与 Table 11 在全部 112 题上的平均车速、自车碰撞次数与 Ego DA 百万级 Token 开销，完整揭示“高座舱合规但保守低到达（GPT-5.6-Sol）”与“高到达低冲突（Qwen3.8-Max / DeepSeek-V4.1-Flash）”之间的显著帕累托权衡。</p>
     
   <div class="lb-subtable-block">

@@ -2934,7 +2934,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5696,6 +5706,11 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
+    <div class="lb-sources-bar">
+        <span class="lb-sources-lbl">📚 本榜已融合论文来源（Source Papers）：</span>
+        <span class="lb-src-pill">MineCollab (NeurIPS-W'25) · 原基准</span>
+        <span class="lb-src-pill is-ext">MindForge (NeurIPS'25) · 外部刷榜</span>
+      </div>
     <p class="lb-intro">本榜单汇集官方基准论文 <strong>MineCollab (Mindcraft)</strong>（NeurIPS 2025 Workshop，<code>arXiv:2504.17950</code> Table 3–7）在 2–5 机长程协作（Crafting / Cooking / Construction）上的完整闭源、开源零样本及轨迹微调基线；同时单列外部 Minecraft 多脑协作方法 <strong>MindForge</strong>（NeurIPS 2025，<code>arXiv:2411.12977</code> Table 3）于 Voyager/Mineflayer 科技树协作协议下的原始对比结果作为跨协议参照（因测试划分不同，严格分表呈现而不与 MineCollab 官方 220 题混比）。</p>
     
   <div class="lb-subtable-block">

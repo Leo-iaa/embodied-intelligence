@@ -3279,7 +3279,17 @@ table.lb-table tbody tr.lb-ours-row td.lb-td-eff { color: #065f46; font-weight: 
   font-size: 11.8px; line-height: 1.6; color: #64748b; margin-top: 6px;
 }
 .lb-footnote strong { color: #334155; }
-
+.lb-sources-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 9px 14px; margin-bottom: 12px;
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+  font-size: 12px; color: #334155;
+}
+.lb-sources-bar.is-empty-ext {
+  background: #fffbeb; border-color: #fde68a; color: #78350f;
+}
+.lb-sources-lbl { font-weight: 800; color: #0f172a; margin-right: 2px; }
+.lb-sources-bar.is-empty-ext .lb-sources-lbl { color: #92400e; }
 /* mft-plain-story-css-v1 */
 .mft-plain-story {
   background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 60%, #fefce8 100%);
@@ -5707,11 +5717,16 @@ action_transform: null
       <div class="lb-meta-chips">
         <span class="lb-chip is-cite">📈 实时引用量：118（OpenAlex / S2 · 2026-12）</span>
         <span class="lb-chip is-sota">🏆 外部已核实刷榜方法：2 篇</span>
-        <span class="lb-chip">📏 核心评测划分：6 Multi-Agent Tasks (150M Steps, Hummingbird) &amp; Real-World Sim-to-Real（仿真到真机迁移） Trajectories</span>
+        <span class="lb-chip">📏 核心评测划分：6 Multi-Agent Tasks (150M Steps, Hummingbird) &amp; Real-World Sim-to-Real Trajectories</span>
       </div>
       <a class="lb-total-link" href="../../../Planning_Benchmark_SOTA_Report.html">📊 查看 25 篇基准刷榜总榜</a>
     </div>
-    <p class="lb-intro">OmniDrones（清华大学, IEEE RA-L 2024, arXiv:2309.12825）是基于 NVIDIA Isaac Sim（NVIDIA 光追机器人仿真平台） 的 GPU 并行多无人机物理控制与 MARL（多智能体强化学习） 基准（累计 118 引、已核实 2 项相关刷榜/实证研究）。<strong>重要出处说明</strong>：官方原论文将 6 项多机协同任务（<code>Over-Hover</code> / <code>Over-Track</code> / <code>Transport-Hover</code> / <code>Transport-Track</code> / <code>Transport-FlyThrough</code> / <code>Formation</code>）的 MARL 对比结果以学习曲线形式呈现在 Fig. 3b，未提供最终回报数值表，故 <strong>Table 6A</strong> 严格依据原文 Sec. IV-B 与 Fig. 3b 汇总定性收敛态（绝不从曲线目测造数）；<strong>Table 6B</strong> 逐字摘录高引外部真机零样本迁移研究 <code>QuadrotorSim2Real / SimpleFlight</code>（IEEE RA-L 2025, arXiv:2412.11764, 47 引，基于 OmniDrones 引擎）Table III 在 Crazyflie 与 Air 双真机平台 7 条轨迹上的实测追踪误差（MED ↓）；<strong>Table 6C</strong> 逐字汇总官方 Table III 在 RTX 4090 上的多机物理仿真吞吐量（FPS ↑）。</p>
+    <div class="lb-sources-bar">
+        <span class="lb-sources-lbl">📚 本榜已融合论文来源（Source Papers）：</span>
+        <span class="lb-src-pill">OmniDrones (RA-L'24) · 原基准</span>
+        <span class="lb-src-pill is-ext">QuadrotorSim2Real (RA-L'25) · 外部刷榜</span>
+      </div>
+    <p class="lb-intro">OmniDrones（清华大学, IEEE RA-L 2024, arXiv:2309.12825）是基于 NVIDIA Isaac Sim 的 GPU 并行多无人机物理控制与 MARL 基准（累计 118 引、已核实 2 项相关刷榜/实证研究）。<strong>重要出处说明</strong>：官方原论文将 6 项多机协同任务（<code>Over-Hover</code> / <code>Over-Track</code> / <code>Transport-Hover</code> / <code>Transport-Track</code> / <code>Transport-FlyThrough</code> / <code>Formation</code>）的 MARL 对比结果以学习曲线形式呈现在 Fig. 3b，未提供最终回报数值表，故 <strong>Table 6A</strong> 严格依据原文 Sec. IV-B 与 Fig. 3b 汇总定性收敛态（绝不从曲线目测造数）；<strong>Table 6B</strong> 逐字摘录高引外部真机零样本迁移研究 <code>QuadrotorSim2Real / SimpleFlight</code>（IEEE RA-L 2025, arXiv:2412.11764, 47 引，基于 OmniDrones 引擎）Table III 在 Crazyflie 与 Air 双真机平台 7 条轨迹上的实测追踪误差（MED ↓）；<strong>Table 6C</strong> 逐字汇总官方 Table III 在 RTX 4090 上的多机物理仿真吞吐量（FPS ↑）。</p>
     
   <div class="lb-subtable-block">
     <div class="lb-subtable-title">Table 6A · Official OmniDrones Multi-Agent MARL Benchmark Suite (arXiv:2309.12825, Fig. 3b &amp; Sec. IV-B)</div>
@@ -5734,7 +5749,7 @@ action_transform: null
   </div>
 
   <div class="lb-subtable-block">
-    <div class="lb-subtable-title">Table 6B · External Zero-Shot（零样本直接推理） Sim-to-Real Quadrotor Tracking Study (QuadrotorSim2Real, IEEE RA-L'25 Table III)</div>
+    <div class="lb-subtable-title">Table 6B · External Zero-Shot Sim-to-Real Quadrotor Tracking Study (QuadrotorSim2Real, IEEE RA-L'25 Table III)</div>
     <p class="lb-subtable-desc">Real-world tracking Mean Euclidean Distance MED (m) ↓ (std in parentheses) across 7 benchmark trajectories on Crazyflie and Air platforms, trained zero-shot in OmniDrones. ∞ denotes crash / divergence.</p>
     <div class="lb-table-wrap">
       <table class="lb-table">
