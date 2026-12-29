@@ -253,7 +253,75 @@ code {
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  position: relative;
 }
+/* Upward-collapsible Top Chrome (mirrors sidebar collapse) */
+.main-area .topbar,
+.main-area .subbar,
+.main-area .tree-legend-bar,
+.main-area #mcReserveBar {
+  max-height: 420px;
+  transition: max-height 0.24s ease, padding 0.24s ease, opacity 0.2s ease, border-width 0.24s ease;
+}
+.main-area.top-collapsed .topbar,
+.main-area.top-collapsed .subbar,
+.main-area.top-collapsed .tree-legend-bar,
+.main-area.top-collapsed #mcReserveBar {
+  max-height: 0 !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+.top-restore-dock {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -110%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 6px;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+.main-area.top-collapsed .top-restore-dock {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.top-restore-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.14s ease;
+}
+.top-restore-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.top-restore-btn.primary { background: #2563eb; border-color: #3b82f6; }
+.top-restore-btn.primary:hover { background: #1d4ed8; }
 
 /* Top Header */
 .topbar {
@@ -1476,10 +1544,15 @@ table.matrix tr:hover td { background: #f8fbff; }
   </aside>
 
   <!-- RIGHT MAIN WORKSPACE -->
-  <div class="main-area">
+  <div class="main-area" id="mainArea">
+    <div class="top-restore-dock" id="topChromeRestore">
+      <button class="top-restore-btn" onclick="toggleSidebar()" title="展开/收起左侧边栏">☰ 侧边栏</button>
+      <button class="top-restore-btn primary" onclick="toggleTopChrome()" title="展开顶部工具栏与保留提示">▼ 展开顶部栏</button>
+    </div>
     <header class="topbar">
       <div class="topbar-left">
         <button class="sb-toggle-btn" id="sbToggle" title="收起/展开侧边栏" onclick="toggleSidebar()">☰</button>
+        <button class="sb-toggle-btn" id="topChromeToggle" title="向上收起顶部栏（最大化画布视野）" onclick="toggleTopChrome()">▲</button>
         <div class="top-title-wrap">
           <h2 class="top-title" id="topTitle">📊 基准（Benchmark · 展示 13 篇）— 3 大考场竖向树状图（另保留 6 MC + 3 驾驶 + 3 MARL）</h2>
           <div class="top-sub" id="topSub">按已下载 GitHub 仓库的 Data/ 数据集形态与 Code/ 多具身智能体推理范式分类（点击卡片 ＋/－ 展开收起）</div>
@@ -1525,9 +1598,9 @@ table.matrix tr:hover td { background: #f8fbff; }
       <section class="tree-view" id="treeView">
         <div class="tree-legend-bar">
           <div class="tree-legend-items">
-            <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>室内多机物体操作 (4)</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>室内多机物体操作 (7)</span>
             <span class="leg-item"><i class="leg-dot" style="background:#0d9488;"></i>广域协同目标搜索 (3)</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>开放城市汇合与社交 (2)</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>开放城市汇合与社交 (3)</span>
             <span class="leg-item"><i class="leg-dot" style="background:#7c3aed;"></i>方法架构 / 代码详情</span>
           </div>
           <div>↕️ 竖向树状展开（上下滚轮阅读） · 拖拽空白处平移 · <code>Ctrl + 滚轮</code> 缩放 · 点 <strong>＋ / －</strong> 看代码与 I/O</div>
@@ -3228,6 +3301,17 @@ function toggleTreeDir() {
 function toggleSidebar() {
   document.getElementById("sidebar").classList.toggle("collapsed");
   setTimeout(() => { if (state.view === "tree") drawTreeEdges(); }, 230);
+}
+function toggleTopChrome() {
+  const ma = document.getElementById("mainArea");
+  if (!ma) return;
+  const collapsed = ma.classList.toggle("top-collapsed");
+  const btn = document.getElementById("topChromeToggle");
+  if (btn) {
+    btn.textContent = collapsed ? "▼" : "▲";
+    btn.title = collapsed ? "向下展开顶部栏" : "向上收起顶部栏（最大化画布视野）";
+  }
+  setTimeout(() => { if (state.view === "tree") drawTreeEdges(); }, 260);
 }
 function toggleNode(nodeId) {
   const willOpen = !state.expanded.has(nodeId);
