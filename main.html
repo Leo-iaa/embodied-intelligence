@@ -1511,7 +1511,7 @@ table.matrix tr:hover td { background: #f8fbff; }
   <!-- LEFT SIDEBAR: Benchmark / Method Navigation & Directory -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-kicker">CODE-VERIFIED · 48 REPOS (展示 13 基准 + 23 方法；保留 6 MC + 3 驾驶 + 3 MARL)</div>
+      <div class="sb-kicker">CODE-VERIFIED · 48 REPOS (展示 7 室内基准 + 23 方法；保留 18 篇其他类基准)</div>
       <h1 class="sb-title">多脑具身数据集与代码谱系</h1>
       <div class="sb-sub">全库源码零信任实测 · 严格过滤伪多脑与固定臂</div>
     </div>
@@ -1520,7 +1520,7 @@ table.matrix tr:hover td { background: #f8fbff; }
       <div class="sb-section-label">核心板块切换</div>
       <button class="sb-nav-btn active-bench" id="navBench" onclick="switchSection('benchmark')">
         <span>📊 基准 (Benchmark)</span>
-        <span class="sb-badge" title="当前展示 13 篇纯 LLM/VLM 多脑基准，另保留 6 篇 Minecraft + 3 篇多车驾驶 + 3 篇原生 MARL 暂不展开">13+12</span>
+        <span class="sb-badge" title="当前聚焦展示 7 篇室内多机物体操作基准，另保留 5 大类共 18 篇基准（搜索 3 + 城市 3 + MC 6 + 驾驶 3 + MARL 3）暂不展开">7+18</span>
       </button>
       <button class="sb-nav-btn" id="navMethod" onclick="switchSection('method')">
         <span>🧠 方法 (Method)</span>
@@ -1528,7 +1528,7 @@ table.matrix tr:hover td { background: #f8fbff; }
       </button>
       <button class="sb-nav-btn" id="navAll" onclick="switchSection('all')">
         <span>🌐 全部总览 (All)</span>
-        <span class="sb-badge" title="当前展示 36 篇（13 基准 + 23 方法），另保留 12 篇基准（6 MC + 3 驾驶 + 3 MARL）">36+12</span>
+        <span class="sb-badge" title="当前展示 30 篇（7 室内基准 + 23 方法），另保留 18 篇其他类基准">30+18</span>
       </button>
 
       <a class="sb-nav-btn" href="MultiBrain_Embodied_Visualization_Hub.html" style="text-decoration:none;background:linear-gradient(90deg,#0f766e 0%,#115e59 100%);color:#fef08a;border-color:#5eead4;margin-top:8px;">
@@ -1539,7 +1539,7 @@ table.matrix tr:hover td { background: #f8fbff; }
     </div>
 
     <div class="sb-foot">
-      ✅ 硬门槛：非单脑多体 + 非纯机械臂 + 每机独立 LLM/VLM + 真具身仿真/实机。全库共归档 48 篇（25 基准 + 23 方法）；其中 <strong>6 篇 Minecraft 体素沙盒</strong>、<strong>3 篇多车闭环驾驶</strong> 与 <strong>3 篇原生 MARL 物理集群控制（非 LLM/VLM）</strong> 共 12 篇已完整保留本地资产、当前仅文字告知暂不展开，本页聚焦展示 <strong>3 大 LLM/VLM 多脑具身考场（13 篇）</strong>。
+      ✅ 硬门槛：非单脑多体 + 非纯机械臂 + 每机独立 LLM/VLM + 真具身仿真/实机。全库共归档 48 篇（25 基准 + 23 方法）；其中 <strong>广域搜索（3）</strong>、<strong>开放城市（3）</strong>、<strong>Minecraft（6）</strong>、<strong>多车驾驶（3）</strong> 与 <strong>原生 MARL（3）</strong> 共 18 篇已完整保留本地资产、当前仅文字告知暂不展开，本页聚焦展示 <strong>室内多机物体操作类（7 篇）</strong>。
     </div>
   </aside>
 
@@ -1554,7 +1554,7 @@ table.matrix tr:hover td { background: #f8fbff; }
         <button class="sb-toggle-btn" id="sbToggle" title="收起/展开侧边栏" onclick="toggleSidebar()">☰</button>
         <button class="sb-toggle-btn" id="topChromeToggle" title="向上收起顶部栏（最大化画布视野）" onclick="toggleTopChrome()">▲</button>
         <div class="top-title-wrap">
-          <h2 class="top-title" id="topTitle">📊 基准（Benchmark · 展示 13 篇）— 3 大考场竖向树状图（另保留 6 MC + 3 驾驶 + 3 MARL）</h2>
+          <h2 class="top-title" id="topTitle">📊 基准（Benchmark · 聚焦室内多机操作 7 篇）— 另保留 5 类 18 篇</h2>
           <div class="top-sub" id="topSub">按已下载 GitHub 仓库的 Data/ 数据集形态与 Code/ 多具身智能体推理范式分类（点击卡片 ＋/－ 展开收起）</div>
         </div>
       </div>
@@ -1599,9 +1599,8 @@ table.matrix tr:hover td { background: #f8fbff; }
         <div class="tree-legend-bar">
           <div class="tree-legend-items">
             <span class="leg-item"><i class="leg-dot" style="background:#2563eb;"></i>室内多机物体操作 (7)</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#0d9488;"></i>广域协同目标搜索 (3)</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>开放城市汇合与社交 (3)</span>
-            <span class="leg-item"><i class="leg-dot" style="background:#7c3aed;"></i>方法架构 / 代码详情</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#7c3aed;"></i>方法架构 / 代码详情 (23)</span>
+            <span class="leg-item"><i class="leg-dot" style="background:#64748b;"></i>其余 5 类 18 篇已保留隐藏</span>
           </div>
           <div>↕️ 竖向树状展开（上下滚轮阅读） · 拖拽空白处平移 · <code>Ctrl + 滚轮</code> 缩放 · 点 <strong>＋ / －</strong> 看代码与 I/O</div>
         </div>
@@ -1866,10 +1865,24 @@ const METHOD_CAT_META = {"有队长带队，队员也长脑子（分层多脑）
 
 
 const HIDDEN_BENCH_CATS = new Set([
+  "多机广域协同目标搜索类",
+  "开放城市多机汇合与社交协作类",
   "可编辑体素沙盒类（Minecraft）",
   "连续动力学多车闭环驾驶类",
   "多足/人形/无人机物理集群控制类"
 ]);
+
+const SEARCH_RESERVED_NAMES = [
+  "HM3D-M3（照片级豪宅 2–4 机三模态多目标寻宝）",
+  "AGOS-Bench（UE4 城市空地异构 UAV+UGV 找车）",
+  "DroneCATS（AirSim 4 架无人机分层/无队长航拍寻标）"
+];
+
+const CITY_RESERVED_NAMES = [
+  "Sentinel Challenge（底特律 3D 街区避哨兵会合）",
+  "Ella（纽约 3D 社区 15 市民终身记忆拉票/采购）",
+  "DeliveryBench（UE5 开放城市多 VLM 骑手抢单/外包）"
+];
 
 const MC_RESERVED_NAMES = [
   "TeamCraft（3D蓝图建/拆/农/炼）",
@@ -1893,12 +1906,14 @@ const MARL_RESERVED_NAMES = [
 ];
 
 function reservedNoticeInnerHtml() {
-  return `<span class="mc-reserve-pill">📦 另已保留 12 篇 · 暂不展示</span>
+  return `<span class="mc-reserve-pill">📦 另已保留 18 篇 · 暂不展示</span>
     <div class="mc-reserve-lines">
+      <div><strong>🧭 多机广域协同目标搜索类（3 篇）：</strong><span style="color:#0f766e;">${SEARCH_RESERVED_NAMES.join(" · ")}</span></div>
+      <div><strong>🏙️ 开放城市多机汇合与社交协作类（3 篇）：</strong><span style="color:#b45309;">${CITY_RESERVED_NAMES.join(" · ")}</span></div>
       <div><strong>⛏️ 可编辑体素沙盒类（Minecraft，6 篇）：</strong><span style="color:#15803d;">${MC_RESERVED_NAMES.join(" · ")}</span></div>
       <div><strong>🚗 连续动力学多车闭环驾驶类（3 篇）：</strong><span style="color:#0369a1;">${DRIVING_RESERVED_NAMES.join(" · ")}</span></div>
       <div><strong>🤖 原生 MARL 物理集群控制类（非 LLM/VLM，3 篇）：</strong><span style="color:#7c3aed;">${MARL_RESERVED_NAMES.join(" · ")}</span></div>
-      <div style="font-size:11.3px;color:#475569;">以上 3 类共 12 篇基准的本地代码、数据集与独立可视化页均完整保留，当前页面仅文字告知暂不展开，聚焦直观呈现以下 <strong>3 大 LLM/VLM 多脑具身考场（13 篇）</strong>。</div>
+      <div style="font-size:11.3px;color:#475569;">以上 5 类共 18 篇基准的本地代码、数据集与独立可视化页均完整保留，当前页面仅文字告知暂不展开，聚焦直观呈现以下 <strong>室内多机物体操作类（7 篇）</strong>。</div>
     </div>`;
 }
 
@@ -2349,7 +2364,7 @@ function renderPlainExplainHtml(slug, q) {
 
 const AXIS_CONFIG = {
   benchmark: [
-    { id: "code_taxonomy", label: "主分类：3 大考场 × 玩法（MC / 驾驶 / MARL 类已保留隐藏）" }
+    { id: "code_taxonomy", label: "主分类：室内多机物体操作（其余 5 类 18 篇已保留隐藏）" }
   ],
   method: [
     { id: "method_taxonomy", label: "有没有队长带队" }
@@ -2487,10 +2502,10 @@ function makeItemNode(x, catStyle) {
 function buildTreeModel() {
   const items = getSectionItems();
   const rootMeta = state.section === "benchmark"
-    ? { id: "root", title: "多脑具身基准库 (Benchmark)", kicker: "展示 13 篇 · 3 大 LLM/VLM 考场（另保留 6 MC + 3 驾驶 + 3 MARL）", sub: "精简树状总览：点任意基准卡片右侧 ＋ 展开查看「在干什么 · 怎么配合 · 刷榜进展」；完整代码与三线表请点「交互图解 →」", modeClass: "" }
+    ? { id: "root", title: "多脑具身基准库 (Benchmark)", kicker: "聚焦展示 7 篇 · 室内多机物体操作（另保留 5 类 18 篇）", sub: "精简树状总览：点任意基准卡片右侧 ＋ 展开查看「在干什么 · 怎么配合 · 刷榜进展」；完整代码与三线表请点「交互图解 →」", modeClass: "" }
     : state.section === "method"
       ? { id: "root", title: "多脑具身方法库 (Method)", kicker: "23 篇方法 · 分层 5 篇 vs 去中心化 18 篇", sub: "按有没有中央队长分两大派；点卡片右侧 ＋ 展开代码与推理细节", modeClass: "mode-method" }
-      : { id: "root", title: "多脑具身全库总览", kicker: "展示 36 篇（13 基准 + 23 方法）· 另保留 12 篇（6 MC + 3 驾驶 + 3 MARL）", sub: "竖向谱系总览：左侧看分类，右侧看每篇在干什么；点 ＋ 展开代码级详情", modeClass: "mode-all" };
+      : { id: "root", title: "多脑具身全库总览", kicker: "展示 30 篇（7 室内基准 + 23 方法）· 另保留 5 类 18 篇基准", sub: "竖向谱系总览：左侧看分类，右侧看每篇在干什么；点 ＋ 展开代码级详情", modeClass: "mode-all" };
 
   const root = { ...rootMeta, type: "root", color: "#1e3a8a", children: [] };
 
@@ -2614,8 +2629,8 @@ function buildTreeModel() {
     }).filter(n => n.children.length);
     root.children.push({
       id: "cat::all::bench", type: "cat", title: "📊 基准类 (Benchmark)", rawTitle: "基准类",
-      tags: ["出考题 + 搭仿真考场", "确定性自动判分器", "3 大展示类（另保留 6 MC + 3 驾驶 + 3 MARL）"],
-      desc: "当前展示 3 大 LLM/VLM 多脑具身考场共 13 篇（7 / 3 / 3）；另已完整保留 6 篇 Minecraft、3 篇多车驾驶与 3 篇原生 MARL 物理集群控制基准暂不展开",
+      tags: ["出考题 + 搭仿真考场", "确定性自动判分器", "室内操作 7 篇（另保留 5 类 18 篇）"],
+      desc: "当前聚焦展示室内多机物体操作类共 7 篇；另已完整保留广域搜索（3）、开放城市（3）、Minecraft（6）、多车驾驶（3）与原生 MARL（3）共 18 篇基准暂不展开",
       diffReason: "对比方法类：基准类的核心贡献是「定义标准考题、仿真评测环境与自动算分指标」，供不同多脑模型横向公平打擂",
       count: bItems.length,
       color: "#2563eb", soft: "#eff6ff", border: "#bfdbfe", searchText: "基准 benchmark 考题 考场 判分",
@@ -3018,7 +3033,7 @@ function renderSidebarDirectory() {
     })).filter(g => g.items.length);
   } else {
     groups = [
-      { title: "📊 基准 Benchmark (13)", color: "#2563eb", items: items.filter(x => x.paper_role === "benchmark") },
+      { title: "📊 基准 Benchmark (7)", color: "#2563eb", items: items.filter(x => x.paper_role === "benchmark") },
       { title: "🧠 方法 Method (23)", color: "#7c3aed", items: items.filter(x => x.paper_role === "method") }
     ];
   }
@@ -3199,14 +3214,14 @@ function renderHeaderMeta() {
   const titleEl = document.getElementById("topTitle");
   const subEl = document.getElementById("topSub");
   if (state.section === "benchmark") {
-    titleEl.textContent = "📊 基准（Benchmark · 展示 13 篇）— 3 大考场竖向树状图（另保留 6 MC + 3 驾驶 + 3 MARL）";
-    subEl.textContent = "用大白话重点讲清每个基准「在干什么 · 怎么配合」；6 篇 Minecraft、3 篇多车驾驶与 3 篇原生 MARL 物理集群控制基准已完整保留资产，本页仅文字告知暂不展开";
+    titleEl.textContent = "📊 基准（Benchmark · 聚焦室内多机操作 7 篇）— 另保留 5 类 18 篇";
+    subEl.textContent = "聚焦展示室内多机物体操作 7 篇；广域搜索（3）、开放城市（3）、Minecraft（6）、多车驾驶（3）与原生 MARL（3）共 18 篇已完整保留资产，本页仅文字告知暂不展开";
   } else if (state.section === "method") {
     titleEl.textContent = "🧠 方法（Method · 23 篇）— 有无队长两大派系竖向树状图";
     subEl.textContent = "按「有队长分层多脑 (5)」与「没队长平级去中心化 (18)」两大派竖向展示，点击 ＋ 可展开源码与输入输出细节";
   } else {
-    titleEl.textContent = "🌐 全部总览（展示 36 篇：13 基准 + 23 方法；另保留 6 MC + 3 驾驶 + 3 MARL）";
-    subEl.textContent = "竖向双轨总览，支持关键词搜索与点击 ＋/－ 展开代码级详情（6 篇 Minecraft、3 篇多车驾驶与 3 篇原生 MARL 基准已归档保留，当前暂不展开）";
+    titleEl.textContent = "🌐 全部总览（展示 30 篇：7 室内基准 + 23 方法；另保留 5 类 18 篇基准）";
+    subEl.textContent = "竖向双轨总览，支持关键词搜索与点击 ＋/－ 展开代码级详情（广域搜索、开放城市、Minecraft、多车驾驶与原生 MARL 共 18 篇基准已归档保留，当前暂不展开）";
   }
   document.getElementById("navBench").className = "sb-nav-btn" + (state.section === "benchmark" ? " active-bench" : "");
   document.getElementById("navMethod").className = "sb-nav-btn" + (state.section === "method" ? " active-method" : "");
